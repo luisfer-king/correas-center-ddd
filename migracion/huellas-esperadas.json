@@ -1,0 +1,202 @@
+[
+  {
+    "tabla": "cc_stage_auth.users",
+    "filas": 2,
+    "huella": "09889800ea84801522b3b296f995c7d3"
+  },
+  {
+    "tabla": "cc_stage._prisma_migrations",
+    "filas": 7,
+    "huella": "8c8f46937d40bd863ad33bf6886d3095"
+  },
+  {
+    "tabla": "cc_stage.atributos_tecnico",
+    "filas": 6,
+    "huella": "f4b9334e52efa59450f1a133d025348c"
+  },
+  {
+    "tabla": "cc_stage.auditoria",
+    "filas": 3938,
+    "huella": "ced8b908898dbc03cb5a0b34d5759040"
+  },
+  {
+    "tabla": "cc_stage.categoria_atributo",
+    "filas": 0,
+    "huella": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "tabla": "cc_stage.categorias",
+    "filas": 64,
+    "huella": "112f8e61a6a20e12cd411b445d19b978"
+  },
+  {
+    "tabla": "cc_stage.columnas_gama",
+    "filas": 6,
+    "huella": "134c37b247db803d1c8da1465cb84ce6"
+  },
+  {
+    "tabla": "cc_stage.configuracion_sitio",
+    "filas": 17,
+    "huella": "21c73fd1802b735fde79799ad0259056"
+  },
+  {
+    "tabla": "cc_stage.contactos",
+    "filas": 1,
+    "huella": "3fd26a19f68d1a0cce23acea998a3334"
+  },
+  {
+    "tabla": "cc_stage.contenido_seccion",
+    "filas": 27,
+    "huella": "f9a5d7fd48aea2e50572f90d682f43ec"
+  },
+  {
+    "tabla": "cc_stage.empresas",
+    "filas": 1,
+    "huella": "75319c667f87e714b8d80e3073bca6ad"
+  },
+  {
+    "tabla": "cc_stage.filas_gama",
+    "filas": 17,
+    "huella": "2c058991be52217cd649ae835a1b9436"
+  },
+  {
+    "tabla": "cc_stage.footers",
+    "filas": 17,
+    "huella": "aae40308544b4652b813a5eb81f5c242"
+  },
+  {
+    "tabla": "cc_stage.gamas_categoria",
+    "filas": 1,
+    "huella": "d5bff7fafaa932014df3b4ccb21c9c05"
+  },
+  {
+    "tabla": "cc_stage.grupos_columnas_gama",
+    "filas": 2,
+    "huella": "d1b8cb9e8886f54533513f84d973ae50"
+  },
+  {
+    "tabla": "cc_stage.grupos_filas_gama",
+    "filas": 0,
+    "huella": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "tabla": "cc_stage.industria_asignacion",
+    "filas": 3,
+    "huella": "57e44011737b885eaafed99dede2a8d7"
+  },
+  {
+    "tabla": "cc_stage.industrias",
+    "filas": 9,
+    "huella": "05fcbdb5198368cbd868430f0b2e4984"
+  },
+  {
+    "tabla": "cc_stage.leads",
+    "filas": 1,
+    "huella": "788d5419efb3b27371ebc7ad33f66e4c"
+  },
+  {
+    "tabla": "cc_stage.marcas",
+    "filas": 23,
+    "huella": "b5ef9f9d5f711416e05a48a4a456bd6b"
+  },
+  {
+    "tabla": "cc_stage.menu_item",
+    "filas": 64,
+    "huella": "96bbf931571e5fe0f1774601b481a958"
+  },
+  {
+    "tabla": "cc_stage.menus",
+    "filas": 30,
+    "huella": "c35ddc9f9ddf8fc2eaae0afb2c488667"
+  },
+  {
+    "tabla": "cc_stage.pasos_wizard",
+    "filas": 2,
+    "huella": "0cdb51fac0c9baadeb28c8d6f103cca1"
+  },
+  {
+    "tabla": "cc_stage.perfiles",
+    "filas": 2,
+    "huella": "67fbf7691f92019ed6866a1d18c345c8"
+  },
+  {
+    "tabla": "cc_stage.permisos",
+    "filas": 61,
+    "huella": "d0f2bf812121fbf56a4beb9c53f6a23c"
+  },
+  {
+    "tabla": "cc_stage.plantillas_gama_producto",
+    "filas": 1,
+    "huella": "d1461ecb1d32f0770c7fffd4f1749bb3"
+  },
+  {
+    "tabla": "cc_stage.producto_marca",
+    "filas": 25,
+    "huella": "0b965aecbe0c774d1a0526caac657733"
+  },
+  {
+    "tabla": "cc_stage.productos",
+    "filas": 15,
+    "huella": "c283e10fe5b078b68e9ff590e5a00235"
+  },
+  {
+    "tabla": "cc_stage.registro_contenido",
+    "filas": 19,
+    "huella": "f199a1993f6ddeaae5270a2fd027d779"
+  },
+  {
+    "tabla": "cc_stage.registros",
+    "filas": 6,
+    "huella": "7ce7a4dd81429b76fe099ef23486efa4"
+  },
+  {
+    "tabla": "cc_stage.rol_permiso",
+    "filas": 124,
+    "huella": "3f3bd55b9f5de7e81d91f1faeba18eee"
+  },
+  {
+    "tabla": "cc_stage.roles",
+    "filas": 4,
+    "huella": "677a5ca4542c1639994bb528bd17b593"
+  },
+  {
+    "tabla": "cc_stage.servicios",
+    "filas": 6,
+    "huella": "d93890dd8b4295670aba85f0ee1ec25d"
+  },
+  {
+    "tabla": "cc_stage.sesiones",
+    "filas": 113,
+    "huella": "d20d62608e37ae5c6b162c2c8b56d35d"
+  },
+  {
+    "tabla": "cc_stage.sucursales",
+    "filas": 4,
+    "huella": "bd9aae5b0263017e4d5974dfe8a866ce"
+  },
+  {
+    "tabla": "cc_stage.suscriptores",
+    "filas": 0,
+    "huella": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "tabla": "cc_stage.tipo_atributo",
+    "filas": 1,
+    "huella": "7ef2897bb3e0ad20ba51c00352b671cd"
+  },
+  {
+    "tabla": "cc_stage.tipo_seccion",
+    "filas": 5,
+    "huella": "e86bf7a17ea916881879380fd91a307a"
+  },
+  {
+    "tabla": "cc_stage.usuario_rol",
+    "filas": 3,
+    "huella": "8e5d39039a14cb5dde2846d6fbead37e"
+  },
+  {
+    "tabla": "cc_stage.valores_gama",
+    "filas": 102,
+    "huella": "6fa96e720062e9007ca1e99426af5226"
+  }
+]

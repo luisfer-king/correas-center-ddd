@@ -9,6 +9,6 @@
     "esModuleInterop": true,
     "types": ["node"]
   },
-  "include": ["src/backend/**/*.ts", "prisma.config.ts"],
+  "include": ["src/backend/**/*.ts", "prisma7.config.ts"],
   "exclude": ["src/backend/generated", "node_modules"]
 }

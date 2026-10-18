@@ -1,0 +1,70 @@
+/** Respaldo PostgreSQL. Requiere Node >=22.12 y herramientas PostgreSQL instaladas. */
+import { spawn } from 'node:child_process';
+import { createReadStream } from 'node:fs';
+import { readFile, mkdir, writeFile, rename, rm, stat } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { dirname, resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseEnv } from 'node:util';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+let partial;
+function run(command, args, env) {
+  return new Promise((resolveRun, reject) => {
+    const child = spawn(command, args, { env, shell: false, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    let output = '';
+    // No mostrar stderr: puede contener datos de conexión o nombres privados.
+    child.stdout.on('data', chunk => { if (output.length < 100000) output += chunk; });
+    child.stderr.resume();
+    child.once('error', () => reject(new Error('No se pudo iniciar la herramienta PostgreSQL. Revisa PG_DUMP_PATH/PG_RESTORE_PATH.')));
+    child.once('close', code => code === 0 ? resolveRun(output) : reject(new Error('La herramienta PostgreSQL falló. Revisa conexión, permisos y versión; no se creó un respaldo válido.')));
+  });
+}
+try {
+  let fileEnv = {};
+  try { fileEnv = parseEnv(await readFile(join(root, '.env'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw new Error('No se pudo leer el archivo .env.'); }
+  const config = { ...fileEnv, ...process.env };
+  const connection = config.BACKUP_DATABASE_URL || config.DATABASE_URL;
+  if (!connection) throw new Error('Define DATABASE_URL o BACKUP_DATABASE_URL en el entorno o en .env.');
+  let url;
+  try { url = new URL(connection); } catch { throw new Error('La URL de PostgreSQL no es válida.'); }
+  if (!['postgres:', 'postgresql:'].includes(url.protocol)) throw new Error('Se requiere una URL PostgreSQL.');
+  if (!url.hostname || !url.pathname.slice(1) || !url.username) throw new Error('La conexión requiere host, base de datos y usuario.');
+  // Prisma usa schema; pg_dump respalda todos los esquemas accesibles, no solo search_path.
+  const supported = new Set(['schema', 'sslmode', 'sslrootcert', 'sslcert', 'sslkey', 'connect_timeout']);
+  for (const key of url.searchParams.keys()) if (!supported.has(key)) throw new Error('La URL contiene una opción no admitida para backup. Usa una URL PostgreSQL directa en BACKUP_DATABASE_URL.');
+  const env = { ...process.env, PGHOST: url.hostname.replace(/^\[|\]$/g, ''), PGPORT: url.port || '5432',
+    PGUSER: decodeURIComponent(url.username), PGPASSWORD: decodeURIComponent(url.password),
+    PGDATABASE: decodeURIComponent(url.pathname.slice(1)), PGCONNECT_TIMEOUT: '15', PGAPPNAME: 'correas-center-backup' };
+  for (const [key, variable] of Object.entries({sslmode:'PGSSLMODE',sslrootcert:'PGSSLROOTCERT',sslcert:'PGSSLCERT',sslkey:'PGSSLKEY',connect_timeout:'PGCONNECT_TIMEOUT'})) {
+    if (url.searchParams.has(key)) env[variable] = url.searchParams.get(key);
+  }
+  const dump = config.PG_DUMP_PATH || 'pg_dump';
+  const restore = config.PG_RESTORE_PATH || (config.PG_DUMP_PATH ? join(dirname(dump), process.platform === 'win32' ? 'pg_restore.exe' : 'pg_restore') : 'pg_restore');
+  const version = (await run(dump, ['--version'], env)).trim();
+  const folder = resolve(root, config.BACKUP_DIR || 'backup');
+  await mkdir(folder, { recursive: true, mode: 0o700 });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const filename = `correas-center-${stamp}-${randomUUID().slice(0,8)}.dump`;
+  const final = join(folder, filename);
+  partial = final + '.partial';
+  await writeFile(partial, '', { flag: 'wx', mode: 0o600 });
+  await run(dump, ['--no-password', '--format=custom', '--no-owner', '--no-acl', '--file', partial], env);
+  const info = await stat(partial);
+  if (!info.size) throw new Error('pg_dump produjo un archivo vacío.');
+  await run(restore, ['--list', partial], env);
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(partial)) hash.update(chunk);
+  const sha256 = hash.digest('hex');
+  await rename(partial, final); partial = undefined;
+  await writeFile(final + '.sha256', `${sha256}  ${filename}\n`, { flag: 'wx', mode: 0o600 });
+  await writeFile(final + '.json', JSON.stringify({ archivo: filename, fechaUTC: new Date().toISOString(), bytes: info.size,
+    sha256, herramienta: version, formato: 'custom', comprobacion: 'pg_restore --list; no equivale a restauración completa' }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+  console.log(`Respaldo creado: ${final}\nIntegridad SHA-256 registrada. La restauración completa debe ensayarse en una BD separada.`);
+} catch (error) {
+  if (partial) await rm(partial, { force: true }).catch(() => {});
+  // Nunca volcar objetos de error de conexión ni su stack.
+  console.error(error instanceof URIError ? 'Hay caracteres mal codificados en la URL.' : error.message);
+  process.exitCode = 1;
+}
