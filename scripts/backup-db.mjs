@@ -25,12 +25,21 @@ try {
   try { fileEnv = parseEnv(await readFile(join(root, '.env'), 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw new Error('No se pudo leer el archivo .env.'); }
   const config = { ...fileEnv, ...process.env };
-  const connection = config.BACKUP_DATABASE_URL || config.DATABASE_URL;
-  if (!connection) throw new Error('Define DATABASE_URL o BACKUP_DATABASE_URL en el entorno o en .env.');
+  const target = process.argv[2] || 'local';
+  if (!['local', 'supabase'].includes(target) || process.argv.length > 3) throw new Error('Uso: node scripts/backup-db.mjs [local|supabase]');
+  const connection = target === 'supabase' ? config.SUPABASE_BACKUP_DATABASE_URL : (config.LOCAL_BACKUP_DATABASE_URL || config.BACKUP_DATABASE_URL || config.DATABASE_URL);
+  if (!connection) throw new Error(target === 'supabase' ? 'Define SUPABASE_BACKUP_DATABASE_URL con la conexión PostgreSQL del proyecto nuevo.' : 'Define LOCAL_BACKUP_DATABASE_URL o DATABASE_URL con tu conexión local.');
   let url;
   try { url = new URL(connection); } catch { throw new Error('La URL de PostgreSQL no es válida.'); }
   if (!['postgres:', 'postgresql:'].includes(url.protocol)) throw new Error('Se requiere una URL PostgreSQL.');
   if (!url.hostname || !url.pathname.slice(1) || !url.username) throw new Error('La conexión requiere host, base de datos y usuario.');
+  if (target === 'supabase') {
+    const ref = 'waeagbxknzkygvhpijcq';
+    const direct = url.hostname === `db.${ref}.supabase.co` && (!url.port || url.port === '5432');
+    const session = url.hostname.endsWith('.pooler.supabase.com') && url.port === '5432' && decodeURIComponent(url.username).endsWith(`.${ref}`);
+    if (!direct && !session) throw new Error('Usa la conexión directa o pooler Session (puerto 5432) del proyecto Correas Center nuevo.');
+    if (url.searchParams.get('sslmode') !== 'verify-full') throw new Error('La conexión Supabase requiere sslmode=verify-full y su certificado CA válido.');
+  }
   // Prisma usa schema; pg_dump respalda todos los esquemas accesibles, no solo search_path.
   const supported = new Set(['schema', 'sslmode', 'sslrootcert', 'sslcert', 'sslkey', 'connect_timeout']);
   for (const key of url.searchParams.keys()) if (!supported.has(key)) throw new Error('La URL contiene una opción no admitida para backup. Usa una URL PostgreSQL directa en BACKUP_DATABASE_URL.');
@@ -43,14 +52,15 @@ try {
   const dump = config.PG_DUMP_PATH || 'pg_dump';
   const restore = config.PG_RESTORE_PATH || (config.PG_DUMP_PATH ? join(dirname(dump), process.platform === 'win32' ? 'pg_restore.exe' : 'pg_restore') : 'pg_restore');
   const version = (await run(dump, ['--version'], env)).trim();
-  const folder = resolve(root, config.BACKUP_DIR || 'backup');
+  const folder = join(resolve(root, config.BACKUP_DIR || 'backup'), target);
   await mkdir(folder, { recursive: true, mode: 0o700 });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const filename = `correas-center-${stamp}-${randomUUID().slice(0,8)}.dump`;
+  const filename = `correas-center-${target}-${stamp}-${randomUUID().slice(0,8)}.dump`;
   const final = join(folder, filename);
   partial = final + '.partial';
   await writeFile(partial, '', { flag: 'wx', mode: 0o600 });
-  await run(dump, ['--no-password', '--format=custom', '--no-owner', '--no-acl', '--file', partial], env);
+  const schemas = target === 'supabase' ? ['public', 'cc_stage', 'cc_stage_auth', 'auth', 'storage'] : [];
+  await run(dump, ['--no-password', '--format=custom', '--no-owner', '--no-acl', ...schemas.flatMap(schema => ['--schema', schema]), '--file', partial], env);
   const info = await stat(partial);
   if (!info.size) throw new Error('pg_dump produjo un archivo vacío.');
   await run(restore, ['--list', partial], env);
@@ -60,7 +70,7 @@ try {
   await rename(partial, final); partial = undefined;
   await writeFile(final + '.sha256', `${sha256}  ${filename}\n`, { flag: 'wx', mode: 0o600 });
   await writeFile(final + '.json', JSON.stringify({ archivo: filename, fechaUTC: new Date().toISOString(), bytes: info.size,
-    sha256, herramienta: version, formato: 'custom', comprobacion: 'pg_restore --list; no equivale a restauración completa' }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+    sha256, origen: target, esquemas: schemas.length ? schemas : 'todos los esquemas accesibles', herramienta: version, formato: 'custom', comprobacion: 'pg_restore --list; no equivale a restauración completa' }, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
   console.log(`Respaldo creado: ${final}\nIntegridad SHA-256 registrada. La restauración completa debe ensayarse en una BD separada.`);
 } catch (error) {
   if (partial) await rm(partial, { force: true }).catch(() => {});

@@ -14,7 +14,10 @@
     "db:generate": "prisma generate",
     "db:seed": "prisma db seed",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:backup": "node scripts/backup-db.mjs local",
+    "db:backup:local": "node scripts/backup-db.mjs local",
+    "db:backup:supabase": "node scripts/backup-db.mjs supabase"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.2",
