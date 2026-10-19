@@ -28,7 +28,7 @@ Referencia oficial para obtener la conexión: https://supabase.com/docs/guides/d
 
 Cada ejecución genera `.dump` en formato custom, `.dump.sha256` y `.dump.json`. Antes de publicar el nombre final, el script comprueba tamaño no vacío, índice con `pg_restore --list` y lectura completa del contenido hacia el dispositivo nulo. No pasa una base de destino a `pg_restore` ni ejecuta SQL de restauración. El hash permite detectar cambios posteriores; no demuestra por sí solo que una restauración sea viable.
 
-El respaldo local incluye todos los esquemas accesibles. El de Supabase selecciona `public`, `cc_stage`, `cc_stage_auth`, `auth` y `storage`. Es un respaldo lógico de los esquemas seleccionados, no una copia completa del servicio Supabase: no incluye roles globales ni los archivos binarios de Storage. No asumir que pueda restaurarse sin adaptación en otro proyecto administrado. Una restauración efectiva queda fuera de esta comprobación y requiere una base separada y autorización expresa.
+El respaldo local incluye todos los esquemas accesibles. El de Supabase selecciona `public`, `cc_stage`, `cc_stage_auth`, `cc_iam` (registro de identidades del entregable 3), `auth` y `storage`. Es un respaldo lógico de los esquemas seleccionados, no una copia completa del servicio Supabase: no incluye roles globales ni los archivos binarios de Storage. No asumir que pueda restaurarse sin adaptación en otro proyecto administrado. Una restauración efectiva queda fuera de esta comprobación y requiere una base separada y autorización expresa.
 
 ## Comprobaciones realizadas el 18/10/2026
 

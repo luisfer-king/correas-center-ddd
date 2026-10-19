@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.pnpm-store
 dist
 dist-ssr
 *.local
@@ -33,3 +34,14 @@ dist-ssr
 *.bundle
 
 /backup
+
+# Configuración privada y dumps: conservar en disco, fuera del índice.
+/.env
+/.env.*
+!/.env.example
+/docs/dump-*.sql
+*.dump
+*.dump.sha256
+*.dump.json
+*.partial
+*.key

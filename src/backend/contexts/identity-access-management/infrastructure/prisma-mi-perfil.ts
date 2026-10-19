@@ -4,9 +4,10 @@ import type { RepositorioMiPerfil } from '../application/ports/repositorio-mi-pe
 import { EventoAuditoria } from '../domain/evento-auditoria.js'
 import { insertarAuditoria } from './insertar-auditoria.js'
 import { aPerfil } from './mappers/perfil.js'
+import type { GestorIdentidadesAuth } from './gestor-identidades-auth.js'
 
 export class PrismaMiPerfil implements RepositorioMiPerfil {
-    constructor(private readonly db: PrismaClient) { }
+    constructor(private readonly db: PrismaClient, private readonly auth?: GestorIdentidadesAuth) { }
 
     async actualizar(actorId: string, datos: { nombreCompleto: string; telefono: string | null }, version: Date) {
         return this.db.$transaction(async (tx) => {
@@ -32,7 +33,14 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
     }
 
     async cambiarClave(actorId: string, actual: string, nueva: string) {
-        // Hash fuera de la transacción; la clave anterior se verifica otra vez dentro de ella.
+        let versionClave: string | null | undefined
+        if (this.auth) {
+            const cuenta = await this.db.usuario.findUnique({ where: { id: actorId } })
+            versionClave = cuenta?.encryptedPassword
+            if (!cuenta?.email || !await this.auth.preparada(actorId) ||
+                !await this.auth.proveedor.verificarClave(actorId, cuenta.email, actual)) throw new Error('Contraseña actual incorrecta')
+        }
+        // Hash fuera de la transacción; revalidar la clave local o su versión dentro.
         const hashNuevo = await hash(nueva, { type: argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 })
         await this.db.$transaction(async (tx) => {
             const cuenta = await tx.usuario.findUnique({
@@ -41,8 +49,10 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
                 }
             })
             if (!cuenta?.encryptedPassword || cuenta.relPerfil?.estado !== 'activo' ||
-                !await verify(cuenta.encryptedPassword, actual)) throw new Error('Contraseña actual incorrecta')
+                (this.auth && cuenta.encryptedPassword !== versionClave) ||
+                (!this.auth && !await verify(cuenta.encryptedPassword, actual))) throw new Error('Contraseña actual incorrecta')
             await tx.usuario.update({ where: { id: actorId }, data: { encryptedPassword: hashNuevo } })
+            if (this.auth) await this.auth.pendiente(tx, actorId, true)
             await tx.sesion.updateMany({
                 where: { usuarioId: actorId, estado: 'activo' },
                 data: { estado: 'inactivo', revocadaEn: new Date() }
@@ -53,5 +63,6 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
                 metadata: { operacion: 'iam.mi_perfil.cambiar_clave' }, creadoEn: new Date(),
             }))
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
+        if (this.auth) await this.auth.sincronizar(actorId, nueva)
     }
 }

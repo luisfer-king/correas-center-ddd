@@ -1,6 +1,7 @@
 import type { Perfil } from '../../domain/perfil.js';
 
 export interface RepositorioAdministracionUsuarios {
+    sincronizarClave?(id: string, password: string): Promise<void>
     crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string }, actorId: string): Promise<Perfil>
     actualizar(id: string, datos: { nombreCompleto: string; email: string; telefono: string | null; hash?: string },
         version: Date, actorId: string): Promise<Perfil>

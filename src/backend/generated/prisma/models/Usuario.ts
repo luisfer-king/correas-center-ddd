@@ -168,6 +168,7 @@ export type UsuarioWhereInput = {
   encryptedPassword?: Prisma.StringNullableFilter<"Usuario"> | string | null
   relPerfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
   relSesion?: Prisma.SesionListRelationFilter
+  identidadAuth?: Prisma.XOR<Prisma.IdentidadAuthNullableScalarRelationFilter, Prisma.IdentidadAuthWhereInput> | null
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -176,6 +177,7 @@ export type UsuarioOrderByWithRelationInput = {
   encryptedPassword?: Prisma.SortOrderInput | Prisma.SortOrder
   relPerfil?: Prisma.PerfilOrderByWithRelationInput
   relSesion?: Prisma.SesionOrderByRelationAggregateInput
+  identidadAuth?: Prisma.IdentidadAuthOrderByWithRelationInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -187,6 +189,7 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   encryptedPassword?: Prisma.StringNullableFilter<"Usuario"> | string | null
   relPerfil?: Prisma.XOR<Prisma.PerfilNullableScalarRelationFilter, Prisma.PerfilWhereInput> | null
   relSesion?: Prisma.SesionListRelationFilter
+  identidadAuth?: Prisma.XOR<Prisma.IdentidadAuthNullableScalarRelationFilter, Prisma.IdentidadAuthWhereInput> | null
 }, "id" | "email">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -213,6 +216,7 @@ export type UsuarioCreateInput = {
   encryptedPassword?: string | null
   relPerfil?: Prisma.PerfilCreateNestedOneWithoutUsuarioInput
   relSesion?: Prisma.SesionCreateNestedManyWithoutUsuarioInput
+  identidadAuth?: Prisma.IdentidadAuthCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -221,6 +225,7 @@ export type UsuarioUncheckedCreateInput = {
   encryptedPassword?: string | null
   relPerfil?: Prisma.PerfilUncheckedCreateNestedOneWithoutUsuarioInput
   relSesion?: Prisma.SesionUncheckedCreateNestedManyWithoutUsuarioInput
+  identidadAuth?: Prisma.IdentidadAuthUncheckedCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
@@ -229,6 +234,7 @@ export type UsuarioUpdateInput = {
   encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relPerfil?: Prisma.PerfilUpdateOneWithoutUsuarioNestedInput
   relSesion?: Prisma.SesionUpdateManyWithoutUsuarioNestedInput
+  identidadAuth?: Prisma.IdentidadAuthUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -237,6 +243,7 @@ export type UsuarioUncheckedUpdateInput = {
   encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relPerfil?: Prisma.PerfilUncheckedUpdateOneWithoutUsuarioNestedInput
   relSesion?: Prisma.SesionUncheckedUpdateManyWithoutUsuarioNestedInput
+  identidadAuth?: Prisma.IdentidadAuthUncheckedUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -288,6 +295,20 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type UsuarioCreateNestedOneWithoutIdentidadAuthInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutIdentidadAuthInput, Prisma.UsuarioUncheckedCreateWithoutIdentidadAuthInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutIdentidadAuthInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutIdentidadAuthNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutIdentidadAuthInput, Prisma.UsuarioUncheckedCreateWithoutIdentidadAuthInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutIdentidadAuthInput
+  upsert?: Prisma.UsuarioUpsertWithoutIdentidadAuthInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutIdentidadAuthInput, Prisma.UsuarioUpdateWithoutIdentidadAuthInput>, Prisma.UsuarioUncheckedUpdateWithoutIdentidadAuthInput>
+}
+
 export type UsuarioCreateNestedOneWithoutRelPerfilInput = {
   create?: Prisma.XOR<Prisma.UsuarioCreateWithoutRelPerfilInput, Prisma.UsuarioUncheckedCreateWithoutRelPerfilInput>
   connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutRelPerfilInput
@@ -316,11 +337,60 @@ export type UsuarioUpdateOneRequiredWithoutRelSesionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutRelSesionInput, Prisma.UsuarioUpdateWithoutRelSesionInput>, Prisma.UsuarioUncheckedUpdateWithoutRelSesionInput>
 }
 
+export type UsuarioCreateWithoutIdentidadAuthInput = {
+  id?: string
+  email?: string | null
+  encryptedPassword?: string | null
+  relPerfil?: Prisma.PerfilCreateNestedOneWithoutUsuarioInput
+  relSesion?: Prisma.SesionCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutIdentidadAuthInput = {
+  id?: string
+  email?: string | null
+  encryptedPassword?: string | null
+  relPerfil?: Prisma.PerfilUncheckedCreateNestedOneWithoutUsuarioInput
+  relSesion?: Prisma.SesionUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutIdentidadAuthInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutIdentidadAuthInput, Prisma.UsuarioUncheckedCreateWithoutIdentidadAuthInput>
+}
+
+export type UsuarioUpsertWithoutIdentidadAuthInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutIdentidadAuthInput, Prisma.UsuarioUncheckedUpdateWithoutIdentidadAuthInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutIdentidadAuthInput, Prisma.UsuarioUncheckedCreateWithoutIdentidadAuthInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutIdentidadAuthInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutIdentidadAuthInput, Prisma.UsuarioUncheckedUpdateWithoutIdentidadAuthInput>
+}
+
+export type UsuarioUpdateWithoutIdentidadAuthInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relPerfil?: Prisma.PerfilUpdateOneWithoutUsuarioNestedInput
+  relSesion?: Prisma.SesionUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutIdentidadAuthInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relPerfil?: Prisma.PerfilUncheckedUpdateOneWithoutUsuarioNestedInput
+  relSesion?: Prisma.SesionUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
 export type UsuarioCreateWithoutRelPerfilInput = {
   id?: string
   email?: string | null
   encryptedPassword?: string | null
   relSesion?: Prisma.SesionCreateNestedManyWithoutUsuarioInput
+  identidadAuth?: Prisma.IdentidadAuthCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutRelPerfilInput = {
@@ -328,6 +398,7 @@ export type UsuarioUncheckedCreateWithoutRelPerfilInput = {
   email?: string | null
   encryptedPassword?: string | null
   relSesion?: Prisma.SesionUncheckedCreateNestedManyWithoutUsuarioInput
+  identidadAuth?: Prisma.IdentidadAuthUncheckedCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutRelPerfilInput = {
@@ -351,6 +422,7 @@ export type UsuarioUpdateWithoutRelPerfilInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relSesion?: Prisma.SesionUpdateManyWithoutUsuarioNestedInput
+  identidadAuth?: Prisma.IdentidadAuthUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutRelPerfilInput = {
@@ -358,6 +430,7 @@ export type UsuarioUncheckedUpdateWithoutRelPerfilInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relSesion?: Prisma.SesionUncheckedUpdateManyWithoutUsuarioNestedInput
+  identidadAuth?: Prisma.IdentidadAuthUncheckedUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateWithoutRelSesionInput = {
@@ -365,6 +438,7 @@ export type UsuarioCreateWithoutRelSesionInput = {
   email?: string | null
   encryptedPassword?: string | null
   relPerfil?: Prisma.PerfilCreateNestedOneWithoutUsuarioInput
+  identidadAuth?: Prisma.IdentidadAuthCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutRelSesionInput = {
@@ -372,6 +446,7 @@ export type UsuarioUncheckedCreateWithoutRelSesionInput = {
   email?: string | null
   encryptedPassword?: string | null
   relPerfil?: Prisma.PerfilUncheckedCreateNestedOneWithoutUsuarioInput
+  identidadAuth?: Prisma.IdentidadAuthUncheckedCreateNestedOneWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutRelSesionInput = {
@@ -395,6 +470,7 @@ export type UsuarioUpdateWithoutRelSesionInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relPerfil?: Prisma.PerfilUpdateOneWithoutUsuarioNestedInput
+  identidadAuth?: Prisma.IdentidadAuthUpdateOneWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutRelSesionInput = {
@@ -402,6 +478,7 @@ export type UsuarioUncheckedUpdateWithoutRelSesionInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedPassword?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relPerfil?: Prisma.PerfilUncheckedUpdateOneWithoutUsuarioNestedInput
+  identidadAuth?: Prisma.IdentidadAuthUncheckedUpdateOneWithoutUsuarioNestedInput
 }
 
 
@@ -441,6 +518,7 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   encryptedPassword?: boolean
   relPerfil?: boolean | Prisma.Usuario$relPerfilArgs<ExtArgs>
   relSesion?: boolean | Prisma.Usuario$relSesionArgs<ExtArgs>
+  identidadAuth?: boolean | Prisma.Usuario$identidadAuthArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
@@ -466,6 +544,7 @@ export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   relPerfil?: boolean | Prisma.Usuario$relPerfilArgs<ExtArgs>
   relSesion?: boolean | Prisma.Usuario$relSesionArgs<ExtArgs>
+  identidadAuth?: boolean | Prisma.Usuario$identidadAuthArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -476,6 +555,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     relPerfil: Prisma.$PerfilPayload<ExtArgs> | null
     relSesion: Prisma.$SesionPayload<ExtArgs>[]
+    identidadAuth: Prisma.$IdentidadAuthPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -877,6 +957,7 @@ export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   relPerfil<T extends Prisma.Usuario$relPerfilArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$relPerfilArgs<ExtArgs>>): Prisma.Prisma__PerfilClient<runtime.Types.Result.GetResult<Prisma.$PerfilPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   relSesion<T extends Prisma.Usuario$relSesionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$relSesionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SesionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  identidadAuth<T extends Prisma.Usuario$identidadAuthArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$identidadAuthArgs<ExtArgs>>): Prisma.Prisma__IdentidadAuthClient<runtime.Types.Result.GetResult<Prisma.$IdentidadAuthPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1342,6 +1423,25 @@ export type Usuario$relSesionArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.SesionScalarFieldEnum | Prisma.SesionScalarFieldEnum[]
+}
+
+/**
+ * Usuario.identidadAuth
+ */
+export type Usuario$identidadAuthArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IdentidadAuth
+   */
+  select?: Prisma.IdentidadAuthSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IdentidadAuth
+   */
+  omit?: Prisma.IdentidadAuthOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IdentidadAuthInclude<ExtArgs> | null
+  where?: Prisma.IdentidadAuthWhereInput
 }
 
 /**

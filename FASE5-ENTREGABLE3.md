@@ -1,0 +1,185 @@
+# Fase 5 — Entregable 3: Auth e IAM
+
+## Plan de implementación
+
+1. Verificar staging, identidades, migraciones y diferencias contra el dump autorizado.
+2. Conservar los UUID históricos; registrar el vínculo con Supabase Auth en un esquema privado. No copiar tablas de staging ni sesiones a un esquema operativo.
+3. Mantener PostgreSQL local para IAM y los demás contextos en desarrollo. Seleccionar Auth explícitamente mediante configuración privada. La aplicación en producción no se cambia.
+4. Integrar inicio, comprobación y cierre de sesión con cookies HttpOnly, vigencia local máxima de 15 minutos y comprobación de la sesión administrada. Sin refresh automático: se conserva la duración actual.
+5. Sincronizar altas, cambios de email/contraseña y bajas lógicas tras las comprobaciones transaccionales existentes. Una marca persistente pendiente impide autenticar una identidad incompleta; nunca otorgar roles desde metadata del proveedor.
+6. Recuperación de acceso con PKCE, verificador en cookie HttpOnly y retorno fijo al portal. Mantener cambio de contraseña con comprobación de la actual y revocación de sesiones.
+7. Probar regresiones IAM y restricciones de superadministrador, fallos de proveedor, sesiones históricas/revocadas y recuperación. Separar pruebas con dobles de las llamadas reales.
+
+## Checklist de UI: acceso del portal
+
+Cambio acotado a la página existente `acceso-portal.tsx`, referencia de su propio marco. Se aplica finding-patterns/implementing de ui-consistency; se comprueba por un agente distinto. La familia elegida es acceso del portal; contiene una sola página, por lo que sus estilos son referencia, no una convención general contada.
+
+- Conservar main de dos columnas, panel institucional y tarjeta existente; no cambiar navegación pública.
+- Conservar los colores y espaciados escritos por la referencia mediante utilidades Tailwind y el tema del portal.
+- Conservar títulos, botón de tema y enlace al inicio.
+- Añadir recuperación dentro de la tarjeta, accesible desde «Olvidé mi contraseña»; volver a inicio de sesión mediante botón.
+- Formulario de solicitud: email con label, type=email, required, maxLength=254 y autoComplete=email.
+- Formulario al retornar con `code`: contraseña nueva y confirmación, labels, autoComplete=new-password, mínimo 12 y máximo 256.
+- Usar `iamApi` y `ErrorApi`; nunca importar el SDK de Supabase en el navegador ni almacenar tokens/verificadores en localStorage.
+- Estado ocupado deshabilita envío, errores con role=alert y confirmaciones con role=status, como la referencia y Mi perfil.
+- Limpiar `code` de la URL después de completar o abandonar el flujo; no iniciar sesión automáticamente tras restablecer.
+- Mantener el inicio actual y sus restricciones de retorno a `/portal`. La recuperación no redirige por estar autenticado.
+
+## Estado de referencia comprobado
+
+Proyecto nuevo activo: organización y referencia coinciden. Solo existe la migración remota `fase5_entrega2_ensayo_privado`. Staging tiene 39+1 tablas, 45 FK, 2 perfiles/cuentas, 113 sesiones históricas; Auth administrado tiene 0 usuarios y 0 sesiones. No hay conflictos de UUID/email y ambos perfiles tienen email verificado. Hashes Argon2id, sin imprimir sus valores. Los respaldos previos se leyeron completos y se verificaron sus hashes, pero no se ensayó una restauración aislada; queda pendiente antes del corte productivo.
+
+## Implementación y migraciones
+
+- Migración **local** `20261019000100_iam_identidades_supabase_desarrollo`: añade `public.iam_identidades_auth` y su FK hacia la cuenta local, UUID estable, proyecto autorizado, versión, indicador pendiente y necesidad de sincronizar contraseña. Se aplicó con `prisma migrate deploy --config prisma7.config.ts`, después de un respaldo local. No modifica los registros históricos de Prisma ni sus checksums.
+- Migración **remota** `fase5_entrega3_correspondencia_identidades`, aplicada con el conector únicamente al proyecto nuevo: crea `cc_iam.identidades` y registra los dos UUID históricos; la FK de `auth_user_id` apunta al Auth administrado. Esquema privado, RLS activado y sin permisos para PUBLIC/anon/authenticated/service_role. SQL reproducible en `scripts/sql/fase5-entrega3-identidades.sql`. No se repite la carga ni se crea un esquema operativo con copias de staging.
+- Las dos cuentas históricas se crearon con la API oficial `auth.admin.createUser`, sus UUID originales y hashes existentes. La API exige parámetros Argon2 en orden `m,t,p`, mientras que el productor local los escribe `m,p,t`. Se normaliza únicamente el orden, conservando sal y digest; los hashes de origen quedan intactos. Fuente contrastada: https://github.com/supabase/auth/blob/master/internal/crypto/password.go
+- Para cambiar una contraseña existente se usa `admin.updateUserById` con la nueva contraseña solo en memoria, después de autorizar y confirmar la escritura IAM. El endpoint de actualización ignora `password_hash`, aunque la creación permite importarlo. No se guardan contraseñas en texto, ni en la cola pendiente, ni en auditoría.
+- Una sincronización fallida mantiene la identidad bloqueada para el portal. `pnpm db:auth:sync` reintenta importaciones y cambios de estado/email; si hay un cambio de contraseña pendiente que no se puede deducir del hash remoto, se debe volver a introducir la nueva contraseña o usar recuperación. La recuperación permite resolver una identidad vinculada pendiente sin conceder una sesión del portal.
+- Auth verifica firma/usuario, y una conexión SQL independiente comprueba que `session_id` exista todavía en `auth.sessions`, no esté vencida y corresponda al UUID registrado. IAM además verifica huella del token, sesión local, perfil habilitado, email verificado y sincronización completa. Roles y permisos se consultan en IAM en cada operación; nunca se toman de `user_metadata`.
+- Las sesiones nuevas duran como máximo 15 minutos en el portal. No se almacenan refresh tokens ni hay renovación automática, conservando la duración anterior. Las 113 sesiones históricas de staging no se importan al Auth administrado.
+- Administración mantiene los controles transaccionales existentes: usuario/rol/permisos activos, estados y bajas lógicas, protección del superadministrador y del último superadministrador, auditoría con IP y agente de usuario. El cambio de contraseña propia compara también la versión del hash dentro de la transacción para rechazar una validación anterior a otro restablecimiento.
+- Recuperación usa PKCE, cookie HttpOnly con comprobante firmado, cifrado AES-256-GCM y expiración, origen obligatorio, límites de solicitudes, respuesta uniforme y cookies cifradas del mismo tamaño para cuentas conocidas/desconocidas. El tamaño por sí solo no ocultaba el formato distinto de los comprobantes: la revisión independiente lo detectó y se corrigió cifrando ambos con el mismo formato antes de responder. Al completar se revocan sesiones y se vuelve al acceso, sin iniciar sesión automáticamente.
+
+## Archivos por responsabilidad
+
+- Configuración y comandos: `package.json`, `pnpm-lock.yaml`, `.gitignore`, `scripts/iniciar-backend-auth.ts`, `scripts/iniciar-frontend-auth.mjs`; archivo privado `.env.auth.local` ignorado por Git.
+- Persistencia: `prisma/schema.prisma`, nueva migración local y cliente Prisma regenerado en `src/backend/generated/prisma` (incluido `IdentidadAuth`). No se renombró `prisma7.config.ts` ni se cambió `tsconfig.backend.json`.
+- Dominio de integración: puerto `application/ports/proveedor-identidades.ts`, extensión de `repositorio-administracion-usuarios.ts` y caso `administrar-usuarios.ts`.
+- Adaptadores IAM: `configuracion-auth.ts`, `supabase-identidades.ts`, `normalizar-hash-argon2.ts`, `gestor-identidades-auth.ts`, `sesiones-supabase.ts`; composición y repositorios existentes de administración/Mi perfil adaptados.
+- HTTP: `src/backend/app.ts`, `presentation/rutas-recuperacion.ts`, registro de rutas y errores IAM.
+- Frontend: `features/iam/api/cliente-iam.ts` y `presentation/acceso-portal.tsx`.
+- Operación y evidencia: `scripts/sincronizar-auth.ts`, `scripts/verificar-corte-auth.ts`, `scripts/verificar-auth-real.ts`, prueba nueva `infrastructure/tests/auth-supabase.test.ts` y `scripts/verificar-auth-recuperacion.test.tsx`.
+- Respaldo: `scripts/backup-db.mjs` y `scripts/RESPALDOS.md` incluyen ahora `cc_iam`.
+
+## Pruebas y límites
+
+### Comprobaciones ejecutadas realmente
+
+- Comparación de solo lectura del único dump autorizado, BD local y staging: las 40 tablas y las 4.729 filas del dump coinciden con staging por huella de contenido. En las tablas originales de la base local la única diferencia es el octavo registro de migración añadido por este entregable. El dump no se ejecutó: sus bloques COPY se interpretaron como referencia y se normalizaron mediante SELECT, sin importar datos.
+- Sincronización de 2 cuentas históricas con la API oficial, UUID estables y sin activar sesiones previas. Comprobación remota posterior: 2 cuentas, 2 vínculos históricos completos, 0 vínculos de prueba, 0 sesiones administradas; staging conserva 113 sesiones y 45 FK. `public` remoto sigue sin tablas de la aplicación.
+- Prueba real `scripts/verificar-auth-real.ts`, con cuentas efímeras propias: login con contraseña importada, restricciones frente al superadministrador, cambio de contraseña con rechazo de la anterior y revocación de sesiones, alta, cambio de email, inactivación/reactivación, cierre y eliminación lógica. Se limpia solo lo creado por la prueba; no se cambian los dos usuarios históricos. Las secuencias de auditoría pueden avanzar sin reiniciarse durante las pruebas.
+- El mismo script verificó la composición real Fastify mediante `inject`: disponibilidad de recuperación, POST login 200 con cookie HttpOnly propia de Auth y cuerpo sin token, GET sesión 200, POST cierre 204 y GET con la cookie anterior 401. Usó la conexión real de Supabase y la base IAM local, con cuentas efímeras.
+- Recuperación real a nivel de API: `generateLink(type=recovery)` y `verifyOtp(type=recovery)` emitieron y verificaron un comprobante sin enviar email. Un token Auth sin sesión de portal se rechazó. Esto no prueba la entrega de correo ni un recorrido real por PKCE desde el email.
+- Suite final IAM/HTTP/UI: **49 pruebas correctas**, incluyendo reglas existentes y los casos nuevos. La prueba PKCE usa HTTP simulado; las dos pruebas UI usan jsdom y API simulada. No confundirlas con llamadas reales al servicio.
+- Tras el ajuste final del cifrado se repitieron las 14 pruebas afectadas (12 de integración con dobles y 2 de UI): todas correctas, incluido formato/tamaño uniforme y rechazo de alteraciones del comprobante.
+- TypeScript de backend y frontend, compilación Vite y ESLint de los archivos modificados comprobados. Los primeros intentos de tsx dentro del entorno restringido fallaron antes de cargar pruebas (`uv_os_get_passwd ENOMEM`); las ejecuciones fuera de ese entorno fueron las que validaron los resultados.
+- Revisión independiente del código y UI: se corrigieron una carrera en cambio de clave, la sesión visual tras recuperar y el seguimiento de cuentas de prueba si un alta confirma localmente pero falla al sincronizar. No se verificó visualmente el layout en navegador; jsdom no demuestra geometría ni desbordamientos.
+- Advisor de seguridad consultado después de la migración: 41 avisos INFO de RLS sin políticas en tablas privadas de staging y correspondencia, acordes con su cierre. También informa 1 WARN porque la protección de contraseñas filtradas de Auth está desactivada: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection . Se registra para el hardening del entregable 4, sin cambiar ajustes fuera de alcance.
+- Respaldo final posterior a limpiar pruebas: `backup/supabase/correas-center-supabase-2026-10-19T03-14-19-596Z-224e6cdc.dump`, 464.533 bytes. SHA-256 contrastado con ambos auxiliares, tamaño contrastado con el manifiesto y lectura completa con pg_restore sin destino. Contenido contado desde SQL en memoria: staging 40 tablas/4.729 filas, `cc_iam.identidades` 2 filas, `auth.users` 2, `auth.sessions` 0. No se ejecutó el SQL ni se restauró una BD.
+- El usuario confirmó en el panel la URL de retorno `http://localhost:4174/portal/acceso?recuperacion=1`, conservando Site URL y las URLs anteriores. El agente no pudo comprobarla en el navegador porque falló la conexión de la herramienta al panel.
+
+### Pendientes explícitos
+
+- Ensayo manual de recepción de email y recorrido completo PKCE en el mismo navegador, con un correo autorizado. No se enviaron correos a usuarios históricos. Revisar las restricciones del remitente de Auth para cuentas ajenas al equipo; no se configuró SMTP de negocio ni se avanzó a los entregables 6–7.
+- Restauración aislada de los respaldos antes del corte productivo. Leer el índice, descomprimir y comprobar SHA-256 no equivale a restaurar una base.
+- Prueba visual en navegador. No se modificó el sitio en producción ni se inició el entregable 4. Los datos de negocio permanecen locales en este ensayo; la copia operativa remota y el corte no se ejecutaron.
+
+## Cómo probar el entorno separado
+
+Se conservan `pnpm dev:backend` y `pnpm dev:frontend` con su comportamiento anterior. `.env.auth.local` permanece en modo `local` por defecto; no tocar `DATABASE_URL`.
+
+En dos terminales:
+
+```powershell
+pnpm dev:backend:auth
+pnpm dev:frontend:auth
+```
+
+Backend de Auth en `127.0.0.1:3002`, frontend en `http://localhost:4174`. El inicio explícito fija el proveedor Supabase solo para ese proceso. Cookies independientes `cc_portal_supabase_dev`, para no sobrescribir las del backend local habitual. Se reutilizan los mismos datos IAM locales en desarrollo; los cambios reales que se hagan desde ese portal sí actualizarán sus cuentas vinculadas en el Supabase nuevo.
+
+Conexiones separadas: `DATABASE_URL` para aplicación local, `SUPABASE_AUTH_DATABASE_URL` para comprobación de sesiones/registro de Auth y `SUPABASE_BACKUP_DATABASE_URL` para respaldo. Las migraciones remotas se aplicaron con el conector. No se propagó ninguna de estas credenciales al frontend. El modo Supabase de este entregable rechaza `NODE_ENV=production`.
+
+## Inventario exacto de archivos del entregable
+
+- `.gitignore`
+- `CONTINUIDAD-CODEX.md`
+- `FASE5-ENTREGABLE3.md`
+- `package.json`
+- `pnpm-lock.yaml`
+- `prisma/migrations/20261019000100_iam_identidades_supabase_desarrollo/migration.sql`
+- `prisma/schema.prisma`
+- `scripts/RESPALDOS.md`
+- `scripts/backup-db.mjs`
+- `scripts/iniciar-backend-auth.ts`
+- `scripts/iniciar-frontend-auth.mjs`
+- `scripts/sincronizar-auth.ts`
+- `scripts/sql/fase5-entrega3-identidades.sql`
+- `scripts/verificar-auth-real.ts`
+- `scripts/verificar-auth-recuperacion.test.tsx`
+- `scripts/verificar-corte-auth.ts`
+- `src/backend/app.ts`
+- `src/backend/contexts/identity-access-management/application/ports/proveedor-identidades.ts`
+- `src/backend/contexts/identity-access-management/application/ports/repositorio-administracion-usuarios.ts`
+- `src/backend/contexts/identity-access-management/application/use-cases/usuarios/administrar-usuarios.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/componer-iam.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/configuracion-auth.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/gestor-identidades-auth.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/normalizar-hash-argon2.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/prisma-administracion-usuarios.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/prisma-mi-perfil.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/sesiones-supabase.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/supabase-identidades.ts`
+- `src/backend/contexts/identity-access-management/infrastructure/tests/auth-supabase.test.ts`
+- `src/backend/contexts/identity-access-management/presentation/errores-http.ts`
+- `src/backend/contexts/identity-access-management/presentation/registrar-rutas-iam.ts`
+- `src/backend/contexts/identity-access-management/presentation/rutas-recuperacion.ts`
+- `src/backend/generated/prisma/browser.ts`
+- `src/backend/generated/prisma/client.ts`
+- `src/backend/generated/prisma/commonInputTypes.ts`
+- `src/backend/generated/prisma/internal/class.ts`
+- `src/backend/generated/prisma/internal/prismaNamespace.ts`
+- `src/backend/generated/prisma/internal/prismaNamespaceBrowser.ts`
+- `src/backend/generated/prisma/models.ts`
+- `src/backend/generated/prisma/models/Empresa.ts`
+- `src/backend/generated/prisma/models/IdentidadAuth.ts`
+- `src/backend/generated/prisma/models/Sucursal.ts`
+- `src/backend/generated/prisma/models/Usuario.ts`
+- `src/frontend/features/iam/api/cliente-iam.ts`
+- `src/frontend/features/iam/presentation/acceso-portal.tsx`
+
+Archivo privado creado y configurado fuera de Git: `.env.auth.local` (sin reproducir valores).
+
+## Revisión de cierre del entregable 3 — 18/10/2026 (Bolivia)
+
+Esta sección actualiza el corte anterior; los conteos de dos cuentas y el respaldo anterior corresponden al momento previo a crear la cuenta temporal autorizada.
+
+### Separación operativa y recuperación de sincronización
+
+| Operación | Persistencia y servicio actual |
+| --- | --- |
+| Catálogo, CMS, CRM y demás negocio | PostgreSQL local mediante DATABASE_URL; no hay copia operativa remota |
+| Perfiles, roles, permisos, restricciones del superadministrador y auditoría | PostgreSQL local; la autorización se consulta allí, no desde user_metadata |
+| Comandos habituales de desarrollo | Autenticación y sesiones locales |
+| Desarrollo explícito con comandos :auth | Credenciales y sesiones administradas por Supabase Auth; sesión del portal y vínculo pendiente/versionado en PostgreSQL local |
+| Comprobación y cierre de sesión en modo Auth | Estado local más sesión remota vigente; cierre local primero y revocación remota |
+| Altas, cambios de correo/clave y estado | Transacción local seguida de sincronización de identidad remota; UUID conservado |
+| Recuperación | Email/PKCE con Supabase, actualización local y auditoría, sincronización remota y revocación de sesiones |
+| Staging | cc_stage y cc_stage_auth privados, solo ensayo; sus sesiones históricas no habilitan acceso |
+
+Una escritura local puede quedar confirmada aunque falle la llamada externa: iam_identidades_auth conserva pendiente, version y sincronizarClave. Mientras esté pendiente se bloquea el acceso por el portal Auth. Tras corregir conectividad/configuración, ejecutar `pnpm db:auth:sync`: reintenta vínculos pendientes sin recrear los ya preparados. Se serializa por UUID y se comprueba la versión para no confirmar una edición concurrente. Un cambio de contraseña de una cuenta remota existente exige volver a introducir la contraseña o usar recuperación; no se guarda texto plano ni puede resolverse sustituyendo el hash remoto por SQL. No borrar el indicador pendiente para desbloquear manualmente. Un conflicto de UUID/correo requiere revisar la correspondencia, conservando ambas identidades hasta resolverlo.
+
+### Migraciones que todavía faltan para negocio remoto
+
+Se verificó el historial remoto: únicamente ensayo privado del entregable 2 (`20261018210800`) y correspondencia de identidades del 3 (`20261019014057`). No se aplicó otra migración en esta revisión. public sigue sin tablas de negocio; cc_stage contiene 39 tablas y cc_stage_auth una, cc_iam una. Los 113 registros históricos de sesiones siguen en staging.
+
+Falta definir el esquema operativo definitivo y preparar migraciones versionadas de enums, tablas, índices y restricciones de negocio/IAM. El modelo Prisma actual apunta a public y su Usuario local no puede desplegarse sobre auth.users administrado. Se requiere adaptar esa relación al UUID Auth preservado, transferir selectivamente los datos reconciliados (sin historial Prisma ni sesiones antiguas como operativas), ajustar secuencias y verificar claves foráneas, conteos y huellas. Los cambios locales posteriores al dump —incluidos vínculos, auditoría y la cuenta temporal— necesitan un corte actualizado antes de transferir. Después corresponderán permisos/RLS, conexión de ejecución y ensayo de corte, dentro de sus entregables autorizados. No se ejecutó ninguna de estas tareas ni se inició el entregable 4.
+
+### Evidencia adicional real y simulada
+
+- Se repitió scripts/verificar-auth-real.ts contra PostgreSQL local y el Supabase nuevo: login/cookie/comprobación/cierre, administración, protección de superadministrador, cambio de clave y correo, revocación y bajas pasaron; se limpiaron únicamente sus cuentas efímeras. Se añadió rechazo REAL de un segundo verifyOtp con el mismo comprobante recovery. generateLink no envía email.
+- Las 14 pruebas afectadas (12 backend con dobles y 2 UI jsdom) pasaron. Incluyen reutilización PKCE simulada y vencimiento del comprobante con reloj adelantado. No demuestran un enlace de correo vencido realmente.
+- Se creó por autorización expresa una cuenta temporal con correo y contraseña tomados exclusivamente de .env.auth-prueba.local, ignorado por Git. Tiene super_admin activo; login y cierre reales correctos. Es una excepción de fixture a la longitud inicial, sin reducir la validación normal ni la de recuperación (12 caracteres). Se conserva para revisión del propietario; no se alteraron las contraseñas históricas. El script genérico es scripts/preparar-cuenta-recuperacion.ts; no contiene sus credenciales.
+- La API oficial aceptó una única solicitud REAL de email de recuperación al buzón personal autorizado. Esto prueba aceptación, no recepción. El diagnóstico usa PKCE sin persistir el verificador: ese enlace no sirve para completar el flujo del portal. Para el ensayo integral se debe solicitar otro desde el formulario en el mismo navegador y conservar su cookie.
+- La configuración pública Auth confirma email habilitado y autoconfirmación deshabilitada; no expone SMTP. No se verificaron credenciales SMTP ni entrega. Si el correo no llega, revisar Auth Logs y configuración SMTP/remitente y restricciones de destinatarios en el proyecto nuevo antes de repetir.
+- Chrome muestra /portal/acceso en localhost:4174, pero la herramienta devuelve `Debugger unattached` incluso después de la confirmación del propietario de habilitar la extensión. No fue posible inspeccionar DOM, interactuar ni verificar visualmente el portal. No se sustituye esta prueba por jsdom.
+
+### Pendientes que impiden aprobar la recuperación integral
+
+Confirmar recepción en el buzón, recorrer PKCE desde el formulario y correo en el mismo navegador, cambiar contraseña, rechazar la antigua y volver a probar el enlace usado. También falta comprobar con un enlace realmente vencido por tiempo (la prueba del reloj es simulada). Hasta entonces estos puntos quedan SIN APROBAR. La revisión visual real sigue bloqueada por la conexión del navegador. Mantener además la restauración aislada como requisito antes del corte productivo: no se restauró sobre ninguna base activa.
+
+### Cierre seguro con Git
+
+Se comprobó ausencia de procesos Git, estabilidad del index.lock vacío y apertura exclusiva del archivo antes de eliminar únicamente ese bloqueo residual. No se finalizaron procesos ni se usaron reset/clean. Se detectaron .env y cuatro dumps previamente versionados: se retiraron solo del índice y se conservaron en disco; se sanitizó .env.example y se agregaron exclusiones. El historial anterior aún contiene esos archivos; excluirlos del commit actual no reescribe dicho historial. No se hizo push, merge ni cambio de rama.
+
+Validación de cierre adicional: `pnpm typecheck` y ESLint de los tres archivos de prueba/aprovisionamiento modificados terminaron con código 0. `git diff --cached --check` sin errores; las exclusiones privadas fueron verificadas también sobre el índice, no solo mediante .gitignore.

@@ -69,7 +69,7 @@ try {
   const final = join(folder, filename);
   partial = final + '.partial';
   await writeFile(partial, '', { flag: 'wx', mode: 0o600 });
-  const schemas = target === 'supabase' ? ['public', 'cc_stage', 'cc_stage_auth', 'auth', 'storage'] : [];
+  const schemas = target === 'supabase' ? ['public', 'cc_stage', 'cc_stage_auth', 'cc_iam', 'auth', 'storage'] : [];
   await run(dump, ['--no-password', '--format=custom', '--no-owner', '--no-acl', ...schemas.flatMap(schema => ['--schema', schema]), '--file', partial], env);
   const info = await stat(partial);
   if (!info.size) throw new Error('pg_dump produjo un archivo vacío.');

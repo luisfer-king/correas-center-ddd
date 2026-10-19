@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Usuario: 'Usuario',
+  IdentidadAuth: 'IdentidadAuth',
   Empresa: 'Empresa',
   Sucursal: 'Sucursal',
   Producto: 'Producto',
@@ -451,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "empresa" | "sucursal" | "producto" | "categoria" | "marca" | "productoMarca" | "tipoAtributo" | "atributoTecnico" | "categoriaAtributo" | "industria" | "servicio" | "industriaAsignacion" | "tipoSeccion" | "contenidoSeccion" | "registroCMS" | "contenidoRegistro" | "menu" | "menuItem" | "footerElemento" | "pasoWizard" | "contactoEntrante" | "suscriptor" | "perfil" | "rol" | "permiso" | "rolPermiso" | "usuarioRol" | "eventoAuditoria" | "configuracionSitio" | "sesion" | "lead" | "gamaCategoria" | "plantillaGamaProducto" | "grupoColumnaGama" | "grupoFilaGama" | "columnaGama" | "filaGama" | "valorGama"
+    modelProps: "usuario" | "identidadAuth" | "empresa" | "sucursal" | "producto" | "categoria" | "marca" | "productoMarca" | "tipoAtributo" | "atributoTecnico" | "categoriaAtributo" | "industria" | "servicio" | "industriaAsignacion" | "tipoSeccion" | "contenidoSeccion" | "registroCMS" | "contenidoRegistro" | "menu" | "menuItem" | "footerElemento" | "pasoWizard" | "contactoEntrante" | "suscriptor" | "perfil" | "rol" | "permiso" | "rolPermiso" | "usuarioRol" | "eventoAuditoria" | "configuracionSitio" | "sesion" | "lead" | "gamaCategoria" | "plantillaGamaProducto" | "grupoColumnaGama" | "grupoFilaGama" | "columnaGama" | "filaGama" | "valorGama"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -526,6 +527,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UsuarioCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UsuarioCountAggregateOutputType> | number
+        }
+      }
+    }
+    IdentidadAuth: {
+      payload: Prisma.$IdentidadAuthPayload<ExtArgs>
+      fields: Prisma.IdentidadAuthFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IdentidadAuthFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IdentidadAuthFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>
+        }
+        findFirst: {
+          args: Prisma.IdentidadAuthFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IdentidadAuthFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>
+        }
+        findMany: {
+          args: Prisma.IdentidadAuthFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>[]
+        }
+        create: {
+          args: Prisma.IdentidadAuthCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>
+        }
+        createMany: {
+          args: Prisma.IdentidadAuthCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IdentidadAuthCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>[]
+        }
+        delete: {
+          args: Prisma.IdentidadAuthDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>
+        }
+        update: {
+          args: Prisma.IdentidadAuthUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>
+        }
+        deleteMany: {
+          args: Prisma.IdentidadAuthDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IdentidadAuthUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IdentidadAuthUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>[]
+        }
+        upsert: {
+          args: Prisma.IdentidadAuthUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IdentidadAuthPayload>
+        }
+        aggregate: {
+          args: Prisma.IdentidadAuthAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIdentidadAuth>
+        }
+        groupBy: {
+          args: Prisma.IdentidadAuthGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IdentidadAuthGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IdentidadAuthCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IdentidadAuthCountAggregateOutputType> | number
         }
       }
     }
@@ -3389,6 +3464,19 @@ export const UsuarioScalarFieldEnum = {
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
 
 
+export const IdentidadAuthScalarFieldEnum = {
+  usuarioId: 'usuarioId',
+  authUserId: 'authUserId',
+  proyecto: 'proyecto',
+  pendiente: 'pendiente',
+  sincronizarClave: 'sincronizarClave',
+  version: 'version',
+  actualizadoEn: 'actualizadoEn'
+} as const
+
+export type IdentidadAuthScalarFieldEnum = (typeof IdentidadAuthScalarFieldEnum)[keyof typeof IdentidadAuthScalarFieldEnum]
+
+
 export const EmpresaScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
@@ -4069,6 +4157,41 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime'
+ */
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'DateTime[]'
+ */
+export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
  * Reference to a field of type 'BigInt'
  */
 export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
@@ -4097,20 +4220,6 @@ export type ListEnumEstadoFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
 
 
 /**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime[]'
- */
-export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -4121,27 +4230,6 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -4408,6 +4496,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   usuario?: Prisma.UsuarioOmit
+  identidadAuth?: Prisma.IdentidadAuthOmit
   empresa?: Prisma.EmpresaOmit
   sucursal?: Prisma.SucursalOmit
   producto?: Prisma.ProductoOmit

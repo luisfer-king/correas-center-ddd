@@ -19,10 +19,12 @@ import { componerIam, type CasosIam } from './contexts/identity-access-managemen
 import { crearClienteIam } from './contexts/identity-access-management/infrastructure/prisma-iam-client.js';
 import { registrarRutasIam } from './contexts/identity-access-management/presentation/registrar-rutas-iam.js';
 import type { SeguridadIam } from './contexts/identity-access-management/presentation/seguridad-http.js';
+import { configurarAuth } from './contexts/identity-access-management/infrastructure/configuracion-auth.js';
+import { SupabaseIdentidades } from './contexts/identity-access-management/infrastructure/supabase-identidades.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
   const app = Fastify({ logger: { redact: ['req.headers.cookie', 'req.headers.authorization',
-    'req.body.password', 'res.headers.set-cookie'] }, trustProxy: false });
+    'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] }, trustProxy: false });
   const origen = process.env.PORTAL_ORIGIN ?? 'http://localhost:5173';
   const url = new URL(origen);
   if (url.origin !== origen || url.pathname !== '/' || url.search || url.hash ||
@@ -32,11 +34,18 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
   }
   const secure = url.protocol === 'https:';
   if (process.env.NODE_ENV === 'production' && !secure) throw new Error('El portal de producción requiere HTTPS');
+  const authConfig = pruebas ? null : configurarAuth();
   const config: SeguridadIam = pruebas?.config ?? { origen,
-    cookie: secure ? '__Host-cc_portal' : 'cc_portal_local', secure };
+    cookie: authConfig ? (secure ? '__Host-cc_portal_supabase_dev' : 'cc_portal_supabase_dev')
+      : secure ? '__Host-cc_portal' : 'cc_portal_local', secure };
   const db = pruebas ? null : crearClienteIam(process.env.DATABASE_URL ?? '');
+  if (authConfig && !['localhost','127.0.0.1','[::1]'].includes(new URL(process.env.DATABASE_URL ?? '').hostname)) {
+    throw new Error('Entregable 3 requiere base de aplicación local en desarrollo');
+  }
+  const auth = authConfig ? new SupabaseIdentidades(authConfig, origen) : undefined;
+  if (auth) app.addHook('onClose', async () => { await auth.dispose(); });
   const casos = pruebas?.casos ?? componerIam(db!, process.env.IAM_JWT_SECRET_B64 ?? '',
-    process.env.IAM_JWT_ISSUER ?? '', process.env.IAM_JWT_AUDIENCE ?? '');
+    process.env.IAM_JWT_ISSUER ?? '', process.env.IAM_JWT_AUDIENCE ?? '', auth);
   if (db) app.addHook('onClose', async () => { await db.$disconnect(); });
   await app.register(swagger, {
     openapi: {

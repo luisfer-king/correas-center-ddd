@@ -42,7 +42,9 @@ export class AdministrarUsuarios {
                 type: argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1,
             })
         }
-        return this.escritura.actualizar(id, { ...this.validar(datos), ...hashNuevo }, perfil.actualizadoEn, actorId)
+        const actualizado = await this.escritura.actualizar(id, { ...this.validar(datos), ...hashNuevo }, perfil.actualizadoEn, actorId)
+        if (datos.password !== undefined) await this.escritura.sincronizarClave?.(id, datos.password)
+        return actualizado
     }
 
     async estado(actorId: string, id: string, accion: 'activar' | 'inactivar' | 'eliminar') {

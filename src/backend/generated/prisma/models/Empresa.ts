@@ -510,10 +510,6 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type EmpresaCreateNestedOneWithoutRelSucursalInput = {
   create?: Prisma.XOR<Prisma.EmpresaCreateWithoutRelSucursalInput, Prisma.EmpresaUncheckedCreateWithoutRelSucursalInput>
   connectOrCreate?: Prisma.EmpresaCreateOrConnectWithoutRelSucursalInput

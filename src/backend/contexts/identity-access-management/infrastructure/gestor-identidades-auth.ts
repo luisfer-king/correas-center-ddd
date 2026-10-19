@@ -1,0 +1,93 @@
+import { argon2id, hash, verify } from 'argon2'
+import { randomBytes } from 'node:crypto'
+import { Email } from '../../../shared/domain/value-objects.js'
+import type { Prisma, PrismaClient } from '../../../generated/prisma/client.js'
+import type { ProveedorIdentidades } from '../application/ports/proveedor-identidades.js'
+
+export class GestorIdentidadesAuth {
+    constructor(private readonly db: PrismaClient, readonly proveedor: ProveedorIdentidades) {}
+    async pendiente(tx: Prisma.TransactionClient, id: string, clave = false) {
+        await tx.identidadAuth.upsert({ where: { usuarioId: id },
+            create: { usuarioId: id, authUserId: id, pendiente: true, sincronizarClave: true },
+            update: { pendiente: true, version: { increment: 1 }, ...(clave ? { sincronizarClave: true } : {}) } })
+    }
+    async preparada(id: string) {
+        const v = await this.db.identidadAuth.findUnique({ where: { usuarioId: id } })
+        return Boolean(v && !v.pendiente && v.authUserId === id && v.proyecto === 'waeagbxknzkygvhpijcq')
+    }
+    private async vinculada(id: string) {
+        const v = await this.db.identidadAuth.findUnique({ where: { usuarioId: id } })
+        return Boolean(v && v.authUserId === id && v.proyecto === 'waeagbxknzkygvhpijcq')
+    }
+    async sincronizar(id: string, password?: string) {
+        try {
+            await this.db.$transaction(async tx => {
+                // Serializa sincronizadores; una edición concurrente invalida la versión al finalizar.
+                await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${id},0))`
+                const identidad = await tx.identidadAuth.findUniqueOrThrow({ where: { usuarioId: id } })
+                if (!identidad.pendiente) return
+                const cuenta = await tx.usuario.findUniqueOrThrow({ where: { id }, include: { relPerfil: true } })
+                const p = cuenta.relPerfil
+                if (!p || !p.email || p.email !== cuenta.email) throw new Error('Correspondencia de identidad en conflicto')
+                if (password && (!cuenta.encryptedPassword || !await verify(cuenta.encryptedPassword,password))) throw new Error('Sincronización concurrente')
+                await this.proveedor.sincronizar({ id, email: p.email, verificado: Boolean(p.emailVerifiedAt),
+                    activo: p.estado === 'activo' && !p.eliminadoEn,
+                    ...(identidad.sincronizarClave && password ? { password } : {}),
+                    ...(identidad.sincronizarClave && cuenta.encryptedPassword ? { hash: cuenta.encryptedPassword } : {}) })
+                const ready = await tx.identidadAuth.updateMany({ where: { usuarioId: id, version: identidad.version },
+                    data: { pendiente: false, sincronizarClave: false } })
+                if (ready.count !== 1) throw new Error('Sincronización concurrente')
+            }, { timeout: 120000 })
+        } catch (error) {
+            const known = new Set(['Correspondencia de identidad en conflicto','Proveedor de identidad no disponible',
+                'No se pudo sincronizar la identidad','No se pudo crear la identidad','Sincronización concurrente',
+                'Reingresa la contraseña para completar sincronización'])
+            const e = error as Error & { code?: string }
+            const category = typeof e.cause === 'string' && /^[a-z_0-9]+$/.test(e.cause) ? ` (${e.cause})` : ''
+            const diagnostic = known.has(e.message) ? e.message+category : /^P\d{4}$/.test(e.code ?? '') ? e.code : 'Fallo de conexión o sincronización'
+            // No adjuntar errores del driver/proveedor que podrían contener secretos.
+            // eslint-disable-next-line preserve-caught-error
+            throw new Error('Identidad pendiente de sincronización', { cause: diagnostic })
+        }
+    }
+    async prepararExistentes() {
+        const usuarios = await this.db.usuario.findMany({ select: { id: true } })
+        for (const u of usuarios) {
+            await this.db.identidadAuth.upsert({ where: { usuarioId: u.id },
+                create: { usuarioId: u.id, authUserId: u.id }, update: {} })
+            await this.sincronizar(u.id)
+        }
+        return usuarios.length
+    }
+    async solicitarRecuperacion(emailInput: string) {
+        const falso = this.proveedor.protegerRecuperacion(randomBytes(48).toString('base64url'))
+        let email: string
+        try { email = Email.create(emailInput).value } catch { return falso }
+        const cuenta = await this.db.usuario.findUnique({ where: { email }, include: { relPerfil: true } })
+        if (!cuenta || cuenta.relPerfil?.estado !== 'activo' || cuenta.relPerfil.eliminadoEn ||
+            !cuenta.relPerfil.emailVerifiedAt || !await this.vinculada(cuenta.id)) return falso
+        // Respuesta uniforme; un fallo de correo no revela existencia de la cuenta.
+        try { return this.proveedor.protegerRecuperacion(await this.proveedor.solicitarRecuperacion(email)) } catch { return falso }
+    }
+    async completarRecuperacion(code: string, verifier: string, nueva: string) {
+        if (nueva.length < 12 || nueva.length > 256) throw new Error('Contraseña nueva inválida')
+        const id = await this.proveedor.comprobarRecuperacion(code, verifier)
+        // Permitir recuperación también tras un fallo de sincronización de clave.
+        if (!await this.vinculada(id)) throw new Error('Recuperación inválida')
+        const clave = await hash(nueva, { type: argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 })
+        await this.db.$transaction(async tx => {
+            const perfil = await tx.perfil.findUnique({ where: { id } })
+            if (!perfil || perfil.estado !== 'activo' || perfil.eliminadoEn || !perfil.emailVerifiedAt) throw new Error('Recuperación inválida')
+            await tx.usuario.update({ where: { id }, data: { encryptedPassword: clave } })
+            await this.pendiente(tx, id, true)
+            await tx.sesion.updateMany({ where: { usuarioId: id, estado: 'activo' }, data: { estado: 'inactivo', revocadaEn: new Date() } })
+            // Auditoría con el mismo contexto HTTP y sin datos de credenciales.
+            const { insertarAuditoria } = await import('./insertar-auditoria.js')
+            const { EventoAuditoria } = await import('../domain/evento-auditoria.js')
+            await insertarAuditoria(tx, EventoAuditoria.registrar({ usuarioId: id, accion: 'Edición', tablaAfectada: 'users',
+                registroId: id, datosAnteriores: null, datosNuevos: null, ipAddress: null, userAgent: null,
+                metadata: { operacion: 'iam.recuperacion.completar' }, creadoEn: new Date() }))
+        })
+        await this.sincronizar(id, nueva)
+    }
+}

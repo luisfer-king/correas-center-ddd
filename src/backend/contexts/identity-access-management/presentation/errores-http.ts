@@ -6,10 +6,13 @@ export function registrarErroresIam(app: FastifyInstance) {
         if (fallo.validation) return reply.code(400).send({ error: 'Solicitud inválida' })
         if (fallo.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas solicitudes' })
         const msg = fallo.message
-        if (msg === 'Sesión inválida' || msg === 'Credenciales inválidas') {
+        if (msg === 'Sesión inválida' || msg === 'Credenciales inválidas' || msg === 'Recuperación inválida') {
             return reply.code(401).send({ error: msg })
         }
         if (msg === 'Acceso denegado') return reply.code(403).send({ error: msg })
+        if (['Identidad pendiente de sincronización','Proveedor de identidad no disponible'].includes(msg)) {
+            return reply.code(503).send({ error: 'Servicio de identidad temporalmente no disponible' })
+        }
         if (['Slug inválido', 'Nombre de rol no puede estar vacío', 'Nombre completo no puede estar vacío',
             'Contraseña inicial inválida', 'Contraseña nueva inválida', 'Email inválido', 'UUID inválido',
             'Rango de fechas inválido',

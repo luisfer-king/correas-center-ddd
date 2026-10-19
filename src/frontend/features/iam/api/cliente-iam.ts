@@ -11,6 +11,11 @@ type Senal = { signal?: AbortSignal }
 type Ok = { ok: boolean }
 
 export const iamApi = {
+    autenticacion: (opciones?: Senal) => solicitarApi<{ recuperacion: boolean }>('/api/iam/autenticacion', opciones),
+    solicitarRecuperacion: (email: string) =>
+        solicitarApi<Ok>('/api/iam/recuperacion', { metodo: 'POST', cuerpo: { email } }),
+    completarRecuperacion: (code: string, password: string) =>
+        solicitarApi<Ok>('/api/iam/recuperacion/completar', { metodo: 'POST', cuerpo: { code, password } }),
     iniciarSesion: (email: string, password: string) =>
         solicitarApi<Ok>('/api/iam/sesion', { metodo: 'POST', cuerpo: { email, password } }),
     comprobarSesion: (opciones?: Senal) =>

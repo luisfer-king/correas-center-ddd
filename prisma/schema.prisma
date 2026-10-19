@@ -15,9 +15,25 @@ model Usuario {
   encryptedPassword String?  @map("encrypted_password") @db.VarChar
   relPerfil         Perfil?
   relSesion         Sesion[]
+  identidadAuth     IdentidadAuth?
 
   @@map("users")
   @@schema("auth")
+}
+
+// Espejo de desarrollo: no representa la tabla auth.users administrada por Supabase.
+model IdentidadAuth {
+  usuarioId       String   @id @map("usuario_id") @db.Uuid
+  authUserId      String   @unique @map("auth_user_id") @db.Uuid
+  proyecto        String   @default("waeagbxknzkygvhpijcq")
+  pendiente       Boolean  @default(true)
+  sincronizarClave Boolean @default(true) @map("sincronizar_clave")
+  version         Int      @default(1)
+  actualizadoEn   DateTime @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  usuario         Usuario  @relation(fields: [usuarioId], references: [id], onDelete: NoAction)
+
+  @@map("iam_identidades_auth")
+  @@schema("public")
 }
 
 model Empresa {

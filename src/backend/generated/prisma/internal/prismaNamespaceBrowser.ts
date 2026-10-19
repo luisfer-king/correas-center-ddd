@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Usuario: 'Usuario',
+  IdentidadAuth: 'IdentidadAuth',
   Empresa: 'Empresa',
   Sucursal: 'Sucursal',
   Producto: 'Producto',
@@ -115,6 +116,19 @@ export const UsuarioScalarFieldEnum = {
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
+
+
+export const IdentidadAuthScalarFieldEnum = {
+  usuarioId: 'usuarioId',
+  authUserId: 'authUserId',
+  proyecto: 'proyecto',
+  pendiente: 'pendiente',
+  sincronizarClave: 'sincronizarClave',
+  version: 'version',
+  actualizadoEn: 'actualizadoEn'
+} as const
+
+export type IdentidadAuthScalarFieldEnum = (typeof IdentidadAuthScalarFieldEnum)[keyof typeof IdentidadAuthScalarFieldEnum]
 
 
 export const EmpresaScalarFieldEnum = {

@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type Usuario = Prisma.UsuarioModel
 /**
+ * Model IdentidadAuth
+ *
+ */
+export type IdentidadAuth = Prisma.IdentidadAuthModel
+/**
  * Model Empresa
  * 
  */
