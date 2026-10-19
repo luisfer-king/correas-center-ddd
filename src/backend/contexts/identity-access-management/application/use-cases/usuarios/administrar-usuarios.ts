@@ -47,17 +47,19 @@ export class AdministrarUsuarios {
         return actualizado
     }
 
-    async estado(actorId: string, id: string, accion: 'activar' | 'inactivar' | 'eliminar') {
+    async estado(actorId: string, id: string, accion: 'activar' | 'inactivar' | 'eliminar' | 'restaurar') {
         const permiso = accion === 'eliminar' ? 'iam.usuarios.delete' : 'iam.usuarios.update'
         await this.autorizar.ejecutar(actorId, permiso)
+        if (accion === 'restaurar' && !(await this.autorizar.tieneRolActivo(actorId, ['super_admin']))) throw new Error('Acceso denegado')
         if (accion === 'eliminar' && !(await this.autorizar.tieneRolActivo(actorId,
             ['super_admin', 'administrador', 'admin']))) throw new Error('Acceso denegado')
         const perfil = await this.perfiles.buscarPorId(uuid(id))
         if (!perfil) throw new Error('Usuario no encontrado')
-        if (accion === 'activar' && perfil.estado !== 'inactivo' ||
+        if (accion === 'restaurar' && perfil.estado !== 'eliminado' ||
+            accion === 'activar' && perfil.estado !== 'inactivo' ||
             accion === 'inactivar' && perfil.estado !== 'activo' ||
             accion === 'eliminar' && perfil.estado === 'eliminado') throw new Error('Estado de usuario incompatible')
-        await this.escritura.cambiarEstado(id, accion === 'activar' ? 'activo' : accion === 'inactivar' ? 'inactivo' : 'eliminado',
-            perfil.actualizadoEn, actorId)
+        await this.escritura.cambiarEstado(id, accion === 'activar' || accion === 'restaurar' ? 'activo' : accion === 'inactivar' ? 'inactivo' : 'eliminado',
+            perfil.actualizadoEn, actorId, accion === 'restaurar')
     }
 }

@@ -83,16 +83,17 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
         return perfil
     }
 
-    async cambiarEstado(id: string, estado: 'activo' | 'inactivo' | 'eliminado', version: Date, actorId: string) {
+    async cambiarEstado(id: string, estado: 'activo' | 'inactivo' | 'eliminado', version: Date, actorId: string, restaurar = false) {
+        if (restaurar && estado !== 'activo') throw new Error('Estado de usuario incompatible')
         const permiso = estado === 'eliminado' ? 'iam.usuarios.delete' : 'iam.usuarios.update'
         await this.db.$transaction(async (tx) => {
             await exigirPermisoEnTransaccion(tx, actorId, permiso,
-                estado === 'eliminado' ? ['super_admin', 'administrador', 'admin'] : undefined)
+                restaurar ? ['super_admin'] : estado === 'eliminado' ? ['super_admin', 'administrador', 'admin'] : undefined)
             await exigirSuperAdminParaPerfil(tx, actorId, id)
             if (actorId === id && estado !== 'activo') throw new Error('No puedes dar de baja tu propia cuenta')
             const anterior = await tx.perfil.findUnique({ where: { id }, select: { estado: true } })
             if (!anterior) throw new Error('Usuario no encontrado')
-            if (estado === 'activo' ? anterior.estado !== 'inactivo' :
+            if (estado === 'activo' ? anterior.estado !== (restaurar ? 'eliminado' : 'inactivo') :
                 estado === 'inactivo' ? anterior.estado !== 'activo' : anterior.estado === 'eliminado') {
                 throw new Error('Estado de usuario incompatible')
             }
@@ -116,7 +117,8 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
                 data: { estado, eliminadoEn: estado === 'eliminado' ? new Date() : null }
             })
             if (actualizado.count !== 1) throw new Error('Perfil modificado por otra operación; vuelve a cargarlo')
-            if (estado !== 'activo') await tx.sesion.updateMany({
+            // Restaurar nunca habilita sesiones previas, incluso ante datos antiguos inconsistentes.
+            if (estado !== 'activo' || restaurar) await tx.sesion.updateMany({
                 where: { usuarioId: id, estado: 'activo' },
                 data: { estado: 'inactivo', revocadaEn: new Date() }
             })
@@ -125,7 +127,7 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
                 usuarioId: actorId, accion: estado === 'eliminado' ? 'Eliminación' : 'Edición',
                 tablaAfectada: 'perfiles', registroId: id, datosAnteriores: { estado: anterior.estado },
                 datosNuevos: { estado }, ipAddress: null, userAgent: null,
-                metadata: { operacion: permiso }, creadoEn: new Date(),
+                metadata: { operacion: restaurar ? 'iam.usuarios.restore' : permiso }, creadoEn: new Date(),
             }))
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
         if (this.auth) await this.auth.sincronizar(id)

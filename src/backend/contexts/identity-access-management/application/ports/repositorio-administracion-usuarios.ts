@@ -6,5 +6,5 @@ export interface RepositorioAdministracionUsuarios {
     actualizar(id: string, datos: { nombreCompleto: string; email: string; telefono: string | null; hash?: string },
         version: Date, actorId: string): Promise<Perfil>
     cambiarEstado(id: string, estado: 'activo' | 'inactivo' | 'eliminado',
-        version: Date, actorId: string): Promise<void>
+        version: Date, actorId: string, restaurar?: boolean): Promise<void>
 }

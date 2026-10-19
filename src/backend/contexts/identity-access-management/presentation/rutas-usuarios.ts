@@ -66,7 +66,7 @@ export function rutasUsuarios(app: FastifyInstance, casos: CasosIam, config: Seg
         const id = await actor(req, reply); if (!id) return reply
         return usuarioDto(await casos.administrarUsuarios.editar(id, req.params.id, req.body))
     })
-    for (const accion of ['activar', 'inactivar', 'eliminar'] as const) {
+    for (const accion of ['activar', 'inactivar', 'eliminar', 'restaurar'] as const) {
         app.patch<{ Params: Id }>(`/api/portal/iam/usuarios/:id/${accion}`, {
             onRequest: origen, schema: {
                 ...base, summary: `${accion} usuario`, params: usuarioParams,

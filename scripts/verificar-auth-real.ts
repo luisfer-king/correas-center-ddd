@@ -16,6 +16,7 @@ import { createApp } from '../src/backend/app.js'
 const env={...parseEnv(readFileSync('.env','utf8')),...process.env}
 if (!env.DATABASE_URL || !['localhost','127.0.0.1','[::1]'].includes(new URL(env.DATABASE_URL).hostname)) throw new Error('Requiere base local')
 const cfg=configurarAuth({...entornoAuth(),IAM_AUTH_PROVIDER:'supabase'})!
+if (new URL(cfg.url).hostname !== 'waeagbxknzkygvhpijcq.supabase.co') throw new Error('Requiere proyecto Auth de desarrollo autorizado')
 const db=crearClienteIam(env.DATABASE_URL)
 const provider=new SupabaseIdentidades(cfg,env.PORTAL_ORIGIN??'http://localhost:3000')
 const manager=new GestorIdentidadesAuth(db,provider)
@@ -105,9 +106,46 @@ try {
     console.log('REAL OK: la API rechaza reutilizar el mismo comprobante de recuperación; no demuestra recepción de email ni vencimiento por tiempo')
     // Auth sin registro de sesión del portal nunca concede acceso IAM.
     await assert.rejects(casos.comprobar.ejecutar(recovery.data.session!.access_token),/Sesión inválida/)
+    // Solo se añaden vínculos a la cuenta efímera; los roles globales permanecen intactos.
+    const rolesPrueba=await db.rol.findMany({where:{slug:{not:'super_admin'},estado:'activo',eliminadoEn:null},orderBy:{id:'asc'},take:2,select:{id:true}})
+    assert.equal(rolesPrueba.length,2,'Se requieren dos roles existentes para verificar preservación de asignaciones')
+    await db.usuarioRol.createMany({data:[
+        {usuarioId:creado.id,rolId:rolesPrueba[0].id,estado:'activo'},
+        {usuarioId:creado.id,rolId:rolesPrueba[1].id,estado:'inactivo'},
+    ]})
+    const rolesAntes=await db.usuarioRol.findMany({where:{usuarioId:creado.id},orderBy:{rolId:'asc'}})
     await casos.administrarUsuarios.estado(admin.id,creado.id,'eliminar')
     assert.equal((await db.perfil.findUniqueOrThrow({where:{id:creado.id}})).estado,'eliminado')
     console.log('REAL OK: eliminación lógica conserva datos y bloquea autenticación')
+    etapa='restauración exclusiva superadmin'
+    await assert.rejects(casos.iniciar.ejecutar(actualizada,password),/Credenciales inválidas/)
+    await assert.rejects(casos.administrarUsuarios.estado(comun.id,creado.id,'restaurar'),/Acceso denegado/)
+    await assert.rejects(casos.administrarUsuarios.estado(admin.id,creado.id,'activar'),/Estado de usuario incompatible/)
+    const httpRestaurar=await createApp()
+    try {
+        const respuesta=await httpRestaurar.inject({method:'POST',url:'/api/iam/sesion',headers:{origin:'http://localhost:4174','x-portal-request':'1'},payload:{email:admin.email,password:nueva}})
+        assert.equal(respuesta.statusCode,200)
+        const cookie=String(respuesta.headers['set-cookie']).split(';')[0]
+        const capacidades=await httpRestaurar.inject({method:'GET',url:'/api/portal/iam/capacidades-roles',headers:{cookie}})
+        assert.equal(capacidades.statusCode,200);assert.equal(capacidades.json().restaurarUsuario,true)
+        const restauracion=await httpRestaurar.inject({method:'PATCH',url:`/api/portal/iam/usuarios/${creado.id}/restaurar`,headers:{cookie,origin:'http://localhost:4174','x-portal-request':'1'}})
+        assert.equal(restauracion.statusCode,200);assert.deepEqual(restauracion.json(),{ok:true})
+        assert.equal((await httpRestaurar.inject({method:'POST',url:'/api/iam/sesion/cerrar',headers:{cookie,origin:'http://localhost:4174','x-portal-request':'1'}})).statusCode,204)
+    }finally{await httpRestaurar.close()}
+    const restaurada=await db.perfil.findUniqueOrThrow({where:{id:creado.id}})
+    assert.equal(restaurada.id,creado.id);assert.equal(restaurada.estado,'activo');assert.equal(restaurada.eliminadoEn,null)
+    assert.deepEqual(await db.usuarioRol.findMany({where:{usuarioId:creado.id},orderBy:{rolId:'asc'}}),rolesAntes)
+    const auditoria=await db.eventoAuditoria.findMany({where:{usuarioId:admin.id,registroId:creado.id,metadata:{path:['operacion'],equals:'iam.usuarios.restore'}},select:{datosAnteriores:true,datosNuevos:true,metadata:true}})
+    assert.equal(auditoria.length,1)
+    assert.deepEqual(auditoria[0].datosAnteriores,{estado:'eliminado'})
+    assert.deepEqual(auditoria[0].datosNuevos,{estado:'activo'})
+    assert.doesNotMatch(JSON.stringify(auditoria),/password|encryptedPassword|argon2id/)
+    await assert.rejects(casos.comprobar.ejecutar(cambiada),/Sesión inválida/)
+    await assert.rejects(casos.comprobar.ejecutar(reactivada),/Sesión inválida/)
+    assert.equal(await db.sesion.count({where:{usuarioId:creado.id,estado:'activo'}}),0)
+    const nuevaSesion=await casos.iniciar.ejecutar(actualizada,password);tokens.push(nuevaSesion)
+    assert.equal((await casos.comprobar.ejecutar(nuevaSesion)).usuarioId,creado.id)
+    console.log('REAL OK: restauración superadmin conserva UUID y roles, rechaza sesiones anteriores y exige login nuevo')
 } catch(error) {
     const code=(error as {code?:string}).code
     console.error('Falló prueba de integración real en '+etapa+(code&&/^[A-Z_0-9]+$/.test(code)?` (${code})`:''));process.exitCode=1
