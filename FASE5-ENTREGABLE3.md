@@ -1,6 +1,6 @@
 # Fase 5 — Entregable 3: Auth e IAM
 
-> Estado actual (19/10/2026): recuperación completa confirmada manualmente por el propietario; cuenta temporal retirada; credenciales expuestas rotadas con autorización explícita; respaldos local y Supabase restaurados realmente en una instancia aislada y detenida. Siguen pendientes revisión visual directa por el agente y lectura del valor exacto de expiración remota. Las secciones anteriores al último cierre describen cortes históricos. No se inició entregable 4.
+> Estado actual (19/10/2026): recuperación completa confirmada manualmente por el propietario; cuenta temporal retirada; credenciales expuestas rotadas con autorización explícita; respaldos local y Supabase restaurados realmente en una instancia aislada y detenida. Sigue pendiente revisión visual directa por el agente; el valor exacto de expiración remota se omite temporalmente por instrucción del propietario. Las secciones anteriores al último cierre describen cortes históricos. No se inició entregable 4.
 
 ## Plan de implementación
 
@@ -349,3 +349,12 @@ Se detuvo mediante Ctrl+C y reinició solo la instancia Auth propia para recarga
 - ESLint de ambos scripts y TypeScript terminaron correctamente; --plan fue ejecutado realmente sin mutaciones y el script de restauración completo se ejecutó contra copias nuevas. No se añadieron pruebas simuladas que sustituyan los resultados reales anteriores.
 
 Comprobación final adicional REAL: cero sesiones Auth de las dos cuentas rotadas, dos vínculos históricos conservados y rechazo de conexión en los cuatro puertos de clusters de ensayo (todos detenidos, incluidos los intentos fallidos). La herramienta de rotación rechaza repetir automáticamente si ya existe su registro privado. No se reescribió historial ni se hizo push.
+
+
+## Nuevo intento visual con Chrome en el portal — 19/10/2026
+
+El propietario confirmó tener abierto http://localhost:4174/ en Chrome y pidió omitir por ahora el valor exacto de expiración remota. Se respetó esa exclusión: no se consultó ni cambió dicho ajuste.
+
+Computer Use localizó una ventana Chrome titulada «Correas Center - Google Chrome». Al solicitar el estado con captura y accesibilidad, la herramienta detuvo el control porque no pudo determinar la URL actual con confianza suficiente para aplicar su política. No entregó captura ni árbol accesible y no se realizaron interacciones posteriores. Tener activa la ventana correcta no resolvió esa limitación. No se intentó eludir el bloqueo mediante otra automatización.
+
+La revisión visual DIRECTA continúa BLOQUEADA y no se declara aprobada. Las pruebas manuales del propietario y jsdom anteriores conservan su evidencia independiente; no sustituyen esta revisión. Restauraciones aisladas, rotaciones y retirada de cuenta temporal ya quedaron ejecutadas/verificadas; no se repitieron. El ensayo con el respaldo definitivo continúa como requisito del corte futuro, fuera del alcance actual. No se modificó código, datos, credenciales, plazos ni producción; no se inició entregable4.
