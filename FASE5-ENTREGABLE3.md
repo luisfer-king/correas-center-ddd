@@ -272,3 +272,20 @@ Archivos cambiados en esta corrección: rutas-recuperacion.ts, acceso-portal.tsx
 **Mejoras opcionales:** reducción a 15 minutos del comprobante de recuperación aplazada por instrucción expresa; los plazos actuales se mantienen. Una cuenta regresiva de rate limit puede esperar. Ninguna mejora sustituye las pruebas anteriores. Las rotaciones de credenciales publicadas registradas en la sección anterior continúan pendientes, sin acciones destructivas ni reescritura de historial en este cierre. No se inició entregable 4 ni se modificó producción.
 
 ESLint de los cuatro archivos de código/pruebas modificados terminó con código 0; `git diff --check` sin errores. La revisión de secretos del diff no encontró coincidencias con valores privados configurados; no hay .env privados ni dumps ni respaldos en el índice, ni index.lock. Solo se preparan los cinco archivos de esta corrección.
+
+## Resultado del ensayo manual confirmado por el propietario — 19/10/2026
+
+El propietario confirmó que el recorrido en Chrome con el mismo perfil funcionó: restableció la contraseña, vio «Contraseña actualizada» y pudo acceder con la nueva contraseña. Se registran como pruebas MANUALES REALES informadas por el propietario, no como observación directa ni automatización del agente. Esta confirmación sustituye los pendientes anteriores únicamente para solicitud/apertura del enlace en el mismo navegador, guardado, confirmación y login con clave nueva.
+
+| Paso | Estado actualizado |
+| --- | --- |
+| Recepción del correo | Confirmada previamente por el propietario |
+| Restablecimiento desde el enlace en el mismo Chrome/perfil | Confirmado por el propietario |
+| Mensaje «Contraseña actualizada» | Confirmado por el propietario |
+| Acceso con contraseña nueva | Confirmado por el propietario |
+| Rechazo de contraseña anterior | PENDIENTE de confirmación explícita |
+| Rechazo del enlace de correo reutilizado | PENDIENTE de confirmación explícita; no sustituir por la prueba API anterior |
+| Rechazo de enlace realmente vencido | PENDIENTE; expiración remota aún no verificada |
+| Revisión visual por el agente | PENDIENTE por bloqueo de la herramienta |
+
+No queda un fallo funcional reportado en el recorrido válido confirmado; las verificaciones negativas anteriores siguen pendientes y el entregable 3 no se declara cerrado. La cuenta temporal se conserva para completarlas. No se cambiaron plazos, credenciales, datos ni servicios en esta actualización. Continúan pendientes la restauración aislada antes del corte y las rotaciones de credenciales expuestas ya registradas. No se inició entregable 4.
