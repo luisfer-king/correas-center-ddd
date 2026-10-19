@@ -417,3 +417,57 @@ Se ejecutó pnpm lint global y falló. Se corrigieron los errores introducidos p
 Comprobación HTTP REAL posterior al reinicio: /api/health y /api/iam/autenticacion devuelven 200 en 3002 y a través de 4174; recuperación habilitada en ambas rutas de Auth. Backend Auth propio reiniciado en sesión de herramienta 10317; frontend existente sigue en 4174. Sin instancias duplicadas ni cambio automático de puerto.
 
 pnpm build final terminó con código 0: TypeScript frontend/backend y compilación Vite correctos (1.797 módulos). No se publicó dist ni se cambió producción. Antes del cierre Git se confirmó rama feature/fase-5, ausencia de index.lock y de procesos git.exe; no fue necesario borrar ningún bloqueo. Los archivos privados y backups siguen ignorados y sin seguimiento; una comparación en memoria de 12 valores de credenciales configuradas contra los cambios no encontró coincidencias. No se mostraron sus valores. El historial previamente publicado conserva el tratamiento documentado: no se reescribió ni se hizo push.
+
+## Comprobaciones restantes y estado de cierre — 19/10/2026
+
+El propietario aprobó visualmente la mejora de Inicio después del commit 35ee582. Esa confirmación se registra como observación del propietario de esa pantalla, sin extenderla a las demás vistas, temas, resoluciones ni teclado.
+
+Se intentó una revisión con la herramienta Browser Use disponible en esta sesión. Su navegador es remoto: al abrir http://localhost:4174/portal/acceso mostró «This site can't be reached», «localhost refused to connect» y ERR_CONNECTION_REFUSED; no apareció Correas Center. Ejecución a2292ad4-fc17-4ca1-b8a8-2917b3c5d038, terminada, sin enviar formularios y con la pestaña devuelta a about:blank. No se publicó ni tunelizó el proyecto. Esto es evidencia real del límite de acceso de ESA herramienta, no un fallo demostrado de la aplicación. Desde el equipo local, los GET /api/health de 3002 y 4174 devolvieron 200 en esta misma revisión. No se detuvieron ni duplicaron servicios.
+
+| Comprobación de la versión actual | Estado y evidencia |
+| --- | --- |
+| Inicio administrativo | Apariencia aprobada por el propietario; no constituye revisión exhaustiva de teclado ni de todos los tamaños. |
+| Inicio de sesión, solicitud y Nueva contraseña, ambos temas y móvil | PENDIENTE: el navegador remoto no llegó a la aplicación. |
+| Foco visible, Tab y Shift+Tab de esas tres vistas | PENDIENTE en navegador real; pruebas jsdom anteriores no sustituyen el resultado. |
+| Escape y retorno de foco del diálogo Restaurar | PENDIENTE en navegador real; abrir/cerrar no implica restaurar una cuenta. |
+
+Se releyeron ModalPortal y la confirmación de Restaurar: el código usa dialog/showModal, Cancelar con autoFocus, manejo de cancel/Escape y cierre. Esa inspección propia no acredita el foco efectivo, su confinamiento ni su retorno tras desmontar el diálogo. No se encontró una incidencia visual observada que justifique cambiar el código a ciegas. En este cierre se modifican únicamente este informe y CONTINUIDAD-CODEX.md. No se repitieron login/cambio de contraseña/recuperación/administración de cuentas ni las pruebas de integración ya confirmadas.
+
+### Comprobación manual concreta sin repetir operaciones funcionales
+
+1. En Chrome local, usar una ventana sin sesión para abrir http://localhost:4174/portal/acceso. Conservar la ventana autenticada del superadministrador para el paso del diálogo. Mantener zoom 100%; anotar versión de Chrome, tema y tamaño al recoger evidencia.
+2. En Inicio de sesión, probar tema claro y oscuro. Recorrer con Tab y Shift+Tab: tema, correo, contraseña, Mostrar/Ocultar, botón principal y enlaces. El foco debe ser visible sin quedar tapado; Mostrar/Ocultar se activa con Espacio o Enter y conserva el foco y el texto ficticio. No enviar el login. Comprobar que el texto y los controles se distingan en ambos temas.
+3. Abrir «Olvidé mi contraseña». Repetir ambos temas y recorrido por teclado sin pulsar Enviar enlace. Probar Atrás/Adelante y Volver a iniciar sesión: la vista debe corresponder a la URL y conservar el tema. Escape no tiene por qué cerrar estas páginas: no son diálogos.
+4. Para inspeccionar Nueva contraseña SIN solicitar correo ni usar un enlace real, abrir http://localhost:4174/portal/acceso?recuperacion=1&code=revision-visual-sin-validez. Este código ficticio solo presenta el formulario; NO acredita un enlace válido. Revisar ambos temas, etiquetas, ayuda y Mostrar/Ocultar de los dos campos con texto ficticio. NO pulsar Guardar nueva contraseña. Al volver al login y navegar atrás, las claves deben estar vacías y ocultas.
+5. Con el modo de dispositivos de Chrome (F12 y Ctrl+Shift+M), repetir las tres vistas a 390×844 y 320×568, en ambos temas. Volver a enfocar la página antes de recorrer Tab. No debe haber desbordamiento horizontal, texto solapado ni controles inaccesibles; el scroll vertical es aceptable. Verificar especialmente que Mostrar/Ocultar no cubra el texto y que los avisos puedan leerse. Capturar cada combinación o registrar explícitamente cuáles no se comprobaron.
+6. En la ventana autenticada del superadministrador, abrir Usuarios y localizar una cuenta ya eliminada, usando el filtro si hace falta. NO eliminar una cuenta para preparar esta revisión y NO restaurar la cuenta Gmail retirada. Si no hay una fila apta, registrar el diálogo como pendiente de una cuenta de ensayo controlada.
+7. Enfocar «Restaurar» de una fila con Tab y abrir con Enter. Debe verse la confirmación, con foco inicial en Cancelar. Con Tab y Shift+Tab, el foco debe circular por los controles del diálogo, sin alcanzar la página de fondo y siempre visible. Pulsar Escape: debe cerrar y devolver el foco al MISMO botón Restaurar. Reabrir y repetir cierre con Cancelar y con Cerrar ventana. NO pulsar Confirmar. Registrar cada modalidad de cierre por separado; no aprobar el retorno del foco solo porque la ventana desaparezca.
+8. Restaurar el tamaño y tema originales. Registrar resultados y, si hay un fallo, indicar vista, tema, tamaño, tecla/control y comportamiento observado; evitar capturar contraseñas, códigos de recuperación, tokens o datos personales innecesarios. Estos pasos son instrucciones pendientes, no resultados aprobados.
+
+### Inventario reproducible del lint previo
+
+En este cierre se ejecutó la API local de ESLint con la configuración vigente (`new ESLint().lintFiles(['.'])`, mismo alcance que `pnpm lint`): 1.162 archivos analizados, 241 errores y 5 advertencias. El comando global continúa fallando; no se presenta como validación aprobada. Inventario por regla, sumando errores y advertencias:
+
+| Regla | Diagnósticos |
+| --- | ---: |
+| @typescript-eslint/no-unused-vars | 66 |
+| @typescript-eslint/no-explicit-any | 46 |
+| react-hooks/set-state-in-effect | 45 |
+| @typescript-eslint/no-empty-object-type | 34 |
+| react-refresh/only-export-components | 21 |
+| no-control-regex | 11 |
+| react-hooks/rules-of-hooks | 6 |
+| react-hooks/exhaustive-deps (advertencias) | 5 |
+| no-useless-escape | 4 |
+| react-hooks/refs | 2 |
+| preserve-caught-error | 2 |
+| react-hooks/globals, prefer-const, prefer-rest-params, @typescript-eslint/no-unused-expressions | 1 cada una |
+
+La comprobación de no regresión se ancla a commits concretos, no al HEAD móvil: `git diff --name-only 679113a 35ee582` identifica los 22 archivos de código de las mejoras. Para cada uno se obtuvo el original con `git show 679113a:ruta`, se pasó a `ESLint.lintText(original, { filePath: ruta })` para aplicar la misma configuración y se contrastó con `lintFiles([ruta])` de la versión actual. Un archivo nuevo se compara con cero diagnósticos previos. Se compararon severidad, regla y primera línea del mensaje, ignorando solo la posición de línea, que cambia al añadir código. En ambos cortes los únicos errores de ese conjunto son los dos set-state-in-effect de ListadoUsuarios (actualmente líneas 30 y 49, en la carga de lista y detalle); el resto de esos archivos no tiene diagnósticos. No se modificó eslint.config.js, no se desactivaron reglas para ocultarlos y no se corrigieron áreas ajenas. Este cierre solo añade documentación, sin cambios de código sobre 35ee582.
+
+### Estado final de los pendientes
+
+- El entregable 3 NO queda cerrado formalmente: impiden el cierre la revisión visual de las tres vistas de acceso en ambos temas/móvil y el teclado/retorno de foco del diálogo de Restaurar en navegador real. No se ha demostrado un fallo funcional nuevo ni se requiere repetir el recorrido de recuperación ya confirmado.
+- El valor exacto de expiración remota continúa aplazado expresamente; no se consultó ni cambió. Se mantienen los plazos actuales.
+- La restauración aislada de una BASE DE DATOS ya fue ejecutada para los respaldos anteriores en un cluster separado y detenido. Debe repetirse con el RESPALDO DEFINITIVO y reconciliación antes de producción. No es la misma prueba que restaurar un USUARIO eliminado con cuentas efímeras: esta última acredita reglas IAM, auditoría y sincronización Auth y no recupera un dump ni prueba recuperación ante desastre. No se repitió ninguna de ellas en este cierre.
+- Continúan fuera de alcance el traslado de datos de negocio al esquema operativo remoto, entregable 4 y producción. No se hizo push.
