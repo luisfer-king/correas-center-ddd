@@ -1,0 +1,200 @@
+# Preparación de despliegue y compatibilidad Plesk
+
+Estado: preparación local completada y verificada en Windows. Compatibilidad Plesk/Linux NO comprobada.
+
+## Compilación
+
+Ejecutar `pnpm build` desde el proyecto con dependencias del lock de pnpm instaladas.
+Genera `release/plesk`: `public` (Vite), `server` (JavaScript ESM y Prisma generado),
+`app.cjs` (candidato de arranque operativo), `compat.cjs` (diagnóstico independiente),
+`comprobar-conexion.cjs` (CLI TLS), manifiestos npm, inventario y este documento.
+No ZIP, node_modules de Windows, fuentes TS, SQL, migraciones, seeds, logs, backups o .env.
+La generación Prisma usa un config offline dedicado, sin leer prisma7.config.ts ni secretos.
+prisma7.config.ts y tsconfig.backend.json conservados; emisión independiente.
+
+## Subida y configuración (pendientes de ejecutar en hosting)
+
+1. Preparar subdominio/suscripción aislados y certificado HTTPS. No cambiar dominio productivo.
+2. Confirmar SO/arquitectura, Node 24.x, Node Toolkit, modalidad Passenger o proceso supervisado,
+   acceso SSH/npm, límites de recursos y conexiones salientes HTTPS/5432.
+3. Subir CONTENIDO de release/plesk a la raíz de aplicación privada; Document Root=su public.
+   Ninguna otra carpeta del repositorio. No habilitar listado de directorios.
+4. Desde la raíz ejecutar `npm ci --omit=dev --no-audit --no-fund` con Node 24 seleccionado.
+   No copiar node_modules. argon2/sharp necesitan binarios del hosting y scripts de instalación.
+5. Para diagnóstico configurar Startup File=compat.cjs, comprobar soporte real CommonJS→ESM.
+   No se afirma compatible con Passenger hasta probarlo. El diagnóstico escucha loopback y
+   toma PORT o API_PORT (3102 predeterminado); Passenger/socket podría requerir adaptación.
+   Configurar únicamente el mecanismo de proxy que admita el proveedor; /api/ al backend,
+   estáticos desde public y fallback SPA para rutas que NO sean /api/.
+6. Verificar GET HTTPS /api/health y respuesta modo=compatibilidad, certificado/cadena,
+   HTTP→HTTPS, reinicio, logs sin secretos, privados 403/404 (server/manifiestos/arranques).
+   La interfaz diagnóstica no expone configuración ni endpoints SQL.
+7. Conexión SQL: en una sesión CLI separada introducir COMPAT_DATABASE_URL del proyecto nuevo,
+   rol limitado (nunca migración/respaldo), puerto5432, sslmode=verify-full, y COMPAT_CA_FILE
+   con CA pública del proveedor fuera de public. Ejecutar `node comprobar-conexion.cjs`.
+   Solo consulta flags del rol; verifica TLS/hostname. Borrar variables de esa sesión al terminar.
+   No instalar estas credenciales en el proceso web. Si no hay CLI, acordar ejecución privada
+   con el proveedor; no habilitar endpoint HTTP para sustituirla.
+8. Mantener la prueba aislada con acceso restringido. Registrar resultados antes de decidir
+   modalidad definitiva. app.cjs NO habilita Supabase en producción: restricciones intactas.
+
+## Configuración y datos persistentes
+
+Frontend: rutas relativas /api y configuración pública; ninguna credencial. Evitar VITE_* privados.
+Edge Functions futuras: credenciales de correo/webhooks solo en Custom Secrets; autenticación,
+autorización, destinatarios/plantillas controlados, límites, idempotencia. No endpoints de secretos.
+Node futuro: DATABASE_URL limitada, IAM_JWT_SECRET_B64/ISSUER/AUDIENCE, PORTAL_ORIGIN,
+TRUSTED_PROXY_CIDRS exactos, API_PORT; Auth actual requiere también URL/key/SQL/CA privados.
+No migración/respaldo en proceso web. No eliminar estas necesidades sin decisión arquitectónica.
+Storage aún local: CATALOGO_IMAGENES_DIR, CMS_IMAGENES_DIR y CRM_LOGOS_DIR deben apuntar
+fuera de public y de la carpeta reemplazable del release, con permisos restringidos y persistencia.
+Los medios existentes se transfieren por separado bajo control; este build no los incorpora.
+
+## Límites
+
+Build no cambia puertos locales ni inicia servicios. Node sigue siendo necesario.
+El backend operativo actual requiere BD local al usar Auth y rechaza Auth en production.
+E4.5 sigue sin autorizarse: ni tablas ni transferencia de datos operativos en este hito.
+Compatibilidad Plesk/HTTPS real queda bloqueada hasta identificar espacio y acceso.
+E9 hará validación integral final; E10 exige respaldo definitivo, restauración aislada y
+reconciliación antes del corte. Pruebas de cuentas efímeras no sustituyen restauración de BD.
+
+## Locks: análisis y corrección (19/10/2026)
+
+El primer lock npm había seleccionado 26 versiones distintas y añadido @fastify/deepmerge.
+Ninguna de esas 27 divergencias se justificaba por Windows/Linux: eran resoluciones transitivas
+nuevas o una dependencia introducida por esas versiones. Se corrigieron sin cambiar package.json
+ni pnpm-lock.yaml del proyecto (salvo el comando build en package.json).
+
+| Dependencia | npm inicial | Resolución pnpm conservada |
+|---|---|---|
+| @fastify/accept-negotiator | 2.1.1 | 2.1.0 |
+| @fastify/ajv-compiler | 4.0.7 | 4.0.6 |
+| @fastify/deepmerge | 3.2.2 | Ausente; retirada al fijar el grafo |
+| @fastify/error | 4.2.1 | 4.2.0 |
+| @fastify/fast-json-stringify-compiler | 5.1.1 | 5.1.0 |
+| @fastify/forwarded | 3.1.1 | 3.0.2 |
+| @fastify/merge-json-schemas | 0.2.2 | 0.2.1 |
+| @fastify/proxy-addr | 5.1.2 | 5.1.1 |
+| @fastify/send | 4.1.2 | 4.1.1 |
+| @types/node | 26.6.5 | 24.13.6 |
+| avvio | 9.3.1 | 9.3.0 |
+| fast-json-stringify | 7.1.2 | 7.0.1 |
+| fast-uri | 4.2.2 | 3.1.8 / 4.2.1 según arista |
+| fastify-plugin | 6.0.1 | 5.1.0 / 6.0.0 según arista |
+| find-my-way | 9.10.0 | 9.9.0 en ejecución; 9.7.0 también existe en lock general |
+| json-schema-ref-resolver | 3.0.1 | 3.0.0 |
+| light-my-request | 6.8.0 | 6.6.0 |
+| pg-cloudflare | 1.4.1 | 1.4.0 |
+| pg-connection-string | 2.14.1 | 2.14.0 |
+| pg-protocol | 1.16.1 | 1.16.0 |
+| pino | 10.4.0 | 10.3.1 |
+| process-warning | 5.1.1 | 4.0.1 / 5.1.0 según arista |
+| ret | 0.5.1 | 0.5.0 |
+| safe-regex2 | 5.1.2 | 5.1.1 |
+| secure-json-parse | 4.1.1 | 4.1.0 |
+| set-cookie-parser | 3.1.4 | 2.7.2 |
+| undici-types | 8.9.0 | 7.18.2 en ejecución; 8.11.2 existe en lock general |
+
+scripts/locks-plesk.mjs deriva overrides exactos del grafo runtime del lock pnpm, separa majors
+cuando hay más de uno y falla si una futura combinación no puede representarse sin ambigüedad.
+No son dos fuentes independientes: pnpm es autoridad; el manifiesto npm es un derivado auditado.
+El build verifica hash del lock pnpm, versiones directas, overrides, las 156 versiones e integridades
+y presencia de todas las dependencias esperadas. npm puede anidar/repetir nodos de otra manera:
+158 entradas para 156 versiones únicas. No incluye Prisma CLI ni TypeScript: son peers opcionales
+que pnpm tenía por desarrollo, innecesarios para ejecutar JS con Prisma Client ya generado.
+
+Se conservan 27 entradas optional, 24 con restricciones de CPU/SO, presentes también en pnpm
+(principalmente binarios sharp). npm ci selecciona las del servidor. Esto SÍ justifica diferencias
+entre node_modules instalados en Windows y Linux, pero no cambiar versiones de sus locks.
+
+Después de un cambio deliberado de dependencias: instalar con el lock del proyecto, actualizar
+las versiones directas de deploy/runtime/package.json para reflejar pnpm, ejecutar desde la raíz
+`node scripts/locks-plesk.mjs --generar`; desde deploy/runtime regenerar package-lock.json limpio
+con `npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org`;
+volver a la raíz y ejecutar `node scripts/locks-plesk.mjs`, build y verificación aislada.
+No ejecutar npm install como sustituto habitual de npm ci en el hosting.
+
+## Preparación manual en Plesk: creación NO confirmada
+
+El destino autorizado es pruebas.correascenter.com, pero NO se ha confirmado que exista.
+En esta continuación solo se trabaja localmente; no se controla Chrome ni se accede al panel.
+
+1. En Sitios web y dominios comprobar si pruebas.correascenter.com ya figura y si es un espacio
+   independiente. Si no existe, comprobar que añadir subdominio está incluido sin coste.
+2. Crear solo pruebas con directorio propio (ejemplo pruebas-app/public, sujeto a rutas admitidas
+   por el proveedor). No reutilizar httpdocs del principal ni cambiar sus raíces, DNS o Node.
+3. Abrir Node.js DEL SUBDOMINIO y compartir captura sin secretos de versiones disponibles,
+   Application Root, Document Root, Startup File, gestor de paquetes y modo de ejecución.
+   Application Root debe ser padre de public. No habilitar la API operativa todavía.
+4. Compartir información del SO/arquitectura si el panel la muestra y la opción de acceso SSH
+   del usuario de hosting; si no aparecen, consultar al proveedor. No habilitar accesos adicionales
+   al usuario principal ni compartir contraseñas. Los datos ausentes quedan no verificados.
+5. Antes de subir archivos, acordar restricción por IP a nivel de vhost con el proveedor, o un
+   mecanismo de acceso privado equivalente que cubra estáticos Y /api. No publicar sin restricción.
+   No se añade ese mecanismo por defecto al proyecto ni se modifica seguridad del principal.
+6. En SSL/TLS DEL SUBDOMINIO solicitar certificado gratuito si está incluido. Si requiere DNS,
+   confirmar registros nuevos necesarios y gestión con el proveedor, sin alterar registros existentes.
+   La validación ACME puede necesitar una excepción acotada a su ruta, no abrir todo el entorno.
+7. Con aislamiento/restricción confirmados, seguir los pasos de subida e instalación anteriores.
+   No copiar .env locales, credenciales de migración/respaldo ni datos reales. En caso de límites
+   de Passenger/puertos, detenerse y documentar; app.cjs y compat.cjs son candidatos sin probar allí.
+
+Si Node 24 no está disponible, no declarar compatibilidad ni bajar versión automáticamente.
+Para dependencias nativas, npm12 local bloqueó scripts install de argon2/sharp por defecto pero
+los binarios precompilados permitieron ejecutar ambas. En el hosting comprobar su política y,
+si fuera necesario, autorizar únicamente scripts revisados de esas dependencias; nunca desactivar
+indiscriminadamente las protecciones. Si faltan binarios y no hay compilador, es un bloqueo real.
+
+## Evidencias locales finales — 19/10/2026
+
+- `pnpm build`: correcto en Windows con Node24.19.0. Prisma Client7.10.0 generado offline,
+  tipos frontend/backend validados, Vite1797 módulos, emisión backend/shared JavaScript,
+  exclusiones e inventario FILES.json. No migración, seed ni conexión a BD real.
+- `node scripts/locks-plesk.mjs`: correcto,156 versiones e integridades idénticas a pnpm.
+  14 dependencias directas runtime fijadas a versiones ya existentes; sin actualizar el proyecto.
+- `node --test scripts/auditar-paquete-plesk.test.mjs`:3/3, separación y rechazo real de
+  archivos privados/no permitidos y enlaces antes/después de empaquetar.
+- `node scripts/verificar-paquete-plesk.mjs`: correcto. Copia nueva fuera del repositorio,
+  npm12.0.2 `ci` instala134 paquetes, todos los módulos directos resueltos dentro de esa copia.
+  Sin NODE_PATH ni variables privadas heredadas; configuración npm de usuario excluida.
+  argon2 hash/verify y sharp PNG sintéticos reales, carga Prisma generado y HTTP200 real en
+  compat.cjs y app.cjs. Puertos efímeros y solo procesos propios detenidos al finalizar.
+  Un preload bloquea Socket.connect en procesos de prueba: ningún acceso a BD/Supabase.
+  La API usa URL SQL ficticia, JWT efímero solo en memoria y empresa sintética para su arranque;
+  health acredita arranque, NO consultas/CRUD ni integración remota. Sin usuarios reales.
+  npm ls --omit=dev --all correcto; peers opcionales prisma/typescript/telemetría/pg-native y
+  binarios de otros SO ausentes son esperados. No se usó node_modules del proyecto para ejecutar.
+- Rechazo de configurar Supabase Auth en production comprobado sobre el módulo compilado.
+  Guardas de aplicación/BD local y comportamiento funcional previo no se modificaron.
+- ESLint dirigido a archivos nuevos/configuraciones: sin diagnósticos. No se repite ni aprueba
+  lint global; deuda preexistente241errores/5advertencias conserva su alcance anterior.
+- Auditoría del artefacto:783 archivos,11 valores privados comprobados sin imprimirlos,
+  cero coincidencias; sin .env, respaldos, SQL de datos, logs, claves privadas o node_modules.
+  El build no lee esos secretos: esta comparación posterior fue una auditoría separada.
+- Primer ensayo aislado: diagnóstico correcto, pero verificador esperaba ok:true del health
+  operativo, que devuelve status:ok. Se corrigió el verificador; segundo ensayo completo pasó.
+  Ensayo previo de emisión encontró rootDir insuficiente; salida ahora conserva backend/shared
+  bajo server, sin generar JS junto a las fuentes. No se ocultan esos intentos como aprobados.
+
+La instalación limpia requiere acceso al registro npm (o un cache/mirror íntegro equivalente).
+Build con dependencias ya instaladas no consulta BD ni necesita secretos; comprueba sus locks
+sin instalar/resolver dependencias. La consulta al registro para preparar/verificar el lock no
+forma parte de pnpm build. La resolución inicial sin pins se descartó y no se usa para desplegar.
+
+## Pendientes exclusivamente del servidor
+
+No se accedió a Plesk/Supabase/producción en esta continuación. NO se confirmó existencia
+ni creación de pruebas.correascenter.com, Node Toolkit independiente, SO/arquitectura, Node24,
+SSH, modalidad Passenger/puerto, cuotas, restricción de acceso ni certificado.
+No se subieron archivos, no se instaló nada allí, no se conectó SQL remotamente.
+Windows no acredita Linux: deben pasar allí instalación/nativas/arranque HTTP y HTTPS,
+reinicio, separación HTTP público/privado y conectividad SQL limitada con CA/hostname verificados.
+El comando CLI de conexión está preparado pero no ejecutado contra Supabase en este hito.
+No se afirma aptitud de app.cjs ni compat.cjs para la modalidad real del proveedor.
+
+Unidad local lista; hito completo de compatibilidad Plesk permanece abierto por esas pruebas.
+No E4.5/E5, no habilitación productiva de Auth, no corte. Las restricciones vigentes permanecen.
+
+`pnpm preview` apunta ahora a release/plesk/public; solo previsualiza el frontend local y
+no sustituye Node/proxy ni acredita despliegue productivo. La raíz dist anterior no se usa.

@@ -8,7 +8,7 @@
     "dev:backend": "node --watch --watch-preserve-output --import tsx src/backend/main.ts",
     "dev:backend:estable": "node --import tsx src/backend/main.ts",
     "typecheck": "tsc -b && tsc -p tsconfig.backend.json",
-    "build": "pnpm typecheck && vite build",
+    "build": "node scripts/build-plesk.mjs",
     "db:validate": "prisma validate --config prisma7.config.ts",
     "db:migrate": "prisma migrate dev --config prisma7.config.ts",
     "db:generate": "prisma generate --config prisma7.config.ts",
@@ -17,7 +17,7 @@
     "dev:backend:auth": "node --import tsx scripts/iniciar-backend-auth.ts",
     "dev:frontend:auth": "node scripts/iniciar-frontend-auth.mjs",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "vite preview --outDir release/plesk/public",
     "db:backup": "node scripts/backup-db.mjs local",
     "db:backup:local": "node scripts/backup-db.mjs local",
     "db:backup:supabase": "node scripts/backup-db.mjs supabase"

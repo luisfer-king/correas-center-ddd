@@ -45,3 +45,6 @@ dist-ssr
 *.dump.json
 *.partial
 *.key
+
+# Paquete generado y verificaciones temporales
+/release

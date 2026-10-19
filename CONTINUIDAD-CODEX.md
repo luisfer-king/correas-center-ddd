@@ -69,3 +69,39 @@ Prueba adicional E4 detectó defecto previo del generador de rotación JWT (Base
 Hallazgo HTTP real E4: Vite servía200 un dump/log en backup (solo se hizo HEAD). Corregido vite.config.ts/fs.deny preservando reglas nativas actuales y cerrando backup/dumps/SQL/logs; verificación real8 variantes403 (mayúsculas/escape/raw/@fs) y3 rutas legítimas200, sin descargar contenidos ni afirmar una investigación retrospectiva. Recarga mantiene4174estricto, no cambió vistas frontend. Servir solo dist en despliegue; no usar Vite ni raíz del repositorio como sitio productivo. Prueba scripts/verificar-hardening-archivos.ts reproducible.
 
 E4 completado técnicamente en desarrollo:675 pruebas de contextos+8 de seguridad, inventario257 sin sesión401, acceso real local/Auth y privilegios/roles API, HEAD privados403; build y db:validate correctos. Comparación ESLint23 archivos contra dad3cd5 sin diferencias de diagnósticos; deuda global241errores/5advertencias no aprobada ni ampliada. Auditoría de17 valores/codificaciones privados contra cambios/bundle sin coincidencias, sin imprimirlos. Corregido entrecomillado del registro de provisión, sin repetir roles/rotación. Servicios Auth3002/frontend4174 permanecen encendidos; stop Ctrl+C, no duplicar. Límites antes de producción intactos: protección de contraseñas filtradas desactivada (plan/ajuste requiere gestión posterior), Plesk/HTTPS real enE9, BD operativa aún inexistente y hitoE5.0 propuesto/pte confirmación, respaldo definitivo/restauración aislada enE10. No E5/producción/push autorizado por este cierre.
+
+## Preparación local de despliegue — 19/10/2026
+
+Unidad local terminada, compatibilidad Plesk NO cerrada. pnpm build ahora valida tipos, genera
+Prisma sin leer configuración privada y emite frontend/public y backend+shared/server en
+release/plesk. Mantiene prisma7.config.ts y tsconfig.backend.json; emisión separada en
+tsconfig.backend.build.json. Entrada app.cjs candidata operativa y compat.cjs diagnóstica,
+CLI conexión TLS separada, manifiesto npm runtime+lock derivado de pnpm, inventario y guía
+PREPARACION-PLESK.md. Sin ZIP, node_modules, .env, backups, SQL, seeds/migraciones o logs.
+
+27 diferencias iniciales del lock npm:26 versiones nuevas y1dependencia nueva, ninguna por SO;
+corregidas sin actualizar versiones del proyecto. scripts/locks-plesk.mjs fija/valida156 versiones
+e integridades del grafo pnpm, overrides explícitos y hash;158 entradas npm por anidamiento.
+Optional27/platform24 presentes en lock, npm instala binarios por sistema; peers opcionales de
+desarrollo se omiten. Node24 objetivo, argon2/sharp se instalan en hosting, nunca copiar Windows.
+
+REALES locales: build correcto/Vite1797, auditoría3/3, instalación limpia npm ci134 paquetes en
+Temp fuera del proyecto y resolución propia, nativas reales, health200 de ambos arranques con
+configuración sintética y conexiones salientes bloqueadas; npm ls correcto. Rechazo Auth
+production conservado. Auditoría783archivos/11valores privados sin coincidencias. Lint dirigido
+sin errores; no ampliar aprobación al lint general241errores/5advertencias. Primer verificador
+health falló por expectativa ok/status, corregido y repetido con éxito. No pruebas CRUD/remotas.
+
+Destino pruebas.correascenter.com AUTORIZADO pero existencia/creación NO confirmada. No
+Chrome/Plesk/Supabase/producción en esta continuación por instrucción del propietario. Guía
+manual de comprobación/creación sin coste y aislamiento/restricción en PREPARACION-PLESK.md.
+Pendiente comprobar SO, Node, independencia Node/subdominio, modalidad real, SSH/cuotas,
+instalar y ejecutar en hosting, HTTPS/certificado, privacidad HTTP y conexión SQL limitada TLS.
+Windows no acredita Linux; app.cjs/compat.cjs no aprobados para Passenger. No credenciales
+administrativas/migración/respaldo en proceso web ni endpoints para entregar Custom Secrets.
+
+E4.5 propuesto para ensayo operativo remoto sigue SIN autorización de ejecución. E5 Storage
+no iniciado. E9 conserva validación integral final de despliegue/HTTPS; E10 exige restauración
+AISLADA del respaldo DEFINITIVO y reconciliación antes del corte. Restauraciones de cuentas
+efímeras no sustituyen restauración de BD. Expiración remota exacta aplazada; protección de
+contraseñas filtradas desactivada, plan/ajuste no verificado, sin facturación ni cambio en este hito.
