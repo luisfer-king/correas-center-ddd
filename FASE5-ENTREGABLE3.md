@@ -1,5 +1,7 @@
 # Fase 5 — Entregable 3: Auth e IAM
 
+> Estado actual (19/10/2026): recuperación completa confirmada manualmente por el propietario; cuenta temporal retirada; credenciales expuestas rotadas con autorización explícita; respaldos local y Supabase restaurados realmente en una instancia aislada y detenida. Siguen pendientes revisión visual directa por el agente y lectura del valor exacto de expiración remota. Las secciones anteriores al último cierre describen cortes históricos. No se inició entregable 4.
+
 ## Plan de implementación
 
 1. Verificar staging, identidades, migraciones y diferencias contra el dump autorizado.
@@ -303,3 +305,47 @@ Verificación REAL posterior: perfil temporal eliminado, cero sesiones locales d
 Pendientes generales: revisión visual directa por el agente bloqueada por la herramienta; configuración exacta de expiración remota no verificada; restauración aislada obligatoria antes del corte productivo; rotaciones de credenciales expuestas ya identificadas. La reducción opcional a 15 minutos sigue aplazada. No se declara realizada una revisión visual ni una restauración. No se inició entregable 4, no se modificó producción, no se aplicaron nuevas migraciones.
 
 Validación de esta actualización: TypeScript y ESLint correctos; diff sin errores de espacios. La retirada real se ejecutó una sola vez; no se repite contra una cuenta ya retirada. El script conservado para revisión comprueba la protección del último superadministrador dentro de la transacción local antes de bloquear remotamente, para que un rechazo de esa protección no cambie el estado remoto. Se comprobó ausencia de secretos configurados en los cambios y ausencia de archivos privados/respaldos en el índice.
+
+## Avance de pendientes: restauración real y rotaciones — 19/10/2026
+
+### Restauración aislada comprobada
+
+Se creó scripts/verificar-restauracion-aislada.mjs. Usa initdb/pg_ctl/pg_restore 18.6, un cluster NUEVO en backup/restauracion con credencial aleatoria propia, escucha exclusiva en 127.0.0.1 y puerto libre asignado; dos bases nuevas cc_local_restore y cc_supabase_restore. No usa DATABASE_URL como destino, no importa sobre el servidor activo y no modifica los archivos originales. Los parámetros de host/puerto/usuario son explícitos y se eliminan parámetros libpq heredados que podrían redirigir la conexión.
+
+La primera inicialización encontró un bloqueo de pipes de pg_ctl en Windows; se detuvo únicamente esa instancia con pg_ctl -m fast. El siguiente intento restauró local correctamente pero encontró el CREATE SCHEMA public duplicado en el respaldo Supabase. Se resolvió mediante lista TOC privada, omitiendo SOLO la creación del public vacío ya existente; no se borró ni reinició ningún esquema. Todos los demás objetos y datos del archivo se restauraron con --exit-on-error y --single-transaction. El ensayo offline preparó roles NOLOGIN de compatibilidad y uuid-ossp/pgcrypto en extensions dentro de ese cluster nuevo. No replica el servicio administrado Supabase Auth ni sus ajustes, ni prueba un restore directo sobre otro proyecto Supabase.
+
+Ensayo anterior a rotación: local 41 bloques COPY/4.767 filas/46 FK validadas; Supabase 74 bloques COPY/4.893 filas/75 FK validadas. Se comprobó SHA-256 contra ambos auxiliares y tamaño contra manifiesto. Evidencia privada bajo backup/restauracion/ensayo-PAl2xj; instancia detenida.
+
+Tras la rotación se generaron y restauraron nuevamente los respaldos actuales:
+
+| Origen | Archivo | Bytes | Bloques COPY | Filas restauradas | FK validadas |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Local | backup/local/correas-center-local-2026-10-19T13-11-12-213Z-1013a65d.dump | 235738 | 41 | 4775 | 46 |
+| Supabase | backup/supabase/correas-center-supabase-2026-10-19T13-11-21-583Z-e55bdca9.dump | 464839 | 74 | 4893 | 75 |
+
+Resultados REALES: cada tabla con COPY coincide en conteo con su bloque original; ninguna FK quedó sin validar; pg_restore terminó sin errores. Los conteos son de los esquemas seleccionados en cada respaldo, no de todo el proveedor, y los bloques COPY no deben confundirse con un inventario de toda clase de objeto. SHA-256 y tamaños volvieron a coincidir con sus auxiliares. Evidencia privada detallada: backup/restauracion/ensayo-WNxj4g/resultado.json. El cluster de ese ensayo está detenido. No se conectó una aplicación a esas copias y no se activaron sesiones históricas. Los logs y datos restaurados permanecen ignorados por Git; no se imprimieron contenidos de filas.
+
+Queda cumplido el ensayo de restauración aislada para ESTOS respaldos. Antes del corte productivo debe repetirse con el respaldo definitivo, su configuración de destino y el procedimiento de reconciliación; este éxito offline no autoriza ni ejecuta el corte. Los dumps no contienen roles globales ni binarios de Storage.
+
+### Rotaciones autorizadas y ejecutadas
+
+Diagnóstico previo de solo lectura: el servidor local contenía otra base además de Correas Center y DATABASE_URL usaba el superusuario postgres. El propietario confirmó que esa credencial solo se utiliza en este proyecto. Se comprobó que el secreto JWT actual estaba en el historial publicado y que la clave inicial del administrador seguía vigente. El plan de scripts/rotar-credenciales-locales.ts --plan identificó exactamente DOS cuentas históricas activas con claves afectadas.
+
+La revisión automática rechazó inicialmente la aplicación por no considerar suficientemente explícita la autorización de cambios disruptivos sobre postgres, JWT y cuentas históricas. No se ejecutó ese intento ni se eludió el bloqueo. Se pidió aprobación del alcance concreto y el propietario respondió «Autorizar la rotación completa». Solo después se ejecutó --aplicar.
+
+Se renovaron: contraseña del rol postgres LOCAL, secreto IAM_JWT_SECRET_B64, SEED_ADMIN_PASSWORD y las contraseñas de las dos cuentas históricas afectadas, conservando UUID, perfiles, roles, permisos y datos de negocio. Se usaron los casos IAM existentes para auditar y sincronizar las claves local/Auth. Se revocaron sus sesiones locales y se hizo signOut global de Supabase. No se cambió la contraseña de BD de Supabase ni su secret key: no se encontraron publicadas en la revisión de .env histórico y sus conexiones siguen separadas. No se ejecutó seed.
+
+Valores nuevos únicamente en .env y .env.rotacion.local, ambos ignorados. El segundo contiene ROTACION_JSON con estado, cuentas y contraseñas nuevas para consulta LOCAL del propietario; no pegarlas en el chat. El primer intento de leer ese JSON mediante parseEnv descubrió un problema de entrecomillado; se corrigió exclusivamente su formato sin repetir rotaciones y se comprobó después la lectura correcta y el acceso con ambas claves.
+
+Verificación REAL: PostgreSQL acepta la contraseña nueva y rechaza la anterior; las dos cuentas acceden a Supabase con sus claves nuevas, sus hashes locales cambiaron y las sesiones de comprobación se revocaron globalmente; la contraseña inicial publicada del administrador se rechaza específicamente con invalid_credentials. El JWT configurado es distinto del publicado. No se conservó un token JWT local anterior para una prueba HTTP de revocación: el secreto nuevo requiere iniciar ese backend con su configuración nueva. En esta revisión no había backend local 3001 escuchando.
+
+Se detuvo mediante Ctrl+C y reinició solo la instancia Auth propia para recargar la nueva conexión local; frontend conserva 4174. Health y autenticacion a través del proxy devuelven 200, con recuperación habilitada. Ambos servicios quedan ejecutándose (backend sesión 23927; frontend 56318). Para acceder ahora deben utilizarse las claves NUEVAS del archivo privado. La cuenta Gmail temporal continúa retirada. El historial remoto no se reescribió, ni se eliminaron sus copias publicadas: sigue conteniendo secretos antiguos ahora rotados y datos de los dumps. No se alteró el proyecto Supabase antiguo.
+
+### Límites pendientes y validación
+
+- Revisión visual directa por el agente: volvió a intentarse Computer Use en Chrome, y la herramienta detuvo el control porque no pudo determinar la URL con confianza suficiente para aplicar su política. No se intentó otra automatización para evitar esa barrera; sigue PENDIENTE. Para un nuevo intento debe estar visible en Chrome el portal localhost:4174; no se afirma que eso por sí solo garantice que la herramienta funcione.
+- Expiración remota exacta: get_project confirma proyecto nuevo ACTIVE_HEALTHY/17.11, pero no expone configuración Auth. El conector disponible no ofrece lectura de config/auth; no se obtuvieron tokens adicionales ni se inspeccionaron almacenes de credenciales para eludir ese límite. El valor sigue NO VERIFICADO. La prueba manual de enlace vencido del propietario se conserva como evidencia de rechazo, sin atribuir la capa que lo rechazó.
+- La restauración aislada y las rotaciones de credenciales identificadas dejan de figurar como pendientes para el corte de hoy; repetir restauración/reconciliación del respaldo definitivo antes de producción. No se modificaron plazos ni se inició entregable 4.
+- ESLint de ambos scripts y TypeScript terminaron correctamente; --plan fue ejecutado realmente sin mutaciones y el script de restauración completo se ejecutó contra copias nuevas. No se añadieron pruebas simuladas que sustituyan los resultados reales anteriores.
+
+Comprobación final adicional REAL: cero sesiones Auth de las dos cuentas rotadas, dos vínculos históricos conservados y rechazo de conexión en los cuatro puertos de clusters de ensayo (todos detenidos, incluidos los intentos fallidos). La herramienta de rotación rechaza repetir automáticamente si ya existe su registro privado. No se reescribió historial ni se hizo push.
