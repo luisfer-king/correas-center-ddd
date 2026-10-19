@@ -30,7 +30,7 @@ export function rutasRecuperacion(app: FastifyInstance, casos: CasosIam, config:
     }, async (req, reply) => {
         if (!auth) return reply.code(404).send({ error: 'Función no disponible' })
         const verifier = req.cookies[cookie]
-        if (!verifier) return reply.code(401).send({ error: 'Recuperación inválida' })
+        if (!verifier) return reply.code(401).send({ error: 'Falta el comprobante del navegador' })
         await auth.completarRecuperacion(req.body.code, verifier.replace(/~+$/, ''), req.body.password)
         reply.clearCookie(cookie, { ...opcionesCookie(config), maxAge: undefined })
         reply.clearCookie(config.cookie, { ...opcionesCookie(config), maxAge: undefined })

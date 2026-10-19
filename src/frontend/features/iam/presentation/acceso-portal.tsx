@@ -16,12 +16,19 @@ export function AccesoPortal() {
     const [mensaje, setMensaje] = useState('')
     const [solicitandoRecuperacion, setSolicitandoRecuperacion] = useState(false)
     const [recuperacionDisponible, setRecuperacionDisponible] = useState(false)
+    const [enlaceRechazado, setEnlaceRechazado] = useState(false)
     const navegar = useNavigate()
     const ubicacion = useLocation()
     const parametros = new URLSearchParams(ubicacion.search)
-    const retornoRecuperacion = parametros.get('recuperacion') === '1'
+    const fragmento = new URLSearchParams(ubicacion.hash.replace(/^#/, ''))
+    const errorRetorno = parametros.has('error') || parametros.has('error_code')
+        || fragmento.has('error') || fragmento.has('error_code')
+    const retornoRecuperacion = parametros.get('recuperacion') === '1' || errorRetorno
     const code = retornoRecuperacion ? parametros.get('code') : null
     const recuperando = retornoRecuperacion || solicitandoRecuperacion
+    const avisoRetorno = errorRetorno
+        ? 'El enlace de recuperación ya fue utilizado, venció o no es válido. Vuelve a iniciar sesión y solicita un enlace nuevo.'
+        : retornoRecuperacion && !code ? 'El enlace de recuperación no es válido. Vuelve a iniciar sesión y solicita un enlace nuevo.' : ''
     useEffect(() => {
         const controlador = new AbortController()
         void iamApi.autenticacion({ signal: controlador.signal })
@@ -40,16 +47,18 @@ export function AccesoPortal() {
         setPassword('')
         setConfirmacion('')
         setError('')
+        setEnlaceRechazado(false)
         if (!conservarMensaje) setMensaje('')
         const query = new URLSearchParams(ubicacion.search)
         query.delete('code')
         query.delete('recuperacion')
-        navegar({ pathname: ubicacion.pathname, search: query.toString() }, { replace: true, state: ubicacion.state })
+        for (const clave of ['error', 'error_code', 'error_description']) query.delete(clave)
+        navegar({ pathname: ubicacion.pathname, search: query.toString(), hash: '' }, { replace: true, state: ubicacion.state })
     }
 
     async function enviar(evento: FormEvent<HTMLFormElement>) {
         evento.preventDefault()
-        if (enviando) return
+        if (enviando || (retornoRecuperacion && (enlaceRechazado || avisoRetorno))) return
         setError('')
         setMensaje('')
         setEnviando(true)
@@ -70,7 +79,7 @@ export function AccesoPortal() {
                     volverAlAcceso(true)
                 } else {
                     await iamApi.solicitarRecuperacion(email.trim())
-                    setMensaje('Si el correo corresponde a una cuenta habilitada, recibirás un enlace para recuperar el acceso.')
+                    setMensaje('Si el correo corresponde a una cuenta habilitada, recibirás un enlace para recuperar el acceso. Ábrelo en el mismo navegador y perfil desde el que lo solicitaste. No traslades el enlace entre Codex y Chrome.')
                 }
                 return
             }
@@ -79,6 +88,13 @@ export function AccesoPortal() {
             navegar(destino, { replace: true })
         } catch (fallo) {
             if (recuperando) {
+                if (retornoRecuperacion && fallo instanceof ErrorApi && fallo.estado === 401) {
+                    setEnlaceRechazado(true)
+                    setError(fallo.message === 'Falta el comprobante del navegador'
+                        ? 'Falta el comprobante del navegador. Abre el enlace en el mismo navegador y perfil desde el que lo solicitaste. Vuelve a iniciar sesión y solicita un enlace nuevo; no lo traslades entre Codex y Chrome.'
+                        : 'El enlace ya fue utilizado, venció o no corresponde a esta solicitud. Vuelve a iniciar sesión y solicita un enlace nuevo.')
+                    return
+                }
                 setError(fallo instanceof ErrorApi
                     ? fallo.estado === 429 ? 'Demasiados intentos. Espera un minuto y vuelve a intentar.'
                         : retornoRecuperacion ? 'No se pudo actualizar la contraseña. Reintenta o solicita un nuevo enlace.'
@@ -114,7 +130,7 @@ export function AccesoPortal() {
                 <p className="font-bold text-red-700 lg:hidden">Correas Center</p>
                 <h2 className="mt-3 text-3xl font-semibold text-neutral-950">{recuperando ? retornoRecuperacion ? 'Nueva contraseña' : 'Recuperar acceso' : 'Iniciar sesión'}</h2>
                 <p className="mt-2 text-sm text-neutral-600">{recuperando ? retornoRecuperacion ? 'Elige una nueva contraseña para tu cuenta.' : 'Ingresa tu correo para recibir un enlace de recuperación.' : 'Ingresa con tu cuenta del portal.'}</p>
-                {retornoRecuperacion && !code && <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800">El enlace de recuperación no es válido. Vuelve a iniciar sesión para solicitar uno nuevo.</p>}
+                {avisoRetorno && <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800">{avisoRetorno}</p>}
                 {!recuperando && estado.tipo === 'comprobando' && <p className="mt-4 text-sm" role="status">Comprobando sesión…</p>}
                 {!recuperando && estado.tipo === 'error' && <div className="mt-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900" role="alert">
                     No se pudo comprobar la sesión. <button type="button" onClick={() => void comprobar()} className="font-semibold underline">Reintentar</button>
@@ -137,7 +153,7 @@ export function AccesoPortal() {
                     </div>}
                     {error && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">{error}</p>}
                     {mensaje && <p role="status" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">{mensaje}</p>}
-                    <button type="submit" disabled={enviando || (!recuperando && estado.tipo === 'comprobando') || (retornoRecuperacion && !code)}
+                    <button type="submit" disabled={enviando || (!recuperando && estado.tipo === 'comprobando') || (retornoRecuperacion && (!code || enlaceRechazado || !!avisoRetorno))}
                         className="w-full rounded-md bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:cursor-wait disabled:opacity-60">
                         {recuperando ? enviando ? 'Enviando…' : retornoRecuperacion ? 'Guardar nueva contraseña' : 'Enviar enlace' : enviando ? 'Ingresando…' : 'Ingresar al portal'}
                     </button>

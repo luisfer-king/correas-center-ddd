@@ -134,6 +134,7 @@ test('recuperación HTTP exige origen y verificador HttpOnly, no autentica al co
         assert.equal(r.statusCode,200);assert.match(String(r.headers['set-cookie']),/HttpOnly/);assert.doesNotMatch(r.body,/comprobante/)
         const missing=await app.inject({method:'POST',url:'/api/iam/recuperacion/completar',headers,payload:{code:'code-ficticio',password:'NuevaClaveLarga123!'}})
         assert.equal(missing.statusCode,401)
+        assert.equal(missing.json().error,'Falta el comprobante del navegador')
         const done=await app.inject({method:'POST',url:'/api/iam/recuperacion/completar',headers:{...headers,cookie:'cc_test_recovery=comprobante-privado'},payload:{code:'code-ficticio',password:'NuevaClaveLarga123!'}})
         assert.equal(done.statusCode,200);assert.equal(completada,true);assert.match(String(done.headers['set-cookie']),/Max-Age=0|Expires=Thu, 01 Jan 1970/)
     } finally {await app.close()}
