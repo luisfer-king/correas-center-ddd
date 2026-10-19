@@ -1,6 +1,6 @@
 # Fase 5 — Entregable 3: Auth e IAM
 
-> Estado actual (19/10/2026): aplicadas las mejoras autorizadas de acceso y recuperación, inicio personalizado y restauración de usuarios exclusiva del superadministrador. La restauración se comprobó realmente contra IAM local y Supabase Auth con cuentas efímeras, ya retiradas. La recuperación completa conserva las confirmaciones manuales previas del propietario. La revisión visual posterior a estas mejoras sigue pendiente: el informe externo de Work corresponde a la versión anterior y no cubrió Nueva contraseña. El control directo de navegador sigue bloqueado; la expiración remota exacta se omite por instrucción. Credenciales rotadas y restauración aislada de los respaldos anteriores conservan su evidencia; repetir el ensayo con el respaldo definitivo antes del corte. Las secciones siguientes registran cortes históricos. No se inició entregable 4.
+> Estado actual: ENTREGABLE 3 CERRADO por confirmación explícita del propietario, incluidas las comprobaciones funcionales, visuales, de teclado y del diálogo de restauración. Esa evidencia manual fue comunicada por el propietario, no observada directamente por el agente. Se mantienen separados el lint general preexistente, la expiración remota exacta aplazada y la restauración aislada del respaldo definitivo antes de producción. Las secciones siguientes registran cortes históricos; la autorización posterior de iniciar el entregable 4 no implica un cambio de producción.
 
 ## Plan de implementación
 
@@ -471,3 +471,11 @@ La comprobación de no regresión se ancla a commits concretos, no al HEAD móvi
 - El valor exacto de expiración remota continúa aplazado expresamente; no se consultó ni cambió. Se mantienen los plazos actuales.
 - La restauración aislada de una BASE DE DATOS ya fue ejecutada para los respaldos anteriores en un cluster separado y detenido. Debe repetirse con el RESPALDO DEFINITIVO y reconciliación antes de producción. No es la misma prueba que restaurar un USUARIO eliminado con cuentas efímeras: esta última acredita reglas IAM, auditoría y sincronización Auth y no recupera un dump ni prueba recuperación ante desastre. No se repitió ninguna de ellas en este cierre.
 - Continúan fuera de alcance el traslado de datos de negocio al esquema operativo remoto, entregable 4 y producción. No se hizo push.
+
+## Cierre confirmado por el propietario
+
+El propietario confirmó expresamente: «Confirmo el cierre funcional y visual del entregable 3, incluidas las comprobaciones manuales de teclado y del diálogo de restauración». Su confirmación posterior a 76c91de completa las verificaciones manuales que constaban pendientes: las vistas de acceso en ambos temas/móvil y el teclado/foco/cierre del diálogo según el procedimiento documentado. Se registra como prueba MANUAL REAL comunicada por el propietario; no como nueva observación del navegador del agente ni como repetición de pruebas automatizadas.
+
+El entregable 3 queda CERRADO. No se identifica un bloqueo funcional conocido de esta entrega. Lint general preexistente permanece como deuda separada; valor exacto de expiración remota sigue aplazado; restauración aislada y reconciliación con el respaldo definitivo siguen como requisito antes de producción, distintas de las pruebas con usuarios efímeros ya realizadas. No se cambian plazos, credenciales ni datos para registrar este cierre.
+
+El mismo adjunto autoriza iniciar después el entregable 4 (hardening permisos/RLS/grants/endpoints/proxy), en desarrollo y sin cambio de producción. Su implementación y evidencias se registrarán en FASE5-ENTREGABLE4.md. No se autoriza entregable 5, push ni traslado silencioso de negocio al esquema operativo remoto.
