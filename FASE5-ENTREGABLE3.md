@@ -176,10 +176,64 @@ Falta definir el esquema operativo definitivo y preparar migraciones versionadas
 
 ### Pendientes que impiden aprobar la recuperación integral
 
-Confirmar recepción en el buzón, recorrer PKCE desde el formulario y correo en el mismo navegador, cambiar contraseña, rechazar la antigua y volver a probar el enlace usado. También falta comprobar con un enlace realmente vencido por tiempo (la prueba del reloj es simulada). Hasta entonces estos puntos quedan SIN APROBAR. La revisión visual real sigue bloqueada por la conexión del navegador. Mantener además la restauración aislada como requisito antes del corte productivo: no se restauró sobre ninguna base activa.
+Recorrer PKCE desde el formulario y correo en el mismo navegador, cambiar contraseña, rechazar la antigua y volver a probar el enlace usado. También falta comprobar con un enlace realmente vencido por tiempo (la prueba del reloj es simulada). Hasta entonces estos puntos quedan SIN APROBAR. La revisión visual real sigue bloqueada por la conexión del navegador. Mantener además la restauración aislada como requisito antes del corte productivo: no se restauró sobre ninguna base activa.
 
 ### Cierre seguro con Git
 
 Se comprobó ausencia de procesos Git, estabilidad del index.lock vacío y apertura exclusiva del archivo antes de eliminar únicamente ese bloqueo residual. No se finalizaron procesos ni se usaron reset/clean. Se detectaron .env y cuatro dumps previamente versionados: se retiraron solo del índice y se conservaron en disco; se sanitizó .env.example y se agregaron exclusiones. El historial anterior aún contiene esos archivos; excluirlos del commit actual no reescribe dicho historial. No se hizo push, merge ni cambio de rama.
 
 Validación de cierre adicional: `pnpm typecheck` y ESLint de los tres archivos de prueba/aprovisionamiento modificados terminaron con código 0. `git diff --cached --check` sin errores; las exclusiones privadas fueron verificadas también sobre el índice, no solo mediante .gitignore.
+
+
+### Confirmación posterior del propietario
+
+El propietario confirmó que recibió exitosamente el correo de recuperación en el buzón autorizado. La recepción queda acreditada por su confirmación, sin inspección del buzón por el agente. Esta actualización sustituye únicamente el pendiente de recepción indicado en los cortes anteriores. Continúan pendientes el recorrido PKCE desde el portal en el mismo navegador, el cambio de contraseña mediante ese enlace y las comprobaciones de reutilización y vencimiento del enlace de correo. No utilizar el enlace diagnóstico para completar el portal: su verificador PKCE no se conservó. No se inició el entregable 4.
+
+## Diagnóstico de arranque y publicación histórica — 19/10/2026
+
+Commit anterior confirmado: `e7afcf43500f3fff6ec882162060b06bc244a1ba`, «Integra Supabase Auth en desarrollo y documenta validaciones pendientes».
+
+### Puertos y comunicación real
+
+Al comenzar esta revisión no había listeners en 3002 ni 4174, ni procesos de los iniciadores Auth anteriores. Por ello no es posible atribuir retrospectivamente un PID al error recibido. En la sesión anterior el agente sí dejó ambos servicios ejecutándose (backend PID 25004; sesiones propias de herramientas 72440 y 57249), compatibles con el conflicto que reportó el propietario. No seguían activos en esta revisión. No se detuvo ni finalizó ningún proceso.
+
+Se iniciaron una sola vez desde este proyecto:
+
+| Servicio | PID observado | Comando | Escucha |
+| --- | --- | --- | --- |
+| Backend Auth | 15904 | node --import tsx scripts/iniciar-backend-auth.ts | 127.0.0.1:3002 |
+| Frontend Auth | 28324 | node scripts/iniciar-frontend-auth.mjs | localhost:4174 (IPv6 ::1) |
+
+Los dos procesos se iniciaron por el agente en esta revisión, desde la carpeta del proyecto; sus comandos y propietarios TCP se contrastaron mediante CIM y Get-NetTCPConnection. Se conservan ejecutándose al finalizar para el ensayo manual; estos PID son una observación, no identificadores permanentes.
+
+Pruebas HTTP REALES, sin mocks: GET /api/health devolvió 200 y status=ok tanto directamente en 3002 como a través de 4174; GET /api/iam/autenticacion devolvió 200 y recuperacion=true en ambos. La petición por 4174 atravesó el proxy configurado hacia 127.0.0.1:3002. Esto comprueba conectividad y proveedor Auth habilitado, no equivale a una prueba visual ni a recuperar la contraseña. No se enviaron nuevos correos en este diagnóstico.
+
+No fue necesario modificar código: scripts/iniciar-frontend-auth.mjs ya fija port=4174, strictPort=true y proxy /api a 3002. No se permitió cambio automático de puerto. El backend explícito fija proveedor supabase, con valor predeterminado API_PORT=3002 y PORTAL_ORIGIN=http://localhost:4174; no usar variables externas que sobrescriban esos valores en este ensayo.
+
+### Cómo utilizar, iniciar y detener
+
+Usar ahora http://localhost:4174/portal/acceso sin iniciar duplicados. La cuenta temporal permanece disponible. No eliminarla ni sus sesiones hasta terminar y registrar todos los pasos solicitados; después retirar exclusivamente su UUID autorizado y sus sesiones, preservando cuentas históricas y auditoría.
+
+Cuando los servicios estén detenidos, abrir dos terminales en F:\Data\ReactJS_Dev\correas-center-ddd y ejecutar `pnpm dev:backend:auth` en la primera y `pnpm dev:frontend:auth` en la segunda. Mantener las terminales abiertas. Para detener las instancias propias de esas terminales, usar Ctrl+C en cada una, empezando por frontend, y verificar que se liberan los puertos antes de reiniciar. Las instancias actuales pertenecen a las sesiones de herramientas del agente (1441 backend y 56318 frontend): el propietario puede pedir al agente detener esas dos sesiones de forma controlada. No usar taskkill /F, ni detener todos los node.exe, ni reutilizar estos PID sin verificar nuevamente su comando y propietario. No se añadió ningún servicio automático.
+
+### Estado separado de recuperación
+
+| Comprobación | Evidencia y estado |
+| --- | --- |
+| Recepción del correo | Confirmada por el propietario para el envío diagnóstico anterior |
+| Cambio de contraseña desde enlace solicitado en el portal | PENDIENTE |
+| Inicio de sesión con la contraseña nueva de ese recorrido | PENDIENTE |
+| Rechazo de la contraseña anterior de ese recorrido | PENDIENTE |
+| Rechazo de reutilización del enlace de correo | PENDIENTE; la prueba API con verifyOtp reutilizado pasó, pero no sustituye este recorrido |
+| Rechazo de enlace realmente vencido | PENDIENTE; solo existe prueba con reloj simulado |
+| Revisión visual real | PENDIENTE; herramienta de navegador no disponible en esta revisión |
+
+Vigencia local comprobada en código: cookie de recuperación maxAge=3600 segundos y comprobante cifrado exp=emisión+3600000 ms (una hora). No confundirla con la vigencia remota del token de email: su configuración actual no está expuesta por las herramientas disponibles; se solicitó al propietario el valor de Email OTP Expiration del proyecto nuevo. No se asume el valor predeterminado del servicio. Para demostrar vencimiento REMOTO hace falta registrar ese valor y la hora de emisión de un enlace nuevo, dejarlo sin usar hasta superarlo y comprobar su rechazo en Supabase; esperar una hora y perder la cookie local solo probaría la caducidad local. No consumir el enlace reservado para vencimiento ni sustituir esa evidencia por reutilización. Para el cambio normal, pedir un enlace nuevo desde el formulario y abrirlo en el mismo navegador/perfil, conservando la cookie. No usar el enlace diagnóstico. Mantener el requisito de restauración aislada antes del corte productivo.
+
+### Exposición en Git y rotación pendiente
+
+Consulta REAL de solo lectura mediante git ls-remote --heads origin: nueve ramas actuales, cuyos SHA coincidieron con las referencias remotas locales. Se comprobó por ascendencia que commits que incorporaron .env y cada uno de los cuatro dumps están en el historial alcanzable de esas ramas actuales. Por tanto su publicación en ese remoto está CONFIRMADA; no depende solo de referencias locales antiguas. No se determinó visibilidad pública del repositorio, accesos efectivos, clones, forks ni copias anteriores. No hubo fetch que altere ramas, push ni reescritura.
+
+Inspección de variables históricas sin mostrar valores: .env publicado contiene DATABASE_URL, IAM_JWT_SECRET_B64 y SEED_ADMIN_PASSWORD, además de SEED_ADMIN_EMAIL (identificador, no secreto). Requieren rotación pendiente: contraseña del usuario PostgreSQL incluida en DATABASE_URL (y cualquier reutilización), secreto de firma JWT IAM con invalidación de sesiones que corresponda, y contraseña del administrador provisionado desde seed cuando siga vigente o se haya reutilizado. Los dumps previamente identificados contienen hashes de contraseñas: renovar las claves de las cuentas afectadas e invalidar sus sesiones, considerando las identidades Auth vinculadas; no alterar cuentas históricas dentro de esta tarea. Los hashes expuestos no se vuelven seguros al retirar los archivos del índice. Revisar también copias descargadas y accesos al repositorio.
+
+No se halló evidencia en las variables históricas revisadas de secret key Supabase o SMTP; no se afirma que una auditoría limitada descarte exposición en cualquier otro archivo/copia. Si una credencial de ese tipo fue incorporada o compartida por otro medio, deberá rotarse en su servicio. No se revelaron valores, no se rotó nada automáticamente y no se reescribió historial. .env y dumps siguen conservados en disco e ignorados, fuera del índice. El proyecto Supabase antiguo no se modificó. Entregable 4 no iniciado.
