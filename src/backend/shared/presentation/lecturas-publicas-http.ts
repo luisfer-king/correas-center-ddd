@@ -24,7 +24,7 @@ export function registrarLecturaPublica<T, E>(app: FastifyInstance, ruta: string
    return resultado
   } catch (error) {
    if (error instanceof EmpresaNoPublicada) return reply.code(404).send({ error: error.message })
-   req.log.error({ err: error }, 'Error en lectura pública')
+   req.log.error({ evento: 'error_lectura_publica' }, 'Error en lectura pública')
    return reply.code(500).send({ error: 'No se pudo consultar la información pública' })
   }
  })

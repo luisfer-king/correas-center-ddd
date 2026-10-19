@@ -10,6 +10,11 @@ export default defineConfig({
   server: {
     port: 4173,
     strictPort: true,
+    fs: {
+      // Mantener las denegaciones nativas y cerrar artefactos privados del proyecto.
+      deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**',
+        '**/backup/**', '**/*.dump', '**/*.sql', '**/*.log', '**/*.{key,p12,pfx}'],
+    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:3001',

@@ -32,7 +32,7 @@ try{
  }
  if(!targets.some(t=>t.id===actor.id))throw new Error('Administrador no está entre las cuentas afectadas')
  if(process.argv[2]==='--plan'){console.log(JSON.stringify({soloLectura:true,cuentasHistoricasAfectadas:targets.length,rolPostgreSQL:'postgres local',jwtIAM:true,passwordSeed:true,revocarSesionesDeCuentas:true,archivoPrivado:'.env.rotacion.local'}))}else{
- const jwt=randomBytes(32).toString('base64'),pgPassword=randomBytes(36).toString('base64url')
+ const jwt=randomBytes(32).toString('base64url'),pgPassword=randomBytes(36).toString('base64url')
  const artifact={fechaUTC:new Date().toISOString(),estado:'preparada',IAM_JWT_SECRET_B64:jwt,POSTGRES_PASSWORD:pgPassword,cuentas:targets.map(t=>({id:t.id,email:t.email,password:t.password}))}
  const save=()=>writeFileSync('.env.rotacion.local',"ROTACION_JSON='"+JSON.stringify(artifact).replaceAll("'",'\\u0027')+"'\n",{mode:0o600})
  writeFileSync('.env.rotacion.local',"ROTACION_JSON='"+JSON.stringify(artifact).replaceAll("'",'\\u0027')+"'\n",{flag:'wx',mode:0o600});saved=true

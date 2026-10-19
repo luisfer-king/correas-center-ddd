@@ -19,13 +19,17 @@ import { componerIam, type CasosIam } from './contexts/identity-access-managemen
 import { crearClienteIam } from './contexts/identity-access-management/infrastructure/prisma-iam-client.js';
 import { registrarRutasIam } from './contexts/identity-access-management/presentation/registrar-rutas-iam.js';
 import type { SeguridadIam } from './contexts/identity-access-management/presentation/seguridad-http.js';
+import { exigirOrigen, exigirSesion } from './contexts/identity-access-management/presentation/seguridad-http.js';
 import { configurarAuth } from './contexts/identity-access-management/infrastructure/configuracion-auth.js';
 import { SupabaseIdentidades } from './contexts/identity-access-management/infrastructure/supabase-identidades.js';
+import { proxiesConfiables, solicitudParaLog } from './seguridad-despliegue.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
-  const app = Fastify({ logger: { redact: ['req.headers.cookie', 'req.headers.authorization',
-    'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] }, trustProxy: false });
-  const origen = process.env.PORTAL_ORIGIN ?? 'http://localhost:5173';
+  const app = Fastify({ logger: { serializers: { req: solicitudParaLog }, redact: ['req.headers.cookie', 'req.headers.authorization',
+    'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] },
+    trustProxy: proxiesConfiables(process.env.TRUSTED_PROXY_CIDRS),
+    ajv: { customOptions: { removeAdditional: false } } });
+  const origen = pruebas?.config.origen ?? process.env.PORTAL_ORIGIN ?? 'http://localhost:5173';
   const url = new URL(origen);
   if (url.origin !== origen || url.pathname !== '/' || url.search || url.hash ||
     (url.protocol !== 'https:' && !(url.protocol === 'http:' &&
@@ -54,7 +58,7 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
       components: { securitySchemes: { cookieAuth: { type: 'apiKey', in: 'cookie', name: config.cookie } } },
     },
   });
-  await app.register(swaggerUi, {
+  if (process.env.NODE_ENV !== 'production') await app.register(swaggerUi, {
     routePrefix: "/api/docs",
     uiConfig: {
       requestInterceptor: function (request) {
@@ -70,7 +74,34 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     },
   });
   await app.register(cookie);
-  await app.register(rateLimit, { global: false });
+  await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
+  const sesionPortal = exigirSesion(casos, config);
+  const origenPortal = exigirOrigen(config);
+  app.addHook('onRequest', async (req, reply) => {
+    if (process.env.NODE_ENV === 'production' && req.protocol !== 'https') {
+      return reply.code(403).send({ error: 'Se requiere HTTPS mediante el proxy autorizado' });
+    }
+    if (req.url.startsWith('/api/portal/')) {
+      if (req.headers.origin && req.headers.origin !== config.origen) return reply.code(403).send({ error: 'Origen de solicitud no autorizado' });
+      if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+        await origenPortal(req, reply);
+        if (reply.sent) return reply;
+      }
+      await sesionPortal(req, reply);
+      if (reply.sent) return reply;
+    }
+  });
+  app.addHook('onSend', async (req, reply) => {
+    reply.header('X-Content-Type-Options', 'nosniff').header('Referrer-Policy', 'no-referrer').header('X-Frame-Options', 'DENY');
+    if (req.url.startsWith('/api/portal/') || req.url.startsWith('/api/iam/')) reply.header('Cache-Control', 'no-store');
+    if (process.env.NODE_ENV === 'production' && req.protocol === 'https') reply.header('Strict-Transport-Security', 'max-age=15552000');
+  });
+  app.setErrorHandler((error, req, reply) => {
+    const e = error as { statusCode?: number; validation?: unknown };
+    const status = e.validation ? 400 : [400, 413, 415, 429].includes(e.statusCode ?? 0) ? e.statusCode! : 500;
+    if (status === 500) req.log.error({ evento: 'error_api' }, 'Fallo interno');
+    return reply.code(status).send({ error: status === 500 ? 'Error interno' : 'Solicitud rechazada' });
+  });
   await app.register(async (scope) => registrarRutasIam(scope, casos, config));
   if (db || pruebas?.crm) await app.register(async (scope) =>
     registrarRutasCrm(scope, pruebas?.crm ?? componerCrm(db!), casos, config));

@@ -4,6 +4,7 @@ export function registrarErroresIam(app: FastifyInstance) {
     app.setErrorHandler((error, request, reply) => {
         const fallo = error as Error & { validation?: unknown; code?: string; statusCode?: number }
         if (fallo.validation) return reply.code(400).send({ error: 'Solicitud inválida' })
+        if ([400,413,415].includes(fallo.statusCode ?? 0)) return reply.code(fallo.statusCode!).send({ error: 'Solicitud inválida' })
         if (fallo.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas solicitudes' })
         const msg = fallo.message
         if (msg === 'Sesión inválida' || msg === 'Credenciales inválidas' || msg === 'Recuperación inválida') {
@@ -40,7 +41,7 @@ export function registrarErroresIam(app: FastifyInstance) {
             return reply.code(409).send({ error: 'Modificación concurrente; vuelve a cargar los datos' })
         }
         if (msg === 'Contraseña actual incorrecta') return reply.code(403).send({ error: msg })
-        request.log.error({ err: error }, 'Fallo IAM')
+        request.log.error({ evento: 'error_contexto' }, 'Fallo IAM')
         return reply.code(500).send({ error: 'Error interno' })
     })
 }

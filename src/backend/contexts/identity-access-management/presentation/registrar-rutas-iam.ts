@@ -13,7 +13,7 @@ import { rutasRecuperacion } from './rutas-recuperacion.js'
 
 export async function registrarRutasIam(app: FastifyInstance, casos: CasosIam, config: SeguridadIam) {
     app.addHook('onRequest', (request, _reply, done) => {
-        // request.ip respeta trustProxy=false: no confiar en X-Forwarded-For arbitrario.
+        // request.ip solo acepta cabeceras reenviadas de los proxies explícitos del despliegue.
         // eslint-disable-next-line no-control-regex -- Eliminar controles es intencional al registrar el agente HTTP.
         const agente = request.headers['user-agent']?.replace(/[\r\n\u0000-\u001f\u007f]/g, '').slice(0, 2048) || null
         conContextoAuditoriaHttp({ ipAddress: request.ip || null, userAgent: agente }, done)

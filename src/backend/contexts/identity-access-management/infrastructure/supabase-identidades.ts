@@ -44,12 +44,8 @@ export class SupabaseIdentidades implements ProveedorIdentidades {
         if (claims.iss !== `${this.config.url}/auth/v1` || claims.sub !== data.user.id ||
             claims.role !== 'authenticated' || claims.aud !== 'authenticated' ||
             typeof claims.session_id !== 'string' || typeof claims.iat !== 'number' || typeof claims.exp !== 'number') throw invalid()
-        const valid = await this.pool.query(`SELECT 1 FROM auth.sessions s
-            JOIN auth.users u ON u.id=s.user_id JOIN cc_iam.identidades i ON i.auth_user_id=u.id
-            WHERE s.id=$1::uuid AND s.user_id=$2::uuid AND i.usuario_id=u.id
-            AND (s.not_after IS NULL OR s.not_after>now()) AND u.deleted_at IS NULL
-            AND (u.banned_until IS NULL OR u.banned_until<=now())`, [claims.session_id, data.user.id])
-        if (valid.rowCount !== 1) throw invalid()
+        const valid = await this.pool.query('SELECT cc_iam.sesion_vigente($1::uuid,$2::uuid) AS vigente', [claims.session_id, data.user.id])
+        if (valid.rows[0]?.vigente !== true) throw invalid()
         return { usuarioId: data.user.id, sesionId: claims.session_id,
             emitidoEn: new Date(claims.iat * 1000), expiraEn: new Date(claims.exp * 1000) }
     }
@@ -72,7 +68,7 @@ export class SupabaseIdentidades implements ProveedorIdentidades {
             // GoTrue permite importar hash al CREAR; al actualizar exige password.
             // No persistir la contraseña en texto ni afirmar sincronización si se ignoró un hash.
             if (datos.hash && !datos.password) {
-                const same = await this.pool.query('SELECT encrypted_password=$2 AS igual FROM auth.users WHERE id=$1', [datos.id, normalizarHashArgon2(datos.hash)])
+                const same = await this.pool.query('SELECT cc_iam.hash_coincide($1::uuid,$2) AS igual', [datos.id, normalizarHashArgon2(datos.hash)])
                 if (!same.rows[0]?.igual) throw new Error('Reingresa la contraseña para completar sincronización')
             }
             const result = await this.admin.auth.admin.updateUserById(datos.id, { ...attrs, ...(datos.password ? { password: datos.password } : {}) })

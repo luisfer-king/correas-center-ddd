@@ -12,16 +12,22 @@ import { GestorIdentidadesAuth } from '../src/backend/contexts/identity-access-m
 import { crearClienteIam } from '../src/backend/contexts/identity-access-management/infrastructure/prisma-iam-client.js'
 import { componerIam } from '../src/backend/contexts/identity-access-management/infrastructure/componer-iam.js'
 import { createApp } from '../src/backend/app.js'
+import { entornoMigracion } from './entorno-migracion.js'
 
-const env={...parseEnv(readFileSync('.env','utf8')),...process.env}
+const env={...parseEnv(readFileSync('.env','utf8')),...entornoMigracion(),...process.env}
 if (!env.DATABASE_URL || !['localhost','127.0.0.1','[::1]'].includes(new URL(env.DATABASE_URL).hostname)) throw new Error('Requiere base local')
+const fixtureUrl=new URL(env.MIGRATION_DATABASE_URL??env.DATABASE_URL),appUrl=new URL(env.DATABASE_URL)
+if(!['localhost','127.0.0.1','[::1]'].includes(fixtureUrl.hostname)||fixtureUrl.pathname!==appUrl.pathname||fixtureUrl.port!==appUrl.port)throw new Error('Fixtures requieren la misma base local que la aplicación')
 const cfg=configurarAuth({...entornoAuth(),IAM_AUTH_PROVIDER:'supabase'})!
 if (new URL(cfg.url).hostname !== 'waeagbxknzkygvhpijcq.supabase.co') throw new Error('Requiere proyecto Auth de desarrollo autorizado')
-const db=crearClienteIam(env.DATABASE_URL)
+const db=crearClienteIam(env.MIGRATION_DATABASE_URL ?? env.DATABASE_URL)
 const provider=new SupabaseIdentidades(cfg,env.PORTAL_ORIGIN??'http://localhost:3000')
 const manager=new GestorIdentidadesAuth(db,provider)
 const sdk=createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
-const remote=new pg.Client({connectionString:cfg.databaseUrl,ssl:{ca:cfg.ca,rejectUnauthorized:true},connectionTimeoutMillis:15000})
+const privadoAuth=parseEnv(readFileSync('.env.auth.local','utf8'))
+const adminCfg=configurarAuth({...entornoAuth(),IAM_AUTH_PROVIDER:'supabase',SUPABASE_AUTH_DATABASE_URL:env.SUPABASE_AUTH_ADMIN_DATABASE_URL??privadoAuth.SUPABASE_AUTH_DATABASE_URL})!
+// Solo el montaje/limpieza de fixtures usa administración; el proveedor usa cfg limitado.
+const remote=new pg.Client({connectionString:adminCfg.databaseUrl,ssl:{ca:adminCfg.ca,rejectUnauthorized:true},connectionTimeoutMillis:15000})
 const ids:string[]=[],tokens:string[]=[]
 const emailsPropios:string[]=[]
 const password=randomBytes(24).toString('base64url')
