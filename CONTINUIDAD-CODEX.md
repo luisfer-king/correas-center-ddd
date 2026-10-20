@@ -24,8 +24,9 @@ no probado aquí. 21denegaciones rolesAPI SQL y4rechazos DataAPI HTTP. Todas fix
 Backups actualizados verificados por índice+lectura completa+SHA256, NO restaurados en este hito.
 Comparación15oct identifica cambios de gamas, grupos de filas e IAM, no se reimportó el dump.
 
-Pendiente CONFIRMAR allowlist de retorno http://localhost:4175/portal/acceso?recuperacion=1
-(se pidió al propietario; no asumir hecho), sin repetir correo/PKCE navegador ni expiración exacta.
+E4.5 CERRADO en su alcance de ensayo de desarrollo: propietario confirmó el20oct2026 la
+allowlist http://localhost:4175/portal/acceso?recuperacion=1. Evidencia manual del propietario,
+no observada por el agente; no se repitió correo/PKCE en4175 ni se verificó expiración exacta.
 Plesk intacto y compatibilidad real pendiente; httpdocs actual preservado, releases privados/public
 solo PROPUESTA futura. pruebas.correascenter.com fuera del trabajo, existencia no confirmada.
 E5Storage/correos no iniciados; imágenes aún locales. No administrar mismas identidades desde
@@ -144,6 +145,7 @@ contraseñas filtradas desactivada, plan/ajuste no verificado, sin facturación 
 
 Cierre técnico E4.5: build final y paquete con2clientes Prisma verificados realmente por
 instalación limpia/arranques aislados Windows;156versiones conservadas. Lint dirigido0errores.
-Los criterios comprobados de datos/SQL/Prisma/backend pasan; cierre funcional del nuevo origen
-sigue pendiente SOLO de confirmar la allowlist4175 solicitada. No afirmar correo/PKCE probado
-allí. Mantener pendientes permanentes anteriores y no iniciar E5 automáticamente.
+Los criterios comprobados de datos/SQL/Prisma/backend pasan; allowlist4175 confirmada por el
+propietario el20oct2026: E4.5 cerrado en desarrollo. No afirmar correo/PKCE probado allí;
+reservar ese recorrido para validación integral. Mantener pendientes antes de producción
+y no iniciar E5 automáticamente.

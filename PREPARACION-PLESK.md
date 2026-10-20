@@ -226,8 +226,9 @@ IAM_DATABASE_TARGET=operativo, IAM_AUTH_PROVIDER=supabase y configuración Auth/
 .env habitual sigue local. Administración y backup permanecen en sus archivos separados.
 El cliente exige TLS verify-full, proyecto nuevo y rol efectivo limitado. Production sigue bloqueado:
 no habilitarlo en Plesk mediante cambiar solo NODE_ENV o saltarse la validación.
-Cookies de los dos entornos Auth separadas, sin cambios de plazos. Verificar retorno4175 en
-allowlist antes de dar por comprobada recuperación en ese nuevo origen; no se repitió correo.
+Cookies de los dos entornos Auth separadas, sin cambios de plazos. Retorno4175 en
+allowlist confirmado manualmente por el propietario el20oct2026; no se repitió correo ni
+recorrido PKCE en ese origen. E4.5 cerrado en desarrollo, sin acreditar compatibilidad Plesk.
 No administrar simultáneamente las mismas identidades desde Auth+IAM local y operativo remoto.
 
 E5 aún pendiente: las referencias de imágenes apuntan a archivos locales, no a buckets remotos.

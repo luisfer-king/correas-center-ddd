@@ -1,7 +1,7 @@
 # Fase 5 — Entregable 4.5: ensayo operativo remoto
 
-Estado: ensayo de datos/Prisma/backend verificado; cierre del nuevo entorno de recuperación
-pendiente de confirmar allowlist4175. No publicación ni autorización implícita para E5.
+Estado: E4.5 cerrado en su alcance de ensayo operativo de desarrollo. Allowlist4175
+confirmada manualmente por el propietario el 20 de octubre de 2026. No publicación ni autorización implícita para E5.
 
 ## Destino, corte y respaldo
 
@@ -138,9 +138,9 @@ permitida de .env.operativo.local; .env habitual sigue funcionando en los comand
 Cookie cc_portal_operativo_dev distinta de cc_portal_supabase_dev: localhost comparte cookies
 entre puertos. Recuperación deriva su cookie del mismo prefijo, sin cambiar plazos.
 
-Retorno de recuperación del nuevo origen: verificar en allowlist de Supabase exactamente
+Retorno de recuperación del nuevo origen: el propietario confirmó manualmente la allowlist de Supabase para
 http://localhost:4175/portal/acceso?recuperacion=1, conservando Site URL/entradas previas.
-Se solicitó esa comprobación al propietario; no afirmar configuración hasta su confirmación.
+Confirmación recibida el 20 de octubre de 2026; no observada directamente por el agente.
 El recorrido correo/navegador no se repitió; E3 conserva su evidencia en4174. No se enviaron
 correos en estas pruebas ni se consultó/cambió expiración remota exacta.
 
@@ -231,9 +231,10 @@ La instalación limpia del paquete final se verifica separadamente y no acredita
 8pruebas de hardening del arranque/HTTP pasan, además de las regresiones descritas arriba.
 No se repitieron recorridos visuales, correos, vencimiento ni restauración aislada de BD.
 
-Cumplidos los criterios SQL, datos, Prisma y backend de desarrollo comprobados. No se declara
-cierre funcional completo del nuevo origen hasta confirmar la allowlist de recuperación4175.
-Esa comprobación manual permanece pendiente; no es prueba de recepción/cambio por correo.
+Cumplidos los criterios SQL, datos, Prisma y backend de desarrollo comprobados. La confirmación
+manual de la allowlist4175 elimina el último bloqueo de configuración registrado: E4.5 cerrado
+en su alcance de ensayo de desarrollo. No acredita recepción/cambio por correo en4175; ese
+recorrido no se repitió y corresponde a la validación integral antes de producción.
 Los pendientes Plesk/producción, Storage, seguridad y respaldo definitivo mantienen su alcance.
 
 Comprobación final del paquete: `pnpm build` correcto con los2 clientes,156 versiones e
