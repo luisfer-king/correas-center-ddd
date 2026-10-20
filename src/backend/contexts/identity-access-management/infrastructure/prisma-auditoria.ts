@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioAuditoria } from '../application/ports/repositorio-auditoria.js'
 import { EventoAuditoria } from '../domain/evento-auditoria.js'
@@ -29,7 +30,7 @@ export class PrismaAuditoria implements RepositorioAuditoria {
             datos_anteriores AS "datosAnteriores", datos_nuevos AS "datosNuevos",
             ip_address AS "ipAddress", user_agent AS "userAgent",
             metadata, creado_en AS "creadoEn"
-        FROM public.auditoria WHERE TRUE ${cursor} ${desde} ${hasta} ORDER BY id DESC LIMIT ${limite}`)
+        FROM ${tablaSql('auditoria')} WHERE TRUE ${cursor} ${desde} ${hasta} ORDER BY id DESC LIMIT ${limite}`)
         return filas.map((f) => EventoAuditoria.rehidratar({
             id: f.id, usuarioId: f.usuarioId,
             accion: f.accion,

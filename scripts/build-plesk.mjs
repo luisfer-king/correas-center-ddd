@@ -23,6 +23,7 @@ await remember(generatedDir);
 run('node_modules/prisma/build/index.js',['generate','--config','deploy/prisma-build.config.ts']);
 // Preserve preexisting formatting when generation has no semantic change.
 for(const [path,old] of previous){const current=await readFile(path);const normalize=b=>b.toString().split(String.fromCharCode(10)).map(line=>line.trimEnd()).join(String.fromCharCode(10));if(normalize(old)===normalize(current))await writeFile(path,old);}
+run('node_modules/prisma/build/index.js',['generate','--config','deploy/prisma-operativo-build.config.ts']);
 run('node_modules/typescript/bin/tsc',['-b']);
 run('node_modules/typescript/bin/tsc',['-p','tsconfig.backend.json']);
 await auditarPublicOrigen(join(root,'public'));

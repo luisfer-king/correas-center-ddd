@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioMarcasProducto } from '../application/ports/repositorio-marcas-producto.js'
 import { auditarCatalogo, permitirCatalogo, referenciaActiva, transaccionCatalogo } from './operaciones-catalogo.js'
@@ -6,7 +7,7 @@ export class PrismaMarcasProducto implements RepositorioMarcasProducto {
     async actualizar(productoId: bigint, asignar: readonly bigint[], desasignar: readonly bigint[], actor: string) {
         await transaccionCatalogo(this.db, async tx => {
             await permitirCatalogo(tx, actor, 'asignaciones-marca')
-            await tx.$queryRaw`SELECT id FROM public.productos WHERE id = ${productoId} FOR UPDATE`
+            await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id = ${productoId} FOR UPDATE`
             await referenciaActiva(tx, 'producto', productoId)
             // Validar todo antes de escribir; el lote completo es atómico.
             for (const marcaId of asignar) await referenciaActiva(tx, 'marca', marcaId)

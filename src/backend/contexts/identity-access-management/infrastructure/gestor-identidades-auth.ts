@@ -7,6 +7,12 @@ import type { ProveedorIdentidades } from '../application/ports/proveedor-identi
 export class GestorIdentidadesAuth {
     constructor(private readonly db: PrismaClient, readonly proveedor: ProveedorIdentidades) {}
     async pendiente(tx: Prisma.TransactionClient, id: string, clave = false) {
+        if(process.env.IAM_DATABASE_TARGET==='operativo') {
+            await tx.$executeRaw`INSERT INTO cc_iam.identidades(usuario_id,origen,pendiente,sincronizar_clave) VALUES(${id}::uuid,'desarrollo',true,true)
+              ON CONFLICT(usuario_id) DO UPDATE SET pendiente=true,version=cc_iam.identidades.version+1,
+              sincronizar_clave=cc_iam.identidades.sincronizar_clave OR ${clave},actualizado_en=now()`
+            return
+        }
         await tx.identidadAuth.upsert({ where: { usuarioId: id },
             create: { usuarioId: id, authUserId: id, pendiente: true, sincronizarClave: true },
             update: { pendiente: true, version: { increment: 1 }, ...(clave ? { sincronizarClave: true } : {}) } })
@@ -53,7 +59,8 @@ export class GestorIdentidadesAuth {
     async prepararExistentes() {
         const usuarios = await this.db.usuario.findMany({ select: { id: true } })
         for (const u of usuarios) {
-            await this.db.identidadAuth.upsert({ where: { usuarioId: u.id },
+            if(process.env.IAM_DATABASE_TARGET==='operativo') await this.db.$executeRaw`INSERT INTO cc_iam.identidades(usuario_id,origen) VALUES(${u.id}::uuid,'desarrollo') ON CONFLICT DO NOTHING`
+            else await this.db.identidadAuth.upsert({ where: { usuarioId: u.id },
                 create: { usuarioId: u.id, authUserId: u.id }, update: {} })
             await this.sincronizar(u.id)
         }

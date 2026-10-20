@@ -28,7 +28,7 @@ try {
   try { backupEnv = parseEnv(await readFile(join(root, '.env.backup.local'), 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw new Error('No se pudo leer .env.backup.local.'); }
   // El archivo privado solo configura respaldos; nunca sustituye DATABASE_URL.
-  const backupKeys = new Set(['SUPABASE_BACKUP_DATABASE_URL', 'PGSSLROOTCERT']);
+  const backupKeys = new Set(['SUPABASE_BACKUP_DATABASE_URL', 'LOCAL_BACKUP_DATABASE_URL', 'BACKUP_DATABASE_URL', 'PGSSLROOTCERT']);
   const config = { ...fileEnv, ...Object.fromEntries(Object.entries(backupEnv).filter(([key]) => backupKeys.has(key))), ...process.env };
   const target = process.argv[2] || 'local';
   if (!['local', 'supabase'].includes(target) || process.argv.length > 3) throw new Error('Uso: node scripts/backup-db.mjs [local|supabase]');
@@ -69,7 +69,7 @@ try {
   const final = join(folder, filename);
   partial = final + '.partial';
   await writeFile(partial, '', { flag: 'wx', mode: 0o600 });
-  const schemas = target === 'supabase' ? ['public', 'cc_stage', 'cc_stage_auth', 'cc_iam', 'auth', 'storage'] : [];
+  const schemas = target === 'supabase' ? ['public', 'cc_stage', 'cc_stage_auth', 'cc_iam', 'cc_catalogo', 'cc_cms', 'cc_crm', 'cc_comun', 'auth', 'storage'] : [];
   await run(dump, ['--no-password', '--format=custom', '--no-owner', '--no-acl', ...schemas.flatMap(schema => ['--schema', schema]), '--file', partial], env);
   const info = await stat(partial);
   if (!info.size) throw new Error('pg_dump produjo un archivo vacío.');

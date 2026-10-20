@@ -1,4 +1,6 @@
-import 'dotenv/config'
+import { config as cargarEntornoLocal } from 'dotenv'
+// The explicit remote launcher supplies its allowlisted runtime environment.
+if (process.env.IAM_DATABASE_TARGET !== 'operativo') cargarEntornoLocal()
 import { createApp } from './app.js'
 
 let app: Awaited<ReturnType<typeof createApp>> | undefined

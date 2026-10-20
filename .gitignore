@@ -48,3 +48,5 @@ dist-ssr
 
 # Paquete generado y verificaciones temporales
 /release
+
+/src/backend/generated/prisma-operativo

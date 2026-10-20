@@ -1,0 +1,13 @@
+import{readFileSync}from'node:fs'
+import{conexiones45,guardarPrivado45}from'./operativo-entorno.js'
+import{destinoTabla45,nombreTabla45}from'./operativo-mapeo.js'
+const{remote}=conexiones45(),cut=JSON.parse(readFileSync('backup/fase45/corte.json','utf8')),classification=JSON.parse(readFileSync('backup/fase45/clasificacion.json','utf8')),report=JSON.parse(readFileSync('backup/fase45/reconciliacion.json','utf8'))
+const excluded=new Set(classification.excludedIds),qi=(s:string)=>'"'+s.replaceAll('"','""')+'"'
+try{await remote.connect();await remote.query('BEGIN');await remote.query("SET TIME ZONE 'UTC'");let promoted=0
+ for(const t of [...cut.data].sort((a:{table_name:string},b:{table_name:string})=>{const order=['users','perfiles','usuario_rol','iam_identidades_auth','auditoria'];return order.indexOf(a.table_name)-order.indexOf(b.table_name)})){if(t.table_name==='sesiones')continue;const rows=t.rows.filter((r:(string|null)[])=>r.some(v=>excluded.has(v)))
+ for(const row of rows){if(t.table_name==='iam_identidades_auth'){const x=Object.fromEntries(t.columns.map((c:string,i:number)=>[c,row[i]]));const r=await remote.query(`UPDATE cc_iam.identidades SET proyecto=$2,pendiente=$3,sincronizar_clave=$4,version=$5,actualizado_en=$6 WHERE usuario_id=$1 AND auth_user_id=$7`,[x.usuario_id,x.proyecto,x.pendiente,x.sincronizar_clave,x.version,x.actualizado_en,x.auth_user_id]);if(r.rowCount!==1)throw Error('Correspondencia divergente')}else await remote.query('INSERT INTO '+destinoTabla45(t.table_name)+'.'+nombreTabla45(t.table_name)+'('+t.columns.map(qi).join(',')+') VALUES('+row.map((_:unknown,i:number)=>'$'+(i+1)).join(',')+')',row);promoted++}
+ if(rows.length){const entry=report.report.find((x:{origen:string})=>x.origen===t.table_schema+'.'+t.table_name);entry.aplicadas+=rows.length;entry.excluidas=0}
+ }
+ await remote.query('INSERT INTO cc_iam.lotes_migracion(id,corte,sha256,resumen) VALUES($1,$2,$3,$4)',[report.sha256+':reclasificacion',cut.fecha,report.sha256,JSON.stringify({motivo:'Cuenta temporal reclasificada operativa por autorización explícita del propietario',filas:promoted})]);await remote.query('COMMIT')
+ report.reclasificacion={filas:promoted,decision:'Conservar Gmail como cuenta operativa',evidenciaConservada:78};guardarPrivado45('reconciliacion.json',report);guardarPrivado45('clasificacion.json',{excludedIds:[],decision:'Cuenta Gmail operativa por autorización explícita'});console.log('Reclasificación aplicada: '+promoted+' filas/estados, sin habilitar sesiones históricas ni duplicar identidades.')
+}catch(e){await remote.query('ROLLBACK').catch(()=>{});console.error('Reclasificación no completada; '+((e as {code?:string}).code??'revisar estado'));process.exitCode=1}finally{await remote.end()}

@@ -40,11 +40,17 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
   if (process.env.NODE_ENV === 'production' && !secure) throw new Error('El portal de producción requiere HTTPS');
   const authConfig = pruebas ? null : configurarAuth();
   const config: SeguridadIam = pruebas?.config ?? { origen,
-    cookie: authConfig ? (secure ? '__Host-cc_portal_supabase_dev' : 'cc_portal_supabase_dev')
+    cookie: authConfig ? ((secure ? '__Host-' : '') + (process.env.IAM_DATABASE_TARGET==='operativo' ? 'cc_portal_operativo_dev' : 'cc_portal_supabase_dev'))
       : secure ? '__Host-cc_portal' : 'cc_portal_local', secure };
   const db = pruebas ? null : crearClienteIam(process.env.DATABASE_URL ?? '');
-  if (authConfig && !['localhost','127.0.0.1','[::1]'].includes(new URL(process.env.DATABASE_URL ?? '').hostname)) {
+  if (process.env.IAM_DATABASE_TARGET==='operativo' && !authConfig) throw new Error('Destino operativo requiere Supabase Auth')
+  if (authConfig && process.env.IAM_DATABASE_TARGET!=='operativo' && !['localhost','127.0.0.1','[::1]'].includes(new URL(process.env.DATABASE_URL ?? '').hostname)) {
     throw new Error('Entregable 3 requiere base de aplicación local en desarrollo');
+  }
+  if(db && process.env.IAM_DATABASE_TARGET==='operativo') {
+    const roles=await db.$queryRaw<{rolname:string;rolsuper:boolean;rolbypassrls:boolean;rolcreatedb:boolean;rolcreaterole:boolean}[]>`SELECT rolname,rolsuper,rolbypassrls,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user`
+    const role=roles[0]
+    if(!role || role.rolname!=='cc_operativo_runtime' || role.rolsuper || role.rolbypassrls || role.rolcreatedb || role.rolcreaterole){await db.$disconnect();throw new Error('El backend operativo requiere su rol runtime limitado')}
   }
   const auth = authConfig ? new SupabaseIdentidades(authConfig, origen) : undefined;
   if (auth) app.addHook('onClose', async () => { await auth.dispose(); });

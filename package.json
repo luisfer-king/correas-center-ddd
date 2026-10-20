@@ -20,7 +20,10 @@
     "preview": "vite preview --outDir release/plesk/public",
     "db:backup": "node scripts/backup-db.mjs local",
     "db:backup:local": "node scripts/backup-db.mjs local",
-    "db:backup:supabase": "node scripts/backup-db.mjs supabase"
+    "db:backup:supabase": "node scripts/backup-db.mjs supabase",
+    "dev:backend:operativo": "node --import tsx scripts/iniciar-backend-operativo.ts",
+    "dev:frontend:operativo": "node scripts/iniciar-frontend-operativo.mjs",
+    "db:auth:sync:operativo": "node --import tsx scripts/sincronizar-auth-operativo.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.2",

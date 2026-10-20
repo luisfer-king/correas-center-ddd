@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import type { TxCatalogo } from './operaciones-catalogo.js'
 import { referenciaActiva, versionCatalogo } from './operaciones-catalogo.js'
 import { idGama, ordenGama } from '../domain/gama-values.js'
@@ -36,7 +37,7 @@ export async function referenciaGrupo(tx: TxCatalogo, tipo: 'columna' | 'fila', 
   if (!grupo) throw new Error('Grupo no disponible en la gama')
 }
 export async function bloquearGama(tx: TxCatalogo, gamaId: bigint): Promise<void> {
-  await tx.$queryRaw`SELECT id FROM public.gamas_categoria WHERE id = ${idGama(gamaId)} FOR UPDATE`
+  await tx.$queryRaw`SELECT id FROM ${tablaSql('gamas_categoria')} WHERE id = ${idGama(gamaId)} FOR UPDATE`
 }
 export async function cargarGama(tx: TxCatalogo, id: bigint): Promise<GamaCompleta | null> {
   const f = await tx.gamaCategoria.findUnique({ where: { id: idGama(id) } })

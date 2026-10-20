@@ -14,14 +14,14 @@ prisma7.config.ts y tsconfig.backend.json conservados; emisión independiente.
 
 ## Subida y configuración (pendientes de ejecutar en hosting)
 
-1. Preparar subdominio/suscripción aislados y certificado HTTPS. No cambiar dominio productivo.
+1. Destino final propuesto: correascenter.com. Mantener httpdocs actual intacto. Antes de cualquier cambio, confirmar rutas y un mecanismo de diagnóstico separado con el proveedor; no usar el subdominio de pruebas en este trabajo.
 2. Confirmar SO/arquitectura, Node 24.x, Node Toolkit, modalidad Passenger o proceso supervisado,
    acceso SSH/npm, límites de recursos y conexiones salientes HTTPS/5432.
 3. Subir CONTENIDO de release/plesk a la raíz de aplicación privada; Document Root=su public.
    Ninguna otra carpeta del repositorio. No habilitar listado de directorios.
 4. Desde la raíz ejecutar `npm ci --omit=dev --no-audit --no-fund` con Node 24 seleccionado.
    No copiar node_modules. argon2/sharp necesitan binarios del hosting y scripts de instalación.
-5. Para diagnóstico configurar Startup File=compat.cjs, comprobar soporte real CommonJS→ESM.
+5. Solo en proceso/espacio separado y autorizado usar Startup File=compat.cjs para comprobar soporte real CommonJS→ESM. No sustituir el arranque del dominio principal por el diagnóstico sin autorización específica y ventana.
    No se afirma compatible con Passenger hasta probarlo. El diagnóstico escucha loopback y
    toma PORT o API_PORT (3102 predeterminado); Passenger/socket podría requerir adaptación.
    Configurar únicamente el mecanismo de proxy que admita el proveedor; /api/ al backend,
@@ -115,30 +115,45 @@ con `npm install --package-lock-only --ignore-scripts --no-audit --no-fund --reg
 volver a la raíz y ejecutar `node scripts/locks-plesk.mjs`, build y verificación aislada.
 No ejecutar npm install como sustituto habitual de npm ci en el hosting.
 
-## Preparación manual en Plesk: creación NO confirmada
+## Plan vigente del dominio principal (sin ejecutar)
 
-El destino autorizado es pruebas.correascenter.com, pero NO se ha confirmado que exista.
-En esta continuación solo se trabaja localmente; no se controla Chrome ni se accede al panel.
+El propietario deja pruebas.correascenter.com fuera del trabajo; no eliminarlo ni modificar DNS.
+Su existencia/creación no está confirmada. Destino final: correascenter.com, frontend y Node
+mismo hosting si supera compatibilidad. Sitio actual intacto en httpdocs hasta autorización del corte.
 
-1. En Sitios web y dominios comprobar si pruebas.correascenter.com ya figura y si es un espacio
-   independiente. Si no existe, comprobar que añadir subdominio está incluido sin coste.
-2. Crear solo pruebas con directorio propio (ejemplo pruebas-app/public, sujeto a rutas admitidas
-   por el proveedor). No reutilizar httpdocs del principal ni cambiar sus raíces, DNS o Node.
-3. Abrir Node.js DEL SUBDOMINIO y compartir captura sin secretos de versiones disponibles,
-   Application Root, Document Root, Startup File, gestor de paquetes y modo de ejecución.
-   Application Root debe ser padre de public. No habilitar la API operativa todavía.
-4. Compartir información del SO/arquitectura si el panel la muestra y la opción de acceso SSH
-   del usuario de hosting; si no aparecen, consultar al proveedor. No habilitar accesos adicionales
-   al usuario principal ni compartir contraseñas. Los datos ausentes quedan no verificados.
-5. Antes de subir archivos, acordar restricción por IP a nivel de vhost con el proveedor, o un
-   mecanismo de acceso privado equivalente que cubra estáticos Y /api. No publicar sin restricción.
-   No se añade ese mecanismo por defecto al proyecto ni se modifica seguridad del principal.
-6. En SSL/TLS DEL SUBDOMINIO solicitar certificado gratuito si está incluido. Si requiere DNS,
-   confirmar registros nuevos necesarios y gestión con el proveedor, sin alterar registros existentes.
-   La validación ACME puede necesitar una excepción acotada a su ruta, no abrir todo el entorno.
-7. Con aislamiento/restricción confirmados, seguir los pasos de subida e instalación anteriores.
-   No copiar .env locales, credenciales de migración/respaldo ni datos reales. En caso de límites
-   de Passenger/puertos, detenerse y documentar; app.cjs y compat.cjs son candidatos sin probar allí.
+Distribución propuesta, relativa a la raíz de suscripción y SUJETA a permisos reales del proveedor:
+
+- correas-app/releases/<versión>/ contiene el contenido de release/plesk.
+- Application Root: esa carpeta del release. Document Root: su subcarpeta public.
+- server, arranques, manifiestos y node_modules fuera de public.
+- correas-private/certs para CA PostgreSQL (certificado público); variables privadas del runtime
+  preferentemente en panel. Certificado HTTPS y clave administrados por Plesk.
+- correas-storage/catalogo, cms y crm/logos fuera del release para persistencia hasta E5.
+- correas-backups fuera de toda raíz pública para copias/versiones y configuración sensible.
+
+Capturas del propietario: Node desactivado,22.23.3 seleccionado; selector de comandos incluye
+24.22.0, npm, raíces/httpdocs, app.js y production. NO se modificó ese estado. Revisión estática
+del lock:78 declaraciones engines admiten24.22.0. No demuestra disponibilidad de esa versión
+para la aplicación ni compatibilidad nativa Linux. Node de npm y Node de ejecución se eligen
+por separado y deben alinearse; app.cjs/compat.cjs siguen sin aprobarse para Passenger.
+
+Antes de publicar: verificar SO/arquitectura, Node24 para ejecución, SSH/comandos, cuotas,
+Application/Document Root permitidos, modalidad de arranque/puerto/socket y proxy. Instalar
+con npm ci desde el release privado, nunca node_modules de Windows ni antiguo dist.
+Rutas /api al backend preservadas; fallback SPA solo para navegación frontend, no /api.
+
+Se puede preparar carpeta/instalación fuera de la raíz actual si el proveedor lo permite y las
+cuotas son suficientes. Iniciar Node en loopback separado requiere soporte explícito; activar
+Node/cambiar raíces/startup del principal exige ventana y autorización. No reemplazar el sitio
+con compat.cjs para comprobarlo. No se autoriza ese cambio por completar E4.5.
+
+Antes del corte: respaldar archivos incluidos ocultos/.htaccess, propietarios/permisos, raíces,
+redirecciones, estado/versiones Node, configuración Apache/nginx/PHP/tareas y asignación TLS;
+si hay BD del sitio actual, respaldo consistente separado. Verificar inventario/huellas y conservar
+fuera de public. Para revertir: detener nueva app, restituir raíces/estado Node y configuración
+originales, restaurar solo archivos afectados. Reversión de código no revierte escrituras de BD:
+detenerlas/reconciliarlas; nunca restaurar una BD antigua sobre datos nuevos automáticamente.
+No se descargaron ni sustituyeron archivos del hosting.
 
 Si Node 24 no está disponible, no declarar compatibilidad ni bajar versión automáticamente.
 Para dependencias nativas, npm12 local bloqueó scripts install de argon2/sharp por defecto pero
@@ -198,3 +213,28 @@ No E4.5/E5, no habilitación productiva de Auth, no corte. Las restricciones vig
 
 `pnpm preview` apunta ahora a release/plesk/public; solo previsualiza el frontend local y
 no sustituye Node/proxy ni acredita despliegue productivo. La raíz dist anterior no se usa.
+
+## E4.5: ensayo operativo remoto en desarrollo
+
+Ver FASE5-ENTREGABLE4.5.md para corte, migraciones y evidencias. Prisma genera cliente local y
+operativo durante pnpm build; el paquete mantiene public/server y156 versiones del lock.
+No se incluyen esquemas SQL, snapshots, backups ni credenciales. Compatibilidad Plesk pendiente.
+
+Inicio local explícito: pnpm dev:backend:operativo (3003) y pnpm dev:frontend:operativo (4175).
+.env.operativo.local es privado, con DATABASE_URL de cc_operativo_runtime, OPERATIVO_CA_FILE,
+IAM_DATABASE_TARGET=operativo, IAM_AUTH_PROVIDER=supabase y configuración Auth/portal.
+.env habitual sigue local. Administración y backup permanecen en sus archivos separados.
+El cliente exige TLS verify-full, proyecto nuevo y rol efectivo limitado. Production sigue bloqueado:
+no habilitarlo en Plesk mediante cambiar solo NODE_ENV o saltarse la validación.
+Cookies de los dos entornos Auth separadas, sin cambios de plazos. Verificar retorno4175 en
+allowlist antes de dar por comprobada recuperación en ese nuevo origen; no se repitió correo.
+No administrar simultáneamente las mismas identidades desde Auth+IAM local y operativo remoto.
+
+E5 aún pendiente: las referencias de imágenes apuntan a archivos locales, no a buckets remotos.
+Custom Secrets futuros de Edge Functions no están disponibles para Node. No hay endpoints para
+extraerlos. E9 validación integral; E10 respaldo definitivo/restauración aislada/reconciliación.
+
+El arranque operativo de E4.5 no carga .env local ni sus secretos de seed/JWT: se retiraron
+valores no utilizados del archivo operativo, sin rotar credenciales. La compilación sigue offline
+respecto a BD. Si se prepara un despliegue futuro, no trasladar esas herramientas administrativas
+ni archivos privados; los Custom Secrets de Edge Functions no se entregan al backend.

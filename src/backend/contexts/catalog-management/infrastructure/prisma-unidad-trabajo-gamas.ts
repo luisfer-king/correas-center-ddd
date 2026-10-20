@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import type { DatosNuevaGama, GamaCompleta } from '../application/ports/repositorio-gamas.js'
 import type { UnidadTrabajoGamas, SesionGama, ResultadoEscrituraGama, OpcionesEscrituraGama } from '../application/ports/unidad-trabajo-gamas.js'
@@ -20,8 +21,8 @@ export class PrismaUnidadTrabajoGamas implements UnidadTrabajoGamas {
       const categoriaId=idGama(d.categoriaId)
       const categoria=await tx.categoria.findFirst({where:{id:categoriaId,estado:'activo',eliminadoEn:null},select:{productoId:true}})
       if (!categoria) throw new Error('Categoría no disponible')
-      await tx.$queryRaw`SELECT id FROM public.productos WHERE id=${categoria.productoId} FOR UPDATE`
-      await tx.$queryRaw`SELECT id FROM public.categorias WHERE id=${categoriaId} FOR UPDATE`
+      await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id=${categoria.productoId} FOR UPDATE`
+      await tx.$queryRaw`SELECT id FROM ${tablaSql('categorias')} WHERE id=${categoriaId} FOR UPDATE`
       await referenciaActiva(tx,'producto',categoria.productoId)
       if (await tx.gamaCategoria.findUnique({where:{categoriaId},select:{id:true}})) throw new Error('La categoría ya tiene una gama')
       const cuando=new Date(), origenId=d.gamaOrigenId??null
@@ -52,7 +53,7 @@ export class PrismaUnidadTrabajoGamas implements UnidadTrabajoGamas {
       await permitirCatalogo(tx,actorId,'categorias')
       const cabecera=await tx.gamaCategoria.findUnique({where:{id:idGama(gamaId)},select:{productoId:true}})
       if (!cabecera) throw new Error('Gama no disponible')
-      await tx.$queryRaw`SELECT id FROM public.productos WHERE id=${cabecera.productoId} FOR UPDATE`
+      await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id=${cabecera.productoId} FOR UPDATE`
       await bloquearGama(tx,gamaId)
       const actual=await cargarGama(tx,gamaId)
       if (!actual || actual.gama.estado==='eliminado') throw new Error('Gama no disponible')

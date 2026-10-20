@@ -1,3 +1,39 @@
+## Estado vigente: ensayo operativo E4.5
+
+El propietario autorizó E4.5. Ver FASE5-ENTREGABLE4.5.md: proyecto nuevo únicamente, corte
+20oct02:13UTC/19oct22:13Bolivia,5003filas/40tablas reconciliadas. cc_stage y Auth administrado
+no reemplazados, origen local sin cambios. Esquemas cc_iam/cc_catalogo/cc_cms/cc_crm/cc_comun.
+Gmail se conserva OPERATIVA por instrucción explícita posterior;3cuentas,3correspondencias,
+121sesiones en archivo histórico sin grant runtime y0sesiones operativas al terminar fixtures.
+Migraciones nuevas20261020021558/20261020021947/20261020022529 aplicadas por Supabase,
+45FK trasladadas+FKAuth existente=46válidas,30CHECK/111índices válidos,43tablas conRLS.
+
+Cliente Prisma local conservado y cliente operativo propio generado por build; tipos lógicos
+compartidos y SQL parametrizado con esquemas de lista fija. Arranque EXPLÍCITO dev:backend:operativo
+3003 y dev:frontend:operativo4175; proceso remoto no carga .env local ni secretos JWT/seed.
+.env.operativo.local solo runtime, administración/backup separados. Supabase production sigue
+rechazado, rol efectivo cc_operativo_runtime/TLS/CA/proyecto validados. Cookies distintas por
+entorno porque localhost comparte cookies entre puertos. No plazos cambiados.
+
+REALES BD/Auth/APIinject: login y CRUD representativo4contextos, permisos/superadmin/auditoría,
+restauración efímera y sesiones; falloproveedor inyectado con bloqueo real y reintento real.
+Dos cuentas históricas acceden con credenciales privadas rotadas, sin cambiarlas; Gmail particular
+no probado aquí. 21denegaciones rolesAPI SQL y4rechazos DataAPI HTTP. Todas fixtures retiradas.
+675regresiones:673pasaron primer pase;2dobles de auditoría adaptados a Prisma.sql y2/2pasaron.
+3tests nuevos de configuración y8hardening pasan; build/paquete finales documentados en informe.
+Backups actualizados verificados por índice+lectura completa+SHA256, NO restaurados en este hito.
+Comparación15oct identifica cambios de gamas, grupos de filas e IAM, no se reimportó el dump.
+
+Pendiente CONFIRMAR allowlist de retorno http://localhost:4175/portal/acceso?recuperacion=1
+(se pidió al propietario; no asumir hecho), sin repetir correo/PKCE navegador ni expiración exacta.
+Plesk intacto y compatibilidad real pendiente; httpdocs actual preservado, releases privados/public
+solo PROPUESTA futura. pruebas.correascenter.com fuera del trabajo, existencia no confirmada.
+E5Storage/correos no iniciados; imágenes aún locales. No administrar mismas identidades desde
+ambos entornos Auth simultáneamente. E9 validación integral/PleskHTTPS, E10 respaldoDEFINITIVO
+restauraciónAISLADA/reconciliación. Password-leak protection desactivada, plan/ajuste no verificados;
+43INFO RLS sin políticas esperados en staging/evidencia privada. Deuda lint general241/5 intacta.
+No push/merge/cambio de rama ni producción. Estado de cierre/commit al final del informe.
+
 # Continuidad — Correas Center — 18/10/2026
 
 Trabajar sobre F:\Data\ReactJS_Dev\correas-center-ddd. Revisar primero estado git y cambios locales; no sobreescribir trabajo del usuario. Ignorar carpeta docs existente como fuente de requisitos (instrucción del usuario). No renombrar prisma7.config.ts; el usuario ya corrigió tsconfig.backend.json para incluirlo.
@@ -105,3 +141,9 @@ no iniciado. E9 conserva validación integral final de despliegue/HTTPS; E10 exi
 AISLADA del respaldo DEFINITIVO y reconciliación antes del corte. Restauraciones de cuentas
 efímeras no sustituyen restauración de BD. Expiración remota exacta aplazada; protección de
 contraseñas filtradas desactivada, plan/ajuste no verificado, sin facturación ni cambio en este hito.
+
+Cierre técnico E4.5: build final y paquete con2clientes Prisma verificados realmente por
+instalación limpia/arranques aislados Windows;156versiones conservadas. Lint dirigido0errores.
+Los criterios comprobados de datos/SQL/Prisma/backend pasan; cierre funcional del nuevo origen
+sigue pendiente SOLO de confirmar la allowlist4175 solicitada. No afirmar correo/PKCE probado
+allí. Mantener pendientes permanentes anteriores y no iniciar E5 automáticamente.
