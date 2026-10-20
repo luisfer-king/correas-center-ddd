@@ -231,3 +231,11 @@ Los criterios comprobados de datos/SQL/Prisma/backend pasan; allowlist4175 confi
 propietario el20oct2026: E4.5 cerrado en desarrollo. No afirmar correo/PKCE probado allí;
 reservar ese recorrido para validación integral. Mantener pendientes antes de producción
 y no iniciar E5 automáticamente.
+
+## E6 — contacto y correo Edge, 20 octubre 2026
+
+Implementado, NO cerrado: ver FASE5-ENTREGABLE6.md para evidencias reales/simuladas y configuración pendiente. Inicio reutiliza contacto; consulta+lead+outbox+idempotencia atómicos, conservando reglas previas. Migración20261020191846 aplicada al proyecto nuevo; función send-contact-email v2 ACTIVE, invocación sin credencial rechazada401. Respaldo previo verificado por lectura/índice/hash, sin restauración aislada.
+
+Despacho DESACTIVADO en .env.contactos.local. Secretos SQL limitados e invocación generados en archivos privados, todavía no instalados en Edge. Ningún correo enviado. Faltan destinatarios originales inequívocos, proveedor/remitente/secretos SMTP465, autorización de buzón y mensaje de prueba y recepción real; revisión visual manual también pendiente. No usar Gmail personal como destino comercial por defecto. No activar ni procesar cola hasta completar configuración y autorización.
+
+Pruebas SQL/Fastify remotas con fixtures limpiadas y rollback real ante fallo inducido; transporte/handler simulados y helper frontend unitario. Tipos Node/Deno y build verificados; sin nuevas versiones de dependencias. E5 permanece cerrado en su ensayo remoto. Mantener pendientes de seguridad, recuperación4175, expiración remota aplazada, Plesk/HTTPS, E9 y restauración definitiva AISLADA PostgreSQL+Storage E10. No E7 ni producción.

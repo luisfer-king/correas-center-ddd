@@ -262,3 +262,7 @@ con SHA256 y configuración de buckets/políticas. El dump no incluye binarios. 
 actual93está en backup/fase5/archivos; futuras cargas requieren inventario/descarga adicional.
 Recuperar ambos en destino aislado y reconciliar antes de habilitarlo. Segunda copia protegida
 fuera del equipo pendiente; E10 mantiene respaldo definitivo y restauración aislada antes del corte.
+
+### E6: separación del correo
+
+El proceso Node necesita solo CONTACT_EDGE_DISPATCH_KEY y la habilitación explícita CONTACT_MAIL_DISPATCH_ENABLED para invocar la función de contacto; conservar esta última en0 hasta configurar y autorizar las pruebas. SMTP y destinatarios permanecen exclusivamente en secretos Edge. No subir .env.contactos.local ni backup/fase6/edge-secrets.env. La función se despliega por separado del paquete release/plesk. La cola persistente reside en cc_crm y entra en el respaldo PostgreSQL; no contiene los binarios de Storage. El ensayo E6 no acredita compatibilidad ni autoriza habilitar el dominio productivo.

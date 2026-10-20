@@ -18,6 +18,6 @@ export function registrarCaptacionPublica(app:FastifyInstance,contacto:RecibirCo
    req.log.error('No se pudo guardar la solicitud pública');return reply.code(500).send({error:'No se pudo guardar tu solicitud. Intenta nuevamente.'})
   }})
  }
- registrar<ContactoPublico>('/api/publico/commercial/contactos',contacto,{...comunes,nombre:texto(120,2),empresaDeclarada:texto(160,0),telefono:texto(40,5),mensaje:texto(5000,10)},['nombre','telefono','email','mensaje','consentimiento'])
+ registrar<ContactoPublico>('/api/publico/commercial/contactos',contacto,{...comunes,solicitudId:{type:'string',pattern:'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'},nombre:texto(120,2),empresaDeclarada:texto(160,0),telefono:texto(40,5),mensaje:texto(5000,10)},['nombre','telefono','email','mensaje','consentimiento'])
  registrar<SuscripcionPublica>('/api/publico/commercial/suscripciones',suscripcion,comunes,['email','consentimiento'])
 }

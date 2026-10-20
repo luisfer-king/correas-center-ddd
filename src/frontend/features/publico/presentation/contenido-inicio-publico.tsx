@@ -1,6 +1,7 @@
 import { lazy,Suspense } from 'react'
 const Asistente=lazy(()=>import('./asistente-publico').then(m=>({default:m.AsistentePublico})))
-import { Link } from 'react-router-dom'
+import { FormularioContactoPublico } from './formulario-contacto-publico'
+import './captacion-publica.css'
 import type { DatosMarcoPublico } from '../api/cliente-marco-publico'
 import { productosInicio, industriasInicio, serviciosInicio } from '../api/cliente-contenido-publico'
 import { MarcasInicio } from './marcas-inicio'
@@ -20,6 +21,6 @@ export function ContenidoInicioPublico({datos}:{datos:DatosMarcoPublico}) {
   <BloqueCmsInicio titulo="Nuestra Infraestructura" subtitulo="Capacidad para responder" items={delTipo('caracteristica-de-infraestructura','capacidad-de-infraestructura')} />
   <BloqueCmsInicio titulo="Lo que nos diferencia" subtitulo="Compromiso con tu empresa" items={delTipo('diferencial','diferenciales','por-que-elegirnos')} />
   {datos.secciones.filter(s=>!reconocidos.has(s.tipo.toLowerCase())).map(s=><BloqueCmsInicio key={s.id} titulo={s.titulo||datos.empresa.nombre} subtitulo={s.subtitulo||''} items={[s]} />)}
-  <SucursalesInicio /><section className="publico-bloque-inicio publico-contacto-inicio"><div className="publico-inicio-contenedor"><h2>Hablemos de lo que tu empresa necesita</h2><p>Consulta sobre nuestros productos y servicios. Nuestro equipo está listo para asesorarte.</p><Link className="publico-cta primary" to="/contact">Contactar con Correas Center</Link></div></section>
+  <SucursalesInicio /><section className="publico-bloque-inicio publico-contacto-inicio"><div className="publico-inicio-contenedor"><h2>Hablemos de lo que tu empresa necesita</h2><p>Consulta sobre nuestros productos y servicios. Nuestro equipo está listo para asesorarte.</p><FormularioContactoPublico/></div></section>
  </>
 }

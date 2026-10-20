@@ -1,3 +1,4 @@
+import {despacharContactos} from './contexts/commercial/infrastructure/despachar-contactos.js'
 import { componerPublicacion, registrarPublicacion, type CasosPublicacion } from './composition/componer-publicacion.js'
 import { componerGamas } from './contexts/catalog-management/infrastructure/componer-gamas.js'
 import type { CasosGamas } from './contexts/catalog-management/presentation/http-gamas.js'
@@ -51,6 +52,15 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     const roles=await db.$queryRaw<{rolname:string;rolsuper:boolean;rolbypassrls:boolean;rolcreatedb:boolean;rolcreaterole:boolean}[]>`SELECT rolname,rolsuper,rolbypassrls,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user`
     const role=roles[0]
     if(!role || role.rolname!=='cc_operativo_runtime' || role.rolsuper || role.rolbypassrls || role.rolcreatedb || role.rolcreaterole){await db.$disconnect();throw new Error('El backend operativo requiere su rol runtime limitado')}
+  }
+  if(db && process.env.IAM_DATABASE_TARGET==='operativo' && process.env.CONTACT_MAIL_DISPATCH_ENABLED==='1'){
+    let tarea:Promise<void>|undefined
+    let activo=false,detenido=false,temporizador:ReturnType<typeof setInterval>|undefined
+    const trabajar=async()=>{if(activo||detenido)return;activo=true;try{await despacharContactos(db)}catch{app.log.error('No se pudo procesar correo pendiente de contacto')}finally{activo=false}}
+    if(!process.env.CONTACT_EDGE_DISPATCH_KEY||process.env.CONTACT_EDGE_DISPATCH_KEY.length<40)throw Error('Falta clave privada para habilitar despacho de contacto')
+    const iniciar=()=>{if(!activo&&!detenido)tarea=trabajar()}
+    app.addHook('onReady',async()=>{temporizador=setInterval(iniciar,15000);temporizador.unref();iniciar()})
+    app.addHook('onClose',async()=>{detenido=true;if(temporizador)clearInterval(temporizador);await tarea})
   }
   const auth = authConfig ? new SupabaseIdentidades(authConfig, origen) : undefined;
   if (auth) app.addHook('onClose', async () => { await auth.dispose(); });
