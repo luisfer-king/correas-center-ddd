@@ -232,8 +232,9 @@ allowlist confirmado manualmente por el propietario el20oct2026; no se repitió 
 recorrido PKCE en ese origen. E4.5 cerrado en desarrollo, sin acreditar compatibilidad Plesk.
 No administrar simultáneamente las mismas identidades desde Auth+IAM local y operativo remoto.
 
-E5: 93objetos verificados,123referencias del ensayo apuntan a Storage; falta revisión visual
-manual. Ver FASE5-ENTREGABLE5.md. No se publicaron cambios en el sitio actual.
+E5 cerrado en ensayo remoto:93objetos verificados y123referencias migradas; revisión visual
+confirmada manualmente por el propietario el20oct2026 y fixtures retiradas. Ver informe E5.
+Compatibilidad Plesk/HTTPS y publicación siguen pendientes; sitio actual sin cambios.
 Custom Secrets futuros de Edge Functions no están disponibles para Node. No hay endpoints para
 extraerlos. E9 validación integral; E10 respaldo definitivo/restauración aislada/reconciliación.
 

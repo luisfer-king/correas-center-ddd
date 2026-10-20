@@ -1,4 +1,29 @@
-## Preparación de revisión visual E5 (20 de octubre de 2026)
+## Estado vigente: E5 CERRADO en ensayo remoto (20 de octubre de 2026)
+
+El propietario confirmó manualmente miniaturas/detalles donde corresponden, edición/preview,
+carga/sustitución, persistencia al recargar, público, ambos temas y móvil según la guía.
+Evidencia humana, no revisión directa del agente. Ver cierre en FASE5-ENTREGABLE5.md.
+
+Retirada autorizada REAL de SOLO4fixtures (Marca31, Empresa9, Tipo13, Sección32) y3objetos
+identificados del manifiesto visual; comprobadas FK y referencias actuales de negocio/perfiles.
+Ninguna referencia ajena ni dependencia externa de esas fixtures. Copias de objetos propios
+con SHA256 y estados anteriores guardados PRIVADOS bajo backup/fase5/visual; originales,
+respaldos y93objetos migrados conservados. Resultado Storage público:93objetos.
+Auditoría anterior intacta por conteo/huella;4eventos nuevos de limpieza con actorNULL explícito
+(herramienta administrativa autorizada, sin inventar identidad humana). No borrar evidencias.
+No exigir5003 como conteo vivo: auditoría y escrituras legítimas posteriores cambian totales.
+
+No repetir preparación visual ni migración. scripts/storage-cerrar-visual.ts conserva plan
+privado y solo aplica con --aplicar; ante estado parcial revisar journal/copias, no repetir
+ciegamente ni restaurar sobre base activa. No se cambió aplicación ni se repitieron pruebas
+aprobadas/build. Las secciones siguientes documentan estados históricos anteriores al cierre.
+
+Mantener pendientes: recuperación4175 completa no repetida, Plesk/HTTPS real, E9integral,
+seguridad registrada/expiración remota aplazada y E10respaldo definitivo+restauración aislada
+BD Y Storage/reconciliación antes de producción, copia externa protegida pendiente. Sin E6,
+push, merge, Plesk ni publicación hasta nueva instrucción.
+
+## Preparación de revisión visual E5 (histórico, completada el20oct2026)
 
 E5 continúa PENDIENTE de confirmación visual del propietario. No se repitieron migración,
 pruebas aprobadas ni build. Ver guía detallada en FASE5-ENTREGABLE5.md.
@@ -24,7 +49,7 @@ Catálogo/CMS editor con botón Usar y subir esta imagen, luego Guardar. Públic
 /products/correas y /about; solo lectura. Móvil390/320 y ambos temas administrativos pendientes.
 Solo registrar pasos que el propietario confirme; no cerrar E5 ni avanzar automáticamente.
 
-## Estado vigente: E5 Storage (20 de octubre de 2026)
+## Estado al implementar E5 Storage (histórico)
 
 E4.5 cerrado por confirmación del propietario. E5 implementado/migrado en ensayo del proyecto
 nuevo únicamente: ver FASE5-ENTREGABLE5.md. 93archivos actuales (86Catálogo/5CMS/2CRM),

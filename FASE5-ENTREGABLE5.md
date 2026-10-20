@@ -3,8 +3,9 @@
 Fecha: 20 de octubre de 2026, America/La_Paz. Solo ensayo operativo del proyecto
 `waeagbxknzkygvhpijcq`. Sin Plesk, proyecto antiguo, producción ni E6.
 
-Estado: migración aplicada y reconciliada; revisión visual manual pendiente. Los resultados
-finales de las pruebas técnicas se registran al final; este documento no aprueba lo no observado.
+Estado vigente: E5 CERRADO en su alcance de ensayo remoto. El propietario confirmó la revisión
+visual manual el20oct2026; cierre y retirada de fixtures documentados al final. Las secciones
+de preparación conservan la evidencia y los pendientes que existían antes de esa confirmación.
 
 ## Inventario y corte
 
@@ -323,3 +324,72 @@ Al comunicar resultados, separar: miniaturas Catálogo/CRM; detalle y edición; 
 Catálogo/CMS y preview CRM; carga/Guardado/recarga; sustitución/recarga; público/móvil/temas.
 Registrar solo pasos confirmados. Si hay fallo, anotar ruta, registro, paso y mensaje, sin claves.
 No cerrar E5 hasta revisar ese recorrido; no autoriza E6, Plesk ni producción.
+
+## Cierre E5 confirmado por el propietario (20 de octubre de 2026)
+
+El propietario confirmó expresamente que completó satisfactoriamente: miniaturas y detalles
+donde corresponden, edición/previsualización, carga y sustitución, persistencia tras recargar,
+presentación pública, ambos temas administrativos y las vistas móviles indicadas en la guía.
+Evidencia: confirmación manual REAL del propietario en esta conversación; no observación directa
+del agente, captura ni ejecución automatizada del navegador. No se añaden aprobaciones específicas
+de cada formato de archivo, transparencia o cada control de edición que no haya confirmado.
+Esta confirmación completa el pendiente visual anterior: E5 CERRADO en ensayo remoto.
+
+### Retirada real de fixtures
+
+Autorización expresa del propietario para retirar únicamente los recursos de estas pruebas.
+Se leyó el manifiesto privado de preparación y el estado actual; se comprobó identidad por
+IDs/prefijo, todas las FK entrantes y sus registros dependientes. Las únicas relaciones eran
+entre las propias fixtures. Se revisaron referencias desde todas las tablas Catálogo/CMS/CRM
+y perfiles IAM, incluidas columnas JSON/texto; ningún registro ajeno usaba los objetos retirados.
+Auditoría y archivos de evidencia son históricos, no consumidores de imágenes publicadas.
+
+Plan ejecutado primero sin modificaciones, después aplicado con comprobación repetida bajo
+bloqueos breves de escritura en las tablas de negocio del ensayo (timeout5s). Se retiraron:
+- cc_catalogo.marcas31.
+- cc_crm.empresas9.
+- cc_cms.tipo_seccion13.
+- cc_cms.contenido_seccion32, antes de sus padres.
+- Los3PNG identificados en el manifiesto visual original, mediante API Storage, nunca SQL
+  directo sobre storage.objects. Los93objetos migrados estaban explícitamente excluidos.
+No se identificaron otros objetos de sustitución que requirieran retirar en el estado observado;
+no se presupone que cada paso manual deba producir un objeto adicional conservado.
+
+Antes de retirar los3objetos se guardó copia privada con SHA256 en
+backup/fase5/visual/retirados. Plan con datos anteriores, manifiesto original, inspección y
+resultado permanecen privados bajo backup/fase5/visual. No se borraron originales locales,
+copias del lote93, respaldos PostgreSQL, cuentas operativas ni otros registros.
+
+Auditoría anterior conservada íntegra: comparación de conteo+huella del prefijo de IDs previo
+antes/después. Se añadieron4eventos de Eliminación (4378–4381), con datos anteriores y motivo
+e5.limpieza_visual. Actor NULL porque fue herramienta administrativa autorizada; no se atribuyó
+una sesión humana ficticia. Ningún evento anterior se borró o modificó. Las nuevas entradas
+de auditoría permanecen aunque las fixtures ya no existan: no forzar el conteo histórico5003.
+
+Resultado real:4registros/3objetos retirados;93objetos originales presentes y93objetos totales
+en el bucket público tras limpiar. La conservación se comprobó por exclusión de sus claves
+más existencia final, sin repetir la transferencia ni el hash completo del lote aprobado.
+Comprobación posterior específica de retirada registrada aparte; no se repitieron migración,
+pruebas funcionales aprobadas ni build. No hubo cambios del código de la aplicación.
+Nuevo script administrativo scripts/storage-cerrar-visual.ts: sin --aplicar genera plan;
+--aplicar retira solo recursos demostrados. Un objeto con otra referencia se conserva;
+una sustitución sin procedencia demostrable detiene el proceso para revisión.
+
+BD y Storage no comparten una transacción distribuida. Si la tarea se interrumpe, revisar
+plan/resultado/estado actual antes de repetir; las copias privadas permiten recuperar SOLO
+los objetos de prueba si se retiraron antes de un fallo del commit SQL. No restaurar respaldos
+sobre bases activas ni borrar objetos ajenos para obtener un conteo esperado. Esta ejecución
+terminó correctamente; no fue necesario recuperar ni repetir la retirada.
+
+### Pendientes que no bloquean el cierre del ensayo
+
+Se conservan recuperación completa4175 no repetida (configuración confirmada), Plesk/HTTPS
+real, validación integral E9, seguridad ya registrada y expiración remota exacta aplazada.
+E10 mantiene respaldo DEFINITIVO y restauración AISLADA/reconciliación de PostgreSQL+Storage
+antes de producción, además de copia externa protegida pendiente. Retirar fixtures o guardar
+sus copias no constituye esa restauración. Sin E6, correo comercial, push, Plesk ni corte productivo.
+
+Comprobación final específica de cierre:0registros residuales de los4IDs y4eventos de limpieza
+presentes, con auditoría previa intacta. Lint del nuevo helper:0errores. Su guardia impide
+repetir la retirada una vez existe resultado-limpieza.json. No se ejecutó de nuevo para probar
+esa guardia ni se repitieron pruebas de aplicación aprobadas.
