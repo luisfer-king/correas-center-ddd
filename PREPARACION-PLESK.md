@@ -46,9 +46,9 @@ autorización, destinatarios/plantillas controlados, límites, idempotencia. No 
 Node futuro: DATABASE_URL limitada, IAM_JWT_SECRET_B64/ISSUER/AUDIENCE, PORTAL_ORIGIN,
 TRUSTED_PROXY_CIDRS exactos, API_PORT; Auth actual requiere también URL/key/SQL/CA privados.
 No migración/respaldo en proceso web. No eliminar estas necesidades sin decisión arquitectónica.
-Storage aún local: CATALOGO_IMAGENES_DIR, CMS_IMAGENES_DIR y CRM_LOGOS_DIR deben apuntar
-fuera de public y de la carpeta reemplazable del release, con permisos restringidos y persistencia.
-Los medios existentes se transfieren por separado bajo control; este build no los incorpora.
+E5: el ensayo operativo usa Storage remoto y URLs HTTPS; credencial privilegiada solo en Node.
+El entorno habitual conserva CATALOGO_IMAGENES_DIR, CMS_IMAGENES_DIR y CRM_LOGOS_DIR en disco,
+fuera de public y del release. Conservar originales/copias: el build no incorpora medios persistentes.
 
 ## Límites
 
@@ -128,7 +128,8 @@ Distribución propuesta, relativa a la raíz de suscripción y SUJETA a permisos
 - server, arranques, manifiestos y node_modules fuera de public.
 - correas-private/certs para CA PostgreSQL (certificado público); variables privadas del runtime
   preferentemente en panel. Certificado HTTPS y clave administrados por Plesk.
-- correas-storage/catalogo, cms y crm/logos fuera del release para persistencia hasta E5.
+- correas-storage/catalogo, cms y crm/logos fuera del release para originales/reversión y entorno local;
+  el ensayo E5 usa buckets remotos, sin borrar esos archivos.
 - correas-backups fuera de toda raíz pública para copias/versiones y configuración sensible.
 
 Capturas del propietario: Node desactivado,22.23.3 seleccionado; selector de comandos incluye
@@ -231,7 +232,8 @@ allowlist confirmado manualmente por el propietario el20oct2026; no se repitió 
 recorrido PKCE en ese origen. E4.5 cerrado en desarrollo, sin acreditar compatibilidad Plesk.
 No administrar simultáneamente las mismas identidades desde Auth+IAM local y operativo remoto.
 
-E5 aún pendiente: las referencias de imágenes apuntan a archivos locales, no a buckets remotos.
+E5: 93objetos verificados,123referencias del ensayo apuntan a Storage; falta revisión visual
+manual. Ver FASE5-ENTREGABLE5.md. No se publicaron cambios en el sitio actual.
 Custom Secrets futuros de Edge Functions no están disponibles para Node. No hay endpoints para
 extraerlos. E9 validación integral; E10 respaldo definitivo/restauración aislada/reconciliación.
 
@@ -239,3 +241,23 @@ El arranque operativo de E4.5 no carga .env local ni sus secretos de seed/JWT: s
 valores no utilizados del archivo operativo, sin rotar credenciales. La compilación sigue offline
 respecto a BD. Si se prepara un despliegue futuro, no trasladar esas herramientas administrativas
 ni archivos privados; los Custom Secrets de Edge Functions no se entregan al backend.
+
+## Storage E5 y despliegue futuro
+
+Bucket público cc-imagenes-publicas, privado cc-archivos-privados sin acceso del navegador.
+Solo IAM_DATABASE_TARGET=operativo selecciona Storage; local/Auth-local conservan disco.
+No basta subir public: Node debe ejecutar el adaptador y aplicar IAM antes de cada carga;
+SUPABASE_SECRET_KEY exclusivamente servidor, nunca VITE_* ni variables públicas. No colocar
+claves de administración SQL, migración o respaldo en el proceso web. Custom Secrets de Edge
+Functions no son variables de Node. La protección production/Auth sigue intacta.
+
+Los objetos persistentes no se suben dentro de release/plesk ni a httpdocs. URLs públicas
+apuntan al bucket; verificar CORS para editar/recortar con canvas en el dominio autorizado,
+HTTPS, CSP si el hosting la añade y visualización de todas las vistas antes de publicar.
+No cambiar raíces/DNS/Node del dominio actual para probarlo. Compatibilidad real Plesk pendiente.
+
+Respaldo coordinado: PostgreSQL+manifiesto de referencias+descarga binaria íntegra de Storage
+con SHA256 y configuración de buckets/políticas. El dump no incluye binarios. La copia del lote
+actual93está en backup/fase5/archivos; futuras cargas requieren inventario/descarga adicional.
+Recuperar ambos en destino aislado y reconciliar antes de habilitarlo. Segunda copia protegida
+fuera del equipo pendiente; E10 mantiene respaldo definitivo y restauración aislada antes del corte.

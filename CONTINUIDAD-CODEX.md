@@ -1,3 +1,34 @@
+## Estado vigente: E5 Storage (20 de octubre de 2026)
+
+E4.5 cerrado por confirmación del propietario. E5 implementado/migrado en ensayo del proyecto
+nuevo únicamente: ver FASE5-ENTREGABLE5.md. 93archivos actuales (86Catálogo/5CMS/2CRM),
+123referencias a77objetos;0faltantes,16no referenciados y2coincidencias de hash conservados.
+Bucket cc-imagenes-publicas con93objetos verificados por GET+SHA256 y cc-archivos-privados
+vacío, ambos8MiB PNG/JPEG/WebP. RLS sin nuevas políticas anon/authenticated: carga solo Node
+tras IAM/origen; privado sin acceso del navegador. No SQL DDL nuevo ni cambios Prisma/dependencias.
+123URLs actualizadas en transacción;5003filas reconciliadas contra corte E4.5 salvo esasURLs.
+Originales y copia binaria/manifiestos PRIVADOS backup/fase5 preservados, fuera de Git/release.
+93rutas/hashes coinciden con Git48b4482 del11oct: sin cambios de archivos desde esa referencia
+anterior al15oct. Originales públicos ya versionados, conservados sin cambios; nuevas copias
+y manifiestos no se agregan a Git ni al paquete.
+
+PuertoImagenes/adaptador Supabase seleccionados SOLO IAM_DATABASE_TARGET=operativo; entorno
+local/Auth-local continúa disco. Cargas nuevas normalizadas, límites8MiB/CRM2MiB y24MP, UUID
+inmutable, lectura/preview con URLs HTTPS. Sustituir no elimina objetos previos. Guardado fallido
+puede dejar objeto sin referencia: reconciliar/reintentar, no borrar automáticamente. Rutas GET
+antiguas siguen leyendo Storage en modo operativo. Production/Auth sigue bloqueado.
+
+Pendiente revisión visual MANUAL en4175: miniaturas/edición/recorte/carga/sustitución, páginas
+públicas, ambos temas y móvil. No se controló Chrome. NO declarar E5 cerrado visualmente.
+Pruebas remotas usan BD/Auth/Storage reales con Fastify.inject; fallo de transferencia es
+inyectado y respuesta/referencia reales. Fixtures propias retiradas; cuentas operativas intactas.
+Build y lint dirigidos pasaron; evidencias y límites detallados en informe E5.
+
+Sin E6/correos, Plesk/DNS/producción ni proyecto antiguo. Mantener recorrido recuperación4175
+no repetido, Plesk/HTTPS real, E9integral, seguridad/expiración aplazadas y E10restauración aislada
+del respaldo DEFINITIVO BD+Storage. Dump PostgreSQL no sustituye backup binario. Copia externa
+protegida del conjunto pendiente. Las secciones siguientes conservan evidencia histórica.
+
 ## Estado vigente: ensayo operativo E4.5
 
 El propietario autorizó E4.5. Ver FASE5-ENTREGABLE4.5.md: proyecto nuevo únicamente, corte
