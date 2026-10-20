@@ -1,3 +1,29 @@
+## Preparación de revisión visual E5 (20 de octubre de 2026)
+
+E5 continúa PENDIENTE de confirmación visual del propietario. No se repitieron migración,
+pruebas aprobadas ni build. Ver guía detallada en FASE5-ENTREGABLE5.md.
+Se prepararon SOLO fixtures: Marca31, Empresa9, TipoSección13 y Sección32, prefijo
+[PRUEBA E5 VISUAL 20261020],3PNG sintéticos verificados. Sección oculta y empresa distinta
+de la pública1; marca sin asignación. No modificar contenido real ni publicar esas fixtures.
+Manifiesto privado backup/fase5/visual/fixtures.json; imágenes A-azul.png/B-verde.png allí.
+Conservar hasta completar revisión; limpieza posterior solo recursos propios identificados.
+Son4filas/3objetos adicionales al lote5003/93, no error de migración ni datos operativos reales.
+No usar comparador congelado para borrar fixtures o escrituras posteriores legítimas.
+
+Los16sin referencia SÍ están entre los93migrados (77+16), con originales/copia conservados.
+5003es el conjunto40tablas E4.5, sin historial Prisma ni Auth administrado/Storage/tablas
+adicionales de evidencia. E2:4729menos7Prisma=4722; incremento comparable281 explicado
+por auditoría/IAM/sesiones/grupos. Reclasificación Gmail78 no se suma otra vez.
+Fallo de red INYECTADO solo en Storage;503 y referencia intacta comprobados realmente.
+UPDATE SQL inválido sobre fixture rechazado realmente; no caída real de infraestructura.
+
+Rutas: /portal/catalogo/marcas/31 y /portal/crm/empresas/9 para detalles; edición desde filas.
+CMS /portal/cms/contenidos-seccion?empresaId=9&tipoSeccionId=13, editar Sección32. CMS listado
+sin miniaturas y Ver textual: revisar preview en Editar, no inventar /:id. CRM preview sin canvas;
+Catálogo/CMS editor con botón Usar y subir esta imagen, luego Guardar. Pública /, /products,
+/products/correas y /about; solo lectura. Móvil390/320 y ambos temas administrativos pendientes.
+Solo registrar pasos que el propietario confirme; no cerrar E5 ni avanzar automáticamente.
+
 ## Estado vigente: E5 Storage (20 de octubre de 2026)
 
 E4.5 cerrado por confirmación del propietario. E5 implementado/migrado en ensayo del proyecto

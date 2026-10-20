@@ -214,3 +214,112 @@ verificados de nuevo por hash, mismas123referencias procesadas, sin upsert ni du
 El resumen original contaba referencias procesadas bajo la etiqueta actualizadas; se corrigió
 el contador para distinguir cambios efectivos de referencias ya aplicadas. La reanudación
 comprobó la rama de objetos existentes; la primera ejecución comprobó la rama de carga nueva.
+
+## Aclaraciones y guía manual preparada (20 de octubre de 2026)
+
+### Qué incluyen los conteos
+
+Los16archivos sin referencia SÍ están dentro de los93objetos migrados al bucket público y
+verificados por hash. No quedaron únicamente en origen. 77referenciados+16sin referencia=93;
+se conservan también sus originales/copias. Las2coincidencias de hash no se deduplicaron:
+las rutas distintas permanecen como objetos distintos. No hay93+16objetos en ese lote.
+
+Los5003registros son la suma de40tablas del corte E4.5, no un conteo de toda la base remota
+ni de usuarios/archivos. Incluyen IAM4523 (con121sesiones históricas), Catálogo286, CMS187,
+CRM7. Sesiones históricas archivadas no válidas, y correspondencias IAM reutilizadas sin
+crear identidades duplicadas. Auth administrado y Storage no forman parte de esa suma.
+Tampoco las tablas adicionales de evidencia/clasificación, lotes o sesiones vivas.
+
+| Referencia | Filas | Interpretación |
+|---|---:|---|
+|Ensayo E2 del15oct, staging|4729|Incluye7filas del historial Prisma antiguo|
+|E2 comparable sin historial Prisma|4722|Base para comparar datos de aplicación|
+|Corte E4.5 del19oct22:13 Bolivia|5003|Excluye8filas Prisma del origen actual|
+|Reconciliación E5 antes de fixtures visuales|5003|Mismo conjunto E4.5; solo123URLs transformadas|
+
+El incremento comparable es281, no un error por comparar los totales brutos. E4.5 documentó:
++261auditorías,+1cuenta,+1perfil,+8sesiones históricas,+2roles de usuario,+5grupos de filas y
++3estados de correspondencia IAM=281. La reincorporación de78filas/estados de Gmail operativa
+recuperó parte del MISMO corte; no agregó78filas por encima de5003. Cambios de contenido de
+filas_gama/gamas_categoria no alteraron sus conteos. Ninguna carga histórica se repitió en E5.
+
+### Prueba real frente a simulación
+
+Reales: transferencia/GET/hash de93archivos,123referencias en transacción, reconciliación de
+40tablas, permisos contra BD/Auth/Storage reales y peticiones HTTP mediante Fastify.inject,
+GET públicos/CORS, sustitución inmutable y denegación de lectura privada/carga directa. El
+transporte inject no es un recorrido en navegador. No se aprobaron miniaturas/canvas/móvil.
+
+Simulado: se reemplazó fetch temporalmente SOLO para peticiones /storage/v1/, provocando
+un error controlado de transferencia. Auth siguió real; el backend respondió503 y la consulta
+real de BD confirmó la referencia anterior intacta. No se cortó la red de Supabase ni se
+probó una caída real de su infraestructura. Separadamente se ejecutó un UPDATE SQL inválido
+(nombreNULL) sobre una marca sintética: la restricción real rechazó la escritura y conservó
+su referencia. Eso prueba el rechazo SQL, no una transacción distribuida BD+Storage ni una
+caída real de BD. El objeto ya transferido se conservó hasta limpieza de la fixture.
+
+### Registros preparados exclusivamente para esta revisión
+
+Nueva preparación solicitada por el propietario, sin repetir migración ni pruebas aprobadas.
+Se ejecutó scripts/storage-preparar-visual.ts con rol runtime:4filas sintéticas nuevas y3objetos
+PNG normalizados/verificados (uno por contexto), diferentes del lote original93. No se creó
+ningún usuario ni se cambió un registro real. Manifiesto PRIVADO backup/fase5/visual/fixtures.json
+con IDs y objetos propios. La preparación rechaza repetición si existe ese manifiesto.
+
+| Contexto | Registro | Ruta de revisión |
+|---|---|---|
+|Catálogo|Marca31: [PRUEBA E5 VISUAL 20261020] Marca|/portal/catalogo/marcas y /portal/catalogo/marcas/31|
+|CRM|Empresa9: [PRUEBA E5 VISUAL 20261020] Empresa|/portal/crm/empresas y /portal/crm/empresas/9|
+|CMS|Sección32: [PRUEBA E5 VISUAL 20261020] Sección|/portal/cms/contenidos-seccion?empresaId=9&tipoSeccionId=13|
+|Soporte CMS|Tipo13: [PRUEBA E5 VISUAL 20261020] Tipo de sección|/portal/cms/tipos-seccion|
+
+Todas las rutas usan http://localhost:4175. Marca sin asignación a productos; empresa distinta
+de PUBLIC_EMPRESA_ID=1; sección mostrar=false y empresa9. No publicar esta sección ni asociar
+la marca a productos reales. El tipo nuevo no tiene secciones visibles de la empresa pública.
+Los conteos5003/93 son evidencia histórica del lote anterior, no deben exigirse después de
+preparar fixtures: este paso añade4filas y3objetos identificados (5007/96 si no hay otras
+escrituras legítimas). No ejecutar el comparador congelado y borrar datos para hacerlo pasar.
+Las cargas manuales posteriores añadirán más objetos; se reconciliarán aparte del lote93.
+No retirar estas fixtures hasta recibir los resultados visuales y registrar qué se comprobó.
+
+### Recorrido por interfaz
+
+Entrar /portal/acceso con cuenta que gestione esos recursos. Catálogo/CRM: localizar el nombre
+exacto (buscar en la página, no búsqueda global), comprobar miniatura, abrir detalle por enlace,
+cerrar el detalle y usar Editar en la fila para comprobar preview. CMS: listado de Secciones
+NO tiene miniaturas y Ver muestra datos/URL como texto, no una imagen. Para verla usar Editar
+con el filtro anterior; no existe ruta de detalle CMS /contenidos-seccion/32 en esta UI.
+
+Archivos sintéticos locales, fuera del build/Git:
+- backup/fase5/visual/A-azul.png: rectángulo azul con E5A.
+- backup/fase5/visual/B-verde.png: rectángulo verde con E5B.
+Las3fixtures empiezan con A. Solo usarlas para cambiar imágenes; no editar contenido real.
+
+Catálogo y CMS: Editar imagen actual debe abrir canvas sin error CORS; probar recorte y
+cancelar o seleccionar A/B. Al seleccionar archivo comprobar canvas ANTES de subir. Pulsar
+Usar y subir esta imagen y comprobar preview ANTES de Guardar el formulario. Guardar, cerrar,
+recargar navegador y volver a listado/detalle/edición: debe persistir la imagen seleccionada.
+Repetir con B para comprobar sustitución y persistencia. No confundir subida con guardado.
+
+CRM: seleccionar A/B sube inmediatamente (Subiendo imagen…) y muestra preview; no tiene el
+botón Usar y subir esta imagen ni editor de recorte. Esperar que termine, comprobar preview
+ANTES de Guardar; Guardar, recargar y revisar listado/detalle. Sustituir por B y repetir.
+No reportar como comprobado el editor de canvas en CRM porque esa función no existe allí.
+
+Solo lectura de imágenes reales migradas: Producto1 Correas (/portal/catalogo/productos/1),
+Categoría1 Trapezoidales (/portal/catalogo/categorias/1), Empresa1 Correas Center (enlace
+/portal/crm/empresas/1) y Sección1 Soluciones Industriales Confiables en
+/portal/cms/contenidos-seccion?empresaId=1&tipoSeccionId=1. En registros reales cerrar con
+Cancelar; no subir ni Guardar. Nombres y rutas seleccionados por lectura actual de registros.
+
+Presentación pública, sin autenticación necesaria: / (logo/portada), /products (tarjetas),
+/products/correas (Correas, tarjetas de categorías/Trapezoidales y marcas) y /about (institucional).
+Usar esos datos existentes solo para mirar; lasfixtures ocultas no deben aparecer ahí. En móvil
+390px y320px comprobar proporciones, ausencia de roturas/desbordamiento y accesibilidad del
+selector/canvas/Guardar; en administración repetir ambos temas. No se simula un navegador
+real al leer los componentes: TODA esta revisión sigue pendiente de confirmación humana.
+
+Al comunicar resultados, separar: miniaturas Catálogo/CRM; detalle y edición; canvas/preview
+Catálogo/CMS y preview CRM; carga/Guardado/recarga; sustitución/recarga; público/móvil/temas.
+Registrar solo pasos confirmados. Si hay fallo, anotar ruta, registro, paso y mensaje, sin claves.
+No cerrar E5 hasta revisar ese recorrido; no autoriza E6, Plesk ni producción.
