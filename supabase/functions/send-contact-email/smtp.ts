@@ -5,12 +5,28 @@ export class ErrorSmtp extends Error {constructor(public codigo:string,public am
 const email=(s:string)=>s.length<=254&&/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(s)
 export function validarConfig(c:ConfigSmtp){if(!/^[a-z0-9.-]+$/i.test(c.host)||c.port!==465||!c.usuario||!c.clave||!email(c.from)||!c.to.length||c.to.length>10||c.to.some(s=>!email(s)))throw new ErrorSmtp('configuracion')}
 const b64=(s:string)=>btoa(Array.from(new TextEncoder().encode(s),n=>String.fromCharCode(n)).join(''))
+const escaparHtml=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!))
+const cabeceraUtf8=(s:string)=>{
+ const partes:string[]=[];let bloque=''
+ for(const c of s){if(new TextEncoder().encode(bloque+c).length>42){partes.push('=?UTF-8?B?'+b64(bloque)+'?=');bloque=''}bloque+=c}
+ if(bloque)partes.push('=?UTF-8?B?'+b64(bloque)+'?=')
+ return partes.join('\r\n ')
+}
+export function contenidoCorreo(d:ConsultaCorreo){
+ const empresa=d.empresaDeclarada?.trim()||'No especificada',telefono=d.telefono?.trim()||'No especificado'
+ const campos=[['Nombre',d.nombre],['Empresa',empresa],['Teléfono',telefono],['Email',d.email]]
+ const texto='Nuevo mensaje desde el sitio web\n\n'+campos.map(([k,v])=>k+': '+v).join('\n')+'\n\nMensaje:\n'+d.mensaje
+ const html='<h1>Nuevo mensaje desde el sitio web</h1><dl>'+campos.map(([k,v])=>'<dt>'+k+'</dt><dd>'+escaparHtml(v)+'</dd>').join('')+'</dl><h2>Mensaje</h2><p>'+escaparHtml(d.mensaje).replace(/\r?\n/g,'<br>')+'</p>'
+ return {texto,html}
+}
 export function mensajeSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boolean){
  validarConfig(c)
  if(!/^[0-9a-f-]{36}$/.test(id)||!email(d.email)||d.mensaje.length>5000||d.nombre.length>120)throw new ErrorSmtp('datos_invalidos')
- const asunto=prueba?'[PRUEBA E6] Contacto desde Inicio — no es una consulta comercial':'Nueva consulta desde Inicio - Correas Center'
- const cuerpo=`Consulta de contacto\nReferencia: ${id}\nContacto: ${d.contactoId}\nLead: ${d.leadId}\nNombre: ${d.nombre}\nEmpresa: ${d.empresaDeclarada??''}\nEmail: ${d.email}\nTeléfono: ${d.telefono}\n\n${d.mensaje}`
- return [`From: ${c.from}`,`To: ${c.to.join(', ')}`,`Reply-To: ${d.email}`,`Subject: =?UTF-8?B?${b64(asunto)}?=`,`Message-ID: <${id}@${c.from.split('@')[1]}>`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',b64(cuerpo).match(/.{1,76}/g)!.join('\r\n'),''].join('\r\n')
+ const asunto=prueba?'[PRUEBA E6] Contacto desde Inicio — no es una consulta comercial':'Nuevo Mensaje de Contacto: '+d.nombre
+ const {texto,html}=contenidoCorreo(d),limite='cc_contacto_'+id
+ const base64Lineas=(s:string)=>b64(s).match(/.{1,76}/g)!.join('\r\n')
+ const parte=(tipo:string,cuerpo:string)=>['--'+limite,'Content-Type: '+tipo+'; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lineas(cuerpo)].join('\r\n')
+ return ['From: "Correas Center Web" <'+c.from+'>','To: '+c.to.join(', '),'Reply-To: '+d.email,'Subject: '+cabeceraUtf8(asunto),'Message-ID: <'+id+'@'+c.from.split('@')[1]+'>','MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+limite+'"','',parte('text/plain',texto),parte('text/html',html),'--'+limite+'--',''].join('\r\n')
 }
 /** TLS implícito solamente. No desactiva validación de certificados ni usa 25/587. */
 export async function enviarSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boolean,conectar:(host:string,port:465)=>Promise<SocketSmtp>){

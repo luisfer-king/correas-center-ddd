@@ -1,7 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {enviarSmtp,ErrorSmtp,mensajeSmtp,type ConfigSmtp,type SocketSmtp} from '../supabase/functions/send-contact-email/smtp.ts'
+import {enviarSmtp,ErrorSmtp,mensajeSmtp,contenidoCorreo,type ConfigSmtp,type SocketSmtp} from '../supabase/functions/send-contact-email/smtp.ts'
 import {crearHandler} from '../supabase/functions/send-contact-email/handler.ts'
+import {destinatariosContacto} from '../supabase/functions/send-contact-email/destinatarios.ts'
 const config:ConfigSmtp={host:'smtp.example.invalid',port:465,usuario:'fixture',clave:'solo-sintetica',from:'from@example.invalid',to:['to@example.invalid']}
 const datos={nombre:'[PRUEBA E6] Fixture',email:'reply@example.invalid',telefono:'000000000',empresaDeclarada:'Ensayo',mensaje:'Consulta sintética para pruebas sin envío real.',contactoId:'1',leadId:'11111111-1111-4111-8111-111111111111'}
 const id='11111111-1111-4111-8111-111111111111',lease='22222222-2222-4222-8222-222222222222'
@@ -23,13 +24,34 @@ test('SMTP simulado: EOF después de DATA ambiguo; rechazo explícito4xx reinten
 test('handler simulado: autorización privada, cuerpo cerrado y lease de un solo uso',async()=>{
  const key='sintetico-no-real-'.repeat(4),vars:Record<string,string>={CONTACT_EDGE_DISPATCH_KEY:key,CONTACT_MAIL_MODE:'prueba',CONTACT_SMTP_HOST:config.host,CONTACT_SMTP_USER:config.usuario,CONTACT_SMTP_PASSWORD:config.clave,CONTACT_MAIL_FROM:config.from,CONTACT_TEST_TO_JSON:JSON.stringify(config.to)}
  let reclamado=false,conexiones=0
- const handler=crearHandler({get:k=>vars[k]},async()=>({query:async(sql)=>{if(sql.includes('RETURNING datos')){if(reclamado)return{rows:[],rowCount:0};reclamado=true;return{rows:[{datos}],rowCount:1}}return{rows:[],rowCount:1}},end:async()=>{}}),async()=>{conexiones++;return socket().conn})
+ const smtp=socket()
+ const handler=crearHandler({get:k=>vars[k]},async()=>({query:async(sql)=>{if(sql.includes('RETURNING datos')){if(reclamado)return{rows:[],rowCount:0};reclamado=true;return{rows:[{datos}],rowCount:1}}return{rows:[],rowCount:1}},end:async()=>{}}),async()=>{conexiones++;return smtp.conn})
  const request=(body:unknown,auth='Bearer '+key)=>new Request('https://edge.invalid',{method:'POST',headers:{authorization:auth},body:JSON.stringify(body)})
  assert.equal((await handler(request({eventoId:id,leaseId:lease},'Bearer equivocada'))).status,401)
- assert.equal((await handler(request({eventoId:id,leaseId:lease,to:['otro@example.invalid']}))).status,400)
+ vars.CONTACT_MAIL_MODE='operativo';const pruebaSegura=request({eventoId:id,leaseId:lease});pruebaSegura.headers.set('x-contact-test-only','1');assert.equal((await handler(pruebaSegura)).status,503);vars.CONTACT_MAIL_MODE='prueba'
+ for(const campo of ['to','cc','bcc','from'])assert.equal((await handler(request({eventoId:id,leaseId:lease,[campo]:['otro@example.invalid']}))).status,400)
  assert.equal((await handler(request({eventoId:id,leaseId:lease}))).status,200)
  assert.equal((await handler(request({eventoId:id,leaseId:lease}))).status,409)
  assert.equal(conexiones,1)
+ assert.deepEqual(smtp.escritos.filter(s=>s.startsWith('RCPT TO:')),['RCPT TO:<to@example.invalid>\r\n'])
+})
+
+test('Reglas confirmadas: dos To comerciales separados de prueba, MIME escapado y cabeceras seguras',()=>{
+ assert.deepEqual(destinatariosContacto('operativo'),['ventas@correascenter.com','luis.gallegos@correascenter.com'])
+ assert.deepEqual(destinatariosContacto('prueba','["to@example.invalid"]'),['to@example.invalid']);assert.throws(()=>destinatariosContacto(undefined))
+ assert.throws(()=>destinatariosContacto('prueba'));assert.throws(()=>destinatariosContacto('prueba','["a@example.invalid","b@example.invalid"]'))
+ const d={...datos,nombre:'<img src=x onerror="alert(1)">',empresaDeclarada:'',telefono:'',mensaje:'<script>alert(1)</script>\nSegunda línea & texto'}
+ const {texto,html}=contenidoCorreo(d)
+ assert.ok(texto.includes('Nuevo mensaje desde el sitio web'));assert.ok(texto.includes('No especificada'));assert.ok(texto.includes('No especificado'))
+ assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('&quot;'));assert.ok(!html.includes('<script>'));assert.ok(!html.includes('<img'))
+ const mime=mensajeSmtp({...config,to:destinatariosContacto('operativo')},d,id,false)
+ assert.ok(mime.startsWith('From: "Correas Center Web" <from@example.invalid>\r\nTo: ventas@correascenter.com, luis.gallegos@correascenter.com\r\n'))
+ assert.ok(mime.includes('Reply-To: reply@example.invalid\r\n'));assert.ok(mime.includes('multipart/alternative'));assert.ok(!/^(CC|BCC):/mi.test(mime))
+ const subject=mime.match(/^Subject: ([\s\S]*?)\r\n(?=Message-ID:)/m)![1]
+ const decodificado=[...subject.matchAll(/=\?UTF-8\?B\?([^?]+)\?=/g)].map(m=>Buffer.from(m[1],'base64').toString('utf8')).join('')
+ assert.equal(decodificado,'Nuevo Mensaje de Contacto: '+d.nombre)
+ for(const linea of subject.split('\r\n'))assert.ok(linea.length<78)
+ assert.throws(()=>mensajeSmtp(config,{...datos,email:'victima@example.invalid\r\nBcc: otro@example.invalid'},id,false),ErrorSmtp)
 })
 
 test('Configuración SQL Edge: admite pooler del proyecto y rechaza rol/destino/TLS incorrectos',async()=>{

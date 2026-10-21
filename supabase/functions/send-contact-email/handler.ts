@@ -1,4 +1,5 @@
 import {enviarSmtp,ErrorSmtp,validarConfig,type ConfigSmtp,type ConsultaCorreo,type SocketSmtp} from './smtp.ts'
+import {destinatariosContacto} from './destinatarios.ts'
 export interface BaseCorreo {query(sql:string,params:unknown[]):Promise<{rows:Record<string,unknown>[];rowCount:number|null}>;end():Promise<void>}
 export interface EntornoCorreo {get(k:string):string|undefined}
 const json=(status:number,body:unknown)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})
@@ -15,7 +16,8 @@ export function crearHandler(env:EntornoCorreo,conectar:()=>Promise<BaseCorreo>,
  try{
   const modo=env.get('CONTACT_MAIL_MODE')
   if(!['prueba','operativo'].includes(modo??''))return json(503,{error:'Modo de correo no configurado'})
-  const c:ConfigSmtp={host:env.get('CONTACT_SMTP_HOST')??'',port:465,usuario:env.get('CONTACT_SMTP_USER')??'',clave:env.get('CONTACT_SMTP_PASSWORD')??'',from:env.get('CONTACT_MAIL_FROM')??'',to:JSON.parse(env.get(modo==='prueba'?'CONTACT_TEST_TO_JSON':'CONTACT_COMMERCIAL_TO_JSON')??'[]')}
+  if(req.headers.get('x-contact-test-only')==='1'&&modo!=='prueba')return json(503,{error:'Prueba requiere modo de prueba'})
+  const c:ConfigSmtp={host:env.get('CONTACT_SMTP_HOST')??'',port:465,usuario:env.get('CONTACT_SMTP_USER')??'',clave:env.get('CONTACT_SMTP_PASSWORD')??'',from:env.get('CONTACT_MAIL_FROM')??'',to:destinatariosContacto(modo,env.get('CONTACT_TEST_TO_JSON'))}
   validarConfig(c)
   db=await conectar()
   const r=await db.query("UPDATE cc_crm.contacto_correos SET estado='enviando',actualizado_en=now() WHERE id=$1::uuid AND lease_id=$2::uuid AND estado='procesando' AND lease_hasta>now() RETURNING datos",[body.eventoId,body.leaseId])
