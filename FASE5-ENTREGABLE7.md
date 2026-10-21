@@ -9,10 +9,14 @@ Plesk, DNS, proyecto antiguo ni cambios del correo de Supabase Auth.
 
 Implementación y verificaciones técnicas realizadas. Exactamente dos mensajes de prueba
 fueron aceptados por Gmail, un intento por evento, tras autorización expresa del propietario.
-**La recepción en el buzón y la aprobación de su presentación siguen pendientes de su
-confirmación. No declarar cerrado E7 hasta registrarla.** No se infiere recepción desde SMTP.
-Las dos fixtures de esa revisión permanecen identificadas privadamente para permitir abrir
-sus enlaces; las demás fixtures automáticas ya fueron retiradas conservando auditoría.
+**E7 queda cerrado en su alcance de ensayo remoto.** El propietario confirmó: «Si recibí
+ambos correos y funciono correctamente», en respuesta a la revisión de recepción,
+presentación y funcionamiento. La recepción se acredita por esa confirmación, no por SMTP.
+No se atribuyen comprobaciones individuales adicionales de botones, móvil u otros clientes
+que el propietario no detalló. El recorrido individual de confirmación/baja ya cuenta con
+las pruebas reales de navegador/API/SQL descritas más abajo.
+Las fixtures de revisión fueron retiradas después de comprobar sus relaciones y conservar
+auditoría; no se repitieron correos, pruebas funcionales ni build para este cierre.
 
 ## Revisión inicial, respaldo y migración
 
@@ -167,7 +171,8 @@ distinto de los dos envíos reales siguientes.
 
 REALES de la función desplegada: sin autorización401, destinatario arbitrario400, lease
 inexistente409; dos correos autorizados aceptados por SMTP, intentos1cadauno; repetir lease409
-sin entrega adicional. Recepción/diseño en el buzón: pendientes del propietario.
+sin entrega adicional. Recepción y revisión global de presentación/funcionamiento en el buzón:
+confirmadas posteriormente por el propietario; ver cierre final.
 
 REALES Edge de Microsoft, headless/perfil temporal (sin controlar Chrome): abrir no envía;
 doble clic produce1POST, confirmar activa por API/SQL, reutilización410, baja desuscribe.
@@ -205,11 +210,10 @@ a fixtures distintas: el formulario probó persistencia y cola, y el envío cont
 una empresa sintética preparada por adaptador para no habilitar el despacho general.
 No se presenta como un único envío completo desde el formulario hasta el buzón.
 
-Verificación de cierre SQL: 3 leads y1suscriptor incluyen exclusivamente el lead/suscriptor
-de la revisión por correo todavía pendiente; antes eran2y0. La cola E6 conserva1evento;
-E7 conserva exactamente1lead_asignado y1suscripcion_confirmar, ambos aceptado/intentos1.
-No quedan empresas de las fixtures automáticas. No interpretar esos incrementos de revisión
-como promoción de datos reales ni borrar el registro E6 para igualar conteos.
+Al corte técnico previo a la confirmación del propietario había3leads y1suscriptor: incluían
+el lead/suscriptor de revisión, frente a2y0 anteriores. Había2eventos E7 aceptados/intentos1.
+Esos incrementos eran fixtures, no datos operativos reales. Tras la limpieza final vuelven a
+2leads/0suscriptores/0eventos E7; la cola E6 conserva su1evento y no fue modificada.
 
 Revisión Git/paquete:35archivos preparados, ningún privado versionado;18valores privados
 contrastados sin mostrarlos contra el diff preparado y848archivos de release/plesk:
@@ -223,8 +227,8 @@ marcadores para no recrear ni reenviar las dos pruebas autorizadas. No versionar
 
 ## Pendientes conservados
 
-Confirmación del propietario de recepción/presentación de los dos correos y limpieza posterior
-de sus fixtures, conservando evidencia técnica de entrega. No repetirlos por falta de respuesta.
+Recepción/revisión del propietario y limpieza de sus fixtures: resueltas en este cierre.
+No quedan comprobaciones de aceptación E7 pendientes dentro del ensayo remoto.
 Recuperación Auth completa4175 no repetida; expiración remota Auth exacta aplazada (distinta
 de24h de suscripción); protección de contraseñas filtradas sigue desactivada según advisor,
 sin resolver disponibilidad/configuración del plan ni cambiar facturación. Avisos INFO de RLS
@@ -235,3 +239,28 @@ Compatibilidad Plesk/Linux/HTTPS real pendiente antes de publicación; E9 valida
 E10 respaldo definitivo y restauración AISLADA coordinada PostgreSQL+Storage antes del corte.
 Segunda copia externa protegida pendiente. Las fixtures y cuentas efímeras probadas no
 sustituyen la restauración de una BD ni verifican producción. No E8 ni cambio productivo.
+
+## Cierre confirmado por el propietario y limpieza final — 21 de octubre de 2026
+
+Respuesta recibida: «Si recibí ambos correos y funciono correctamente». Se registra como
+confirmación global de la revisión solicitada, sin inventar resultados individuales adicionales.
+
+Se contrastó el plan privado con empresa, cuenta/perfil, contacto, lead, suscriptor y los dos
+eventos de correo propios. Los eventos seguían aceptado/intentos1. Se comprobaron27relaciones
+de claves foráneas entrantes; cualquier relación adicional o distinta de las previstas habría
+cancelado la transacción. No se usaron CASCADE ni borrados por nombre/patrón.
+
+Limpieza REAL en una transacción Serializable: retirados2eventos E7,1intento de suscripción,
+1suscriptor,1lead,1contacto,1empresa y1perfil/cuenta sintéticos (9filas en total).
+Antes de retirar la cola se añadieron2constancias en auditoría IAM con tipo/estado/intentos,
+fecha de aceptación y recepción confirmada, sin dirección, contenido privado ni tokens.
+Se conservaron los28eventos de auditoría de suscripción y toda la auditoría IAM anterior.
+No se tocó Auth administrado, cuentas históricas, datos E6, originales, Storage o respaldos.
+
+Verificación final:2leads,0suscriptores,1evento E6,0eventos E7 y0empresas de prueba E7.
+Una conexión nueva confirmó después del COMMIT que ninguno de los identificadores del plan
+permanece en las tablas retiradas y que existen las2constancias de auditoría de recepción.
+Evidencias y marcadores de limpieza quedan solo en backup/fase7; no incorporarlos a Git.
+Los enlaces de las fixtures retiradas dejan de ser utilizables, como corresponde al cierre.
+No nuevos envíos, cambios de producto, migraciones o build. Modo prueba y ambas banderas0.
+Los pendientes de producción conservados arriba siguen vigentes; no se inicia E8.

@@ -308,3 +308,25 @@ Revisión de exclusiones:18valores privados y848archivos del paquete,0coincidenc
 privado versionado.35archivos revisados para commit. Sin index.lock ni intervención de procesos
 ajenos. API3003 y frontend4175 permanecen iniciados, flags de despacho0. Pendiente exclusivamente
 para la aceptación E7: confirmación de recepción/diseño del propietario y retiro de sus fixtures.
+
+## E7 CERRADO — confirmación del propietario y limpieza, 21 de octubre de 2026
+
+El propietario respondió «Si recibí ambos correos y funciono correctamente» a la revisión
+solicitada. Resuelve el pendiente de recepción/revisión global de ambos mensajes del cierre
+anterior (commit5adec5a5efba7cc55c1bb426e6df60c4b3591e42). No inferir móvil/otros clientes ni
+resultados manuales individuales no detallados. Los pasos individuales ya tienen evidencia
+real de navegador/API/SQL en FASE5-ENTREGABLE7.md.
+
+Limpieza REAL específica del plan privado:27relaciones comprobadas,9filas propias retiradas
+(2correos,1intento,1suscriptor,1lead,1contacto,1empresa,1perfil y1cuenta), en transacción
+Serializable, sin CASCADE ni borrado por patrón. Conservados28eventos de suscripción y toda
+auditoría previa; agregadas2constancias técnicas IAM de recepción/entrega sin PII o tokens.
+Resultado:2leads/0suscriptores/1evento E6/0eventos E7/0empresas de prueba E7. No cuentas
+históricas, Auth administrado, originales, Storage o respaldos modificados. Evidencias privadas
+en backup/fase7. Enlaces de las fixtures retiradas quedan invalidados por su retirada.
+
+E7 cerrado dentro del ensayo remoto. Sin nuevos envíos ni repetición de pruebas/build;
+no cambió código de producto ni migraciones. Modo prueba y ambas banderas de despacho0.
+Conservar todos los pendientes previos de producción (Plesk/Linux/HTTPS, Auth4175 y expiración
+remota aplazadas, seguridad registrada, E9, copia externa y restauración AISLADA definitiva
+PostgreSQL+Storage E10). No iniciar E8 ni push/merge sin nueva instrucción.
