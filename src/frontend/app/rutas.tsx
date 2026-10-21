@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { VistaPublica } from '../features/publico/presentation/entrada-publica'
 const Portal = lazy(()=>import('./rutas-portal').then(m=>({default:m.RutasPortal})))
+const Suscripcion = lazy(()=>import('../features/publico/presentation/accion-suscripcion').then(m=>({default:m.AccionSuscripcion})))
 export function Rutas() {
   return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes>
     {/* // CMS público: vista inicial v1 */}
@@ -20,6 +21,7 @@ export function Rutas() {
     <Route path="/privacy" element={<VistaPublica />} />
     <Route path="/terms" element={<VistaPublica />} />
     <Route path="/search" element={<VistaPublica />} />
+    <Route path="/suscripcion" element={<Suspense fallback={<p role="status">Cargando suscripción…</p>}><Suscripcion /></Suspense>} />
     <Route path="/portal/*" element={<Suspense fallback={<p role="status">Cargando administración…</p>}><Portal /></Suspense>} />
     <Route path="*" element={<VistaPublica />} />
   </Routes></BrowserRouter>

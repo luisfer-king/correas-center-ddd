@@ -265,3 +265,46 @@ Preview en Edge720/390 y textos largos comprobado, revisión independiente está
 El propietario aprobó el diseño mejorado en Gmail («Si me gusta gracias»), tras haber confirmado recepción real de la primera prueba. E6 queda CERRADO en su alcance de ensayo operativo remoto. Esta confirmación resuelve los estados pendientes de recepción/diseño anotados arriba como historial. No inferir comprobación del usuario en móvil u otros clientes.
 
 Sin nuevos envíos, pruebas, build, migraciones ni cambios remotos por este cierre documental. Conservar modo prueba y despacho general0 de la última configuración verificada, destinatarios comerciales separados y consulta/lead/evento de prueba con historial para trazabilidad. No borrar ni reenviar automáticamente. Pendientes antes de producción: recuperación completa4175, seguridad/expiración remota aplazadas, compatibilidad Plesk/Linux/HTTPS, validación integral E9, copia externa protegida y restauración DEFINITIVA AISLADA coordinada PostgreSQL+Storage E10. E7 no iniciado; requiere nueva instrucción del propietario.
+
+## E7 — implementación del ensayo remoto, 21 de octubre de 2026
+
+Autorizado por el propietario tras cerrar E6. Leer FASE5-ENTREGABLE7.md antes de continuar.
+Migración REAL20261021050627_fase5_entrega7_crm_correos: cola CRM, intentos y auditoría de
+suscripción en cc_crm, RLS/grants limitados. Respaldo remoto previo verificado por índice,
+lectura íntegra y hash; no restauración definitiva. Sin cambios de Prisma/Auth/stage/Storage.
+Función send-crm-email v1 ACTIVE; transporte/estilo E6 compartidos, SMTP solo en Edge465.
+
+Asignación inicial/cambio encola dentro de transacción con lead/auditoría; sin cambio no avisa,
+sin correo válido queda bloqueado. Dirección desde cuenta IAM, permisos y superadmin intactos.
+Suscripción: inactivo hasta confirmación24h, baja con token propio del ciclo, versión protegida.
+Decisión del propietario: baja requiere confirmación nueva; pausados/eliminados bloqueados.
+No activación ni notificación a históricos. Tokens aleatorios, hashes y AES-GCM en cola;
+CRM_TOKEN_KEY instalada privadamente en Node y Edge por el propietario. Nunca revelar su valor.
+
+Modo prueba, CONTACT_MAIL_DISPATCH_ENABLED=0 y CRM_MAIL_DISPATCH_ENABLED=0. No habilitar
+masivamente para probar. Usuario autorizó exactamente2correos a su buzón privado: lead inicial
++ confirmación de suscripción. Ambos fueron aceptados REALMENTE por Gmail,1intento cadauno,
+lease reutilizado409. Recepción y presentación PENDIENTES del propietario; no cerrar E7 hasta
+registrar esa respuesta. Sus fixtures identificadas en plan privado se conservan para revisar
+los enlaces; limpiar solo esas al terminar y conservar auditoría. No repetir los envíos.
+
+Pruebas SQL/runtime/TLS de reglas, estados, permisos, superadmin y ciclos realizadas; fallos
+inyectados/relojes alterados y SMTP/HTTP falsos se distinguen como mixtos. Pruebas de navegador
+REAL Edge aislado (no Chrome): solicitud desde Inicio, confirmación explícita, dobleclic1POST,
+reutilización/baja, Tab/foco y ambos temas a1440/390/320. Se detectó/corrigió abrir enlace nuevo
+en misma pestaña; repetición pasó. Un503 fue interceptado para UI; no fue fallo real del servidor.
+No se consumieron enlaces del propietario. Fixtures automáticas retiradas, auditoría conservada.
+Tipos y build offline verificados; cierre documenta comprobaciones finales y exclusiones.
+
+Conservar los pendientes de E6: Auth4175 completo no repetido, expiración remota exacta aplazada,
+contraseñas filtradas desactivadas/configuración-plan sin resolver, compatibilidad real Plesk,
+HTTPS/Linux, E9 integral, E10 respaldo definitivo+restauración AISLADA PostgreSQL/Storage y copia
+externa protegida. No E8, proyecto antiguo, Plesk/DNS/producción ni push/merge.
+
+Cierre técnico E7: build final offline aprobado,156versiones/integridades conservadas;
+6pruebas E7+6de transporte E6 y1frontend de suscripción aprobadas. Lint nuevo dirigido0;
+el test histórico conserva sus4errores no-explicit-any idénticos a HEAD, sin deuda añadida.
+Revisión de exclusiones:18valores privados y848archivos del paquete,0coincidencias; ningún
+privado versionado.35archivos revisados para commit. Sin index.lock ni intervención de procesos
+ajenos. API3003 y frontend4175 permanecen iniciados, flags de despacho0. Pendiente exclusivamente
+para la aceptación E7: confirmación de recepción/diseño del propietario y retiro de sus fixtures.

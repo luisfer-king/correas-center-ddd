@@ -1,3 +1,7 @@
+import{despacharCrm}from'./contexts/commercial/infrastructure/despachar-crm.js'
+import{PrismaRecepcionSuscripcionesPublicas}from'./contexts/commercial/infrastructure/prisma-recepcion-suscripciones-publicas.js'
+import{CambiarSuscripcionPublica}from'./contexts/commercial/application/use-cases/publico/cambiar-suscripcion.js'
+import{registrarEnlacesSuscripcion}from'./contexts/commercial/presentation/rutas-enlaces-suscripcion.js'
 import {despacharContactos} from './contexts/commercial/infrastructure/despachar-contactos.js'
 import { componerPublicacion, registrarPublicacion, type CasosPublicacion } from './composition/componer-publicacion.js'
 import { componerGamas } from './contexts/catalog-management/infrastructure/componer-gamas.js'
@@ -53,10 +57,10 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     const role=roles[0]
     if(!role || role.rolname!=='cc_operativo_runtime' || role.rolsuper || role.rolbypassrls || role.rolcreatedb || role.rolcreaterole){await db.$disconnect();throw new Error('El backend operativo requiere su rol runtime limitado')}
   }
-  if(db && process.env.IAM_DATABASE_TARGET==='operativo' && process.env.CONTACT_MAIL_DISPATCH_ENABLED==='1'){
+  if(db && process.env.IAM_DATABASE_TARGET==='operativo' && (process.env.CONTACT_MAIL_DISPATCH_ENABLED==='1'||process.env.CRM_MAIL_DISPATCH_ENABLED==='1')){
     let tarea:Promise<void>|undefined
     let activo=false,detenido=false,temporizador:ReturnType<typeof setInterval>|undefined
-    const trabajar=async()=>{if(activo||detenido)return;activo=true;try{await despacharContactos(db)}catch{app.log.error('No se pudo procesar correo pendiente de contacto')}finally{activo=false}}
+    const trabajar=async()=>{if(activo||detenido)return;activo=true;try{await despacharContactos(db);await despacharCrm(db)}catch{app.log.error('No se pudo procesar correo pendiente de contacto')}finally{activo=false}}
     if(!process.env.CONTACT_EDGE_DISPATCH_KEY||process.env.CONTACT_EDGE_DISPATCH_KEY.length<40)throw Error('Falta clave privada para habilitar despacho de contacto')
     const iniciar=()=>{if(!activo&&!detenido)tarea=trabajar()}
     app.addHook('onReady',async()=>{temporizador=setInterval(iniciar,15000);temporizador.unref();iniciar()})
@@ -91,6 +95,7 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
   });
   await app.register(cookie);
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
+  if(db)registrarEnlacesSuscripcion(app,new CambiarSuscripcionPublica(new PrismaRecepcionSuscripcionesPublicas(db)),origen)
   const sesionPortal = exigirSesion(casos, config);
   const origenPortal = exigirOrigen(config);
   app.addHook('onRequest', async (req, reply) => {

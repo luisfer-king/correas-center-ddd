@@ -266,3 +266,17 @@ fuera del equipo pendiente; E10 mantiene respaldo definitivo y restauración ais
 ### E6: separación del correo
 
 El proceso Node necesita solo CONTACT_EDGE_DISPATCH_KEY y la habilitación explícita CONTACT_MAIL_DISPATCH_ENABLED para invocar la función de contacto; conservar esta última en0 hasta configurar y autorizar las pruebas. SMTP y destinatarios permanecen exclusivamente en secretos Edge. No subir .env.contactos.local ni backup/fase6/edge-secrets.env. La función se despliega por separado del paquete release/plesk. La cola persistente reside en cc_crm y entra en el respaldo PostgreSQL; no contiene los binarios de Storage. El ensayo E6 no acredita compatibilidad ni autoriza habilitar el dominio productivo.
+
+### E7: notificaciones y tokens de suscripción
+
+El ensayo añade send-crm-email, desplegada separadamente, y CRM_MAIL_DISPATCH_ENABLED=0
+en Node. CRM_TOKEN_KEY es una clave privada independiente: Node cifra los tokens de la cola
+y Edge los descifra; configurar en ambos entornos por separado, nunca VITE_* ni public.
+No confundirla con SMTP (solo Edge), ni instalar conexiones de migración/respaldo en Node.
+Las dos banderas de despacho siguen0 y el modo de correo prueba. No publicar el worker del
+ensayo ni sus enlaces localhost como si fueran configuración operativa de producción.
+Antes de publicar: definir URL HTTPS del portal/suscripción, adaptar expresamente el
+despachador que exige modo prueba y verificar las restricciones production/Auth actuales.
+No se han eliminado para este entregable. Ver FASE5-ENTREGABLE7.md para estados, recuperación
+y activación pendiente. Mantener copias protegidas de la clave de cifrado fuera del paquete;
+una restauración de cola no debe reenviar mensajes ya entregados. Plesk sigue sin comprobarse.

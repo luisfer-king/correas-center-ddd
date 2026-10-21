@@ -1,3 +1,4 @@
+import {encolarAsignacion} from './encolar-asignacion.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import { exigirSuperAdminParaPerfil } from '../../identity-access-management/infrastructure/exigir-super-admin-para-perfil.js'
 import type { DatosNuevoLead, RepositorioLeads } from '../application/ports/repositorio-leads.js'
@@ -74,6 +75,7 @@ export class PrismaLeads implements RepositorioLeads {
             })
             const lead = aLead(fila)
             await auditarCambio(tx, actorId, 'leads', fila.id, null, lead.estado)
+            await encolarAsignacion(tx,lead,null)
             return lead
         })
     }
@@ -105,6 +107,8 @@ export class PrismaLeads implements RepositorioLeads {
             })
             if (resultado.count !== 1) throw new Error('Lead modificado por otra operación')
             await auditarCambio(tx, actorId, 'leads', lead.id, anterior.estado, lead.estado, lead.eliminadoEn)
+            if(lead.eliminadoEn&&process.env.IAM_DATABASE_TARGET==='operativo')await tx.$executeRaw`UPDATE cc_crm.crm_correos SET estado='cancelado',error_codigo='lead_eliminado',actualizado_en=now() WHERE lead_id=${lead.id}::uuid AND estado IN ('pendiente','procesando','reintentar','bloqueado')`
+            else await encolarAsignacion(tx,lead,anterior.responsableId)
         })
     }
 }
