@@ -61,3 +61,17 @@ test('Configuración SQL Edge: admite pooler del proyecto y rechaza rol/destino/
  for(const cambio of [u.replace('cc_contact_mail.','postgres.'),u.replace('waeagbxknzkygvhpijcq','qbanemsoqugelrgrynms'),u.replace(':5432',':6543'),u.replace('verify-full','require')])assert.throws(()=>configurarConexion(cambio,'CA sintética'))
  assert.throws(()=>configurarConexion(u,undefined))
 })
+
+test('Diseño de correo y Message-ID de revisión: seguro, identificable y estable',()=>{
+ const html=contenidoCorreo({...datos,mensaje:'Texto <b>del visitante</b>\nSiguiente línea'}).html
+ assert.ok(html.includes('Correas <span'));assert.ok(html.includes('Nueva consulta desde el sitio web'));assert.ok(html.includes('Mensaje del visitante'));assert.ok(html.includes('formulario web de Correas Center'))
+ assert.ok(html.includes('role="presentation"'));assert.ok(html.includes('max-width:640px'));assert.ok(html.includes('style="'))
+ assert.ok(html.includes('&lt;b&gt;del visitante&lt;/b&gt;<br>'));assert.ok(!/<script|<iframe|<form|<link|<img|<style/i.test(html))
+ const revision={...datos,pruebaDiseno:{revision:'e6-diseno-2'}}
+ const original=mensajeSmtp(config,datos,id,true),nuevo=mensajeSmtp(config,revision,id,true)
+ assert.ok(original.includes('Message-ID: <'+id+'@example.invalid>'))
+ assert.ok(nuevo.includes('Message-ID: <'+id+'.e6-diseno-2@example.invalid>'))
+ assert.equal(nuevo.match(/Message-ID: [^\r]+/)![0],mensajeSmtp(config,revision,id,true).match(/Message-ID: [^\r]+/)![0])
+ assert.ok(mensajeSmtp(config,revision,id,false).includes('Message-ID: <'+id+'@example.invalid>'))
+ assert.ok(nuevo.includes('Content-Type: text/plain'));assert.ok(nuevo.includes('Content-Type: text/html'))
+})

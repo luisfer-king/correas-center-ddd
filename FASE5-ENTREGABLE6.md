@@ -1,6 +1,6 @@
 # Fase 5 — Entregable 6: contacto y correo Edge
 
-Estado: implementación y envío controlado comprobados; recepción y contenido en buzón pendientes de confirmación del propietario. Solo ensayo remoto de desarrollo, sin E7 ni cambios en Plesk, Auth SMTP o producción.
+Estado: primera recepción REAL confirmada por el propietario; plantilla mejorada enviada una vez adicional, pendiente de confirmación visual en Gmail. Solo ensayo remoto de desarrollo, sin E7 ni cambios en Plesk, Auth SMTP o producción.
 
 ## Reglas confirmadas y formulario
 
@@ -20,7 +20,7 @@ Respaldo previo: backup/supabase/correas-center-supabase-2026-10-20T19-13-30-992
 
 ## Función, permisos y configuración
 
-send-contact-email ACTIVE, versión13 comprobada en waeagbxknzkygvhpijcq. Fuentes: index.ts, conexion.ts, handler.ts, smtp.ts y destinatarios.ts. Despliegue separado de release/plesk. verify_jwt=false es deliberado: exige Bearer privado del servidor. POST JSON solo permite eventoId/leaseId. No hay CORS para envío desde navegador ni endpoint de devolución de secretos.
+send-contact-email ACTIVE, versión16 comprobada en waeagbxknzkygvhpijcq. Fuentes: index.ts, conexion.ts, handler.ts, smtp.ts y destinatarios.ts. Despliegue separado de release/plesk. verify_jwt=false es deliberado: exige Bearer privado del servidor. POST JSON solo permite eventoId/leaseId. No hay CORS para envío desde navegador ni endpoint de devolución de secretos.
 
 RLS y revocaciones niegan las tablas nuevas a PUBLIC/anon/authenticated/service_role. cc_operativo_runtime registra/gestiona la cola, sin DELETE. cc_contact_mail conserva cuenta y privilegios limitados: lectura de outbox y actualización de columnas de resultado, sin cuentas IAM, contactos, DELETE ni modificación del contenido. Conexión SQL con CA y verify-full. No se utiliza credencial de migración/respaldo en Edge o proceso web.
 
@@ -70,10 +70,24 @@ Revisión independiente estática calibrada confirmó teléfono opcional y lími
 
 ## Pendientes de aceptación y límites
 
-1. El propietario debe confirmar recepción y contenido correcto del único correo aprobado en su buzón. Ya se solicitó revisar asunto [PRUEBA E6] Contacto desde Inicio — no es una consulta comercial, remitente visible y To único sin CC/BCC. SMTP aceptado no cierra ese criterio.
+1. El propietario confirmó la recepción REAL de la primera prueba. Solicitó una mejora visual y autorizó un único correo adicional al mismo buzón privado con los mismos datos. Esa plantilla mejorada ya fue aceptada por Gmail; queda pendiente su confirmación visual, sin confundir aceptación SMTP con recepción/renderizado en cliente.
 2. Estados adicionales de tema y revisión accesible exhaustiva no fueron recorridos. Validaciones, Tab, foco y ancho móvil se comprobaron realmente en Inicio y /contact; el envío válido y confirmación se recorrieron en Inicio. No ampliar esa evidencia a otros estados.
 3. No hay envío comercial real autorizado ni se ha probado uno; no activarlo para obtener evidencia. Configuración definitiva mantiene los dos To originales separados del modo prueba.
 
-E6 sigue abierto mientras falte la recepción requerida. Se conservan recuperación completa4175 no repetida, expiración remota exacta aplazada, seguridad registrada, Plesk/Linux/HTTPS real, validación integral E9, copia externa protegida pendiente y respaldo definitivo/restauración AISLADA coordinada PostgreSQL+Storage E10 antes de producción. No E7, DNS ni corte productivo.
+E6 sigue abierto hasta la confirmación visual de la plantilla mejorada. Se conservan recuperación completa4175 no repetida, expiración remota exacta aplazada, seguridad registrada, Plesk/Linux/HTTPS real, validación integral E9, copia externa protegida pendiente y respaldo definitivo/restauración AISLADA coordinada PostgreSQL+Storage E10 antes de producción. No E7, DNS ni corte productivo.
 
 Cierre de revisión de cambios: los archivos privados (incluidos recuperación de rotación, destinatario personal, plan, evidencias y herramientas) permanecen ignorados. Se revisó el contenido preparado y se comprobaron28valores privados/dirección personal:0coincidencias en el commit y en838archivos de release/plesk. Ningún archivo de backup, .env, node_modules o captura incorporado. Sin cambios nuevos de versiones ni migraciones adicionales; ALTER ROLE PASSWORD no se registró como migración pública.
+
+## Plantilla profesional y único envío adicional autorizado
+
+Cabecera Correas Center / Nueva consulta desde el sitio web, rojo de marca y negro #111111 sobre blanco, tabla fluida máxima640px, estilos inline y fuentes de sistema. Campos apilados con etiquetas y jerarquía, mensaje en bloque separado con borde rojo y pie generado desde el formulario web. Sin imágenes remotas, scripts ni dependencias. Alternativa texto íntegra; datos escapados y saltos de línea conservados. No cambian destinatarios, Reply-To, remitente, asunto ni validaciones.
+
+Se reutilizaron contacto, lead y evento existentes. El único script de revisión autorizado exige coincidencia con plan privado, primera recepción confirmada, evento aceptado/intentos1, ausencia de revisión previa y despacho general apagado. Antes de reclamarlo conserva snapshot privado y agrega datos.pruebaDiseno.primeraEntrega en la propia BD con estado, fecha de aceptación, intentos y recepción confirmada de la primera entrega. Una actualización condicional concede un lease nuevo y registra la autorización de diseño. No espera al proveedor dentro de una transacción. No cambió esquema ni permisos. La protección normal contra reenvíos sigue intacta; esta excepción es una herramienta administrativa de prueba autorizada y no una ruta del navegador.
+
+El Message-ID lleva sufijo fijo .e6-diseno-2 solo en la revisión de prueba: distinto del primero y estable si se examina la misma revisión. Un marcador privado y metadata en BD bloquean la repetición del script; no se restablecen sus guardias para probarlas. Resultado incierto queda ambiguo/bloqueado, sin reintento automático.
+
+REALES: nueva función versión16 ACTIVE; un único correo adicional aceptado por Gmail, intentos totales2 (primera entrega + diseño). Verificación posterior confirma1contacto/1lead/1evento, datos originales idénticos y primera aceptación conservada con la fecha exacta anterior en historial. El modo continúa prueba, un solo destinatario privado, sin CC/BCC ni correos comerciales; despacho general0. No se creó otro contacto/lead ni se borraron registros o auditoría.
+
+PREVIEW REAL DE NAVEGADOR, NO GMAIL: HTML renderizado en Edge aislado a720 y390px, texto sintético normal y mensaje de5000caracteres sin desbordamiento; capturas inspeccionadas. Ajuste final de paleta a negro #111111, sin cambios de geometría. Revisión estática independiente calibrada sin hallazgos; su alcance no acredita Gmail. Seis pruebas unitarias pertinentes pasaron, incluidos escape, MIME alternativo, reglas, aislamiento y Message-ID de revisión. Lint dirigido y tipos Deno pasaron. No se repitió pnpm build: no se modificaron frontend/backend compilados ni manifiestos/dependencias; Edge y scripts administrativos están fuera del paquete, cuyo build previo permanece vigente.
+
+Evidencias privadas: resultado-correo-diseno.json, correo-diseno-anterior.json, intento-correo-diseno.json, verificacion-historial-diseno.json y previews bajo backup/fase6. La primera recepción se registró como confirmada; la recepción/renderizado del diseño nuevo NO se declara aprobado hasta respuesta del propietario. Puede aparecer agrupado con el correo anterior por compartir asunto. No E7 ni cambio del modo comercial.

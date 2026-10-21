@@ -1,6 +1,6 @@
 export interface SocketSmtp {read(b:Uint8Array):Promise<number|null>;write(b:Uint8Array):Promise<number>;close():void}
 export interface ConfigSmtp {host:string;port:465;usuario:string;clave:string;from:string;to:string[]}
-export interface ConsultaCorreo {nombre:string;email:string;telefono:string;empresaDeclarada?:string|null;mensaje:string;contactoId:string;leadId:string}
+export interface ConsultaCorreo {nombre:string;email:string;telefono:string;empresaDeclarada?:string|null;mensaje:string;contactoId:string;leadId:string;pruebaDiseno?:{revision:string}}
 export class ErrorSmtp extends Error {constructor(public codigo:string,public ambiguo=false,public reintentar=false){super(codigo)}}
 const email=(s:string)=>s.length<=254&&/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(s)
 export function validarConfig(c:ConfigSmtp){if(!/^[a-z0-9.-]+$/i.test(c.host)||c.port!==465||!c.usuario||!c.clave||!email(c.from)||!c.to.length||c.to.length>10||c.to.some(s=>!email(s)))throw new ErrorSmtp('configuracion')}
@@ -16,7 +16,17 @@ export function contenidoCorreo(d:ConsultaCorreo){
  const empresa=d.empresaDeclarada?.trim()||'No especificada',telefono=d.telefono?.trim()||'No especificado'
  const campos=[['Nombre',d.nombre],['Empresa',empresa],['Teléfono',telefono],['Email',d.email]]
  const texto='Nuevo mensaje desde el sitio web\n\n'+campos.map(([k,v])=>k+': '+v).join('\n')+'\n\nMensaje:\n'+d.mensaje
- const html='<h1>Nuevo mensaje desde el sitio web</h1><dl>'+campos.map(([k,v])=>'<dt>'+k+'</dt><dd>'+escaparHtml(v)+'</dd>').join('')+'</dl><h2>Mensaje</h2><p>'+escaparHtml(d.mensaje).replace(/\r?\n/g,'<br>')+'</p>'
+ const html=`<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Nueva consulta · Correas Center</title></head>
+<body style="margin:0;padding:0;background-color:#f3f4f6;color:#111111;font-family:Arial,Helvetica,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f3f4f6;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border:1px solid #e5e7eb;border-collapse:separate;">
+<tr><td style="padding:28px 24px;background-color:#111111;border-top:6px solid #ea0a2a;"><p style="margin:0 0 12px;color:#ffffff;font-size:22px;line-height:28px;font-weight:700;">Correas <span style="color:#ff4962;">Center</span></p><h1 style="margin:0;color:#ffffff;font-size:24px;line-height:32px;font-weight:700;">Nueva consulta desde el sitio web</h1></td></tr>
+<tr><td style="padding:28px 24px 12px;"><h2 style="margin:0 0 20px;color:#111111;font-size:18px;line-height:26px;font-weight:700;">Datos de contacto</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;">`+campos.map(([k,v])=>'<tr><td style="padding:0 0 20px;word-wrap:break-word;overflow-wrap:anywhere;"><p style="margin:0 0 6px;color:#6b7280;font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">'+escaparHtml(k)+'</p><p style="margin:0;color:#111111;font-size:16px;line-height:24px;">'+escaparHtml(v)+'</p></td></tr>').join('')+`</table></td></tr>
+<tr><td style="padding:0 24px 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;background-color:#f9fafb;border-left:4px solid #ea0a2a;"><tr><td style="padding:20px;word-wrap:break-word;overflow-wrap:anywhere;"><h2 style="margin:0 0 12px;color:#111111;font-size:18px;line-height:26px;font-weight:700;">Mensaje del visitante</h2><p style="margin:0;color:#111111;font-size:16px;line-height:26px;">`+escaparHtml(d.mensaje).replace(/\r?\n/g,'<br>')+`</p></td></tr></table></td></tr>
+<tr><td style="padding:20px 24px;border-top:1px solid #e5e7eb;"><p style="margin:0;color:#6b7280;font-size:12px;line-height:20px;">Este correo se generó desde el formulario web de Correas Center.</p></td></tr>
+</table></td></tr></table></body></html>`
  return {texto,html}
 }
 export function mensajeSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boolean){
@@ -26,7 +36,8 @@ export function mensajeSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boole
  const {texto,html}=contenidoCorreo(d),limite='cc_contacto_'+id
  const base64Lineas=(s:string)=>b64(s).match(/.{1,76}/g)!.join('\r\n')
  const parte=(tipo:string,cuerpo:string)=>['--'+limite,'Content-Type: '+tipo+'; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lineas(cuerpo)].join('\r\n')
- return ['From: "Correas Center Web" <'+c.from+'>','To: '+c.to.join(', '),'Reply-To: '+d.email,'Subject: '+cabeceraUtf8(asunto),'Message-ID: <'+id+'@'+c.from.split('@')[1]+'>','MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+limite+'"','',parte('text/plain',texto),parte('text/html',html),'--'+limite+'--',''].join('\r\n')
+ const revision=prueba&&d.pruebaDiseno?.revision==='e6-diseno-2'?'.e6-diseno-2':''
+ return ['From: "Correas Center Web" <'+c.from+'>','To: '+c.to.join(', '),'Reply-To: '+d.email,'Subject: '+cabeceraUtf8(asunto),'Message-ID: <'+id+revision+'@'+c.from.split('@')[1]+'>','MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+limite+'"','',parte('text/plain',texto),parte('text/html',html),'--'+limite+'--',''].join('\r\n')
 }
 /** TLS implícito solamente. No desactiva validación de certificados ni usa 25/587. */
 export async function enviarSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boolean,conectar:(host:string,port:465)=>Promise<SocketSmtp>){

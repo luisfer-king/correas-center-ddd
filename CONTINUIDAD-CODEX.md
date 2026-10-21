@@ -251,3 +251,11 @@ Función send-contact-email ACTIVE versión13. Cola general permanece0; backend3
 Ver FASE5-ENTREGABLE6.md para pruebas reales frente a simuladas y límites visuales. Seis pruebas pertinentes nuevas/transporte/API pasaron, más dos previas del helper; build y156versiones conservados. E6 NO cerrado aún por recepción pendiente; E7 no iniciado. Mantener Plesk/HTTPS, seguridad/expiración aplazadas, recuperación4175, E9 y restauración DEFINITIVA AISLADA PostgreSQL+Storage E10.
 
 Validaciones adicionales E6 comprobadas REALMENTE en Edge aislado tanto Inicio como /contact: teléfono opcional y corto rechazado, email inválido, envío vacío/foco, Tab, :focus-visible/estilo visible y ancho390sin desbordamiento. CeroPOST nuevos y cerocorreos adicionales; las peticiones se bloquearon como salvaguarda. Recepción del único correo continúa pendiente de confirmación, sin atribuirla a SMTP250.
+
+### E6 — recepción confirmada y revisión de diseño pendiente
+
+Propietario confirmó recepción REAL de la primera prueba; solicitó plantilla profesional y autorizó un único correo adicional al mismo buzón privado. HTML rojo/negro/blanco, tablas/inline, datos apilados, mensaje separado y pie, manteniendo texto alternativo/escape y reglas. Edge send-contact-email versión16 ACTIVE.
+
+Único adicional aceptado SMTP, total2intentos. Contacto/lead/evento reutilizados (1/1/1); primera entrega y confirmación conservadas en datos.pruebaDiseno.primeraEntrega y evidencia privada. Message-ID de revisión distinto/estable; guardias de una sola ejecución y cola general0. Ninguna migración nueva ni cambios de permisos, Auth, SMTP, destinatarios o producción.
+
+Preview en Edge720/390 y textos largos comprobado, revisión independiente estática y6tests pertinentes/lint/Deno correctos. No reejecutar build sin necesidad: cambios solo Edge/herramienta administrativa, fuera de release. Primera recepción aprobada; visual Gmail de la plantilla NUEVA pendiente de confirmación expresa. E6 sigue abierto hasta esa confirmación; no E7. Mantener todos los pendientes anteriores de producción.
