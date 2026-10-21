@@ -1,6 +1,6 @@
 # Fase 5 — Entregable 6: contacto y correo Edge
 
-Estado: primera recepción REAL confirmada por el propietario; plantilla mejorada enviada una vez adicional, pendiente de confirmación visual en Gmail. Solo ensayo remoto de desarrollo, sin E7 ni cambios en Plesk, Auth SMTP o producción.
+Estado final: E6 CERRADO dentro del ensayo operativo remoto de desarrollo. Primera recepción real y diseño mejorado en Gmail confirmados por el propietario. Solo ensayo remoto de desarrollo, sin E7 ni cambios en Plesk, Auth SMTP o producción.
 
 ## Reglas confirmadas y formulario
 
@@ -68,13 +68,13 @@ Fallos inducidos con SQL real: interrupción de inserción outbox causó rollbac
 
 Revisión independiente estática calibrada confirmó teléfono opcional y límites conservados. Durante pruebas nuevas se detectó coerción de null a vacío y se corrigió; repetición posterior1/1pasó. No se atribuye revisión visual al agente estático ni se amplían capturas a estados no recorridos.
 
-## Pendientes de aceptación y límites
+## Aceptación y límites conservados
 
-1. El propietario confirmó la recepción REAL de la primera prueba. Solicitó una mejora visual y autorizó un único correo adicional al mismo buzón privado con los mismos datos. Esa plantilla mejorada ya fue aceptada por Gmail; queda pendiente su confirmación visual, sin confundir aceptación SMTP con recepción/renderizado en cliente.
+1. El propietario confirmó la recepción REAL de la primera prueba. Solicitó una mejora visual y autorizó un único correo adicional al mismo buzón privado con los mismos datos. El propietario aprobó el diseño mejorado en respuesta a la revisión del correo recibido en Gmail («Si me gusta gracias»). Esta aprobación proviene del usuario; no se atribuye a una inspección automatizada del buzón.
 2. Estados adicionales de tema y revisión accesible exhaustiva no fueron recorridos. Validaciones, Tab, foco y ancho móvil se comprobaron realmente en Inicio y /contact; el envío válido y confirmación se recorrieron en Inicio. No ampliar esa evidencia a otros estados.
 3. No hay envío comercial real autorizado ni se ha probado uno; no activarlo para obtener evidencia. Configuración definitiva mantiene los dos To originales separados del modo prueba.
 
-E6 sigue abierto hasta la confirmación visual de la plantilla mejorada. Se conservan recuperación completa4175 no repetida, expiración remota exacta aplazada, seguridad registrada, Plesk/Linux/HTTPS real, validación integral E9, copia externa protegida pendiente y respaldo definitivo/restauración AISLADA coordinada PostgreSQL+Storage E10 antes de producción. No E7, DNS ni corte productivo.
+E6 queda cerrado en su alcance de ensayo remoto con la confirmación visual del propietario. Se conservan recuperación completa4175 no repetida, expiración remota exacta aplazada, seguridad registrada, Plesk/Linux/HTTPS real, validación integral E9, copia externa protegida pendiente y respaldo definitivo/restauración AISLADA coordinada PostgreSQL+Storage E10 antes de producción. No E7, DNS ni corte productivo.
 
 Cierre de revisión de cambios: los archivos privados (incluidos recuperación de rotación, destinatario personal, plan, evidencias y herramientas) permanecen ignorados. Se revisó el contenido preparado y se comprobaron28valores privados/dirección personal:0coincidencias en el commit y en838archivos de release/plesk. Ningún archivo de backup, .env, node_modules o captura incorporado. Sin cambios nuevos de versiones ni migraciones adicionales; ALTER ROLE PASSWORD no se registró como migración pública.
 
@@ -90,4 +90,10 @@ REALES: nueva función versión16 ACTIVE; un único correo adicional aceptado po
 
 PREVIEW REAL DE NAVEGADOR, NO GMAIL: HTML renderizado en Edge aislado a720 y390px, texto sintético normal y mensaje de5000caracteres sin desbordamiento; capturas inspeccionadas. Ajuste final de paleta a negro #111111, sin cambios de geometría. Revisión estática independiente calibrada sin hallazgos; su alcance no acredita Gmail. Seis pruebas unitarias pertinentes pasaron, incluidos escape, MIME alternativo, reglas, aislamiento y Message-ID de revisión. Lint dirigido y tipos Deno pasaron. No se repitió pnpm build: no se modificaron frontend/backend compilados ni manifiestos/dependencias; Edge y scripts administrativos están fuera del paquete, cuyo build previo permanece vigente.
 
-Evidencias privadas: resultado-correo-diseno.json, correo-diseno-anterior.json, intento-correo-diseno.json, verificacion-historial-diseno.json y previews bajo backup/fase6. La primera recepción se registró como confirmada; la recepción/renderizado del diseño nuevo NO se declara aprobado hasta respuesta del propietario. Puede aparecer agrupado con el correo anterior por compartir asunto. No E7 ni cambio del modo comercial.
+Evidencias privadas: resultado-correo-diseno.json, correo-diseno-anterior.json, intento-correo-diseno.json, verificacion-historial-diseno.json y previews bajo backup/fase6. La primera recepción se registró como confirmada; el propietario confirmó posteriormente la revisión y aprobación del diseño nuevo en Gmail. Puede aparecer agrupado con el correo anterior por compartir asunto. No E7 ni cambio del modo comercial.
+
+## Cierre confirmado por el propietario — 21 de octubre de 2026
+
+El propietario respondió «Si me gusta gracias» a la solicitud de aprobación visual del correo mejorado. Se registra aprobación del diseño en Gmail y recepción real ya confirmada; no se infiere una revisión en móvil ni en otros clientes, porque no se especificaron. La previsualización móvil sigue respaldada únicamente por las pruebas de navegador documentadas, no por una confirmación del usuario en Gmail móvil.
+
+E6 cerrado dentro del ensayo remoto. Esta actualización es documental: no se enviaron más correos, no se repitieron pruebas/build, ni se cambiaron datos, destinatarios, permisos, secretos o configuración. Se mantienen modo prueba y despacho general apagado según la última configuración verificada. Se conserva el registro sintético y su historial para trazabilidad; no se eliminan registros en este cierre. E7 no iniciado y pendientes de producción intactos.

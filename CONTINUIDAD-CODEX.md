@@ -259,3 +259,9 @@ Propietario confirmó recepción REAL de la primera prueba; solicitó plantilla 
 Único adicional aceptado SMTP, total2intentos. Contacto/lead/evento reutilizados (1/1/1); primera entrega y confirmación conservadas en datos.pruebaDiseno.primeraEntrega y evidencia privada. Message-ID de revisión distinto/estable; guardias de una sola ejecución y cola general0. Ninguna migración nueva ni cambios de permisos, Auth, SMTP, destinatarios o producción.
 
 Preview en Edge720/390 y textos largos comprobado, revisión independiente estática y6tests pertinentes/lint/Deno correctos. No reejecutar build sin necesidad: cambios solo Edge/herramienta administrativa, fuera de release. Primera recepción aprobada; visual Gmail de la plantilla NUEVA pendiente de confirmación expresa. E6 sigue abierto hasta esa confirmación; no E7. Mantener todos los pendientes anteriores de producción.
+
+### Estado vigente — E6 cerrado por aprobación del propietario (21 octubre 2026)
+
+El propietario aprobó el diseño mejorado en Gmail («Si me gusta gracias»), tras haber confirmado recepción real de la primera prueba. E6 queda CERRADO en su alcance de ensayo operativo remoto. Esta confirmación resuelve los estados pendientes de recepción/diseño anotados arriba como historial. No inferir comprobación del usuario en móvil u otros clientes.
+
+Sin nuevos envíos, pruebas, build, migraciones ni cambios remotos por este cierre documental. Conservar modo prueba y despacho general0 de la última configuración verificada, destinatarios comerciales separados y consulta/lead/evento de prueba con historial para trazabilidad. No borrar ni reenviar automáticamente. Pendientes antes de producción: recuperación completa4175, seguridad/expiración remota aplazadas, compatibilidad Plesk/Linux/HTTPS, validación integral E9, copia externa protegida y restauración DEFINITIVA AISLADA coordinada PostgreSQL+Storage E10. E7 no iniciado; requiere nueva instrucción del propietario.
