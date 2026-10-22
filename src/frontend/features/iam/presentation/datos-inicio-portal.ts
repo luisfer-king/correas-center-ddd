@@ -3,6 +3,12 @@ import { useOutletContext } from 'react-router-dom'
 import type { GrupoPortal } from './navegacion-portal'
 
 export interface InicioPortalContexto {
+    perfil: {
+        datos?: { nombreCompleto: string }
+        cargando: boolean
+        error: boolean
+        recargar: () => void
+    }
     grupos: GrupoPortal[]
     cargando: boolean
     errorCapacidades: boolean

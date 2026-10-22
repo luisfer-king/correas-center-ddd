@@ -1,15 +1,11 @@
 import { Link } from 'react-router-dom'
-import { usarSesion } from './sesion-portal'
-import { iamApi } from '../api/cliente-iam'
-import { useDatoPorUsuario, useInicioPortal } from './datos-inicio-portal'
+import { useInicioPortal } from './datos-inicio-portal'
 
-const cargarPerfil = (signal: AbortSignal) => iamApi.miPerfil({ signal })
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700'
 
 export function PortalBase() {
-    const { estado } = usarSesion()
-    const perfil = useDatoPorUsuario(estado.tipo === 'autenticado' ? estado.usuarioId : '', cargarPerfil)
     const inicio = useInicioPortal()
+    const perfil = inicio.perfil
     const nombre = perfil.datos?.nombreCompleto.trim()
     return <main className="w-full px-6 py-12 sm:px-10" aria-labelledby="portal-titulo">
         <p className="text-sm font-semibold uppercase tracking-widest text-red-700">Portal administrativo</p>

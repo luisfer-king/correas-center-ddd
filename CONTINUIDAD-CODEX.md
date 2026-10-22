@@ -415,3 +415,70 @@ sin alterar asociaciones ni limitar el arreglo a la página visible. Otras obser
 podrán incorporarse antes de iniciar. Orden E8 → E8.5 → E9 → E10 sin renumerar.
 Sin build ni pruebas funcionales por esta edición documental; sin cambios de configuración,
 correo prueba/despacho apagado conservados, sin Plesk/producción/push/merge.
+
+## E8 cerrado y E8.5 autorizado — 22 de octubre de 2026
+
+El propietario confirmó revisión visual y aprobación de Sucursales/Nosotros en escritorio
+y móvil. E8 CERRADO dentro del ensayo remoto. La nueva autorización sustituye la espera
+indicada en entradas anteriores: iniciar únicamente rendimiento y agrupación de gamas.
+Detalle vigente y evidencias en FASE5-ENTREGABLE8.5.md. E8.5 NO cerrado: espera su revisión.
+
+Línea base real antes del código: tres muestras API/Edge por ruta, SQL contado, conexión,
+Auth, transferencia y DOM separados. No atribuir automáticamente demora a Supabase: consulta
+de permisos ejecuta en menos de1ms en BD pero los viajes remotos fluctúan mucho. No se
+reprodujo el peor caso observado de3min. La mediana inicial del portal normalizada era7,85s;
+última serie6,47s (rango3,22–6,84s). No prometer tiempos fijos ni dar por eliminados los picos.
+
+Permisos: una consulta relacional selecciona slug con los mismos estados/vínculos, deduplicada
+solo dentro del GET, aislada por DB/actor, borrada/desactivada al terminar/abortar/timeout.
+No memo en escrituras ni entre solicitudes. Sesión/perfil/identidad paralelos DESPUÉS de Auth;
+no se omiten getUser, session_id remoto, huella, vigencia, revocación o restricciones superadmin.
+GET /api/portal/inicio compone casos existentes y conserva5auditorías/contextoHTTP, perfil
+mínimo y capacidades, no-store, fallos parciales saneados y actor exclusivo de sesión.
+MarcoPortal/PortalBase comparten lectura porusuario; acciones/listados siguen autorizándose
+en sus APIs. Entrada2GET en vezde6; inicio agrupado30SQL,1Auth,3muestras200 sin fallos.
+
+28pantallas secundarias lazy: sesión/guardas/inicio/acceso intactos; Suspense/límiteerrores
+soloOutlet conserva navegación, recarga real si módulo falla. Recursos iniciales183→32 y
+transferencia Vite11,00→5,72MB; no equivalen a producción. Pública: empresa doblelectura→1,
+prefetch de Sucursales/Nosotros con caché pública existente, sin tocar TTL/invalidaciones.
+No hay mejora consistente demostrada en Sucursales/Inicio; conservar este límite, separar
+red/host/Vite y contrastar experiencia del propietario. No declarar resuelta toda lentitud.
+
+Gamas: helper puro ordena todo porgrupo/orden/ID, desconocidos/singrupoalfinal; público antes
+filtro/límite50, admin muestra grupos, tbodyindependiente y celdas porID. Datos/asociaciones/
+órdenes guardados/acciones/permisos intactos. Pruebas62filas sintéticas y regresión de edición.
+Evidencias privadas backup/fase85; no versionar métricas/configuración privada/capturas.
+
+Sin cambios en DB/esquemas/índices/grants/RLS/Auth/Storage, proveedores/planes, SMTP o .env.
+Solo auditoría y sesiones normales de las pruebas API; no fixtures operativos creados.
+Se conservan modo prueba/despachos0 y todos los pendientes previos (Auth4175/expiración,
+seguridad, Plesk/Linux/HTTPS, validaciónE9 y restauración AISLADA definitiva PG+Storage E10).
+Propuesta fuera de alcance registrada: búsqueda textual en listados generales de catálogo
+actualmente filtra página recibida; no se modificó. No ampliar ni iniciar E9/push/merge.
+
+Comprobación real de gamas en Edge aislado: 17filas, cuatro grupos de administración,
+orden del conjunto completo y filtro público correctos; capturas escritorio/móvil revisadas.
+Navegación entre listados y logout con rechazo de cookie anterior comprobados; no ediciones
+de contenido. La revisión independiente no dejó hallazgos pendientes. Pruebas dirigidas
+42/42 y18/18 (con solapamiento), más1/1 equivalencia de14iconos instalados. Las pruebas
+con dobles no equivalen a modificar permisos reales; detalle en FASE5-ENTREGABLE8.5.md.
+
+Iconos públicos importados por subruta reducen transferencia Vite unos1,48MB, sin cambiar
+dibujos/versiones. Última serie pública sin build concurrente: medianas Sucursales5,03s,
+Nosotros5,09s, Inicio3,22s (contenedor). NO acredita mejora consistente de tiempo público;
+conservar resultados desfavorables. Interceptación desactiva caché HTTP en el instrumento;
+las recargas posteriores no representan una sesión normal con caché HTTP caliente.
+La sonda de pool tras12s inactivo no equivale a portal tras inactividad prolongada.
+
+Revisión pendiente del propietario: /portal, listados de catálogo, gama administrativa
+/portal/catalogo/categorias/1/gama y pública /products/correas/trapezoidales; Inicio,
+/branches y /about. E8.5 permanece abierto para revisar resultados y contrastar la demora.
+Los picos extremos y la mejora pública perceptible no están demostrados como resueltos.
+
+Build final aprobado con cambios completos: tipos de ambos componentes, Prisma offline y
+release/plesk;156 versiones/integridades idénticas. Lint dirigido y comparación HEAD de
+los cuatro archivos con diagnósticos previos sin nuevos errores; no declarar lint general
+limpio. Sin migraciones/seed. Backend reiniciado controladamente en3003 y Vite4175 conservado;
+frontend200 y API privada sincookie401 comprobados. Ambos quedan disponibles para revisión.
+La copia temporal de credenciales de medición fue retirada; originales privados intactos.

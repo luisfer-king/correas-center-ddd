@@ -28,12 +28,15 @@ import { exigirOrigen, exigirSesion } from './contexts/identity-access-managemen
 import { configurarAuth } from './contexts/identity-access-management/infrastructure/configuracion-auth.js';
 import { SupabaseIdentidades } from './contexts/identity-access-management/infrastructure/supabase-identidades.js';
 import { proxiesConfiables, solicitudParaLog } from './seguridad-despliegue.js';
+import { registrarLecturasPorSolicitud } from './shared/infrastructure/lecturas-por-solicitud.js';
+import { registrarInicioPortal } from './composition/inicio-portal.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
   const app = Fastify({ logger: { serializers: { req: solicitudParaLog }, redact: ['req.headers.cookie', 'req.headers.authorization',
     'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] },
     trustProxy: proxiesConfiables(process.env.TRUSTED_PROXY_CIDRS),
     ajv: { customOptions: { removeAdditional: false } } });
+  registrarLecturasPorSolicitud(app);
   const origen = pruebas?.config.origen ?? process.env.PORTAL_ORIGIN ?? 'http://localhost:5173';
   const url = new URL(origen);
   if (url.origin !== origen || url.pathname !== '/' || url.search || url.hash ||
@@ -124,17 +127,18 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     return reply.code(status).send({ error: status === 500 ? 'Error interno' : 'Solicitud rechazada' });
   });
   await app.register(async (scope) => registrarRutasIam(scope, casos, config));
-  if (db || pruebas?.crm) await app.register(async (scope) =>
-    registrarRutasCrm(scope, pruebas?.crm ?? componerCrm(db!), casos, config));
-  if (db || pruebas?.catalogo) await app.register(async (scope) =>
-    registrarRutasCatalogo(scope, pruebas?.catalogo ?? componerCatalogo(db!), casos, config));
+  const crm = pruebas?.crm ?? (db ? componerCrm(db) : undefined);
+  const catalogo = pruebas?.catalogo ?? (db ? componerCatalogo(db) : undefined);
+  const cms = pruebas?.cms ?? (db ? componerCms(db) : undefined);
+  if (crm) await app.register(async (scope) => registrarRutasCrm(scope, crm, casos, config));
+  if (catalogo) await app.register(async (scope) => registrarRutasCatalogo(scope, catalogo, casos, config));
 
   if (db || pruebas?.gamas) await app.register(async (scope) =>
     registrarRutasGamas(scope, pruebas?.gamas ?? componerGamas(db!), casos, config));
 
   // CMS: registro integrado por entrega 4
-  if (db || pruebas?.cms) await app.register(async (scope) =>
-    registrarRutasCms(scope, pruebas?.cms ?? componerCms(db!), casos, config));
+  if (cms) await app.register(async (scope) => registrarRutasCms(scope, cms, casos, config));
+  registrarInicioPortal(app, { iam: casos, crm, catalogo, cms }, config);
 
   app.get("/api/health", {
     schema: {

@@ -9,6 +9,7 @@ import { esRutaCatalogo } from './datos-catalogo-publico'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { obtenerMarcoPublico, type DatosMarcoPublico } from '../api/cliente-marco-publico'
+import { registrosInstitucionales, sucursalesPublicas } from '../api/cliente-contenido-publico'
 import { destinoPublico, normalizarRutaPublica, vistaParaNavigation } from './datos-marco-publico'
 import { Navigation } from './navigation'
 import { FooterPublico } from './footer-publico'
@@ -30,6 +31,14 @@ export function VistaPublica() {
  const [datos, setDatos] = useState<DatosMarcoPublico | null>(null), [error, setError] = useState(''), [carga, setCarga] = useState(true), [revision, setRevision] = useState(0)
  const revisionVista = useRef(revision)
  const location = useLocation(), main = useRef<HTMLElement>(null), rutaAnterior = useRef(location.pathname)
+ useEffect(() => {
+  const controlador = new AbortController()
+  // La vista consumirá la misma promesa de caché. No esperar al menú para pedir su contenido.
+  // Los fallos se muestran/reintentan en la vista, sin impedir la carga del marco público.
+  if(location.pathname==='/branches')void sucursalesPublicas(controlador.signal).catch(()=>{})
+  if(location.pathname==='/about')void registrosInstitucionales(controlador.signal).catch(()=>{})
+  return()=>controlador.abort()
+ },[location.pathname,revision])
  useEffect(() => {
   const controlador = new AbortController(); setCarga(true); setError(''); if(revisionVista.current!==revision){setDatos(null);revisionVista.current=revision}
   obtenerMarcoPublico(controlador.signal,location.pathname).then(d => { if (!controlador.signal.aborted) setDatos(d) }).catch(e => { if (!controlador.signal.aborted) { setDatos(null); setError(e instanceof Error ? e.message : 'No se pudo cargar el sitio.') } }).finally(() => { if (!controlador.signal.aborted) setCarga(false) })

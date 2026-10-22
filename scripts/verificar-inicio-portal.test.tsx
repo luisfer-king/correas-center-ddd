@@ -8,31 +8,29 @@ import { TemaPortal } from '../src/frontend/features/iam/presentation/tema-porta
 import { MarcoPortal } from '../src/frontend/features/iam/presentation/marco-portal'
 import { PortalBase } from '../src/frontend/features/iam/presentation/portal-base'
 import { iamApi } from '../src/frontend/features/iam/api/cliente-iam'
-import { crmApi } from '../src/frontend/features/commercial/api/cliente-crm'
-import { catalogoApi } from '../src/frontend/features/catalog/api/cliente-catalogo'
+import { inicioPortalApi, type DatosInicioPortal } from '../src/frontend/features/iam/api/cliente-inicio-portal'
 
 test('inicio usa nombre y permisos compartidos, cierra fallos y descarta otra identidad', async () => {
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/portal' })
     const prev = { window: globalThis.window, document: globalThis.document, fetch: globalThis.fetch }
     Object.assign(globalThis, { window: dom.window, document: dom.window.document, React, IS_REACT_ACT_ENVIRONMENT: true })
-    const originales = { iam: { ...iamApi }, crm: { ...crmApi }, catalogo: { ...catalogoApi } }
+    const originales = { iam: { ...iamApi }, inicio: { ...inicioPortalApi } }
     let usuario = 'identidad-privada-A'
     let solicitudesIam = 0
-    let resolverPerfil: ((valor: Awaited<ReturnType<typeof iamApi.miPerfil>>) => void) | undefined
+    let resolverInicio: ((valor: DatosInicioPortal) => void) | undefined
     iamApi.comprobarSesion = async () => ({ usuarioId: usuario })
     iamApi.iniciarSesion = async () => { usuario = 'identidad-privada-B'; return { ok: true } }
-    iamApi.miPerfil = async () => {
-        if (usuario.endsWith('B')) return new Promise(resolve => { resolverPerfil = resolve })
-        return { id: usuario, nombreCompleto: 'Ana Pérez' } as Awaited<ReturnType<typeof iamApi.miPerfil>>
-    }
-    iamApi.capacidadesRoles = async () => {
+    inicioPortalApi.obtener = async () => {
         solicitudesIam++
-        if (usuario.endsWith('B')) throw new Error('Sin permisos disponibles')
-        return { leerUsuarios: true } as Awaited<ReturnType<typeof iamApi.capacidadesRoles>>
+        if (usuario.endsWith('B')) return new Promise(resolve => { resolverInicio = resolve })
+        return {
+            perfil: { nombreCompleto: 'Ana Pérez' },
+            iam: { leerUsuarios: true } as NonNullable<DatosInicioPortal['iam']>,
+            crm: { recursos: { leads: { leer: true } } } as NonNullable<DatosInicioPortal['crm']>,
+            catalogo: null, cms: null, fallos: ['catalogo', 'cms'],
+        }
     }
-    crmApi.capacidades = async () => ({ recursos: { leads: { leer: true } } }) as Awaited<ReturnType<typeof crmApi.capacidades>>
-    catalogoApi.capacidades = async () => { throw new Error('Sin conexión') }
-    globalThis.fetch = async () => { throw new Error('CMS no disponible') }
+    globalThis.fetch = async () => { throw new Error('No debe haber peticiones secundarias') }
     function Cambiar() { const sesion = usarSesion(); return <button onClick={() => void sesion.iniciar('b', 'clave')}>Cambiar identidad</button> }
     const { createRoot } = await import('react-dom/client')
     const root = createRoot(dom.window.document.getElementById('root')!)
@@ -42,18 +40,18 @@ test('inicio usa nombre y permisos compartidos, cierra fallos y descarta otra id
         assert.equal(main().querySelector('h1')?.textContent, 'Bienvenido, Ana Pérez')
         const destinos = () => Array.from(main().querySelectorAll('a')).map(a => a.getAttribute('href'))
         assert.deepEqual(destinos(), ['/portal/usuarios', '/portal/crm/leads', '/portal/mi-perfil'])
-        assert.equal(solicitudesIam, 1, 'Inicio no vuelve a solicitar capacidades cargadas por MarcoPortal')
+        assert.equal(solicitudesIam, 1, 'Marco e Inicio comparten una sola petición de arranque')
         assert.match(main().textContent!, /Solo se muestran los accesos confirmados/)
         assert.doesNotMatch(main().textContent!, /identidad-privada/)
         await act(async () => dom.window.document.querySelector<HTMLButtonElement>('button')!.click())
         assert.equal(main().querySelector('h1')?.textContent, 'Bienvenido')
         assert.ok(!destinos().includes('/portal/usuarios'))
-        await act(async () => resolverPerfil!({ id: usuario, nombreCompleto: 'Bruno' } as Awaited<ReturnType<typeof iamApi.miPerfil>>))
+        await act(async () => resolverInicio!({ perfil: { nombreCompleto: 'Bruno' }, iam: null, crm: null, catalogo: null, cms: null, fallos: ['iam', 'crm', 'catalogo', 'cms'] }))
         assert.equal(main().querySelector('h1')?.textContent, 'Bienvenido, Bruno')
         assert.equal(solicitudesIam, 2)
     } finally {
         await act(async () => root.unmount())
-        Object.assign(iamApi, originales.iam); Object.assign(crmApi, originales.crm); Object.assign(catalogoApi, originales.catalogo)
+        Object.assign(iamApi, originales.iam); Object.assign(inicioPortalApi, originales.inicio)
         Object.assign(globalThis, prev)
         dom.window.close()
     }

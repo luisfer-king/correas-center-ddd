@@ -1,39 +1,40 @@
 // CMS: integración explícita y navegación central v2
-import { usarCargaCapacidadesCms } from '../../cms/presentation/capacidades-cms'
-import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Suspense, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { NavegacionAgrupada } from '../../../shared/navegacion/navegacion-agrupada'
-import { catalogoApi, type CapacidadesCatalogo } from '../../catalog/api/cliente-catalogo'
-import { crmApi, type CapacidadesCrm } from '../../commercial/api/cliente-crm'
-import { iamApi } from '../api/cliente-iam'
+import { inicioPortalApi } from '../api/cliente-inicio-portal'
 import { useDatoPorUsuario } from './datos-inicio-portal'
 import { gruposPermitidos } from './navegacion-portal'
 import { usarSesion } from './sesion-portal'
 import { usarTemaPortal } from './tema-portal'
+import { LimiteVistaPortal } from './limite-vista-portal'
 
-const cargarIam = (signal: AbortSignal) => iamApi.capacidadesRoles({ signal })
-const cargarCrm = (signal: AbortSignal): Promise<CapacidadesCrm> => crmApi.capacidades({ signal })
-const cargarCatalogo = (signal: AbortSignal): Promise<CapacidadesCatalogo> => catalogoApi.capacidades({ signal })
+const cargarInicio = (signal: AbortSignal) => inicioPortalApi.obtener({ signal })
 
 const estiloEnlace = ({ isActive }: { isActive: boolean }) =>
     `rounded-md px-3 py-2 text-sm font-medium ${isActive ? 'bg-red-700 text-white' : 'text-neutral-700 hover:bg-neutral-100'}`
 
 export function MarcoPortal() {
-    const cms = usarCargaCapacidadesCms()
+    const { pathname } = useLocation()
     const { cerrar, estado } = usarSesion()
     const usuario = estado.tipo === 'autenticado' ? estado.usuarioId : ''
     const { tema, alternar } = usarTemaPortal()
     const [cerrando, setCerrando] = useState(false)
     const [error, setError] = useState('')
-    const iam = useDatoPorUsuario(usuario, cargarIam)
-    const crm = useDatoPorUsuario(usuario, cargarCrm)
-    const catalogo = useDatoPorUsuario(usuario, cargarCatalogo)
-    const grupos = gruposPermitidos(iam.datos ?? null, crm.datos ?? null, catalogo.datos ?? null, cms.datos)
+    const inicio = useDatoPorUsuario(usuario, cargarInicio)
+    const datos = inicio.datos
+    const grupos = gruposPermitidos(datos?.iam ?? null, datos?.crm ?? null, datos?.catalogo ?? null, datos?.cms ?? null)
     const contextoInicio = {
         grupos,
-        cargando: iam.cargando || crm.cargando || catalogo.cargando || Boolean(usuario && !cms.datos && !cms.error),
-        errorCapacidades: iam.error || crm.error || catalogo.error || Boolean(cms.error),
-        recargarCapacidades: () => { iam.recargar(); crm.recargar(); catalogo.recargar(); cms.recargar() },
+        cargando: inicio.cargando,
+        errorCapacidades: inicio.error || Boolean(datos?.fallos.some(seccion => seccion !== 'perfil')),
+        recargarCapacidades: inicio.recargar,
+        perfil: {
+            datos: datos?.perfil ?? undefined,
+            cargando: inicio.cargando,
+            error: inicio.error || Boolean(datos?.fallos.includes('perfil')),
+            recargar: inicio.recargar,
+        },
     }
 
     async function salir() {
@@ -64,6 +65,10 @@ export function MarcoPortal() {
             </div>
             {error && <p role="alert" className="mt-3 rounded-md bg-red-50 p-3 text-sm text-red-800">{error}</p>}
         </header>
-        <Outlet context={contextoInicio} />
+        <LimiteVistaPortal key={pathname}>
+            <Suspense fallback={<p role="status" className="p-6">Cargando administración…</p>}>
+                <Outlet context={contextoInicio} />
+            </Suspense>
+        </LimiteVistaPortal>
     </div>
 }

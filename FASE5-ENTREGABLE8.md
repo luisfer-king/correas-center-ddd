@@ -7,8 +7,9 @@ waeagbxknzkygvhpijcq. E7 cerrado por el propietario y commit de cierre
 ## Alcance y estado
 
 Mejorar únicamente las vistas públicas `/branches` y `/about`, conservando datos CRM,
-contenido CMS, permisos y edición administrativa. Cierre pendiente de confirmación visual
-del propietario; no registrar aprobación por el solo resultado de pruebas automáticas.
+contenido CMS, permisos y edición administrativa. El propietario confirmó el 22 de octubre
+de 2026 la revisión visual en escritorio y móvil de Sucursales y Nosotros y aprobó E8.
+E8 queda cerrado dentro del ensayo remoto; esta aprobación es humana, no inferida de pruebas.
 No correos, Plesk/DNS, producción, proyecto antiguo ni lectura de docs.
 
 ## Revisión inicial y decisiones
@@ -132,7 +133,8 @@ sin invocación de correo ni cambio de Secrets en E8.
    Confirmar expresamente el resultado o indicar el fallo concreto. No modificar datos para
    conseguir estados vacíos; esos ya se comprobaron mediante respuestas sintéticas.
 
-Se espera esa confirmación para cerrar E8. No inicia automáticamente E8.5.
+La confirmación visual de esta lista fue recibida el 22 de octubre de 2026. E8 cerrado.
+En el mismo mensaje el propietario autorizó expresamente E8.5; ver FASE5-ENTREGABLE8.5.md.
 
 ## Lint y revisión del cierre local
 
@@ -147,11 +149,16 @@ archivos privados versionados: se comprobaron 18 valores privados contra los cam
 preparados y 852 archivos de release. Backup, evidencias privadas, node_modules y release
 permanecen excluidos del commit. Esta comprobación no equivale a auditar todo el historial Git.
 
-## Plan actualizado — E8.5 registrado, sin implementar
+## Plan registrado para E8.5
+
+La planificación siguiente se redactó antes de su autorización. El propietario autorizó
+iniciar E8.5 el 22 de octubre de 2026 después de cerrar E8; estado actual en
+FASE5-ENTREGABLE8.5.md y CONTINUIDAD-CODEX.md. Las esperas históricas de esta sección no
+sustituyen esa instrucción posterior.
 
 Orden acordado, sin renumerar entregables existentes:
 
-1. E8: Sucursales y Nosotros; cierre sujeto a revisión visual del propietario.
+1. E8: Sucursales y Nosotros; cerrado con confirmación visual del propietario.
 2. E8.5: Revisiones y modificaciones.
 3. E9: Validación integral y despliegue, incluyendo cambios aprobados de E8.5.
 4. E10: Corte productivo.

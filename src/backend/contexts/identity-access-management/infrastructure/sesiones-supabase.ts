@@ -33,12 +33,15 @@ export class SesionesSupabase {
         const invalid = () => new Error('Sesión inválida')
         const claims = await this.auth.proveedor.comprobar(token)
         if (claims.emitidoEn.getTime()>Date.now()+30000) throw invalid()
-        const sesion = await this.sesiones.buscarPorId(claims.sesionId)
-        const perfil = await this.perfiles.buscarPorId(claims.usuarioId)
+        const [sesion, perfil, preparada] = await Promise.all([
+            this.sesiones.buscarPorId(claims.sesionId),
+            this.perfiles.buscarPorId(claims.usuarioId),
+            this.auth.preparada(claims.usuarioId),
+        ])
         if (!sesion || sesion.usuarioId !== claims.usuarioId || !sesion.estaVigente(new Date()) ||
             sesion.expiraEn>claims.expiraEn || !this.huellas.coincide(token,sesion.huellaTokenParaPersistencia) ||
             !perfil || perfil.estado !== 'activo' || perfil.eliminadoEn || !perfil.emailVerifiedAt ||
-            !await this.auth.preparada(perfil.id)) throw invalid()
+            !preparada) throw invalid()
         return { usuarioId: perfil.id, sesion }
     }
     async cerrar(token: string) {
