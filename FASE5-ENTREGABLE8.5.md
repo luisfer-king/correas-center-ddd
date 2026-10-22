@@ -417,3 +417,32 @@ episodio extremo/retorno real de inactividad con correlación; se conserva la in
 existente. Comparación Vite/compilado sigue siendo contraste local de modalidades.
 Correo prueba/despachos0 conservados; sin datos de negocio modificados, correos, Plesk,
 producción o E9. E8.5 espera decisión de bloques y nueva revisión del propietario.
+
+
+## Ampliación documental del análisis general — 22/10/2026
+
+Autorización del propietario solo para análisis del proyecto, no nuevas implementaciones.
+FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md conserva las20propuestas originales y añade
+N01–N08/S01–S05 con evidencia, causa/hipótesis, clase, impacto, esfuerzo, riesgos y aceptación.
+Mapa y matriz distinguen revisión profunda estática, parcial y pendiente. Inventario incluye
+familias de casos de uso de los4contextos y sus entradas, reglas/permisos, persistencia y efectos;
+no afirmar revisión exhaustiva a partir de muestras ni usar cantidad de archivos/tests como cobertura.
+
+N01 identifica I/O Auth dentro de transacción120s con lock; N02 resultado pendiente tras commit;
+ambos requieren preservar fail-closed/versiones y no demuestran el origen del pico3min. Otros
+hallazgos: clasificación HTTP por textos, ciclo upload/referencia, operación de outbox y ambigüedad,
+contrato de clientes Prisma, pruebas por invariante y runbook de respaldo histórico desactualizado.
+El backup actual sí incluye esquemas operativos; no se detectó omisión en el script.
+
+SEO nuevo: seis respuestas HTML de Vite4175 con título genérico/lang=en/root vacío, sin metadatos
+iniciales, incluida ruta inexistente200. Código añade parte tras JS, sin og:image y sin edición
+SEO específica en la proyección pública CMS. Son evidencias HTTP/código, no pruebas de buscador,
+preview ni hosting. Fuentes oficiales y alternativas proporcionadas; SSR no asumido. La revisión
+visual previa y F01 Guardar móvil se conservan sin reproducción repetitiva; ninguna corrección nueva.
+
+Solo documentos versionados: no nuevo build/lint/suite funcional, escrituras reales, migraciones,
+envíos ni cambios de configuración. Comprobación privada local de despachos apagados/modo prueba
+sin mostrar secretos; no certificación nueva de Secrets remotos. E8.5 sigue abierto. Guardado de
+grupos confirmado específicamente; públicos consistentes y pico3min aún pendientes, además de
+pendientes previos producción/4175/seguridad/Plesk/HTTPS/restauración aislada definitiva SQL+archivos.
+Esperar elección de bloques antes de implementar. E9 y E10 no iniciados; sin push/merge.

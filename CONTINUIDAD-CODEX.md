@@ -555,3 +555,41 @@ real, no prometer resolución por límite10s ni comparación Vite/compilado. Man
 los pendientes productivos. Solo cambio documental: sin nuevo build/suites/migraciones,
 permisos/dependencias ni Plesk/DNS/producción; correo prueba/despachos0 comprobados.
 Esperar decisión explícita de bloques. No E9, push o merge.
+
+
+## E8.5 — ampliación de análisis al proyecto completo, 22/10/2026
+
+El propietario amplió SOLO análisis/documentación, sin aprobar bloques ni implementación.
+Informe FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md conserva20IDs F/R/U y añade N01–N08 y
+S01–S05, sin duplicar. Incluye mapa, cobertura R/P/pendiente y familias de casos de uso
+(289módulos, NO289procesos ni cobertura completa), entradas API/UI, reglas, permisos,
+persistencia y efectos. Revisión profunda estática de muestras IAM/gamas/CMS/contacto/
+asignación/suscripción/Storage/outbox; resto parcial explícito. No nueva auditoría remota.
+
+Hallazgo N01: sincronizar identidad espera Auth dentro de transacción/bloqueo SQL con
+límite120s; riesgo confirmado por código, NO causa demostrada del pico3min. N02: SQL de
+usuario puede estar confirmado aunque sync posterior falle; proponer estado pendiente y
+recuperación segura. No quitar fail-closed ni coordinación/versiones para optimizar.
+N04: ciclo upload→referencia no atómico; residuos posibles al cancelar/fallar, sin autorizar
+limpieza real. N03 errores basados en texto; N05 operación futura de colas/ambigüedad;
+N06 pruebas por invariante; N07 contrato entre clientes Prisma; N08 runbook histórico.
+
+SEO:6GET locales de HTML inicial (Inicio/productos/Sucursales/Nosotros/acceso/inexistente)
+mostraron200/título genérico/lang=en y sin metadata inicial. Código añade parte tras JS,
+sin og:image/política SEO por ruta del CMS. Noindex ensayo/portal y canonical/404/sitemap
+requieren diseño; no se propone SSR automáticamente. Fuentes oficiales Google/OG enlazadas,
+comportamiento específico X/Meta no verificado. No extrapolar Vite a Plesk ni certificar
+indexación/preview reales. Revisión visual anterior reutilizada, sin nueva navegación visual.
+
+Prioridad recomendada: C F01 modal móvil Guardar, B capacidades/entrada, A captura existente
+en paralelo, I1 diagnóstico dirigido de sync antes de I2. Luego D gamas/E búsqueda/F público;
+L1 SEO base/noindex antes exposición, L2 metadata/URLs tras decisión; K retención archivos y
+M operación colas requieren decisiones específicas. Esperar selección explícita del propietario.
+
+Guardado de grupo confirmado solo en su alcance; reducción portal medida conservada; mejora
+pública consistente y pico3min abiertos. Mantener recuperación4175 no repetida, seguridad y
+expiración remota aplazada, Plesk/HTTPS, validación integral y restauración aislada del respaldo
+definitivo SQL+archivos antes producción. Pruebas de cuentas efímeras no son esa restauración.
+Solo documentos; sin build/suites nuevas, migraciones, cambios de negocio, correo ni activación.
+Flags locales apagados y preparación privada de modo prueba comprobadas; no nueva consulta
+remota de Secrets. E8.5 abierto; E9/E10 sin iniciar, sin Plesk/DNS/producción, push o merge.

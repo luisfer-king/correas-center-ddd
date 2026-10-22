@@ -238,3 +238,484 @@ Fuentes principales (nombres de archivo, rutas relativas al proyecto):
 Esta continuación solo cambia documentos versionados. Sin build, suite funcional, migraciones,
 guardados ni envíos nuevos. Las inspecciones de lectura y sus límites se registran arriba;
 no sustituyen la aprobación visual del propietario. E8.5 queda abierto para decidir bloques.
+
+
+## Ampliación al proyecto completo — análisis del 22/10/2026
+
+Base: commit e8738935eab696580d91c2bcda5e4683a67b95a7, rama feature/fase-5, inicialmente limpia.
+Se conservan **sin renumerar F01–F02, R01–R10 y U01–U08**. La ampliación añade N y S;
+las recomendaciones anteriores no son trabajo aprobado. E8.5 continúa abierto.
+
+La confirmación del propietario cubre específicamente guardar el grupo de una fila. No
+repetimos esa operación ni modificamos registros. Se reutilizan las mediciones y revisiones
+visuales anteriores, incluidas sus limitaciones. El modal móvil de producto con Guardar
+recortado sigue siendo un defecto prioritario F01. No se repite su reproducción.
+
+### Método y límites de la cobertura
+
+R = revisado para una pregunta concreta mediante lectura detallada de las piezas citadas;
+P = revisado parcialmente (inventario, patrón compartido o muestra); pendiente = sin evidencia
+suficiente. R NO significa certificación de todos los estados, autorización efectiva en vivo,
+ni haber ejecutado todas las operaciones. Las pruebas históricas se atribuyen a sus informes;
+esta continuación no vuelve a ejecutarlas. No se ha realizado una auditoría exhaustiva de
+seguridad ni una reconciliación nueva de la BD remota.
+
+Evidencia nueva: inventario de archivos, lectura dirigida de casos/repositorios/controladores,
+modelos y scripts; seis GET al HTML inicial de localhost:4175; consulta de documentación oficial
+SEO. Sin nueva sesión visual de navegador en esta ampliación: las conclusiones visuales
+proceden de la revisión anterior y las nuevas de metadatos/arquitectura se identifican como
+código o HTTP. No se inspeccionaron otras páginas de docs, datos personales, Plesk o producción.
+Inventario y evidencia HTTP privados en backup/fase85, excluidos del commit.
+
+### Mapa del proyecto
+
+| Área | Ubicación / responsabilidad | Observación de cobertura |
+| --- | --- | --- |
+| Cuatro contextos backend | src/backend/contexts/{identity-access-management,catalog-management,content-management-system,commercial}/{domain,application,infrastructure,presentation} | Inventario completo de nombres; revisión profunda de muestras críticas, no de cada archivo |
+| Composición y plataforma | src/backend/composition, src/backend/shared, conexion-operativa.ts, main.ts | Ensambla puertos, adaptadores, seguridad HTTP y publicación; lectura dirigida |
+| Frontend | src/frontend/app, src/frontend/features, src/frontend/shared | Rutas SPA, sesión, clientes API, formularios y vistas; revisión visual anterior reutilizada |
+| Contratos compartidos | src/shared | Tipos/datos entre HTTP y frontend; revisión parcial |
+| Persistencia | prisma/schema.prisma, prisma/schema.operativo.prisma, prisma/migrations; scripts/sql/fase5-* | Dos modelos lógicos, esquemas operativos propios; no aplicar historial local sobre remoto |
+| Integraciones | shared/imagenes; IAM infrastructure; commercial infrastructure; supabase/functions/send-{contact,crm}-email | Storage, Auth y correos tienen fallos parciales distintos; revisión estática detallada de puntos de coordinación |
+| Operación | scripts/operativo-*, storage-*, backup-db.mjs, contacto-despachar.ts, crm-despachar.ts | Herramientas administrativas fuera del paquete web; no ejecutadas por este análisis |
+| Build / hosting | scripts/build-plesk.mjs, deploy/plesk, PREPARACION-PLESK.md | Evidencia Windows aprobada conservada; Plesk sin verificar |
+
+Inventario mecánico: 131 módulos de use-cases en Catálogo, 42 en CRM, 92 en CMS y 24 en IAM:
+**289 archivos, no 289 procesos distintos**. Incluyen validadores, datos y fachadas con varios
+métodos. Los recuentos por capa incluyen archivos de pruebas; no equivalen a cobertura ni calidad.
+
+### Matriz de cobertura
+
+| Área / pregunta | Estado | Evidencia y límite |
+| --- | --- | --- |
+| Estructura y familias de casos de uso | R | Inventario de directorios y registro de rutas; semántica individual P |
+| Login, sesión, recuperación y mapeo Auth | R estático | componer-iam, gestor-identidades-auth, sesiones-supabase, rutas-recuperacion; pruebas E3/E4.5 previas, no nueva recuperación4175 |
+| Usuario, perfil, baja/restauración, último superadmin | R estático | administrar-usuarios, prisma-administracion-usuarios; no reejecución de estados reales |
+| Roles/permisos | R muestra / P resto | prisma-roles y guardas transaccionales; cada combinación actor/estado pendiente de matriz |
+| Auditoría y privacidad | P | Contexto HTTP, insertarAuditoria, auditarCms y gamas; no revisión fila por fila |
+| Catálogo CRUD / asociaciones | P | Categorías y acceso-catalogo leídos en detalle; restantes familias por patrón e inventario |
+| Gamas, versiones, copia y validación | R estático + evidencia previa | Unidad de trabajo y casos; 26 consultas anteriores, sin nueva escritura |
+| CMS publicación, menús y estados relacionados | R muestras / P resto | reglas-cms, operaciones-cms, prisma-menus; cada formulario/tipo de metadata no exhaustivo |
+| Contacto público → lead → outbox | R estático | prisma-recepcion-contactos-publicos y E6; no enviar ni crear contactos |
+| Asignación de lead | R estático | prisma-leads, encolar-asignacion y E7; no nueva asignación |
+| Confirmación/baja/re-suscripción | R estático | prisma-recepcion-suscripciones-publicas, rutas y E7; históricos intactos |
+| Empresas, contactos manuales y sucursales | P | Familias, permisos y estados; no revisión de cada variante |
+| Storage carga y referencia | R estático | supabase-imagenes, registrar-rutas-imagenes y E5; no nuevos objetos |
+| Privacidad/grants/RLS efectivos actuales | P / pendiente en vivo | Reutiliza E4/E4.5/E5; no nueva auditoría remota ni prueba de cada rol |
+| Outbox/Edge, lease, errores y ambigüedad | R estático | Despachadores y handlers; recepción/diseño E6/E7 previos |
+| Rendimiento de portal/gamas | P medido previamente | Reducciones reales conservadas; no extrapolar a cada caso de uso |
+| Público y retorno tras inactividad | P / pendiente | Demora consistente y episodio3min sin resolver; R01/R04/R05 |
+| Visual móvil/temas/teclado | P evidencia previa | No certificación global de contraste, teclado ni cada modal |
+| SEO HTML inicial | R muestra HTTP | Seis rutas dev, mismo HTML genérico; no medición de indexación real |
+| SEO DOM y semántica por ruta | P estático | MetadatosPublicos y componentes; sin nueva captura DOM final por todas las rutas |
+| Sitemap/robots/status en hosting | P código / pendiente hosting | No generadores localizados; estado Plesk desconocido |
+| Pruebas de reglas/fallos/concurrencia | P | Lectura de casos negativos seleccionados; no todas las aserciones ni nuevas suites |
+| Prisma vs estructura SQL / secuencias | P estático | Modelos y scripts E4.5/E6/E7; drift actual del remoto no certificado |
+| Entornos, TLS y credenciales | R diseño / P operación | Validadores y selección de destino; sin imprimir secretos ni comprobar toda rotación remota |
+| Build e instalación limpia | Evidencia previa | No repetidos por documentación; Windows no acredita Linux/Passenger |
+| Respaldo/recuperación definitiva | P | Script actual y runbooks; restauración definitiva aislada pendiente antes de producción |
+| Dependencias vulnerables y código muerto global | Pendiente | No nuevo audit de paquetes ni análisis de alcance completo; no declarar código sin uso por una búsqueda |
+
+### Inventario de casos de uso
+
+Las tablas siguientes identifican los módulos existentes por su nombre exacto. Los módulos
+auxiliares datos-* y validar-* se muestran como tales, sin inventar un proceso de negocio.
+Las operaciones agrupadas no significan que todos los recursos permitan las mismas transiciones.
+
+### Inventario catalog-management
+
+Base: `src/backend/contexts/catalog-management/application/use-cases/`. Entradas, permisos, persistencia y efectos: matriz de procesos siguiente. **P** significa inventariado y revisión parcial; no se ha ejecutado cada operación.
+
+| Familia / directorio | Operaciones o módulos existentes | Nivel |
+| --- | --- | --- |
+| asignaciones-atributo | `activar-asignacion-atributo`, `crear-asignacion-atributo`, `editar-asignacion-atributo`, `eliminar-asignacion-atributo`, `inactivar-asignacion-atributo`, `listar-asignaciones-atributo`, `obtener-asignacion-atributo` | P |
+| asignaciones-industria | `activar-asignacion-industria`, `crear-asignacion-industria`, `editar-asignacion-industria`, `eliminar-asignacion-industria`, `inactivar-asignacion-industria`, `listar-asignaciones-industria`, `obtener-asignacion-industria` | P |
+| asignaciones-marca | `activar-asignacion-marca`, `crear-asignacion-marca`, `editar-asignacion-marca`, `eliminar-asignacion-marca`, `inactivar-asignacion-marca`, `listar-asignaciones-marca`, `obtener-asignacion-marca` | P |
+| atributos-tecnicos | `activar-atributo-tecnico`, `crear-atributo-tecnico`, `editar-atributo-tecnico`, `eliminar-atributo-tecnico`, `inactivar-atributo-tecnico`, `listar-atributos-tecnicos`, `obtener-atributo-tecnico`, `reordenar-atributo-tecnico` | P |
+| auditoria | `registrar-lectura-catalogo`, `registrar-lectura-gamas` | P |
+| autorizacion | `obtener-capacidades-catalogo` | P |
+| categorias | `activar-categoria`, `crear-categoria`, `editar-categoria`, `eliminar-categoria`, `inactivar-categoria`, `listar-categorias`, `obtener-categoria`, `reordenar-categoria` | P |
+| columnas-gama | `activar-columna-gama`, `crear-columna-gama`, `editar-columna-gama`, `eliminar-columna-gama`, `inactivar-columna-gama`, `mover-columna-gama`, `reordenar-columna-gama` | P |
+| filas-gama | `activar-fila-gama`, `crear-fila-gama`, `editar-fila-gama`, `eliminar-fila-gama`, `inactivar-fila-gama`, `mover-fila-gama`, `reordenar-fila-gama` | P |
+| gamas | `activar-gama-categoria`, `crear-gama-categoria`, `editar-gama-categoria`, `eliminar-gama-categoria`, `inactivar-gama-categoria`, `listar-gamas-producto`, `obtener-gama-categoria`, `obtener-gama-por-categoria` | P |
+| grupos-columnas-gama | `activar-grupo-columna-gama`, `crear-grupo-columna-gama`, `editar-grupo-columna-gama`, `eliminar-grupo-columna-gama`, `inactivar-grupo-columna-gama`, `mover-grupo-columna-gama`, `reordenar-grupo-columna-gama` | P |
+| grupos-filas-gama | `activar-grupo-fila-gama`, `crear-grupo-fila-gama`, `editar-grupo-fila-gama`, `eliminar-grupo-fila-gama`, `inactivar-grupo-fila-gama`, `mover-grupo-fila-gama`, `reordenar-grupo-fila-gama` | P |
+| industrias | `activar-industria`, `crear-industria`, `editar-industria`, `eliminar-industria`, `inactivar-industria`, `listar-industrias`, `obtener-industria`, `reordenar-industria` | P |
+| marcas | `activar-marca`, `crear-marca`, `editar-marca`, `eliminar-marca`, `inactivar-marca`, `listar-marcas`, `obtener-marca`, `reordenar-marca` | P |
+| plantillas-gama | `copiar-gama-categoria`, `copiar-gama-desde-plantilla`, `obtener-plantilla-gama`, `quitar-plantilla-gama`, `seleccionar-plantilla-gama` | P |
+| productos | `activar-producto`, `crear-producto`, `editar-producto`, `eliminar-producto`, `gestionar-marcas-producto`, `inactivar-producto`, `listar-productos`, `obtener-producto`, `reordenar-producto` | P |
+| publico | `leer-categorias`, `leer-detalle-producto`, `leer-gama-categoria`, `leer-industrias`, `leer-marcas`, `leer-productos`, `leer-servicios`, `leer-soluciones` | P |
+| servicios | `activar-servicio`, `crear-servicio`, `editar-servicio`, `eliminar-servicio`, `inactivar-servicio`, `listar-servicios`, `obtener-servicio`, `reordenar-servicio` | P |
+| tipos-atributo | `activar-tipo-atributo`, `crear-tipo-atributo`, `editar-tipo-atributo`, `eliminar-tipo-atributo`, `inactivar-tipo-atributo`, `listar-tipos-atributo`, `obtener-tipo-atributo`, `reordenar-tipo-atributo` | P |
+| valores-gama | `guardar-valores-gama` | P |
+
+### Inventario commercial
+
+Base: `src/backend/contexts/commercial/application/use-cases/`. Entradas, permisos, persistencia y efectos: matriz de procesos siguiente. **P** significa inventariado y revisión parcial; no se ha ejecutado cada operación.
+
+| Familia / directorio | Operaciones o módulos existentes | Nivel |
+| --- | --- | --- |
+| autorizacion | `obtener-capacidades-crm` | P |
+| contactos | `archivar-contacto`, `crear-contacto`, `eliminar-contacto`, `listar-contactos`, `marcar-contacto-respondido`, `obtener-contacto` | P |
+| empresas | `activar-empresa`, `crear-empresa`, `editar-empresa`, `eliminar-empresa`, `inactivar-empresa`, `listar-empresas`, `obtener-empresa` | P |
+| leads | `asignar-responsable-lead`, `calificar-lead`, `crear-lead`, `descartar-lead`, `eliminar-lead`, `listar-leads`, `obtener-lead` | P |
+| publico | `cambiar-suscripcion`, `leer-empresa`, `leer-sucursales`, `recibir-contacto`, `recibir-suscripcion`, `validar-captacion` | P |
+| sucursales | `activar-sucursal`, `crear-sucursal`, `editar-sucursal`, `eliminar-sucursal`, `inactivar-sucursal`, `listar-sucursales`, `obtener-sucursal` | P |
+| suscriptores | `activar-suscriptor`, `crear-suscriptor`, `desuscribir-suscriptor`, `editar-suscriptor`, `eliminar-suscriptor`, `inactivar-suscriptor`, `listar-suscriptores`, `obtener-suscriptor` | P |
+
+### Inventario content-management-system
+
+Base: `src/backend/contexts/content-management-system/application/use-cases/`. Entradas, permisos, persistencia y efectos: matriz de procesos siguiente. **P** significa inventariado y revisión parcial; no se ha ejecutado cada operación.
+
+| Familia / directorio | Operaciones o módulos existentes | Nivel |
+| --- | --- | --- |
+| autorizacion | `obtener-capacidades-cms` | P |
+| configuracion-sitio | `cambiar-actividad-configuracion-sitio`, `crear-configuracion-sitio`, `datos-configuracion-sitio`, `editar-configuracion-sitio`, `listar-configuracion-sitio`, `obtener-configuracion-sitio` | P |
+| contenidos-registro | `activar-contenido-registro`, `crear-contenido-registro`, `datos-contenido-registro`, `editar-contenido-registro`, `eliminar-contenido-registro`, `inactivar-contenido-registro`, `listar-contenidos-registro`, `obtener-contenido-registro`, `reordenar-contenido-registro` | P |
+| contenidos-seccion | `activar-contenido-seccion`, `crear-contenido-seccion`, `datos-contenido-seccion`, `editar-contenido-seccion`, `eliminar-contenido-seccion`, `fijar-visibilidad-contenido-seccion`, `inactivar-contenido-seccion`, `listar-contenidos-seccion`, `obtener-contenido-seccion`, `reordenar-contenido-seccion` | P |
+| elementos-footer | `activar-footer-elemento`, `crear-footer-elemento`, `datos-footer-elemento`, `editar-footer-elemento`, `eliminar-footer-elemento`, `fijar-visibilidad-footer-elemento`, `inactivar-footer-elemento`, `listar-elementos-footer`, `obtener-footer-elemento`, `reordenar-footer-elemento` | P |
+| items-menu | `activar-menu-item`, `crear-menu-item`, `datos-menu-item`, `editar-menu-item`, `eliminar-menu-item`, `inactivar-menu-item`, `listar-items-menu`, `obtener-menu-item`, `reordenar-menu-item` | P |
+| menus | `activar-menu`, `crear-menu`, `datos-menu`, `editar-menu`, `eliminar-menu`, `fijar-visibilidad-menu`, `inactivar-menu`, `listar-menus`, `obtener-menu`, `reordenar-menu` | P |
+| metadata-seccion | `obtener-metadata-seccion`, `reemplazar-metadata-seccion` | P |
+| pasos-wizard | `activar-paso-wizard`, `crear-paso-wizard`, `datos-paso-wizard`, `editar-paso-wizard`, `eliminar-paso-wizard`, `inactivar-paso-wizard`, `listar-pasos-wizard`, `obtener-paso-wizard`, `reordenar-paso-wizard` | P |
+| publico | `leer-configuracion`, `leer-footer`, `leer-menus`, `leer-pasos-wizard`, `leer-registros`, `leer-secciones`, `obtener-vista-publica` | P |
+| registros-cms | `activar-registro-cms`, `crear-registro-cms`, `datos-registro-cms`, `editar-registro-cms`, `eliminar-registro-cms`, `inactivar-registro-cms`, `listar-registros-cms`, `obtener-registro-cms`, `reordenar-registro-cms` | P |
+| tipos-seccion | `activar-tipo-seccion`, `cambiar-claves-tipo-seccion`, `crear-tipo-seccion`, `datos-tipo-seccion`, `editar-tipo-seccion`, `eliminar-tipo-seccion`, `inactivar-tipo-seccion`, `listar-tipos-seccion`, `obtener-tipo-seccion`, `reordenar-tipo-seccion` | P |
+
+### Inventario identity-access-management
+
+Base: `src/backend/contexts/identity-access-management/application/use-cases/`. Entradas, permisos, persistencia y efectos: matriz de procesos siguiente. **P** significa inventariado y revisión parcial; no se ha ejecutado cada operación.
+
+| Familia / directorio | Operaciones o módulos existentes | Nivel |
+| --- | --- | --- |
+| auditoria | `listar-auditoria`, `registrar-lectura-iam` | P |
+| autorizacion | `exigir-permiso` | P |
+| perfil | `mi-perfil` | P |
+| permisos | `listar-permisos`, `obtener-permiso` | P |
+| roles | `activar-rol`, `asignar-permiso-rol`, `crear-rol`, `editar-rol`, `eliminar-rol`, `inactivar-rol`, `listar-roles`, `obtener-capacidades-roles`, `obtener-rol`, `retirar-permiso-rol` | P |
+| sesiones | `cerrar-sesion`, `comprobar-sesion`, `iniciar-sesion` | P |
+| usuarios | `administrar-usuarios`, `asignar-rol-usuario`, `listar-usuarios`, `obtener-usuario`, `retirar-rol-usuario` | P |
+
+
+### Entradas, reglas, persistencia y efectos por proceso
+
+Rutas indicadas como familias; los métodos/campos exactos están en presentation/rutas-*.ts
+del contexto y sus esquemas. No son nuevas rutas propuestas. La UI no reemplaza la autorización.
+
+| Proceso / entrada existente | Reglas y permisos observados | Persistencia y efectos / revisión |
+| --- | --- | --- |
+| IAM acceso/sesión: rutas-sesiones.ts; portal/acceso | Sesión portal, identidad preparada, perfil/rol vigentes; cookie privada y origen en mutaciones | Auth remoto + sesión IAM; revocación/comprobación. R estático, positivos/negativos históricos E3/E4; inactividad extrema pendiente |
+| IAM recuperación: rutas-recuperacion.ts; portal/acceso?recuperacion=1 | Respuesta neutral para no enumerar cuentas; PKCE/comprobante del mismo navegador; contraseña12–256; perfil activo/verificado | Cambio hash, marca pendiente, revocación sesiones y auditoría SQL; sincronización posterior Auth. R estático; no repetir recorrido ya confirmado,4175 pendiente previo conservado |
+| IAM usuarios/perfil: rutas-usuarios.ts, rutas-mi-perfil.ts | iam.usuarios.create/update; cambio de contraseña ajena/restauración solo superadmin; autoprotección y último superadmin activo; versiones | usuario+perfil+pendiente+auditoría Serializable; posterior sync. Restaurar no revive sesiones históricas. R muestra; faltan combinaciones exhaustivas |
+| IAM roles/permisos: rutas-roles.ts, rutas-permisos.ts | Guardas reales por operación, rol de sistema protegido, actor superadmin según destino, permiso activo | Relaciones/versiones y auditoría en transacción. Lista/capacidades no concede permiso de escritura. R muestra/P total |
+| IAM auditoría: rutas-auditoria.ts | Consulta autorizada; contexto HTTP saneado | Lectura de eventos; no hay autorización para borrar historial. P |
+| Catálogo recursos: /api/portal/catalogo/{productos,categorias,marcas,industrias,servicios,tipos-atributo,atributos-tecnicos,asignaciones-*} | catalog.<recurso>.read/manage, eliminados solo superadmin; valores de dominio; padres activos según operación; referencias y versión | Repositorios Prisma, transacción/guardas/auditoría; imágenes por flujo separado. P familias; categoría R estático |
+| Catálogo gamas: rutas-gamas/filas/columnas/grupos/valores/plantillas-gama.ts | Permiso categorías, pertenencia al mismo producto/gama, referencias, tipos de valor, versión de origen/plantilla/destino | Bloqueo producto/gama, carga completa, escritura, validación final y auditoría en misma unidad;10s específico. R + evidencia previa; R03 no quitar controles |
+| Catálogo público: /api/publico/catalogo/*; /products, /products/:slug/:categoria, /applications, /services | Proyección pública de empresa/estados/destinos válidos; no credenciales de administración | Lectura; clientes caché y cadenas de peticiones R04/R08; listado/búsqueda depende de ruta. P |
+| CMS tipos, secciones y metadata: /api/portal/cms/{tipos-seccion,contenidos-seccion,metadata-seccion} | Permiso de recurso o compatibilidad de grupo existente; metadata según claves del tipo; referencias coherentes; estado/visibilidad distintos | Serializable, versión creciente y auditoría de estado. Cambiar claves valida contenido existente, no solo visible. R muestra/P cada tipo |
+| CMS menús/items/footer: /api/portal/cms/{menus,items-menu,elementos-footer} | Empresa/destino coherente, padre compatible, no inactivar menú con items activos; visibilidad pública separada | Orden, versión, operaciones de items por su repositorio; auditoría. R menú/P resto |
+| CMS registros/contenidos/wizard/configuración: rutas correspondientes | Tipos y fuentes wizard permitidos, versiones y permisos, configuración pública por allowlist | Repositorios+auditoría; consulta pública excluye claves arbitrarias. P; metadata SEO por ruta no implementada como capacidad específica |
+| CRM empresa/sucursal: /api/portal/crm/{empresas,sucursales} | crm.<recurso>.read/manage; datos de contacto/ubicación existentes, estados y empresa | Escritura y auditoría; logo/imagen separado. P; visual Sucursales E8 aprobado |
+| CRM contactos administrativos: rutas-contactos.ts | Crear/listar/obtener/responder/archivar/eliminar, reglas de transición; no asumir idéntico contrato al público | PrismaContactosEntrantes y auditoría. P; teléfono administrativo obligatorio vs público opcional es diferencia existente, no defecto probado |
+| Contacto Inicio: POST /api/publico/commercial/contactos | Empresa publicada, validación, origen,5 solicitudes/10min, contrato sin destinatarios; solicitudId y deduplicación de cuerpo | Consulta+lead+outbox+recibo en misma transacción; locks por solicitud/email, correo después. R estático, E6 recepción previa |
+| Leads: /api/portal/crm/leads | Contacto de misma empresa, un lead por contacto, responsable vigente obtenido servidor; nuevo→calificado/descartado según dominio | contactoId unique en modelo operativo confirma defensa concurrente además del chequeo; asignación+auditoría+outbox atómicas. Eliminar cancela eventos pertinentes. R |
+| Suscriptores administrativos: /api/portal/crm/suscriptores | Estados activo/inactivo/desuscrito y eliminado; permisos; no convertir pausa administrativa en solicitud pública | PrismaSuscriptores y auditoría. P; no envíos masivos históricos |
+| Suscripción pública: POST /api/publico/commercial/suscripciones; /suscripcion | Confirmación24h, nueva confirmación tras baja, pausados/eliminados bloqueados; respuesta neutral, reintentos limitados | Hash y cifrado de token, versión/intentos, evento pendiente SQL; confirmar/baja POST con clic explícito y token sin PII en URL. R estático/E7 previo |
+| Archivos: registrar-rutas-imagenes.ts + rutas de cada contexto | Sesión/origen/manage, recurso allowlist, nombre UUID, tamaño/tipo normalizado; no elegir bucket/ruta libre | Subida no-upsert, descarga y hash de verificación, luego referencia SQL independiente. R; locales conservados, privado sin acceso público |
+| Correo: scripts contacto-despachar.ts / crm-despachar.ts → Edge | Flags y ensayo operativo explícitos; invocación privada; destinatarios servidor; prueba solo fixture/buzón autorizado | Claim SKIP LOCKED, lease, máximo3intentos y ambiguo; SMTP fuera de transacción. R estático; no nueva recepción/envío |
+
+#### Operaciones sin botón y diferencias de reglas
+
+Despachar colas, reconciliar identidades, migrar, respaldar y verificar Storage son herramientas
+operativas/scripts, no acciones públicas. Su ausencia del menú no prueba un defecto. Un panel
+para operarlas sería nueva capacidad con permisos específicos y aprobación, no un botón libre.
+La recuperación y enlaces de suscripción tienen entradas públicas deliberadas con controles,
+no requieren sesión administrativa; las rutas privadas sí. No se encontró, en la muestra,
+una operación privada que dependiera únicamente de ocultar un botón; esto no certifica todas.
+
+Los repositorios validan padres/estados y pueden impedir editar un hijo si el padre ya no
+está activo (por ejemplo prisma-categorias.ts vuelve a exigir producto activo al guardar).
+CMS impide ciertos cambios de padre con hijos activos. No cambiar esas reglas a cascadas por
+comodidad: primero acordar el comportamiento esperado si se desea otro proceso. Igual para
+contactos manuales vs públicos, reactivación histórica y auditoría detallada de contenido.
+Son decisiones de negocio si se amplían, no defectos automáticamente.
+
+### Arquitectura, persistencia y fallos parciales
+
+**Fortalezas observadas:** puertos de repositorio/proveedor y composición explícita; dominio
+con estados/valores; casos de aplicación; HTTP con esquemas y guardas; persistencia versionada;
+contexto de auditoría; proyección pública y allowlist de configuración. Los imports de IAM
+en componer-crm.ts pertenecen al ensamblaje y no prueban por sí solos una violación DDD.
+CMS infrastructure sí comparte guardas/auditoría de IAM: dependencia concreta existente,
+que conviene documentar antes de extraer un nuevo módulo compartido. No se propone microservicios.
+
+**Acoplamiento concreto:** administrar-usuarios.ts importa argon2 directamente en aplicación,
+y gestor-identidades-auth.ts coordina BD, hash y proveedor. Hay interfaces de proveedor ya
+útiles; una extracción solo tiene sentido si simplifica pruebas y la corrección N01/N02.
+No sustituir todos los repositorios ni añadir capas por simetría. Los handlers/receptores CRM
+largos reúnen validación de estado, locks y outbox: son unidades a dividir por fases comprobables
+al modificarlas, conservando la misma frontera transaccional, no reescrituras preventivas.
+No se certificó código muerto global; un comentario atrasado no demuestra funcionalidad ausente.
+
+**N01 confirmado por lectura:** GestorIdentidadesAuth.sincronizar abre una transacción,
+adquiere pg_advisory_xact_lock y espera proveedor.sincronizar dentro, con timeout120000.
+Esto retiene conexión/bloqueo mientras depende de red. No es evidencia de que se haya producido
+ese timeout ni de que explique la demora de entrada3min. La corrección necesita coordinación
+por versión/lease y política de concurrencia; sacar la llamada fuera sin más puede sincronizar
+credenciales viejas o marcar preparada una identidad equivocada. Mantener fail-closed pendiente.
+
+**N02 confirmado por lectura, impacto no reproducido aquí:** crear/editar usuarios puede
+confirmar SQL+auditoría y después lanzar error por sincronización Auth. El operador puede ver
+fracaso pese a tener un usuario pendiente persistido. La cola pendiente y el login bloqueado
+son garantías existentes que deben conservarse; falta un resultado/recuperación administrativa
+inequívoco. No reintentar creación a ciegas ni anunciar éxito completo con identidad pendiente.
+
+**Consistencia:** contactos públicos y asignaciones usan outbox atómico; el envío sale de SQL.
+Gamas mantiene snapshot, locks, versión, validación y auditoría (R03). Publicación CMS conserva
+activo/visible y relaciones. No hay evidencia para añadir índices por intuición: hacen falta
+planes, parámetros representativos saneados y distribución real antes de proponerlos.
+max5 conexiones, connectionTimeout15s e idleTimeout10s están en conexion-operativa.ts; no
+convierten por sí solos el pico3min en un problema de capacidad. La espera de pool y Auth debe
+correlacionarse con R01. No aumentar pool/timeouts o desactivar TLS/RLS para resolverlo.
+
+**Modelos:** esquema local y operativo se generan por separado; el cliente operativo se
+convierte mediante as unknown as PrismaClient en prisma-iam-client.ts. E4.5 probó el mapeo,
+pero ese cast no verifica compatibilidad futura de relaciones/tipos. Scripts SQL operativos
+y migraciones locales tienen historias distintas: no copiar el historial Prisma ni usar db push.
+Esta lectura no demuestra ausencia actual de drift/grants incorrectos en Supabase. N07 propone
+un chequeo de contratos/mapeo, no una nueva migración ni introspección destructiva.
+
+**Errores HTTP:** Catálogo/CRM/CMS clasifican parte de los errores con texto/regex, con formatos
+diferentes. Catálogo trata P2028 como503; CRM/CMS tienen fallback500 saneado. No se ha probado
+un nuevo500 real: N03 es fragilidad confirmada del contrato, no otro incidente reproducido.
+Conservar detalles técnicos solo en logs privados; tipos/códigos de dominio estables permitirían
+mensajes accionables sin inferir el estado desde una frase traducida. Correlación R01 ya cubre
+observabilidad de latencia; no se duplica como propuesta nueva.
+
+**Storage N04:** subir y verificar un objeto no hace atómica su referencia en un formulario.
+Cancelar o fallar SQL puede dejar objeto no referenciado; fallo tras subir y antes de verificar
+puede dejar residuo también. No es pérdida demostrada ni autoriza limpiar archivos reales.
+Proponer registro/conciliación y retención aprobada, con referencias compartidas comprobadas,
+antes de limpieza. Guardar un borrador pendiente es una opción, no requisito inventado.
+
+**Correo N05:** despachadores son explícitos, procesan un evento por invocación y están apagados;
+no se identificó scheduler de aplicación que vacíe la cola automáticamente. Es el diseño
+seguro del ensayo, no un fallo a eludir. Los enlaces del handler CRM apuntan a4175 y la función
+conserva restricciones de prueba. Antes de operar hay que definir periodicidad, alertas,
+URL HTTPS autorizada, bloqueo/reintento y revisión humana de ambiguos; no prometer exactamente
+una vez ni reintentar automáticamente después de aceptación SMTP incierta.
+
+### Rendimiento y experiencia: relación con los procesos
+
+R02/R07 se aplican al arranque y permisos; una caché de capacidades no debe autorizar escrituras
+ni retener datos al cambiar usuario o revocar permisos. R03 a la unidad de trabajo gamas, no a
+una actualización suelta; una reducción segura reutiliza snapshot/proyección dentro del mismo
+bloqueo y valida diferencias con pruebas de concurrencia/auditoría. R04/R05/R08 al camino público
+y publicación CMS: medir hasta contenido útil tras edición y tras error, no solo primer contenedor.
+F02 afecta encontrar registros fuera de la página recibida en Catálogo/CRM/CMS; buscar globalmente
+exige contrato de filtros/orden/total antes de paginar. No aplicar a IAM/público indiscriminadamente.
+
+F01 impide terminar edición móvil; tiene prioridad frente a ajustes cosméticos U07. U01–U06
+se relacionan con localizar acciones, identificar relaciones, recuperar errores y conservar
+borrador. No hay nueva aprobación visual global. Descripción/empresa/historia siguen CMS/CRM;
+no reemplazarlas por texto fijo. La medición de integraciones externas queda limitada por el
+bloqueo de recursos del harness previo: no atribuir a chat/analytics/mapas el pico sin trazas.
+
+No nuevas series de tiempos: la pregunta nueva se resolvió con estructura y protocolos HTTP,
+no repitiendo la línea base. Medianas anteriores y26consultas se mantienen como evidencia
+histórica. Faltan separación pool/Auth/SQL/render en un episodio extremo y mediciones públicas
+repetibles con contenido útil, mismas condiciones y sin tareas concurrentes. Captura R01 ya
+preparada; si ocurre, registrar recorrido, primera/navegación/inactividad, hora y métricas
+saneadas según instrucciones existentes, sin exportar cookies, credenciales ni cuerpos privados.
+
+
+### Metadatos y SEO técnico
+
+**HTTP nuevo, 22/10:** GET /, /products, /branches, /about, /portal/acceso y
+/no-existe-e85-analisis en4175 devolvieron200, lang=en, title=Correas Center, root vacío,
+sin description, canonical, OG, robots ni X-Robots-Tag. No se imprimieron cookies/cabeceras
+privadas. Esto confirma la salida inicial de Vite, no la indexación ni configuración del hosting.
+index.html y release/plesk/public proceden de SPA; el build no genera HTML específico por ruta.
+No se reconstruyó el paquete para comprobarlo.
+
+**Después de JS, según código** (sin nueva captura final de todas las páginas):
+
+| Tipo de ruta | title / description / canonical | Sociales / indexación / semántica |
+| --- | --- | --- |
+| Inicio / | vista-publica fija título de empresa; descripción usa primer p observado | MetadatosPublicos genera OG básico sin imagen; index,follow incluso en entorno de ensayo |
+| /products y detalle /products/:slug | Componentes actualizan título; primer h1 y primer p alimentan metadatos | Descripción puede ser estado de carga o texto de presentación no específico; enlaces públicos dinámicos |
+| Categoría /products/:slug/:categoria y gamas | Título según catálogo; canonical origin+pathname | Tablas y encabezados reales; metadatos no modelan la gama por separado; comprobar slugs/caso/trailing slash |
+| /applications y /services, listados/detalles | Soluciones actualiza título; misma heurística h1/p | No evidencia de metadata editorial por servicio o industria; no inventar claims |
+| /branches y /about | Título desde destino CMS/ruta; descripción DOM | Contenido CMS/CRM real y estructura E8 revisados previamente; nueva revisión completa h1/jerarquía pendiente |
+| /contact, /privacy, /terms | Misma vista/metadata genérica por DOM | Comprobar presencia real de contenido y título al cargar; no dar por cubierto por nombre de ruta |
+| /search?q=... | Canonical elimina query por usar pathname; robots noindex,follow en cliente | No sitemap de resultados internos; revisar comportamiento de query en historial, no inventar canonical por consulta |
+| Ruta ausente o recurso retirado | Cliente reconoce Página no encontrada/Recurso no disponible y añade noindex | HTTP dev200: respuesta semántica inicial no distingue inexistente; comportamiento Plesk pendiente |
+| /portal/*, recuperación y /suscripcion | Fuera del montaje público de MetadatosPublicos | No hay política noindex inicial demostrada; enlaces de acción no deben indexarse ni exponer tokens; noindex NO autoriza acceso |
+
+MetadatosPublicos observa mutaciones del contenido; canonical usa el origen del navegador y
+pathname (sin una política explícita de dominio preferido/alias). Crea description de160caracteres,
+og:title/description/type=website/locale/url y twitter:card=summary. No localicé og:image,
+twitter:image, JSON-LD ni generadores sitemap/robots en el código/public/build inspeccionados.
+No afirmar que el hosting carezca de archivos externos: no se ha consultado.
+
+El CMS tiene metadata de sección y configuración genérica, pero la proyección de
+prisma-publico-configuracion.ts solo admite claves de WhatsApp/analytics/chat/marcas y no
+expone un contrato SEO por URL. Reutilizar todo valor arbitrario rompería esa separación.
+Edición SEO específica requeriría capacidad concreta validada (ruta/entidad, título,
+descripción, imagen autorizada, canonical/indexación controlados), con permisos y fallback
+real; es funcionalidad nueva a decidir, no una propiedad ya disponible por guardar JSON.
+
+**Fuentes oficiales consultadas el22/10/2026 y consecuencias limitadas:**
+
+- Google explica rastreo, renderizado e indexación separados, puede procesar JavaScript y
+  actualizar metadatos; no todos los consumidores ejecutan JS. El HTML genérico observado
+  crea dependencia del renderizado, no demuestra que Google no pueda indexar el sitio.
+  Sus recomendaciones sobre códigos HTTP ayudan a evitar páginas ausentes tratadas como
+  válidas. [Google: JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+- Las reglas robots meta/X-Robots-Tag requieren que el rastreador pueda acceder a ellas.
+  No sustituir noindex por un simple Disallow ni usarlo como barrera de privacidad.
+  [Google: robots meta](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag).
+- Un sitemap debe representar URLs finales/canónicas públicas. Su ausencia no prueba que no
+  haya indexación. [Google: construir sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+- OG define title/type/image/url como propiedades básicas; falta imagen incluso en la
+  implementación cliente. [Open Graph](https://ogp.me/). No se comprobó una vista previa real
+  de Gmail, Meta o X ni se enviaron enlaces a plataformas. La página de Meta no se pudo
+  recuperar (429), y las referencias antiguas de tarjetas X redirigieron a documentación
+  general: comportamiento actual específico de esos crawlers queda pendiente, sin inferirlo.
+- Datos estructurados deben reflejar contenido visible/verdadero, no garantizar resultados
+  enriquecidos. [Google: datos estructurados](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data).
+
+**Alternativas antes de SSR:**
+
+1. Corregir idioma y política inicial por entorno/ruta, generar metadatos deterministas y
+   tarjetas completas. Un HTML estático genérico mejora la base pero no da títulos iniciales
+   diferentes a cada producto. Es una unidad pequeña separable.
+2. Si se aprueba metadata inicial específica, evaluar generación por ruta desde una instantánea
+   pública controlada: misma salida release/plesk, sin secretos dentro de public, sin hacer que
+   build exija una BD real. Requiere acordar cómo refrescar tras publicar CMS y qué URLs existen.
+3. Alternativa: backend genera/inserta head por ruta pública, con proyección/cache e invalidación.
+   Requiere probar routing y arranque real en Plesk, respuestas404 y separación public/server;
+   añade dependencia de Node para HTML. No hacerlo implícitamente al modificar las etiquetas.
+4. SSR completo tiene alcance mayor y no está justificado ahora por una medición de indexación.
+   Mantenerlo aplazado salvo evidencia/necesidad. No recomendar renderizado especial por bot.
+
+Dominio preferido propuesto sigue correascenter.com según decisión de despliegue; falta decidir
+política www/alias y rutas finales con el propietario, y verificar HTTPS/redirecciones en E9.
+No editar DNS/Plesk. Para JSON-LD podrían servir Organization/LocalBusiness/BreadcrumbList
+con datos reales de CRM y enlaces existentes; Product sin inventar precio/stock/reseñas.
+Es una mejora secundaria tras exactitud de metadata, rutas y contenido.
+
+### Pruebas, configuración y operación
+
+| Área crítica | Evidencia existente inspeccionada | Límite / verificación futura proporcionada al cambio |
+| --- | --- | --- |
+| Auth/IAM | auth-supabase.test.ts: identidad pendiente, remoto fallido, clave concurrente, sesión histórica, PKCE HTTP simulado y guardas de destino; prisma-administracion-usuarios.test.ts | No reemplaza carrera real SQL+Auth ni contención de pool. N01 exige fallos/ediciones concurrentes sin dejar preparada versión antigua |
+| Gamas | Pruebas de unidad de trabajo/casos/rutas y regresión E8.5 ya aprobadas | R03 necesita igualdad de snapshot/auditoría/rollback y conflicto de versión, no solo menor número de queries |
+| CMS/CRM | Casos y repositorios con validaciones de padres/empresa/estado; prisma-leads.test.ts impide contacto de otra empresa | Una prueba por repositorio no cubre matriz de todos los estados/permisos ni transacciones reales |
+| Outbox/suscripciones | E6/E7 documentan fallos simulados y pruebas reales controladas; código lease/dedupe/ambiguo | Caída entre aceptación SMTP y guardar resultado, lease vencido y doble consumidor requieren evidencia específica si se cambia dispatcher; no reenviar correos reales por este análisis |
+| Storage | storage.test.ts valida proyecto/clave, traversal y recursos; imagen normalizada; E5 transferencia/visual aprobadas | No prueba lifecycle cancelar/SQLfallido/orfandad. N04 probar con objetos sintéticos, nunca93reales |
+| Frontend | Revisión visual y pruebas dirigidas anteriores | F01 requiere móvil/teclado/temas y Guardar visible; F02 buscar coincidencia fuera de primera página; UI no certifica permiso servidor |
+| Build | Locks156/versiones/integridades, instalación limpia/arranques Windows previos | No nueva ejecución; Linux, dependencias nativas, Passenger, HTTP/HTTPS y fallback E9 pendientes |
+
+No se usa la cantidad de tests como argumento de cobertura. N06 propone matriz de invariantes
+por cambio: actor/permiso, origen/estado, versión concurrente, rollback, efecto externo fallido
+y recuperación. Primero extender pruebas que demuestren el problema elegido; no crear una
+suite monolítica ni repetir todo por documentos. No nuevo resultado de lint/build/test en esta
+continuación: se conserva la deuda general previamente registrada (incluido no-useless-escape
+en esquemas-catalogo), sin atribuirla a nuevos cambios ni asegurar que toda ella es inocua.
+Priorizar errores que oculten promesas no esperadas, contratos de hooks/caché o validaciones;
+formato/avisos no funcionales pueden esperar, sin limpieza indiscriminada.
+
+Los validadores mantienen destino local habitual, operativo solo desarrollo/proyecto nuevo,
+CA/TLS verificado, secretos de ejecución separados de migración/respaldo. Los secretos Edge no
+están disponibles automáticamente en Node. El build mantiene prisma7.config.ts, validación y
+emisión backend separadas, frontend public y servidor privado; no se cambió esa arquitectura.
+
+backup-db.mjs SÍ enumera cc_catalogo/cc_cms/cc_crm/cc_comun además de IAM/stage/auth/storage,
+lee completamente el dump a dispositivo nulo y registra hash: no hay omisión operativa probada.
+scripts/RESPALDOS.md conserva afirmaciones históricas E2 (“.env versionado”, lista antigua de
+esquemas) que no describen el cierre posterior. N08 recomienda marcar historia y apuntar al
+runbook vigente, no reinterpretar un respaldo antiguo como definitivo. Respaldo SQL no incluye
+binarios Storage ni roles globales: se necesita copia de objetos/manifiesto y correspondencia
+de referencias al corte, más permisos/roles recreables. Conservar y probar recuperación aislada
+del respaldo definitivo antes de producción; pruebas de cuentas efímeras no son restauración
+SQL. Copia externa protegida y procedimiento exacto E9/E10 siguen pendientes registrados.
+
+### Hallazgos nuevos y propuestas (sin implementar)
+
+C = causa/patrón confirmado en código o HTTP; H = impacto/causa pendiente de medir.
+Prioridad alta de ensayo no equivale a incidente explotado ni autoriza activación productiva.
+Los IDs originales20 mantienen evidencia/criterios anteriores; no se duplican búsqueda,
+caché, capacidades, modal, cadenas públicas o26queries con nuevos nombres.
+
+| ID / clase | Recorrido, problema y evidencia | Causa o hipótesis | Propuesta y beneficio | Prioridad / impacto / esfuerzo | Riesgos y dependencias | Criterio de aceptación |
+| --- | --- | --- | --- | --- | --- | --- |
+| N01 · optimización/fiabilidad | IAM sync: gestor-identidades-auth.ts, sincronizar, transacción120s con llamada Auth y advisory lock | C retención durante I/O; H contribución al pico3min | Separar fases SQL/proveedor/finalización con versión y coordinación por identidad; reduce tiempo reteniendo pool/locks | Alta / alto / alto | No quitar lock sin fencing; fail-closed, hash/versión concurrentes; N06 y R01 | Fallo/latencia Auth no retiene transacción mientras espera; ediciones concurrentes no marcan preparada identidad vieja; recuperación y auditoría correctas |
+| N02 · experiencia de proceso/fiabilidad | prisma-administracion-usuarios.ts confirma SQL antes de sync; puede responder error tras persistir | C secuencia; H confusión/duplicación por reintento operador | Resultado pendiente explícito y recuperación autorizada por ID/versión; evitar recrear usuario o anunciar éxito total | Alta / alto / medio | Depende contrato N03 y coordinación N01; sin revelar cuentas a público ni guardar contraseñas en cola | Simular fallo tras commit: un usuario persistido, acceso bloqueado mientras pendiente, reintento seguro que no duplica, UI distingue estados |
+| N03 · deuda técnica/API | errores-http-catalogo/crm/cms.ts mapean textos/regex distintos | C fragilidad; no nuevo500 reproducido | Errores de aplicación con código estable y mapeo HTTP explícito, mensajes útiles y detalle privado; evita que cambio de texto rompa contrato | Media-alta / medio-alto / medio por contexto | No reescribir toda API; mantener clientes y401/403/404/409/429/503 | Tabla de errores esperados/inesperados por operación devuelve código/estado correctos; ninguna respuesta revela SQL/secretos |
+| N04 · fiabilidad/operación | supabase-imagenes.ts y campo-imagen: objeto verificado antes de referencia, cancelación/fallo deja residuo posible | C frontera no atómica; H volumen real de huérfanos | Conciliación/ciclo de vida de cargas pendientes con retención definida; recuperar referencias y controlar crecimiento sin borrar compartidos | Media / medio / medio-alto | Decisión sobre retención; política previa E5 conserva originales/no referenciados; no transacción distribuida ficticia | Sintéticos upload-cancel/SQLfallido/reintento: estado reconciliable, sin referencia rota ni borrado compartido; originales y93 intactos |
+| N05 · operación/dependencia productiva | despachar-contactos/crm y send-crm-email: flags apagados, evento/invocación, links4175, lease/ambiguo | C diseño ensayo; no defectuoso por estar apagado | Runbook de procesamiento/alertas/URL y resolución humana de ambiguos; evita pendientes silenciosos al operar | Alta antes de producción / alto / medio | Activación, frecuencia y facultad de reenvío requieren decisión; guardar prueba, sin SMTP nuevo ni scheduler ahora | Ensayo sintético controlado cubre retry/lease/ambiguo/obsoleto, permisos y no duplicar tras aceptación incierta; activación explícita separada E9/E10 |
+| N06 · deuda de pruebas | Tests seleccionados cubren negativos, pero no certifican todas las carreras/fallos distribuidos | C cobertura parcial de esta revisión; no afirmar ausencia total de tests | Matriz de invariantes vinculada a N01/R03/N04/N05/F02; pruebas necesarias por cambio, no por cantidad | Alta junto al cambio / alto / medio incremental | Tests SQL reales aislados vs mocks claramente etiquetados; sin correos/datos reales | Cada invariante crítica tiene prueba identificada y modalidad; evidencia de rollback/concurrencia/privilegios además del happy path |
+| N07 · deuda técnica/contratos | prisma-iam-client.ts convierte cliente operativo a PrismaClient local mediante doble cast | C frontera sin comprobación estructural suficiente en ese cast; drift actual no probado | Verificación de contratos lógicos y mapeo local/operativo al cambiar modelo; interfaz mínima si resuelve el cast | Media / medio / medio | Conservar dos esquemas, tablas/UUID y migraciones históricas; no nueva abstracción por estética | Cambio incompatible de campo/relación falla chequeo dirigido; operaciones críticas pasan en ambos destinos aislados sin migrate dev remoto |
+| N08 · deuda de operación/documentación | scripts/RESPALDOS.md E2 enumera esquemas antiguos y .env versionado; script actual distinto | C runbook histórico ambiguo, respaldo actual no defectuoso | Identificar sección histórica y enlace vigente con corte SQL+Storage/roles; evita ejecutar instrucciones desactualizadas | Media antes E9 / medio / bajo | Sin regenerar/restaurar backups por editar texto; retener historia y privacidad | Procedimiento inequívoco distingue esquema/corte/dump/objetos/roles, integridad y restauración aislada; revisión sin ejecutar sobre activa |
+| S01 · defecto técnico/mejora SEO | index.html lang=en, HTML genérico en6GET; metadatos-publicos.tsx primer p, sin og:image, solo twitter:card | C implementación; H efecto real en indexación/preview | Idioma correcto, metadata determinista por ruta, imágenes absolutas autorizadas y texto real; evaluar estrategia inicial específica sin SSR automático | Media-alta antes publicar / alto / bajo base, medio-alto por ruta | CMS SEO específico es nueva capacidad a decidir; build offline y refresco de publicaciones; fuentes oficiales | HTML inicial y DOM de rutas representativas comparados, sin texto de carga como descripción, canonical único y tarjetas completas; preview real se verifica aparte |
+| S02 · deuda SEO/URLs | canonical=window.location.origin+pathname; títulos/destinos dependen rutas y CMS | C sin dominio preferido explícito; alias/duplicaciones reales pendientes | Política de URLs canónicas, slugs y alias con dominio acordado; evitar señales contradictorias | Media antes E9 / medio / medio | Decidir www/alias y redirecciones; no modificar DNS/Plesk ahora; depende S01 | Una URL final por recurso publicado; enlaces internos/canonical/sitemap coinciden; errores y query interna tratados sin indexar duplicados |
+| S03 · protección de indexación | Portal/recuperación/suscripción sin noindex inicial demostrado; público de ensayo index,follow en código | C falta política de aplicación; no exposición pública local probada | Política noindex de ensayo y rutas de acceso/acción en HTML o headers apropiados; preservar autorización real | Alta antes exponer ensayo / alto / bajo-medio | Hosting real pendiente; robots Disallow no sustituye noindex ni acceso; nunca tokens en sitemap/logs | HTTP/DOM por entorno y rutas muestran política esperada; producción pública no se bloquea accidentalmente; API privada sigue denegando sin permiso |
+| S04 · defecto HTTP local/deuda SEO | Inexistente retorna200 Vite; sin robots/sitemap localizados en build/public | C dev; comportamiento Plesk pendiente | Definir404/410 según contenido real y sitemap/robots de rutas finales; evita servir ausencias como páginas válidas | Media-alta antes E9 / medio-alto / medio | Ruta real de resolución y SPA fallback hosting; no inventar redirecciones de contenido retirado | URL ausente responde apropiadamente en despliegue de ensayo, recursos activos200, sitemap excluye privados/retirados/búsqueda; sin perder enlaces SPA |
+| S05 · mejora SEO opcional | No JSON-LD localizado; CRM/CMS ya tienen datos reales | C ausencia en código revisado; beneficio de rich results no garantizado | Datos estructurados mínimos verificables de organización/sucursal/migas cuando correspondan | Baja / medio / medio | Después S01/S02 y revisión editorial; sin precios, ratings, stock o afirmaciones inventadas | Marcado coincide con contenido visible real y validador; ausencia de propiedad desconocida no se rellena ficticiamente |
+
+No se añade una propuesta de “mover todas las reglas a dominio”: categorías de validación
+transport/body, dominio, referencia SQL y permisos cumplen fines distintos. Revisar duplicación
+solo donde produzca divergencia, con regresión; extraer hash a puerto puede acompañar N01/N02.
+Tampoco se añade “auditoría completa de campos” como corrección: auditarCms evita deliberadamente
+texto/configuración. Un historial editorial con redacción y retención necesita decisión de
+negocio y privacidad antes de guardar más datos.
+
+### Dependencias y bloques pequeños actualizados
+
+Los bloques A–H originales se conservan como referencia. Esta ampliación ajusta la prioridad
+por nuevos riesgos, sin aprobar su implementación ni sustituir E9/E10.
+
+| Bloque | IDs / unidad propuesta | Dependencia y salida revisable |
+| --- | --- | --- |
+| A · Captura existente | R01, inactividad/público extremo | Mantener activa en paralelo; sin loops ni dar por resuelto el pico |
+| C · Desbloquear edición móvil | F01 | Primera corrección pequeña recomendada; Guardar accesible en móvil, teclado, ambos temas, sin rediseño |
+| B · Entrada portal | R02/R07 | Segunda unidad recomendada, con aislamiento por usuario/sesión y validación servidor; medir contenido útil y peticiones |
+| I1 · Delimitar sync | N01 diagnóstico dirigido + N06 | Instrumentación saneada y prueba de contrato/versión antes de rediseñar coordinación; confirmar contención real sin atribuir3min |
+| I2 · Corregir coordinación y estado pendiente | N01/N02; N03 solo contratos necesarios | Separada de I1 por complejidad; preservar fail-closed y superadmin; revisión de fallo/concurrencia antes de aceptar |
+| D · Gamas | R03 + N06 | Snapshot/consultas dentro del mismo bloqueo; comparar auditoría/atomicidad y versiones, no subir timeout |
+| E · Búsqueda administrativa | F02 + U04 donde facilite selector | Un contexto primero, paginación/filtros globales antes UI; coincidencias fuera página inicial |
+| F · Público útil | R04/R05/R08 | Una ruta lenta medida primero, separar recursos secundarios y cache invalidada; no vender Vite→build como mejora código |
+| J · API y contratos | N03 por contexto, N07 dirigido | Aprovechar siguientes cambios, no refactor global; prueba negativa y modelos compatibles |
+| K · Archivos y recuperación | N04/N08 | Acordar retención primero; documentos antes de limpieza, sintéticos al implementar |
+| L1 · SEO básico y exclusión | S01 base/S03 | Pequeño bloque independiente sin SSR; comprobar HTML por entorno y no exposición accidental |
+| L2 · URLs y metadata por ruta | S01 específico/S02/S04 | Decidir editorial/estrategia; mantener build y rutas Plesk como dependencias; pruebas hosting en E9 |
+| M · Preparar operación de colas | N05/N06 | Runbook primero, activación posterior explícita; conservar modo prueba/flags0 |
+| G/H · Comodidad y escala | U01–U08/R06/R09/R10, S05 | Aplazar salvo beneficio confirmado o fricción priorizada; no bloquear rendimiento crítico |
+
+**Recomendación:** elegir C y B como primeras unidades de bajo alcance; mantener A y hacer I1
+antes de comprometer I2. Continuar D/E y F según prioridad portal/público, sin aplazar la espera
+pública extrema por cosmética. L1 debe estar listo antes de exponer un entorno accesible a
+rastreadores. N05/N08 y L2 son preparación previa a E9, no autorizan producción. No afirmar
+que N01 explica todas las demoras ni prometer tiempos/porcentajes sin medición equivalente.
+
+**Decisiones del propietario necesarias solo si se eligen esos bloques:** retención de cargas
+sin referencia y quién puede eliminarlas (K); grado de edición SEO, dominio/alias y estrategia
+para HTML específico/actualización CMS (L2); frecuencia/responsable y política de resolución de
+correos ambiguos (M, antes de operar). Cambiar cascadas padre-hijo, auditabilidad editorial o
+crear un panel de colas sería ampliación funcional adicional; queda propuesta pendiente,
+no requisito asumido. Para F01/B/D no hace falta inventar reglas nuevas, sí selección del bloque.
+
+### Estado y cierre de esta ampliación
+
+Cambios versionados exclusivamente en este análisis, FASE5-ENTREGABLE8.5.md y
+CONTINUIDAD-CODEX.md. No implementadas propuestas ni modificados datos de negocio, esquemas,
+permisos, dependencias, proveedor o arquitectura. Sin correos/dispatch, build ni suites nuevas.
+Solo lectura de flags privados para comprobar prueba/despachos0, sin mostrar sus valores privados.
+Las seis lecturas HTTP no prueban renderizado completo, desempeño ni compatibilidad Plesk.
+
+Siguen pendientes: resultados públicos consistentes, pico3min, recuperación completa4175,
+seguridad/expiración remota aplazada, compatibilidad Plesk/HTTPS, validación integral y
+restauración aislada del respaldo definitivo emparejado con archivos antes de producción.
+E8.5 permanece abierto a selección y revisión del propietario; E9 validación/despliegue y
+E10 corte se mantienen sin iniciar. No push ni merge.
