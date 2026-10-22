@@ -256,3 +256,136 @@ Correo en prueba, despachos apagados. Sin correos ni cambios de producción.
 Propuesta fuera de estas dos observaciones: revisar por separado el alcance de búsqueda de
 listados generales del catálogo, cuyo filtrado textual actual se aplica a la página recibida.
 No se cambió ese comportamiento ni se amplió este entregable para rediseñarlo.
+
+## Incidencia de guardado de filas — revisión del propietario, 22 de octubre
+
+E8.5 continúa ABIERTO, sin aprobación nueva. La fila BB se identificó por consulta real:
+fila6, gama1/categoría1; grupo5 «Correas Trapezoidales Dobles, Correas en "V" Dobles o
+Correas Hexagonales». Antes de repetir se comprobó que BB seguía sin grupo, con su descripción
+original y enlace null. La captura no demuestra que el campo vacío represente el contenido
+persistido. No se editó BB ni se borró su descripción.
+
+Reproducción en Edge aislado, sin controlar Chrome: fila sintética18, «E85 prueba BB», código
+único registrado privadamente. El modal envía PATCH con grupoId textual, versión ISO exacta,
+nombre y opcionales vacíos normalizados a null. Contrato/validación/conversión bigint correctos.
+Los dos primeros intentos naturales dieron200; no se atribuyó inicialmente una causa.
+La traza del caso de uso real registró34 consultas y4,48s, cerca del timeout predeterminado
+de5000ms confirmado en Prisma7.10.0 instalado. La validación final repetía lecturas de grupo
+por cada fila/columna. Una prueba con50ms adicionales por llamada INDUCIDOS devolvióP2028
+a5,52s y confirmó rollback (grupo anterior intacto). Esa inducción no es una demora natural.
+
+Tras agrupar validaciones, la misma variante bajó a26 consultas y superó la prueba inducida
+(unos5,03s incluyendo lectura posterior). Sin embargo, una comprobación posterior REAL de UI
+todavía devolvió503: log privado correlacionado req-13, P2028 y transacción vencida, respuesta
+total8,18s incluyendo Auth. Esta prueba fallida se conserva: el cambio parcial no bastaba.
+Es reproducción real del defecto de tiempo transaccional; no se dispone de la traza original
+de la captura para demostrar que aquel intento concreto tuvo idéntico código interno.
+
+Corrección final:
+
+- Validación por conjuntos de IDs distintos, en la misma transacción, con los mismos filtros
+  gama/estado; no se omiten referencias eliminadas/ajenas ni autorización.
+- Una sola comprobación de plantilla; se conservan sus restricciones.
+- Límite10s únicamente para creación/edición transaccional de gamas, después de quitar N+1.
+  No se aumentan timeouts generales, del navegador, Auth o BD; Serializable, bloqueos,
+  versión optimista, snapshots completos y auditoría atómica permanecen. No hay reintento
+  automático de escrituras ni promesa de éxito con latencia ilimitada.
+- Un P2028 de transacción vencida devuelve503 con indicación de recargar/comprobar antes
+  de reintentar. Errores inesperados siguen genéricos. Logs solo código Prisma validado y
+  clasificación técnica; nunca mensaje del driver, SQL, parámetros o credenciales.
+
+Verificación REAL de la corrección final: asignación al grupo5 y cambio al grupo1 mediante
+el modal, ambos200, recarga de administración y fila en el tbody del grupo correspondiente
+en `/products/correas/trapezoidales`. Descripción/enlace sintéticos vacíos guardados como null.
+No se detectó un problema de orden visual como causa de persistencia. Se retiró solo la fila18
+tras comprobar ID/código/nombre/gama y cero valores dependientes; quedaron17 filas, BB idéntica
+al snapshot inicial (incluidas fechas) y auditoría intacta. La versión de la gama avanzó por
+las operaciones auditadas; no se rebobinó historial. Sin objetos Storage ni correos de prueba.
+
+Regresión dirigida31/31 (antes del ajuste final del límite) y22/22 final, con solapamiento.
+La final cubre agrupación de referencias, ausencia de grupo, límite Serializable específico,
+contrato API, timeout saneado, correlación opt-in y captura sin datos privados. Son dobles/
+VM para casos negativos, no certificados de permisos reales de todos los perfiles.
+
+### Capturar demoras extremas sin secretos
+
+Se añade `src/backend/diagnostico-http.ts`: solo NODE_ENV=development y
+DIAGNOSTICO_RENDIMIENTO=1. Emite Server-Timing app y UUID X-Diagnostico-Id y registra duración,
+plantilla de ruta y estado en logs del servidor. Sin cuerpos, parámetros, SQL o identidad.
+Está activado en el backend3003 de esta revisión; no habilita producción ni cambia permisos.
+Para futuros arranques opcionales: en PowerShell, `$env:DIAGNOSTICO_RENDIMIENTO='1'` antes de
+`pnpm dev:backend:operativo`. Sin esa variable no añade cabeceras de diagnóstico.
+
+Recorrido para el propietario cuando aparezca la demora:
+
+1. En Chrome, abrir4175/portal/acceso o Inicio, DevTools → Sources → Snippets; crear uno con
+   el contenido íntegro de `scripts/e85-capturar-demora.js` y ejecutarlo antes de la acción.
+2. Hacer login normalmente, entrar al portal/listado o navegar por enlaces a Sucursales y
+   Nosotros. No recargar la pestaña durante esta captura: vive solo en memoria.
+3. Si se atasca, ejecutar `ccDemora.resultado()` mientras espera y de nuevo al terminar.
+   Conservar ese JSON saneado, hora y pasos observados; `ccDemora.detener()` detiene la captura.
+4. Compartir solo el JSON saneado y la descripción del recorrido. NO exportar/adjuntar HAR,
+   cookies, encabezados completos, credenciales ni enlaces de recuperación. Para una demora
+   exclusiva de recarga inicial, usar Network → Timing y comunicar solo ruta sin query,
+   estado y duración; el snippet instalado después no mide retrospectivamente aquella espera.
+
+El snippet no envía telemetría: registra fetch/estado/duración, tareas largas y recursos
+clasificados, sin cuerpos/cabeceras privadas/URLs con tokens. El UUID permite correlacionar
+espera cliente con ejecución API; si domina API se instrumentará esa ruta concreta en lugar
+de atribuirla automáticamente a Supabase. No mide por sí solo cada consulta/Auth individual.
+Persisten abiertas mejora pública consistente y demoras de hasta3min. No se reproducen ni
+se declaran solucionadas por la corrección de gamas o por esta instrumentación.
+
+### Diagnóstico acotado público: módulos de desarrollo frente a frontend compilado
+
+Hipótesis: parte de la espera pública procede de módulos Vite/transferencia/renderizado,
+además de API/red. Tras terminar el build, se midieron tres vueltas por ruta en4175 y luego
+el MISMO frontend compilado servido temporalmente en127.0.0.1:4176, proxy SOLO GET público
+a la misma API3003. No se utilizó app.cjs en producción ni se relajó Auth; no se habilitó
+portal/correos/escrituras en ese servidor diagnóstico. No es despliegue ni prueba Plesk.
+
+| Contenido visible | Vite4175, mediana | Compilado local4176, mediana |
+| --- | --- | --- |
+| Sucursales | 3,77s | 1,96s |
+| Nosotros | 3,61s | 2,08s |
+| Inicio, solo contenedor | 2,77s | 3,17s |
+
+Transferencia observada: Sucursales10,16MB/89recursos frente a0,50MB/23–24; Nosotros10,46MB
+frente a0,54MB. Las series mantienen intercepción/caché HTTP desactivada y recursos externos
+bloqueados. No hubo build concurrente; la retirada acotada del fixture ocurrió durante parte
+de la serie Vite, por lo que no se presenta como comparación de laboratorio sin interferencias.
+Se conservan las tres muestras y resultados adversos (Inicio no mejora). Evidencias privadas:
+navegador-1792695083692.json y navegador-1792695176460.json.
+
+Resultado: hay evidencia de coste de ejecución/transferencia de desarrollo; no justifica
+atribuir todo a Supabase ni declarar optimizadas todas las públicas. Es un contraste entre
+modalidades locales, NO un antes/después de una corrección nueva ni evidencia de Linux/HTTPS.
+El servidor4176 es temporal y se detiene tras diagnosticar; entorno habitual4175 permanece.
+No hubo nuevos bucles de carga buscando el pico de3min sin una hipótesis. La captura opt-in
+anterior queda preparada para obtener evidencia cuando ocurra en el recorrido del propietario.
+
+### Verificación manual del guardado
+
+En4175, Catálogo → Categorías → Trapezoidales → Gama → Estructura → Filas / variantes:
+editar BB, elegir el grupo de correas dobles/hexagonales y guardar. Mantener su descripción
+si no se desea cambiarla; no es necesario vaciarla para asignar grupo. Debe cerrar el modal
+y confirmar «Estructura guardada». Recargar y verificar el grupo; revisar también Tabla técnica
+y `/products/correas/trapezoidales`. Solo realizar cambios que el propietario quiera conservar
+en BB: nuestras variantes usaron una fila temporal ya retirada, sin cambiar asociaciones reales.
+Si vuelve a fallar, comprobar primero el estado al recargar y conservar el código de diagnóstico;
+no insistir repetidamente. E8.5 permanece pendiente de nueva revisión y de rendimiento abierto.
+
+### Cierre técnico de esta corrección, sin cerrar E8.5
+
+Build FINAL aprobado después del ajuste10s: tipos frontend/backend, generación offline y
+release/plesk verificado;156versiones/integridades idénticas, sin migraciones/seeds/conexión
+de build. Lint dirigido de código nuevo y modificado aprobado salvo diagnóstico PREEXISTENTE
+no-useless-escape en esquemas-catalogo.ts: comparación HEAD/actual confirma1error idéntico,
+sin diagnósticos añadidos. Los errores generales documentados previamente siguen fuera de alcance.
+El .js de DevTools se comprobó con node --check y test VM de privacidad; verificación REAL
+adicional en Edge confirmó correlación UUID con respuestas públicas y posterior detención.
+
+Servidor diagnóstico4176 detenido y comprobado inaccesible. Backend3003 (diagnóstico dev
+opt-in activo) y frontend4175 quedan disponibles; frontend200/API privada sin sesión401
+verificados. Mantener correo en prueba/despachos apagados, pendientes de producción anteriores
+y E8.5 abierto. La revisión Git debe excluir todas las evidencias/capturas/fixtures de backup.

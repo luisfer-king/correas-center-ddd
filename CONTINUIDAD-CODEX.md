@@ -482,3 +482,44 @@ los cuatro archivos con diagnósticos previos sin nuevos errores; no declarar li
 limpio. Sin migraciones/seed. Backend reiniciado controladamente en3003 y Vite4175 conservado;
 frontend200 y API privada sincookie401 comprobados. Ambos quedan disponibles para revisión.
 La copia temporal de credenciales de medición fue retirada; originales privados intactos.
+
+## E8.5 abierto: incidencia de guardado corregida — revisión del 22 de octubre
+
+El propietario NO aprobó E8.5: reportó Error interno al asignar grupo a BB. Inspección real:
+fila6/gama1, grupo5 de la misma gama; intento no persistido. BB conserva descripción original,
+grupo null y fechas intactas. No se editaron sus datos para reproducir el fallo.
+
+Reproducción con fila sintética18, contrato PATCH correcto y opcionales null. Causa reproducida:
+P2028 real, transacción vencida (respuesta8,18s con Auth); validación N+1,34consultas y4,48s
+en una muestra del caso de uso, contra límite Prisma5s. Ensayo de50ms por consulta fue
+INDUCIDO y verificó rollback; no confundirlo con el fallo real. No hay traza de la captura
+original para afirmar su código exacto. Quitar N+1 por sí solo no bastó y se documentó ese fallo.
+
+Validación por conjuntos preserva gama/estado/IDs;26consultas en variante comparable. Límite
+acotado10s solo en transacciones gamas, Serializable/permisos/bloqueos/versión/auditoría intactos;
+sin reintentos automáticos ni aumento general de timeouts. Timeout503 útil y logs saneados.
+UI final: grupo5 y cambio a1, guardado200, recarga y agrupación admin/pública correctos.
+Solo se eliminó fila sintética18 tras verificar identidad/cero dependencias;17filas restantes,
+BB intacta y auditoría conservada. No migraciones/grants ni Storage/correos modificados.
+
+Captura segura opcional: DIAGNOSTICO_RENDIMIENTO=1 en backend de desarrollo añade Server-Timing
+y UUID correlacionable; scripts/e85-capturar-demora.js como Snippet de DevTools antes del
+recorrido, ccDemora.resultado() mientras espera/al terminar, ccDemora.detener() al concluir.
+Solo memoria, rutas clasificadas, sin cuerpos/tokens ni envío externo; no compartir HAR.
+Detalle, evidencias reales/inducidas y recorrido en FASE5-ENTREGABLE8.5.md. Mejora pública
+consistente y picos de3min SIGUEN ABIERTOS; no atribuirlos automáticamente a Supabase.
+E8.5 espera nueva revisión del propietario. Correo prueba/despachos apagados; no E9/producción.
+
+Diagnóstico público acotado: misma API3003, tres vueltas por ruta Vite4175 y compilado local
+temporal4176 (solo GET público). Medianas Sucursales3,77→1,96s, Nosotros3,61→2,08s; Inicio
+contenedor2,77→3,17s (no mejora). Bytes ~10,16MB→0,50MB en Sucursales. Contrasta modalidades,
+NO prueba una nueva optimización ni Plesk; captura con caché HTTP desactivada/externalbloqueado,
+retirada acotada de fixture solapada con parte de Vite. Rendimiento público global/picos3min
+siguen pendientes; usar captura segura al ocurrir, no repetir cargas sin hipótesis.
+
+Corrección: build final completo aprobado (156locks coherentes), regresión final22/22 y
+snippet verificado además en Edge real. Lint dirigido sin nuevos diagnósticos; esquemas-catalogo
+conserva1no-useless-escape idéntico aHEAD y errores generales previos no se corrigen aquí.
+4176 detenido/comprobado inaccesible;3003 y4175 disponibles (401privada/200frontend).
+Documentación contiene pasos concretos para revisar el guardado y capturar la demora.
+E8.5 permanece abierto; no afirmar solucionados tiempos públicos o pico3min.

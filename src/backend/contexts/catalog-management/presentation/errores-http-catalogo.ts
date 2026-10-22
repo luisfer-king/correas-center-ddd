@@ -4,6 +4,10 @@ export function registrarErroresCatalogo(app: FastifyInstance) {
   app.setErrorHandler((error, request, reply) => {
     const fallo = error as Error & { validation?: unknown; code?: string; statusCode?: number }
     if (fallo.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas solicitudes' })
+    if (fallo.code === 'P2028' && /transaction.*(expired|timeout)|expired transaction/i.test(fallo.message)) {
+      request.log.error({ evento: 'error_contexto', codigo: 'P2028', transaccionVencida: true }, 'Fallo Catálogo')
+      return reply.code(503).send({ error: 'No se pudo completar el guardado a tiempo. Recarga y comprueba el estado antes de volver a intentarlo.' })
+    }
     const estadoGamas = estadoErrorGamas(fallo.message)
     if (estadoGamas) return reply.code(estadoGamas).send({ error: fallo.message })
     if (fallo.statusCode === 413) return reply.code(413).send({error:'Solicitud demasiado grande'})
@@ -12,7 +16,11 @@ export function registrarErroresCatalogo(app: FastifyInstance) {
     if (fallo.message === 'Acceso denegado') return reply.code(403).send({ error: fallo.message })
     if (fallo.message === 'Registro no disponible' || fallo.message === 'Asignación no disponible') return reply.code(404).send({ error: fallo.message })
     if (['P2002','P2003','P2034'].includes(fallo.code ?? '') || /(?:modificad[oa] por otra operación|ya registrada|Registro eliminado|Relación eliminada|no está activo|no está inactivo|no activa|no inactiva|Referencia no disponible|misma empresa)/.test(fallo.message)) return reply.code(409).send({ error: 'Operación incompatible con el estado actual' })
-    request.log.error({ evento: 'error_contexto' }, 'Fallo Catálogo')
+    // Diagnóstico técnico acotado: nunca incluir consultas, parámetros ni el mensaje del driver.
+    request.log.error({ evento: 'error_contexto',
+      codigo: /^P\d{4}$/.test(fallo.code ?? '') ? fallo.code : undefined,
+      transaccionVencida: /transaction.*(expired|timeout)|expired transaction/i.test(fallo.message),
+    }, 'Fallo Catálogo')
     return reply.code(500).send({ error: 'Error interno' })
   })
 }

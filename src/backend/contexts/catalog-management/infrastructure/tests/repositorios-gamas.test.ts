@@ -72,7 +72,7 @@ test('lectura sin eliminados oculta sus celdas y mantiene historia explícita',(
 test('unidad de trabajo comprueba permiso antes de llamar al trabajo y usa Serializable',async()=>{
   let llamado=false
   const tx={perfil:{findFirst:async()=>null}}
-  const db={$transaction:async(fn:(t:typeof tx)=>Promise<unknown>,opciones:unknown)=>{assert.deepEqual(opciones,{isolationLevel:'Serializable'});return fn(tx)}} as unknown as PrismaClient
+  const db={$transaction:async(fn:(t:typeof tx)=>Promise<unknown>,opciones:unknown)=>{assert.deepEqual(opciones,{isolationLevel:'Serializable',timeout:10000});return fn(tx)}} as unknown as PrismaClient
   const repo=new PrismaUnidadTrabajoGamas(db)
   await assert.rejects(repo.editar(1n,fecha,'11111111-1111-4111-8111-111111111111',async()=>{llamado=true}),/Acceso denegado/)
   assert.equal(llamado,false)

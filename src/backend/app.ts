@@ -30,6 +30,7 @@ import { SupabaseIdentidades } from './contexts/identity-access-management/infra
 import { proxiesConfiables, solicitudParaLog } from './seguridad-despliegue.js';
 import { registrarLecturasPorSolicitud } from './shared/infrastructure/lecturas-por-solicitud.js';
 import { registrarInicioPortal } from './composition/inicio-portal.js';
+import { registrarDiagnosticoHttp } from './diagnostico-http.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
   const app = Fastify({ logger: { serializers: { req: solicitudParaLog }, redact: ['req.headers.cookie', 'req.headers.authorization',
@@ -37,6 +38,7 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     trustProxy: proxiesConfiables(process.env.TRUSTED_PROXY_CIDRS),
     ajv: { customOptions: { removeAdditional: false } } });
   registrarLecturasPorSolicitud(app);
+  registrarDiagnosticoHttp(app);
   const origen = pruebas?.config.origen ?? process.env.PORTAL_ORIGIN ?? 'http://localhost:5173';
   const url = new URL(origen);
   if (url.origin !== origen || url.pathname !== '/' || url.search || url.hash ||

@@ -46,7 +46,7 @@ export class PrismaUnidadTrabajoGamas implements UnidadTrabajoGamas {
       const candidata=new GamaCategoria({id:1n,categoriaId,productoId:categoria.productoId,gamaOrigenId:null,titulo:d.titulo,descripcion:d.descripcion,imagen:d.imagen,estado:'activo',fechas:{creadoEn:cuando,actualizadoEn:cuando,eliminadoEn:null}})
       const f=await tx.gamaCategoria.create({data:{...datosGamaCategoria(candidata),categoriaId,productoId:categoria.productoId,gamaOrigenId:origenId,creadoEn:cuando,actualizadoEn:cuando}})
       return this.trabajar(tx,aGamaCategoria(f),cuando,actorId,null,trabajo,opciones,origen)
-    })
+    }, { timeout: 10000 })
   }
   editar<T>(gamaId: bigint,versionAnterior: Date,actorId: string,trabajo: (s: SesionGama)=>Promise<T>, opciones: OpcionesEscrituraGama = {}): Promise<ResultadoEscrituraGama<T>> {
     return transaccionCatalogo(this.db,async tx=>{
@@ -59,7 +59,9 @@ export class PrismaUnidadTrabajoGamas implements UnidadTrabajoGamas {
       if (!actual || actual.gama.estado==='eliminado') throw new Error('Gama no disponible')
       if (actual.gama.actualizadoEn.getTime()!==versionCatalogo(versionAnterior).getTime()) throw new Error('Gama modificada por otra operación')
       return this.trabajar(tx,actual.gama,nuevaVersionGama(actual.gama.actualizadoEn),actorId,jsonGama(actual),trabajo,opciones,null)
-    })
+    // Gamas carga dos instantáneas completas para validar/auditar. Medido en ensayo remoto:
+    // tras quitar N+1 aún puede exceder 5s. Límite acotado solo aquí, sin relajar aislamiento.
+    }, { timeout: 10000 })
   }
   private async trabajar<T>(tx: TxCatalogo,gama: GamaCategoria,cuando: Date,actorId: string,anterior: Json,trabajo: (s: SesionGama)=>Promise<T>, opciones: OpcionesEscrituraGama, origen: GamaCompleta | null): Promise<ResultadoEscrituraGama<T>> {
     const resultado=await trabajo(Object.freeze({gama,origen,cuando:new Date(cuando),gruposColumnas:new PrismaGruposColumnasGama(tx,gama.id,cuando),gruposFilas:new PrismaGruposFilasGama(tx,gama.id,cuando),columnas:new PrismaColumnasGama(tx,gama.id,cuando),filas:new PrismaFilasGama(tx,gama.id,cuando),valores:new PrismaValoresGama(tx,gama.id,cuando)}))
