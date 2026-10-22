@@ -11,11 +11,11 @@ import { obtenerMarcoPublico } from '../src/frontend/features/publico/api/client
 import { sanearHtmlCms } from '../src/frontend/features/publico/presentation/html-cms'
 import { IconoRedSocial, resolverIconoRedSocial } from '../src/frontend/features/publico/presentation/icono-red-social'
 import { WhatsAppPublico } from '../src/frontend/features/publico/presentation/whatsapp-publico'
-import { ContenidoInstitucional } from '../src/frontend/features/publico/presentation/contenido-institucional'
 import { BloqueCatalogoInicio } from '../src/frontend/features/publico/presentation/bloque-catalogo-inicio'
 import { HeroPublico } from '../src/frontend/features/publico/presentation/hero-publico'
 Object.assign(globalThis,{React})
 registerHooks({load(url,c,next){return url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:next(url,c)}})
+const { ContenidoInstitucional } = await import('../src/frontend/features/publico/presentation/contenido-institucional')
 
 test('deduplica lectores simultáneos; cancelar uno no cancela al otro',async()=>{
  invalidarCachePublica();let llamadas=0,resolver!:(v:number)=>void
@@ -55,7 +55,7 @@ const registros=[{id:'1',identificador:'introduccion',nombre:'Nuestra empresa',d
 const response=(items:unknown[])=>new Response(JSON.stringify({items,limite:100,desplazamiento:0,hayMas:false}),{headers:{'content-type':'application/json'}})
 test('Nosotros consulta registros publicados y cambia de pestaña con teclado',async()=>{
  const m=await montar(<ContenidoInstitucional ruta="/about" empresa="Empresa" />,async()=>response(registros))
- try{assert.ok(document.body.textContent?.includes('Texto administrado'));const tabs=[...document.querySelectorAll('[role="tab"]')];assert.equal(tabs.length,2);await act(async()=>tabs[0].dispatchEvent(new window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));assert.equal(tabs[1].getAttribute('aria-selected'),'true');assert.ok(document.querySelector('[role="tabpanel"]')?.textContent?.includes('Misión publicada'))}finally{await m.cerrar()}
+ try{assert.ok(document.body.textContent?.includes('Texto administrado'));const tabs=[...document.querySelectorAll('[role="tab"]')];assert.equal(tabs.length,2);await act(async()=>tabs[0].dispatchEvent(new window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));assert.equal(tabs[1].getAttribute('aria-selected'),'true');assert.ok(document.querySelector('[role="tabpanel"]:not([hidden])')?.textContent?.includes('Misión publicada'))}finally{await m.cerrar()}
 })
 test('registro legal publicado tiene prioridad sobre contenido inicial',async()=>{
  const r=[{id:'9',identificador:'privacidad',nombre:'Política de nuestra empresa',descripcion:null,orden:1,contenidos:[{id:'90',titulo:'Contenido publicado',subtitulo:null,descripcion:'<p>Texto vigente</p>',icono:null,orden:1}]}]

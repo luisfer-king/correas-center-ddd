@@ -330,3 +330,56 @@ no cambió código de producto ni migraciones. Modo prueba y ambas banderas de d
 Conservar todos los pendientes previos de producción (Plesk/Linux/HTTPS, Auth4175 y expiración
 remota aplazadas, seguridad registrada, E9, copia externa y restauración AISLADA definitiva
 PostgreSQL+Storage E10). No iniciar E8 ni push/merge sin nueva instrucción.
+
+## Plan vigente tras cierre E7 — E8 y nuevo E8.5
+
+El propietario confirmó E7 y autorizó E8 (Sucursales y Nosotros) únicamente en ensayo remoto.
+Leer FASE5-ENTREGABLE8.md. Cierre E8 pendiente de su confirmación visual; no anticiparla.
+Conservar contenido real, CRM/CMS, permisos, edición administrativa y funcionamiento local.
+
+Ampliación expresamente acordada, todavía NO autorizada para implementar:
+E8.5 — Revisiones y modificaciones, después de E8 y antes de E9, sin renumerar lo existente.
+Se organizará con las observaciones que entregue el propietario antes de comenzar: orden,
+claridad, usabilidad, correcciones funcionales/visuales y navegación en público/administración.
+No equivale a rediseño general ni autorización abierta.
+
+Observación01 de E8.5: tabla de gamas sin agrupación clara por grupo. Cuando se autorice:
+identificar vista y relación/orden, agrupar globalmente por grupo y ordenar dentro de cadauno,
+conservar filtros/acciones/paginación; no limitarse a ordenar la página visible si la agrupación
+global queda mal. No modificar asociaciones reales. Otras observaciones pendientes de recibir.
+No se investiga ni implementa esta observación durante E8.
+
+Orden restante: E8 → E8.5 → E9 (validación integral y despliegue, incluidos cambios E8.5)
+→ E10 (corte productivo). Mantener correo prueba/ambos despachos0; sin envíos, Plesk/DNS,
+producción, push o merge. Conservar todos los pendientes de seguridad, Auth4175/expiración,
+compatibilidad Plesk/Linux/HTTPS, copia externa y restauración DEFINITIVA AISLADA PG+Storage E10.
+
+### E8 implementado — pendiente de confirmación visual del propietario
+
+Sucursales /branches ahora tiene vista específica (antes destino genérico),4sucursales reales,
+detalles independientes nativos, datos disponibles y enlaces/mapas validados. Nosotros /about
+conserva registros/pestañas CMS y edición existente, mejora jerarquía, tarjetas e historia,
+evita duplicados idénticos y presenta el logo configurado con fondo oscuro. Sin foto inventada:
+Registros CMS no tienen imagen institucional asociada. Legal /privacy,/terms preservado.
+
+Pruebas REALES Edge aislado (no Chrome): escritorio1440/móvil390y320 sin overflow; Enter/Espacio,
+Tab/foco visible, tabs con flechas/Home/End, logo cargado, enlaces y Contacto. Vacíos/503/logo404
+y entradas inválidas se simularon en red; reintento recuperaAPIreal. Cero escrituras aAPIpropia,
+no correos ni fixtures persistentes. Los mapas se validaron por iframe/destino; no se garantiza
+interacción o todas las teselas externas. Reconciliación SHA256 de datos CRM/CMS sin diferencias.
+
+2tests destinos+2existentes afectados aprobados; lint dirigido0; pnpm build frontend/backend
+aprobado offline,156versiones/integridades conservadas. No migraciones/BD/Storage/Auth/permisos
+ni dependencias modificados. Mantener prisma7.config.ts y conexiones habituales separadas.
+Evidencias privadas en backup/fase8; ver FASE5-ENTREGABLE8.md para lista visual y límites.
+
+Comparación lint HEAD/actual: vista-publica conserva 1error/2advertencias de hooks y el test
+existente conserva 1error no-unused-vars; sin diagnósticos nuevos. No declarar lint general
+aprobado. Revisión de exclusiones y valores privados conocidos sin coincidencias en índice
+ni release; evidencias privadas no versionadas. No equivale a revisión de todo el historial.
+
+E8 NO cerrado todavía: espera confirmación visual del propietario en /branches y /about.
+E8.5 únicamente registrado (gamas por grupos y observaciones por recibir), sin implementar;
+no comenzar hasta nueva instrucción. Orden E8 → E8.5 → E9incluyendoE8.5 → E10.
+Ambos despachos0, modo prueba, no envíos/Plesk/DNS/producción/push/merge. Pendientes previos
+conservados, especialmente compatibilidad Plesk/HTTPS y restauración AISLADA definitiva PG+Storage.
