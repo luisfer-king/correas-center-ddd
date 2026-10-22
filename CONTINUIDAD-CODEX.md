@@ -379,7 +379,39 @@ aprobado. Revisión de exclusiones y valores privados conocidos sin coincidencia
 ni release; evidencias privadas no versionadas. No equivale a revisión de todo el historial.
 
 E8 NO cerrado todavía: espera confirmación visual del propietario en /branches y /about.
-E8.5 únicamente registrado (gamas por grupos y observaciones por recibir), sin implementar;
+E8.5 únicamente registrado (gamas por grupos y rendimiento prioritario), sin implementar;
 no comenzar hasta nueva instrucción. Orden E8 → E8.5 → E9incluyendoE8.5 → E10.
 Ambos despachos0, modo prueba, no envíos/Plesk/DNS/producción/push/merge. Pendientes previos
 conservados, especialmente compatibilidad Plesk/HTTPS y restauración AISLADA definitiva PG+Storage.
+
+### E8.5 — ampliación de planificación, 22 de octubre de 2026
+
+E8 sigue pendiente de revisión/confirmación visual del propietario. El nuevo mensaje no
+aprueba sus vistas ni autoriza iniciar E8.5. Solo documentación; no medir ni optimizar todavía.
+Detalle vigente en la sección E8.5 de FASE5-ENTREGABLE8.md.
+
+Prioridad: rendimiento del portal y sitio público. Tiempos observados por el propietario:
+20–40 segundos habituales al entrar al portal, peor caso aproximado de 3 minutos; también
+lentitud al recuperar registros públicos. NO son mediciones instrumentadas ni demuestran
+que Supabase sea la única causa.
+
+Al autorizarse E8.5: línea base reproducible sin secretos/PII, separando autenticación,
+sesión/permisos, API, conexión/consultas BD, transferencia y renderizado. Identificar bloqueos,
+duplicados, encadenamientos, consultas repetidas, reintentos/timeouts y conexiones; distinguir
+primera carga, posteriores e inactividad. Optimizar las causas predominantes según evidencia:
+consultas/relaciones/campos/paginación/índices justificados, reutilización de conexiones,
+Auth/IAM, paralelismo independiente y caché/invalidación aislada por usuario y sesión.
+Datos secundarios no deben bloquear toda la vista; estados claros de carga/error/reintento.
+Spinner/skeleton, mayor timeout u ocultar contenido no acreditan solución del rendimiento.
+
+Preservar permisos, superadmin, auditoría, reglas, sesión, TLS y RLS; caché sin exposición
+entre usuarios ni acceso con permisos revocados. No cambiar proveedor/plan/arquitectura sin
+justificación y autorización. Comparar antes/después con varias mediciones equivalentes de
+acceso al portal, listados y principales vistas públicas; registrar causas/cambios/limitaciones,
+definir objetivos medibles desde diagnóstico y separar desarrollo de validación Plesk en E9.
+
+Mantener gamas: agrupación global por grupo/orden interno, filtros/acciones/paginación,
+sin alterar asociaciones ni limitar el arreglo a la página visible. Otras observaciones
+podrán incorporarse antes de iniciar. Orden E8 → E8.5 → E9 → E10 sin renumerar.
+Sin build ni pruebas funcionales por esta edición documental; sin cambios de configuración,
+correo prueba/despacho apagado conservados, sin Plesk/producción/push/merge.

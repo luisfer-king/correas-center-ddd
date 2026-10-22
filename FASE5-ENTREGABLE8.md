@@ -168,7 +168,38 @@ paginación. Verificar agrupación global, evitando ordenar solo los registros d
 visible si deja el resultado general incorrecto. No alterar asociaciones reales para
 resolver presentación. Aún no se investigó ni modificó esa vista en E8.
 
-Observaciones adicionales: pendientes de recibir y priorizar con el propietario.
+### Observación02 — prioridad de rendimiento (registrada el 22 de octubre de 2026)
+
+El propietario observa entradas al portal de 20–40 segundos habitualmente y un peor caso
+aproximado de 3 minutos, además de lentitud al recuperar registros públicos. Son observaciones
+del usuario, no mediciones instrumentadas. No atribuir la causa únicamente a Supabase.
+Esta prioridad se incorpora a E8.5; no se inicia diagnóstico ni implementación ahora.
+
+Cuando se autorice E8.5:
+
+1. Establecer una línea base reproducible, sin secretos ni datos personales en las evidencias.
+   Medir separadamente autenticación, sesión/permisos, llamadas API, conexión y consultas de BD,
+   transferencia de datos y renderizado. Identificar peticiones que bloquean el portal o el
+   contenido público; revisar duplicaciones, cadenas innecesarias, consultas repetidas,
+   reintentos, timeouts y conexiones. Distinguir primera carga, posteriores e inactividad.
+2. Priorizar causas que expliquen la mayor demora. Revisar consultas, relaciones, selección
+   de campos, paginación e índices solo cuando lo justifiquen las mediciones; reutilización
+   de conexiones y comprobaciones Auth/IAM; evitar llamadas duplicadas y paralelizar las
+   independientes. Revisar caché e invalidaciones, aislando datos privados por usuario/sesión.
+   Impedir que datos secundarios bloqueen toda la página, con carga, error y reintento claros.
+   Un spinner/skeleton, mayor timeout u ocultar contenido no resuelven por sí solos la demora.
+3. Preservar permisos, restricciones del superadministrador, auditoría y reglas de negocio.
+   No omitir validaciones de sesión ni desactivar TLS, RLS u otras protecciones. La caché no
+   debe conservar acceso con permisos revocados ni mostrar datos de otro usuario. Cambios de
+   proveedor, plan o arquitectura requieren justificación y autorización previa del propietario.
+4. Comparar antes/después en condiciones equivalentes con varias mediciones: acceso al portal,
+   navegación entre listados y principales vistas públicas. Documentar tiempos, causas,
+   cambios y limitaciones; definir objetivos medibles desde el diagnóstico, sin prometer un
+   tiempo fijo sin evidencia. Separar resultados de desarrollo de verificaciones Plesk en E9.
+
+La observación01 de gamas permanece íntegra. Otras observaciones quedan abiertas para
+incorporación y priorización antes del inicio, sin autorizar un rediseño general.
+E8 continúa pendiente de confirmación visual; este registro no implica aprobación de sus vistas.
 
 ## Límites y pendientes conservados
 
