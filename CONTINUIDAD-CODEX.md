@@ -523,3 +523,35 @@ conserva1no-useless-escape idéntico aHEAD y errores generales previos no se cor
 4176 detenido/comprobado inaccesible;3003 y4175 disponibles (401privada/200frontend).
 Documentación contiene pasos concretos para revisar el guardado y capturar la demora.
 E8.5 permanece abierto; no afirmar solucionados tiempos públicos o pico3min.
+
+## Confirmación puntual y análisis ampliado E8.5
+
+El propietario confirmó el guardado al asignar grupo a fila. Incidencia confirmada en su
+revisión; E8.5 NO aprobado/cerrado. BB sin grupo en entradas anteriores era un snapshot del
+diagnóstico; no deshacer cambios posteriores del propietario ni asumir su estado actual.
+
+Nueva autorización: SOLO diagnóstico/propuestas de velocidad, diseño y facilidad de uso
+del sitio público y portal. Informe FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md:20propuestas
+F/R/U con evidencia/hipótesis, prioridad, esfuerzo, riesgos y criterio de aceptación; bloques
+A–H para aprobar. No implementar automáticamente sus recomendaciones.
+
+Reutilizadas mediciones previas; lectura de código e inspección Edge aislado (sin Chrome),
+sin guardados/fixtures ni cambios de contenido. Listados claros y formularios oscuros de
+IAM/Catálogo/CRM/CMS, público/móvil; sin certificación completa de contraste/teclado.
+Datos de sesión/auditoría normales de lectura, no operaciones comerciales. Conteos de solo
+lectura dimensionan búsqueda (CMS27contenidos frente a25por página); no nuevo corte global.
+
+Prioridad recomendada: B lecturas repetidas/capacidades de portal, C modal móvil de producto,
+D reducción segura de consultas de gamas, manteniendo A captura real del episodio lento.
+Después E búsqueda global administrativa y F camino público útil, según prioridad del
+propietario; G/H mejoras de comodidad/escala posteriores y condicionadas a evidencia.
+Modal móvil observado:350px cliente/417contenido, Guardar fuera; no corregido todavía.
+Catálogo/CRM filtran páginas100 y CMS25; IAMUsuarios recibe todo, público filtra antes de
+paginar o consulta servidor según ruta: no generalizar la limitación a todos los contextos.
+CMS muestra lecturas extra de capacidades; StrictMode puede afectar duplicaciones de dev.
+
+Rendimiento público consistente y pico3min siguen abiertos; falta captura de inactividad
+real, no prometer resolución por límite10s ni comparación Vite/compilado. Mantener todos
+los pendientes productivos. Solo cambio documental: sin nuevo build/suites/migraciones,
+permisos/dependencias ni Plesk/DNS/producción; correo prueba/despachos0 comprobados.
+Esperar decisión explícita de bloques. No E9, push o merge.

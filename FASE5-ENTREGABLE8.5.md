@@ -389,3 +389,31 @@ Servidor diagnóstico4176 detenido y comprobado inaccesible. Backend3003 (diagn�
 opt-in activo) y frontend4175 quedan disponibles; frontend200/API privada sin sesión401
 verificados. Mantener correo en prueba/despachos apagados, pendientes de producción anteriores
 y E8.5 abierto. La revisión Git debe excluir todas las evidencias/capturas/fixtures de backup.
+
+## Confirmación específica del propietario y ampliación solo de análisis
+
+El propietario confirmó que guardar la asignación de grupo a una fila funciona correctamente
+en su revisión. Queda registrada SOLO esa confirmación funcional; no es aprobación general
+ni cierre de E8.5. Las instantáneas anteriores de BB sin grupo describen el estado previo
+al diagnóstico, no ordenan deshacer una asignación posterior del propietario.
+
+Se autorizó ampliar el ANÁLISIS de velocidad, diseño y facilidad de uso del público/portal.
+Resultado en FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md:20propuestas, evidencia real frente a
+código/hipótesis, prioridades, esfuerzo, riesgos, aceptación y bloques pequeños para decidir.
+Ninguna de esas nuevas mejoras se implementó. Solo documentos versionados; sin repetir
+build ni suites funcionales por este cambio. Inspecciones nuevas acotadas de lectura:
+listados claros/formularios oscuros de los cuatro contextos, público y móvil, sin guardar.
+
+Hallazgos para priorizar: lecturas de capacidades adicionales al bootstrap (CMS destacó
+en una muestra fría), duplicación transaccional restante de gamas, búsqueda por página
+en Catálogo/CRM/CMS y desborde del modal de imagen de producto móvil (350px frente a417px
+de contenido, Guardar recortado). Este último es propuesta pendiente de corrección, no
+cambio realizado. Las observaciones de imágenes inicialmente bloqueadas o pendientes de
+decodificación no se consideran referencias rotas. No extrapolar efectos de StrictMode
+de desarrollo a producción ni tiempos aislados a una mejora estadística.
+
+Se mantienen abiertos la mejora pública consistente y el pico3min. Falta captura de un
+episodio extremo/retorno real de inactividad con correlación; se conserva la instrumentación
+existente. Comparación Vite/compilado sigue siendo contraste local de modalidades.
+Correo prueba/despachos0 conservados; sin datos de negocio modificados, correos, Plesk,
+producción o E9. E8.5 espera decisión de bloques y nueva revisión del propietario.
