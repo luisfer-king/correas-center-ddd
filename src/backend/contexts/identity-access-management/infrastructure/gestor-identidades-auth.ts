@@ -1,3 +1,4 @@
+import { iniciarMedicionIdentidad, medirProveedorIdentidad, type MetricaIdentidad, type OrigenSincronizacion } from './diagnostico-identidades.js'
 import { argon2id, hash, verify } from 'argon2'
 import { randomBytes } from 'node:crypto'
 import { Email } from '../../../shared/domain/value-objects.js'
@@ -5,7 +6,7 @@ import type { Prisma, PrismaClient } from '../../../generated/prisma/client.js'
 import type { ProveedorIdentidades } from '../application/ports/proveedor-identidades.js'
 
 export class GestorIdentidadesAuth {
-    constructor(private readonly db: PrismaClient, readonly proveedor: ProveedorIdentidades) {}
+    constructor(private readonly db: PrismaClient, readonly proveedor: ProveedorIdentidades, private readonly observar?: (dato: MetricaIdentidad) => void) {}
     async pendiente(tx: Prisma.TransactionClient, id: string, clave = false) {
         if(process.env.IAM_DATABASE_TARGET==='operativo') {
             await tx.$executeRaw`INSERT INTO cc_iam.identidades(usuario_id,origen,pendiente,sincronizar_clave) VALUES(${id}::uuid,'desarrollo',true,true)
@@ -25,26 +26,35 @@ export class GestorIdentidadesAuth {
         const v = await this.db.identidadAuth.findUnique({ where: { usuarioId: id } })
         return Boolean(v && v.authUserId === id && v.proyecto === 'waeagbxknzkygvhpijcq')
     }
-    async sincronizar(id: string, password?: string) {
+    async sincronizar(id: string, password?: string, origen: OrigenSincronizacion = 'manual') {
+        const medicion = iniciarMedicionIdentidad(origen, this.observar)
         try {
             await this.db.$transaction(async tx => {
-                // Serializa sincronizadores; una edición concurrente invalida la versión al finalizar.
-                await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${id},0))`
-                const identidad = await tx.identidadAuth.findUniqueOrThrow({ where: { usuarioId: id } })
-                if (!identidad.pendiente) return
-                const cuenta = await tx.usuario.findUniqueOrThrow({ where: { id }, include: { relPerfil: true } })
-                const p = cuenta.relPerfil
-                if (!p || !p.email || p.email !== cuenta.email) throw new Error('Correspondencia de identidad en conflicto')
-                if (password && (!cuenta.encryptedPassword || !await verify(cuenta.encryptedPassword,password))) throw new Error('Sincronización concurrente')
-                await this.proveedor.sincronizar({ id, email: p.email, verificado: Boolean(p.emailVerifiedAt),
-                    activo: p.estado === 'activo' && !p.eliminadoEn,
-                    ...(identidad.sincronizarClave && password ? { password } : {}),
-                    ...(identidad.sincronizarClave && cuenta.encryptedPassword ? { hash: cuenta.encryptedPassword } : {}) })
-                const ready = await tx.identidadAuth.updateMany({ where: { usuarioId: id, version: identidad.version },
-                    data: { pendiente: false, sincronizarClave: false } })
-                if (ready.count !== 1) throw new Error('Sincronización concurrente')
+                medicion?.marcar('tx')
+                try {
+                    medicion?.marcar('solicitud_bloqueo')
+                    // Serializa sincronizadores; una edición concurrente invalida la versión al finalizar.
+                    await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${id},0))`
+                    medicion?.marcar('bloqueo')
+                    const identidad = await tx.identidadAuth.findUniqueOrThrow({ where: { usuarioId: id } })
+                    if (!identidad.pendiente) return
+                    const cuenta = await tx.usuario.findUniqueOrThrow({ where: { id }, include: { relPerfil: true } })
+                    const p = cuenta.relPerfil
+                    if (!p || !p.email || p.email !== cuenta.email) throw new Error('Correspondencia de identidad en conflicto')
+                    const email = p.email
+                    if (password && (!cuenta.encryptedPassword || !await verify(cuenta.encryptedPassword,password))) throw new Error('Sincronización concurrente')
+                    await medirProveedorIdentidad(medicion, () => this.proveedor.sincronizar({ id, email, verificado: Boolean(p.emailVerifiedAt),
+                        activo: p.estado === 'activo' && !p.eliminadoEn,
+                        ...(identidad.sincronizarClave && password ? { password } : {}),
+                        ...(identidad.sincronizarClave && cuenta.encryptedPassword ? { hash: cuenta.encryptedPassword } : {}) }))
+                    const ready = await tx.identidadAuth.updateMany({ where: { usuarioId: id, version: identidad.version },
+                        data: { pendiente: false, sincronizarClave: false } })
+                    if (ready.count !== 1) throw new Error('Sincronización concurrente')
+                } finally { medicion?.marcar('callback_fin') }
             }, { timeout: 120000 })
+            medicion?.terminar('correcto')
         } catch (error) {
+            medicion?.terminar('error')
             const known = new Set(['Correspondencia de identidad en conflicto','Proveedor de identidad no disponible',
                 'No se pudo sincronizar la identidad','No se pudo crear la identidad','Sincronización concurrente',
                 'Reingresa la contraseña para completar sincronización'])
@@ -62,7 +72,7 @@ export class GestorIdentidadesAuth {
             if(process.env.IAM_DATABASE_TARGET==='operativo') await this.db.$executeRaw`INSERT INTO cc_iam.identidades(usuario_id,origen) VALUES(${u.id}::uuid,'desarrollo') ON CONFLICT DO NOTHING`
             else await this.db.identidadAuth.upsert({ where: { usuarioId: u.id },
                 create: { usuarioId: u.id, authUserId: u.id }, update: {} })
-            await this.sincronizar(u.id)
+            await this.sincronizar(u.id, undefined, 'mantenimiento')
         }
         return usuarios.length
     }
@@ -95,6 +105,6 @@ export class GestorIdentidadesAuth {
                 registroId: id, datosAnteriores: null, datosNuevos: null, ipAddress: null, userAgent: null,
                 metadata: { operacion: 'iam.recuperacion.completar' }, creadoEn: new Date() }))
         })
-        await this.sincronizar(id, nueva)
+        await this.sincronizar(id, nueva, 'recuperacion')
     }
 }

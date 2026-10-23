@@ -1,3 +1,4 @@
+import { medirHttpIdentidad } from './diagnostico-identidades.js'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { createHash, createHmac, timingSafeEqual, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
 import { decodeJwt } from 'jose'
@@ -24,7 +25,7 @@ export class SupabaseIdentidades implements ProveedorIdentidades {
             ...(storage ? { storage: { getItem: (key: string) => storage.get(key) ?? null,
                 setItem: (key: string, value: string) => { storage.set(key, value) },
                 removeItem: (key: string) => { storage.delete(key) } } } : {}),
-        }, global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(20000) }) } })
+        }, global: { fetch: (input, init) => medirHttpIdentidad(() => fetch(input, { ...init, signal: AbortSignal.timeout(20000) })) } })
     }
     async iniciar(email: string, password: string) {
         const client = this.cliente()

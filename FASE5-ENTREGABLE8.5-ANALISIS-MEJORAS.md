@@ -796,3 +796,130 @@ Evidencias privadas b-antes-util.json/b-despues-util.json/b-focus.json y b-lint-
 No nuevos datos de negocio ni envíos; sesiones de prueba cerradas conservando auditoría.
 B implementado, resultado temporal parcial; propietario debe revisar. D/E/F, SEO/operación
 pendientes no descartados. E8.5 sigue abierto y no se inicia E9.
+
+
+## Primera tanda E8.5 — diagnóstico dirigido I1 y verificación final
+
+I1 completado como diagnóstico, **sin implementar I2**. No se cambian queries, transacción120s,
+advisory lock, guarda de versión, reglas de credenciales, permisos ni coordinación de identidades.
+Se añaden métricas opt-in saneadas y pruebas aisladas. No se sincronizó ninguna identidad real.
+
+### Quién llama a sincronizar
+
+| Origen registrado | Entrada existente | ¿Acceso habitual? |
+| --- | --- | --- |
+| usuario_crear | PrismaAdministracionUsuarios.crear, después de commit SQL | No |
+| usuario_editar | Actualizar usuario sin cambio de hash, después de commit | No |
+| clave_ajena | AdministrarUsuarios.editar → sincronizarClave | No |
+| usuario_estado | Activar/inactivar/eliminar/restaurar usuario tras commit | No |
+| clave_propia | PrismaMiPerfil.cambiarClave después de transacción | No |
+| recuperacion | Completar recuperación, después de hash/revocación/auditoría SQL | No |
+| mantenimiento | prepararExistentes desde sincronización administrativa | No, no ejecutar por entrar al portal |
+
+SesionesSupabase.iniciar/comprobar consultan preparada (identidad, estado y vínculo), no llaman
+sincronizar. Login hace llamadas externas Auth de otro recorrido; no confundir su latencia con
+N01. Test de login y comprobación válidos con dobles verifica0sync y2lecturas preparada.
+
+### Instrumentación, medición y límites
+
+Archivos: diagnostico-identidades.ts, gestor-identidades-auth.ts, supabase-identidades.ts,
+prisma-administracion-usuarios.ts, prisma-mi-perfil.ts y diagnostico-http.ts, en sus ubicaciones
+IAM infrastructure/backend existentes. DIAGNOSTICO_IDENTIDADES=1 y NODE_ENV=development
+habilitan cronometraje; apagado por defecto, inactivo en production incluso con flag1.
+DIAGNOSTICO_RENDIMIENTO=1 aporta solicitudId compartida con X-Diagnostico-Id/Server-Timing.
+Logs solo evento, IDs aleatorios de diagnóstico, origen fijo, resultado y duraciones/conteos;
+sin UUID de usuario, correo, hash, password, SQL, URL de conexión, token ni mensaje de error.
+Un observador que falla no cambia el resultado de la operación. No hay endpoint nuevo.
+
+| Campo | Qué observa / qué NO acredita |
+| --- | --- |
+| esperaInicioMs | Llamada al gestor→entrada callback; mezcla adquisición/pool, BEGIN y planificación, no tiempo puro de pool |
+| esperaBloqueoMs | Espera del advisory query y viaje a BD; no desglosa servidor/red |
+| proveedorMs | Método proveedor completo: incluye consultas de su pool Auth, HTTP, procesamiento; no solo red |
+| authHttpCabecerasMs / authPeticiones | Fetch dentro de sync, hasta cabeceras o fallo; suma por sync, no incluye lectura posterior del body |
+| callbackMs | Entrada→salida callback SQL, incluye proveedor mientras la transacción está abierta |
+| transaccionMs | Entrada→resolución/rechazo Prisma; proxy cliente de retención, incluye cierre/red/planificación |
+| retencionBloqueoMs | Desde respuesta del advisory hasta resolución Prisma; proxy, NO medición exacta de pg_locks/backend |
+| totalMs | Gestor completo hasta resultado, anterior a emitir log |
+
+Prueba DOBLE con pool1, advisory simulado10ms y latencia inyectada80ms: muestra final observó
+proveedor96,1ms, HTTP hasta cabeceras87,0ms, callback145,0ms, transacción150,5ms, retención proxy
+del bloqueo101,9ms y espera inicial1,0ms/bloqueo48,6ms. Las diferencias con el retardo inyectado
+incluyen planificación/carga de Windows. La lectura concurrente entró después del proveedor:
+demuestra el modelo de retención del flujo, NO saturación ni tiempos reales de Supabase.
+No se hizo benchmark de identidades reales ni se esperaron120s para provocar un vencimiento.
+
+El pool operativo actual permite5conexiones; la integración Auth tiene otro pool de3. Por orden
+del código, varias sync lentas pueden ocupar slots del primero y retrasar lecturas normales
+que lo comparten, aunque esas lecturas no invoquen sync. La prueba pool1 modela contención,
+no demuestra que haya5sync simultáneas ni agotamiento en el ensayo real. Sigue faltando una
+traza correlacionada del episodio3min (A); no atribuirlo a N01 ni declararlo resuelto.
+
+Fallo externo inducido: pendiente se conserva, callback aborta/rollback del doble y el resultado
+sigue saneado. Cambio concurrente versión1→2: proveedor termina pero updateMany count0 impide
+marcar preparada, mantiene pendiente. No hay rollback distribuido del efecto Auth; una llamada
+remota puede haberse aplicado aunque falle SQL/respuesta. Los dobles verifican guardas/orden,
+no aislamiento PostgreSQL efectivo ni rollback real del proveedor. No cambian las restricciones.
+
+6pruebas I1 finales aprobadas: retención/contención simulada, fallo externo, versión concurrente,
+opt-in/production/observador roto, login+sesión válidos sin sync y correlación HTTP de2solicitudes.
+12regresiones Auth existentes aprobadas aparte (PKCE HTTP simulado, identidad pendiente, sesión
+histórica/revocación y clave concurrente, entre otras). Se corrigió una aserción del test nuevo
+que esperaba string en vez del objeto real de comprobar; no fue un defecto del servicio.
+Lint dirigido I1:0diagnósticos en los7archivos, comparado con HEAD B (también0).
+
+### Propuesta concreta I2, pendiente de selección
+
+Se justifica estudiar liberar la transacción durante I/O para escrituras IAM, con N02 resultado
+pendiente explícito, pero no como explicación ni solución demostrada de la entrada lenta.
+Propuesta: claim/snapshot versionado en transacción corta; ejecutor serial por identidad fuera
+de transacción; finalización corta que comprueba versión y propiedad del intento; recuperación
+explícita si falló o quedó ambiguo. Conservar login bloqueado mientras pendiente, auditoría,
+UUID/vínculo, hash/cambio de clave y restricciones del superadmin. Nunca encolar contraseñas
+planas: ciertos reintentos seguirán requiriendo reingreso seguro según contrato actual de Auth.
+
+Una lease/fencing solo en SQL NO impide que una actualización remota antigua termine tarde:
+no permitir solapamiento por identidad ni reintento ciego al vencer lease/HTTP. Ante resultado
+ambiguo, bloquear otro despacho hasta conciliar o demostrar finalización del anterior. Exigir
+pruebas de ese caso, versión cambiada, proveedor no disponible y reinicio del ejecutor antes
+de elegir mecanismo. Un lock de sesión PG fuera de transacción sería alternativa intermedia,
+pero aún retiene conexión y no resuelve por sí mismo presión del pool. No elegir arquitectura,
+crear cola/campos ni ampliar permisos en I1. I2 necesita selección posterior explícita.
+
+### Activación futura de captura y revisión del propietario
+
+No se activó I1 contra escrituras reales ni se reinició el backend que usa el propietario.
+Para una futura captura autorizada, en el PRÓXIMO arranque controlado del backend operativo
+(detener su instancia propia primero; no levantar duplicados3003), definir únicamente los
+flags DIAGNOSTICO_IDENTIDADES=1 y DIAGNOSTICO_RENDIMIENTO=1 con NODE_ENV=development y ejecutar
+pnpm dev:backend:operativo. Luego retirar el flag I1 al terminar. No cambiar secretos ni .env
+para esta captura, no ejecutar sync de mantenimiento ni recuperar contraseñas para medir.
+A sigue disponible para episodios normales: anotar ruta/hora, primera carga o tiempo inactivo,
+seguir captura segura existente y correlacionar diagnósticoId; no compartir HAR con cookies.
+
+Revisión manual breve:
+1. En /portal/catalogo/productos abrir Editar;320/390px y escritorio, ambos temas: scroll hasta
+   Guardar/Cancelar, Tab/ShiftTab y Escape retorna a Editar. Seleccionar imagen sintética para
+   preview/recorte y cancelar sin guardar contenido real; E5 no necesita repetirse.
+2. Entrar /portal, navegar por menú a CMS Registros, Productos y CRM Empresas, volver a ventana.
+   Verificar contenido/acciones útiles y cierre/inicio habitual; informar cualquier espera
+   larga con hora/ruta, sin asumir que menos peticiones significa menor tiempo.
+3. Revisar diagnóstico/propuesta I2; no cambiar cuentas reales para probar esta instrumentación.
+
+### Resultado final de esta tanda
+
+pnpm build aprobado sobre código final C+B+I1: genera ambos clientes Prisma offline, verifica
+los156locks/versiones/integridades, tipos frontend/backend, frontend y backend emitidos y
+release/plesk auditado. Sin conexión BD, migraciones ni seeds; conserva prisma7.config.ts,
+restricciones production/Auth y separación public/server. Aviso informativo de tiempos de plugins
+Vite, no fallo de compilación. No se repitió instalación limpia ni compatibilidad de hosting ya
+pendiente; Windows/build no acreditan Linux/Passenger/HTTPS. Escaneo de valores privados y
+exclusiones al preparar el commit, sin incorporar release/backup/node_modules.
+
+C: corregido/verificado en navegador, pendiente revisión del propietario. B: implementado,
+mejora temporal acotada CMS; portal/CRM/público y episodio extremo no resueltos por esta tanda.
+I1: instrumentación y diagnóstico aislado completos, mediciones reales de sync pendientes de
+necesidad y captura; I2 no implementado. D/E/F y SEO/operación previos a producción conservados.
+Correo sigue prueba y ambos despachos0 comprobados localmente (sin lectura nueva de Secrets
+remotos). Sin nuevos registros/objetos de negocio, correos, cambios de permisos o producción.
+Sesiones de verificación cerradas, auditoría conservada. E8.5 abierto; sin E9, push ni merge.

@@ -63,6 +63,6 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
                 metadata: { operacion: 'iam.mi_perfil.cambiar_clave' }, creadoEn: new Date(),
             }))
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
-        if (this.auth) await this.auth.sincronizar(actorId, nueva)
+        if (this.auth) await this.auth.sincronizar(actorId, nueva, 'clave_propia')
     }
 }

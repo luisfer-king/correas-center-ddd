@@ -670,3 +670,31 @@ Evidencias privadas b-antes-util.json/b-despues-util.json/b-focus.json y b-lint-
 No nuevos datos de negocio ni envíos; sesiones de prueba cerradas conservando auditoría.
 B implementado, resultado temporal parcial; propietario debe revisar. D/E/F, SEO/operación
 pendientes no descartados. E8.5 sigue abierto y no se inicia E9.
+
+
+## Primera tanda E8.5 — cierre técnico C/B/I1, pendiente revisión
+
+C commit0681e53: grid/file reducibles corrigen Guardar móvil, foco restaurado en modal compartido;
+6combinaciones reales320/390/1440 y temas, editor con subida simulada, CMS adicional. B commit
+1d6c236: bootstrap por marco/usuario para CMS/Catálogo/CRM/Roles, sin caché global; background
+focus60s coalesce simultáneo y revalida capacidades. Dev3muestras: CMS mediana5,727→3,154s,
+peticiones7→2; entrada2,673→3,699s, productos2,532→2,530s, CRM1,832→2,373s: no mejora general.
+Conteos incluyen intentos StrictMode. Retorno único711ms sesión/2168ms bootstrap manteniendo
+contenido, sin línea base comparable de esa duración.7frontend+7guardas backend aprobadas.
+
+I1 añade medición opt-in DIAGNOSTICO_IDENTIDADES=1 solo development y correlación HTTP cuando
+DIAGNOSTICO_RENDIMIENTO=1. Sin IDs de usuario/PII/credenciales/SQL en log. No activo en escrituras
+reales ni reinicio de servicios. Login/comprobar solo leen preparada, no sincronizan; sync en
+administración/contraseñas/recuperación/mantenimiento. DOBLE pool1 con retardo80ms midió proveedor
+96,1ms y transacción150,5ms, lectura concurrente esperando; NO tiempos Supabase ni causa del3min.
+6I1 finales+12Auth existentes aprobadas; conserva pendientes/versión al fallar. No I2: propuesta
+serializar por identidad fuera de transacción, finalización versionada y ambiguos sin solapamiento;
+lease SQL no impide por sí sola una respuesta Auth antigua tardía. Ver informe para fases/límites.
+
+Build final C+B+I1 aprobado, locks156 y release/plesk auditado sin conexión BD/seed/migraciones;
+prisma7 y restricciones intactos. Lint B comparado16→13previos, I1sin diagnósticos; no nueva suite
+general. Sin datos de negocio/objetos reales nuevos; sesiones pruebas cerradas y auditoría intacta.
+Correo prueba/despachos0 locales conservados, no Secrets remotos modificados. Servicios existentes
+no detenidos; no nueva instancia. Propietario revisar C/B; A/públicos/pico3min, D/E/F, SEO/operación,
+4175recuperación, seguridad/expiración remota, Plesk/HTTPS y restauración aislada definitiva SQL+
+Storage siguen pendientes. E8.5 abierto; esperar selección de otros bloques, no E9/push/merge.
