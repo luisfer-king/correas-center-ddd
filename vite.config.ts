@@ -10,6 +10,10 @@ export default defineConfig({
   server: {
     port: 4173,
     strictPort: true,
+    watch: {
+      // No son fuentes de la aplicación; pueden contener perfiles de navegador bloqueados.
+      ignored: ['**/docs/**', '**/backup/**', '**/release/**'],
+    },
     fs: {
       // Mantener las denegaciones nativas y cerrar artefactos privados del proyecto.
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**',

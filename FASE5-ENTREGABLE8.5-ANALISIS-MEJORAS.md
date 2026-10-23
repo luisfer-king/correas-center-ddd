@@ -923,3 +923,35 @@ necesidad y captura; I2 no implementado. D/E/F y SEO/operación previos a produc
 Correo sigue prueba y ambos despachos0 comprobados localmente (sin lectura nueva de Secrets
 remotos). Sin nuevos registros/objetos de negocio, correos, cambios de permisos o producción.
 Sesiones de verificación cerradas, auditoría conservada. E8.5 abierto; sin E9, push ni merge.
+
+## Actualización correctiva de administración — 23 de octubre de 2026
+
+Se conservan todos los identificadores y bloques anteriores; esta unidad corrige defectos
+reportados, no autoriza ni implementa los demás bloques. El detalle de evidencia está en
+FASE5-ENTREGABLE8.5.md.
+
+| Problema | Evidencia / causa | Corrección y estado |
+|---|---|---|
+| Código de grupo con ñ rechazado | HTTP remoto sintético400; contrato ASCII. Patrón HTML previo inválido con `/v`, reproducido en Node, no Chrome | Guion escapado, regla/error asociado al campo y respuesta segura específica del backend. Nombre Unicode conservado; no se relaja validación ni se renombran códigos. Pruebas aisladas y guardado remoto sintético aprobados; recorrido Chrome pendiente |
+| Error de otro formulario | Fuente: estado único compartido por página, carga y formularios | Separación de carga y error local por montaje/intento. Pruebas React de reapertura, tardíos, borrador, doble envío,409 y recarga fallida aprobadas con APIs dobles; no presentarlas como interacción real |
+| Tema claro con contenido ilegible | Fuente: variantes dark por sistema frente a tema explícito del portal; posible herencia de variables. Sin reproducción visual nueva | Variante por data-portal-theme, variables claras acotadas, botones/foco explícitos y textos secundarios oscuros con paleta existente. Revisión de fuente independiente; contraste efectivo, iconos, estados y móvil pendientes de Chrome/manual |
+| Arranque del entorno interrumpido | userInfo/tsx ahora correctos con el mismo Node; ENOMEM anterior no reproducido. Caída Vite EBUSY sí observada al vigilar perfil bloqueado en carpeta documental | Sin cambios de Node/dependencias/configuración privada. Vigilante excluye docs/backup/release y arranque propio controlado. No inferir RAM ni atribuirle el pico de tres minutos |
+
+El propietario confirmó el fallo de su extensión «ChatGPT hit a snag» y que no compartió la
+pestaña. Se detuvieron los intentos, sin mecanismos alternativos para sortear controles.
+Las verificaciones reales de backend remoto se distinguen de18 pruebas aisladas y de la
+revisión visual pendiente. El404 del fixture no publicado no acredita su presentación pública.
+
+Prioridad inmediata pendiente: revisión manual de la unidad correctiva en ambos temas y
+320/390px, flujo de código inválido/válido, cierre y reapertura, guardado/recarga y navegación
+con teclado. No cerrar E8.5 ni extenderlo a I2/E9. Mantener visibles D/E/F, SEO/operación antes
+de producción, lentitud pública y pico extremo sin explicación comprobada. Esta unidad no
+demuestra una mejora temporal general ni sustituye la captura de un episodio lento.
+
+Estado final técnico de la unidad: build final aprobado;18 pruebas aisladas y guardados/lecturas
+remotos de la jerarquía sintética comprobados por separado. Fixture retirado por bajas lógicas
+tras revisar dependencias, sin borrar auditoría. Lint dirigido comparado contra HEAD:4
+diagnósticos preexistentes idénticos, sin nuevos en esa comparación; no lint general limpio.
+Servicios3003/4175 responden, pero la revisión Chrome/manual sigue siendo condición pendiente,
+incluido impacto de los textos secundarios compartidos. No atribuir esta unidad al cierre
+de rendimiento público ni del pico extremo. No se implementaron otros bloques o I2.

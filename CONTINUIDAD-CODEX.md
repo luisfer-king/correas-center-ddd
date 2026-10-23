@@ -761,3 +761,53 @@ información que el propietario haya incorporado después. No acelerar omitiendo
 Esta actualización solo modifica documentación: sin build, pruebas funcionales, consultas a BD,
 cambios de código/configuración, reinicios, cierre de sesiones ni envíos. Mantener correo en
 prueba y despachos apagados; sin Plesk/DNS/producción, E9, push o merge.
+
+## Continuación correctiva E8.5 — 23 de octubre de 2026
+
+El propietario pausó su edición y autorizó temporalmente HMR y reinicios controlados de3003/4175
+para esta intervención. No trasladar esa excepción a futuras sesiones sin coordinación; siguen
+vigentes protección de datos, borradores, versiones, permisos, auditoría y prohibición de
+restaurar estados antiguos o usar BB/3VX como fixtures.
+
+- Corregidos código técnico ASCII de grupos (ñ/tildes permitidas en el nombre), patrón HTML
+  `/v` con guion escapado y mensaje útil de campo/backend; no renombrar códigos existentes.
+- Errores de carga separados de escritura, errores por formulario/confirmación e intento,
+  borrador conservado y respuestas tardías aisladas. Mantener bloqueo de conflicto409 y aviso
+  de guardado persistido con recarga fallida; nunca repetir esa escritura automáticamente.
+- `dark:` vinculado al tema explícito del portal; botones de gamas con texto/fondo y foco,
+  variables claras acotadas y ayudas oscuras legibles con paleta existente. Cambio compartido
+  de textos secundarios incluye Catálogo/CRM; la comprobación visual de estos cambios NO pasó.
+- ENOMEM de `uv_os_get_passwd` no se reprodujo al comprobar userInfo/tsx con el mismo Node.
+  No atribuirlo a RAM ni dar su causa por demostrada; no se cambiaron dependencias ni secretos.
+  Vite sí cayó por EBUSY al vigilar artefactos documentales ajenos: watch ignora docs/backup/
+  release. No consultar ni versionar las nuevas carpetas ajenas docs/GA y docs/masterclass.
+-18 pruebas aisladas aprobadas (7 Fastify,7 React formulario/hook,4 página con APIs dobles),
+  más pruebas HTTP reales remotas sobre una jerarquía propia identificada en el informe E8.5.
+  Creación/edición/asignación/cambio de grupo, nombre Unicode, opcionales y lectura posterior
+  comprobados; versión obsoleta409. Esto NO acredita el recorrido desde Chrome.
+- Chrome bloqueado técnicamente: timeout/pestaña perdida y creación de ventanas no admitida.
+  El propietario abrió4175 y confirma login visible; extensión «ChatGPT hit a snag», pestaña
+  NO compartida. No repetir intentos indefinidamente ni eludir el bloqueo. Continuar solo
+  tareas independientes; revisión manual de ambos temas,320/390px, teclado/foco, formularios
+  y persistencia desde Chrome pendiente según pasos en FASE5-ENTREGABLE8.5.md.
+- Fixture sin menú CMS público: respuesta pública404, no aprobada su visualización. No alterar
+  contenido/menús reales para convertir un fixture en prueba pública. Sin objetos Storage nuevos.
+
+E8.5 abierto. C mantiene subida HTTP simulada; B mejora acotada CMS, no general; I1 aislado,
+I2 no autorizado. Lentitud pública y pico extremo siguen pendientes, con captura A disponible.
+No iniciar E9. Mantener correo en prueba y despachos apagados, sin Plesk/DNS/producción/push/merge.
+Consultar el cierre operativo de esta unidad en E8.5 para estado final de servicios, limpieza,
+build y exclusiones. No interpretar disponibilidad HTTP como aprobación visual administrativa.
+
+Cierre técnico: build final exit0,18 pruebas aisladas aprobadas y HTTP remoto sintético positivo
+para creación/edición/asociación/lectura posterior, con409 ante versión obsoleta. Las pruebas
+propias producto17/categoría65/gama2/grupos6-7/fila19 se retiraron mediante baja lógica tras
+revisar dependencias, conservando auditoría; no hay objetos Storage nuevos. Sesión utilizada
+para cierre terminada con204, sin revocación global. Lint dirigido conserva4 diagnósticos
+idénticos a HEAD (0 nuevos en la comparación); no afirmar lint general limpio.
+API3003 y frontend4175 quedan ejecutándose con200 en salud directa, proxy y HTML del login.
+Vite puede escuchar en loopback IPv6: usar localhost:4175 y no diagnosticar caída solo por
+127.0.0.1. Comandos: pnpm dev:backend:operativo y luego pnpm dev:frontend:operativo; no duplicar.
+Chrome administrativo continúa pendiente: propietario confirma fallo persistente de extensión,
+no hubo conexión ni revisión por esa vía. Se entregan pasos manuales; no certificar aún todos
+los recorridos, temas, móvil/foco, guardado desde interfaz ni resultado público. E8.5 abierto.

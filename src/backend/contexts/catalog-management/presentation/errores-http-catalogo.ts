@@ -11,6 +11,7 @@ export function registrarErroresCatalogo(app: FastifyInstance) {
     const estadoGamas = estadoErrorGamas(fallo.message)
     if (estadoGamas) return reply.code(estadoGamas).send({ error: fallo.message })
     if (fallo.statusCode === 413) return reply.code(413).send({error:'Solicitud demasiado grande'})
+    if (Array.isArray(fallo.validation) && fallo.validation.some(v => v.instancePath === '/codigo' && v.keyword === 'pattern')) return reply.code(400).send({ error: 'Código inválido: usa de 1 a 80 caracteres a–z, 0–9, guion o guion bajo, empezando con letra o número. Sin tildes ni ñ.' })
     if (fallo.validation || fallo.statusCode === 400 || /^(Slug|Orden|ID|Página|Decimal|Fecha|Número|Nombre|Tipo|Capacidades|Versión).*inválid/.test(fallo.message) || /(obligatorio|incompatible)$/.test(fallo.message)) return reply.code(400).send({ error: 'Solicitud inválida' })
     if (fallo.message === 'Sesión inválida') return reply.code(401).send({ error: fallo.message })
     if (fallo.message === 'Acceso denegado') return reply.code(403).send({ error: fallo.message })

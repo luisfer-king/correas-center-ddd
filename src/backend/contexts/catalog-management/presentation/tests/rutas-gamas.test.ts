@@ -25,6 +25,18 @@ async function preparar() {
  await app.register(async scope=>registrarRutasGamas(scope,casos,iam,{origen,cookie:'portal',secure:false}));await app.ready()
  return {app,llamadas,lecturas,fallar:(e:Error|undefined)=>{error=e}}
 }
+
+test('grupos: código ASCII estricto con error útil y nombre con tildes y ñ conservado',async()=>{
+ const t=await preparar();try{
+  const url=base+'/10/grupos-filas',nombre='Correas Trapezoidales de Cuña Estrecha'
+  const invalido=await t.app.inject({method:'POST',url,headers,payload:{version,codigo:'correas-trapezoidales-cuña-estrecha',nombre}})
+  assert.equal(invalido.statusCode,400);assert.match(invalido.json().error,/Código inválido.*Sin tildes ni ñ/);assert.equal(t.llamadas.length,0)
+  const valido=await t.app.inject({method:'POST',url,headers,payload:{version,codigo:'correas-trapezoidales-cuna-estrecha',nombre}})
+  assert.equal(valido.statusCode,201);assert.equal((t.llamadas.at(-1)!.args[2] as {nombre:string}).nombre,nombre)
+  const extra=await t.app.inject({method:'POST',url,headers,payload:{version,codigo:'otro',nombre,orden:1}})
+  assert.equal(extra.statusCode,400)
+ }finally{await t.app.close()}
+})
 test('API gamas: sesión, origen, JSON estricto, IDs y fechas exactas',async()=>{
  const t=await preparar();try {
   assert.equal((await t.app.inject({url:base+'?productoId=1'})).statusCode,401)

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* El tema de administración es explícito e independiente del tema del sistema. */
+@custom-variant dark (&:where(.portal-admin[data-portal-theme="oscuro"], .portal-admin[data-portal-theme="oscuro"] *));
 
 html,
 body,
@@ -24,6 +26,12 @@ body {
 }
 .portal-admin {
     text-align: left;
+    color-scheme: light;
+    color: #171717;
+    --text: #525252;
+    --text-h: #171717;
+    --bg: #fff;
+    --border: #d4d4d4;
 }
 
 /* Solo el portal usa este tema; el index.css público puede conservar sus variables. */
@@ -53,7 +61,7 @@ body {
     :is(.text-neutral-950, .text-neutral-700) {
     color: #f0f1f4 !important;
 }
-.portal-admin[data-portal-theme="oscuro"] .text-neutral-600 {
+.portal-admin[data-portal-theme="oscuro"] :is(.text-neutral-500, .text-neutral-600) {
     color: #bcc2cf !important;
 }
 .portal-admin[data-portal-theme="oscuro"] .text-red-700 {

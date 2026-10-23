@@ -713,3 +713,136 @@ información que el propietario haya incorporado después. No acelerar omitiendo
 Esta actualización solo modifica documentación: sin build, pruebas funcionales, consultas a BD,
 cambios de código/configuración, reinicios, cierre de sesiones ni envíos. Mantener correo en
 prueba y despachos apagados; sin Plesk/DNS/producción, E9, push o merge.
+
+## Unidad correctiva de administración — 23 de octubre de 2026
+
+El propietario autorizó una pausa de edición para esta intervención, HMR y reinicios
+controlados de los servicios propios 3003/4175. Esta excepción temporal no elimina la condición
+permanente de preservar datos y borradores en intervenciones futuras. E8.5 sigue abierto.
+
+### Diagnóstico y correcciones
+
+1. **Código de grupos:** el contrato `esquemas-gamas.ts` exige ASCII; la petición sintética
+   con `correas-trapezoidales-cuña-estrecha`, nombre Unicode y versión válida devolvió400.
+   Se comprobó por lectura posterior que no persistió. No se relajó la expresión del servidor.
+   El antiguo patrón HTML `[a-z0-9][a-z0-9_-]{0,79}` también es inválido bajo la bandera `/v`;
+   se reprodujo con RegExp en Node, NO con la consola de Chrome. Se escapó el guion y se añadió
+   validación propia, regla en español, `aria-invalid` y asociación de ayuda/error al campo.
+   El backend devuelve un mensaje específico para el fallo de patrón de `/codigo`; otras
+   validaciones y los errores inesperados mantienen sus protecciones. El nombre conserva ñ y
+   tildes; no se genera ni renombra ningún identificador existente.
+2. **Errores heredados:** la página pasaba el mismo `error` a todos sus formularios, además de
+   mostrarlo en la propia página. Ahora la carga tiene estado separado y cada montaje de
+   formulario/confirmación posee su error e intento vigente. Cerrar/reabrir no hereda errores;
+   una respuesta tardía no cierra ni contamina otro formulario. El fallo conserva el borrador,
+   el éxito limpia su error y el doble envío se bloquea. Conflictos409 y el aviso «se guardó,
+   pero falló la recarga» siguen siendo globales para impedir nuevas escrituras inseguras.
+3. **Tema de Gamas:** los únicos usos frontend de `dark:` estaban en la vista de gamas,
+   controles y tabla técnica, pero Tailwind seleccionaba esa variante por el tema del sistema,
+   mientras el portal utiliza `data-portal-theme`. Se vinculó la variante a ese atributo y se
+   fijaron variables claras dentro del portal para evitar herencia de otro tema. Los botones
+   de gamas tienen fondo/texto explícitos y foco visible; las ayudas `neutral-500` oscuras
+   reutilizan el color secundario existente. La cabecera de Estructura permite envolver.
+   Es una corrección sustentada en fuente/CSS: su resultado visual efectivo sigue pendiente.
+   El selector secundario afecta ayudas de otros contextos del portal oscuro; no al público.
+4. **Arranque:** Git estaba limpio salvo nuevas carpetas ajenas `docs/GA/` y
+   `docs/masterclass/`, no consultadas como requisitos ni modificadas. No había listeners en
+   3003/4175. Con el mismo Node24.19.0, `os.userInfo()` y `node --import tsx` funcionaron;
+   ENOMEM de `uv_os_get_passwd` no se reprodujo fuera del entorno restringido anterior.
+   Esto apunta al entorno de ejecución, pero no prueba una causa definitiva ni falta de RAM.
+   No se cambiaron dependencias, credenciales ni ajustes de Windows para arrancar.
+   La API tardó en iniciar y el primer lanzador frontend agotó su espera; después Vite cayó
+   por EBUSY al vigilar un archivo bloqueado de un perfil de navegador bajo documentación.
+   `server.watch.ignored` excluye docs/backup/release, sin borrar ni abrir esos artefactos.
+   Se reinició únicamente la API propia mediante Ctrl+C antes de las escrituras de prueba y
+   se arrancó Vite con la exclusión; los puertos y proxy se conservan.
+
+### Evidencias y alcance de pruebas
+
+- **HTTP real / ensayo remoto nuevo:** jerarquía propia `E85_CORRECTIVA_1792784165168`:
+  producto17, categoría65, gama2, grupos6/7 y fila19. Creación, nombre Unicode, asignación,
+  cambio de grupo, edición, opcionales null y persistencia mediante nuevas lecturas HTTP.
+  Una versión anterior recibió409 sin sobrescribir el resultado. No se usaron BB ni3VX.
+  La consulta pública sintética recibió404: el acceso público al detalle exige un menú CMS
+  publicable con submenú activo; no se creó ese menú ni se cambió publicación real. Esto NO
+  acredita presentación pública ni constituye una comprobación visual aprobada.
+- **Pruebas aisladas:** siete pruebas Fastify de contrato/API, siete React de formulario/hook
+  y cuatro que montan la página real con APIs sustituidas:18 aprobadas. Cubren validación,
+  payload/opcionales, doble envío, borrador, reapertura, respuesta tardía, conflicto409,
+  separación de carga y guardado seguido de recarga fallida sin repetir escritura.
+  Fastify inject y los dobles React NO son HTTP remoto ni Chrome; las latencias/fallos de
+  estas últimas pruebas son inducidos. No se forzó un fallo del proveedor ni una corrupción de BD.
+- TypeScript frontend y lint dirigido de formularios, hook y pruebas aprobados. Build completo
+  aprobado antes del último ajuste de texto secundario; su verificación final se registra abajo.
+- Revisión independiente de fuente sin defectos nuevos detectados; no es aprobación visual.
+  Calibración de revisión detectó una asociación accesible omitida deliberadamente en una
+  copia temporal de un archivo, nunca en el proyecto servido. No acredita layout ni persistencia.
+
+### Chrome: bloqueo y revisión manual pendiente
+
+El mecanismo de Chrome mostró conexión rechazada antes de arrancar, luego agotó la recarga,
+perdió la pestaña y rechazó crear ventanas desde la extensión; inventario vacío. El propietario
+confirmó que el login carga, pero la extensión muestra «ChatGPT hit a snag», no logró compartir
+la pestaña y detuvo el intento. No hubo navegación administrativa ni login mediante esa
+conexión. Se detuvieron los intentos; NO se sorteó el control de URL ni se sustituyó Chrome.
+
+Revisar manualmente en `http://localhost:4175`, con datos sintéticos identificados:
+   Preparación: crear un producto y categoría temporales `E85_MANUAL_<fecha>` y su gama vacía,
+   sin asociarlos a menús reales. Las pruebas del agente ya fueron retiradas por baja lógica.
+1. Catálogo → Categorías → Gama → Estructura → Grupos de filas → Agregar grupo.
+   Escribir código con ñ: debe señalar el campo en español, conservar nombre/borrador y no
+   mostrar un error nuevo en la página. Usar código ASCII único y nombre con ñ/tildes; guardar
+   y recargar para comprobar persistencia. No reutilizar los IDs sintéticos retirados.
+2. Cerrar el formulario inválido y abrir otra creación/edición sintética: sin error heredado.
+   Editar una fila de prueba, elegir su grupo, guardar y recargar. Si falla una operación,
+   conservar el borrador y comunicar el mensaje; no repetir a ciegas un resultado ambiguo.
+3. En tema claro y oscuro, escritorio y320/390px: Gamas, Estructura, Tabla técnica, diálogos,
+   ayudas, botones activos/inactivos/deshabilitados, icono de cierre, hover y foco. Tab/ShiftTab,
+   Escape y retorno del foco; scroll hasta Guardar/Cancelar y tabla horizontal cuando proceda.
+4. Revisión acotada de los componentes afectados en IAM, Catálogo, CRM y CMS: textos secundarios,
+   un formulario abierto/cerrado sin modificar datos reales. El flujo de subida de imágenes no
+   se modificó ni se volvió a probar; C conserva su límite de subida HTTP simulada.
+
+No se aprueban aún estas comprobaciones visuales ni la regresión pública. Se conservan lentitud
+pública, pico de tres minutos, captura A, I2 sin autorización y requisitos de seguridad/SEO,
+Plesk/HTTPS y restauración aislada del respaldo definitivo previos a producción. Sin correo,
+E9, cambios de permisos, migraciones, Plesk, DNS, producción, push o merge.
+
+### Cierre técnico de la unidad (sin cierre de E8.5)
+
+- **Build final aprobado:** después del último ajuste oscuro, `pnpm build` terminó exit0;
+  comprueba tipos, genera ambos clientes offline y compila frontend/backend en release/plesk,
+  con156 versiones/integridades coherentes y auditoría del paquete. No instala dependencias,
+  conecta a BD, migra ni ejecuta seed. Aviso informativo de tiempo de plugins Vite, sin fallo.
+- **Lint:** no se ejecutó la suite general ni se corrigió deuda ajena. En el subconjunto
+  dirigido aparecieron4 errores preexistentes: controles-gamas tiene1 de
+  `react-refresh/only-export-components`; vista-gama-categoria tiene3 (`prefer-const`,
+  `react-hooks/refs`, `react-hooks/set-state-in-effect`). Se comparó código de HEAD y actual
+  usando ESLint.lintText con el mismo filePath/configuración: misma cantidad, regla, severidad
+  y mensaje;0 diagnósticos nuevos en esa comparación. Los demás archivos revisados y las
+  dos pruebas nuevas no añadieron diagnósticos. No declarar «lint general limpio».
+- **Retirada real:** se revisaron IDs/nombres, filiación producto/categoría/gama, filas/grupos
+  propios, ausencia de columnas/valores, otras categorías del producto, plantilla y asignaciones
+  marca/atributo. Se quitó la asociación de la fila propia y se aplicaron bajas lógicas únicamente
+  a fila19, grupos6/7, gama2, categoría65 y producto17. Nuevas lecturas confirmaron eliminado.
+  Se conservan evidencia/historial y auditoría: no hubo DELETE SQL ni limpieza global.
+  El arnés de limpieza detuvo un PATCH de padre con400 por Content-Type JSON sin cuerpo;
+  se corrigió SOLO ese arnés privado y se consultó el estado antes de continuar. El cierre de
+  sesión devolvió204 válido, corregido en el comprobador que esperaba200; no es fallo del portal.
+  Una sesión de prueba caducada devolvió401: se inició sesión propia de nuevo sin cambiar
+  credenciales ni cerrar sesiones globales. No se enviaron correos ni se crearon objetos Storage.
+- **Servicios:** API3003 y frontend4175 se dejan ejecutándose. Comprobados200 en
+  `http://127.0.0.1:3003/api/health`, `http://localhost:4175/api/health` y
+  `http://localhost:4175/portal/acceso` (HTML). El último endpoint no prueba contenido útil ni
+  permisos; la creación/edición remota se comprobó por HTTP autenticado aparte. Para arrancar
+  manualmente, primero `pnpm dev:backend:operativo`, después `pnpm dev:frontend:operativo`,
+  una sola instancia de cada uno; detener cada servicio propio con Ctrl+C en su terminal.
+  Usar localhost para Vite, que puede escuchar en loopback IPv6; no inferir caída de4175 de
+  una consulta exclusiva a127.0.0.1 si localhost responde. No cambiar puertos ni URL Auth.
+- **Pendiente explícito:** Chrome real administrativo, ambos temas,320/390px, teclado/foco,
+  errores/formularios y guardado desde interfaz, además de presentación pública correspondiente.
+  El propietario autorizó continuar sin la extensión y hará esa revisión manual. No se da por
+  listo todo el recorrido ni por cerrado E8.5 a partir de disponibilidad HTTP/build.
+- **Exclusiones:** conservar fuera del commit las carpetas ajenas docs/GA y docs/masterclass,
+  configuración privada, manifiesto/arneses del ensayo bajo backup, respaldos, release generado
+  y node_modules. Revisión y escaneo de secretos del contenido preparado antes de crear commit.
