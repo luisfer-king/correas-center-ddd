@@ -650,3 +650,66 @@ necesidad y captura; I2 no implementado. D/E/F y SEO/operación previos a produc
 Correo sigue prueba y ambos despachos0 comprobados localmente (sin lectura nueva de Secrets
 remotos). Sin nuevos registros/objetos de negocio, correos, cambios de permisos o producción.
 Sesiones de verificación cerradas, auditoría conservada. E8.5 abierto; sin E9, push ni merge.
+
+
+## Condición permanente: portal en uso activo — 22/10/2026
+
+El propietario está creando, guardando y editando elementos reales en el portal. Esta
+condición rige las siguientes modificaciones y sesiones; los datos actuales NO son una
+fixture estática. Este mensaje no aprueba C/B, no cierra E8.5 ni autoriza nuevos bloques/I2.
+
+### Conservación de datos y cambios concurrentes
+
+- Revisar primero el estado actual de Git y, cuando se intervenga en un recorrido, los registros
+  implicados mediante lecturas acotadas. Preservar cambios ajenos y los que el propietario haga
+  durante el trabajo. Conteos, versiones y evidencias anteriores son históricos, no un estado
+  al que volver ni un criterio para deshacer modificaciones recientes.
+- No restaurar snapshots, dumps o fixtures antiguos sobre una BD activa; no usar BB, productos,
+  usuarios, contenidos u otros registros reales para ensayar variantes. La restauración aislada
+  del respaldo definitivo sigue siendo un requisito distinto antes de producción.
+- Mantener comprobaciones de versión, permisos, validaciones, auditoría y atomicidad. No
+  sobrescribir silenciosamente cambios concurrentes; ofrecer recuperación comprensible ante
+  conflictos, preservando el borrador siempre que corresponda.
+
+### Continuidad del servicio y borradores
+
+- Preparar y probar en una instancia aislada los cambios que puedan afectar al portal en uso.
+  Aislar también los archivos servidos: otro puerto con el mismo árbol observado por Vite no
+  evita HMR. No editar los archivos que alimentan la instancia activa mientras pueda haber
+  formularios en edición; preparar el cambio fuera de ese árbol antes de coordinar su incorporación.
+- No reiniciar servicios3003/4175, cerrar sesiones del propietario ni ejecutar migraciones que
+  puedan interrumpir guardados sin coordinar previamente el momento con él. No confundir una
+  sesión propia de prueba con la sesión del propietario ni revocar sesiones de forma global.
+- Si hace falta una pausa o la incorporación del código puede recargar la instancia activa,
+  completar primero todo lo independiente y explicar acción, motivo, impacto y duración estimada.
+  Esperar la coordinación antes de esa acción; no asumir una ventana de mantenimiento.
+
+### Validación proporcional de cada modificación
+
+Identificar antes los recorridos afectados y comprobar, según el cambio: crear/editar/guardar/
+recargar; persistencia de campos, relaciones y estados; permisos, validaciones y auditoría;
+filtros/búsqueda/paginación; carga/sustitución/asociación de imágenes; conservación del borrador
+ante errores o revalidaciones de sesión/capacidades. Un modal visible, un build correcto o un
+HTTP simulado NO acreditan un guardado real ni su persistencia.
+
+Preferir pruebas aisladas y datos sintéticos identificados. Si una comprobación real requiere
+registros temporales en la BD de ensayo compartida, limitar efectos y evitar correos; al
+terminar revisar relaciones/referencias y retirar únicamente esos elementos de prueba, nunca
+objetos compartidos o cambios reales del propietario. Conservar la auditoría correspondiente.
+
+Si aparece una regresión, corregirla antes de nuevas mejoras. Una reversión debe limitarse al
+código responsable, preservando otros cambios: nunca restaurar una BD antigua ni eliminar
+información que el propietario haya incorporado después. No acelerar omitiendo garantías.
+
+### Estado que se conserva
+
+- C: comprobación visual y de editor; subida HTTP simulada, sin acreditar por ello un guardado
+  real ni nueva transferencia remota. Revisión del propietario todavía pendiente.
+- B: mejora medida en CMS; NO mejora general demostrada. Revisión del propietario pendiente.
+- I1: diagnóstico aislado e instrumentación; I2 continúa sin autorización.
+- Lentitud pública consistente y pico extremo siguen pendientes; A disponible para capturarlos.
+  Los demás bloques no se descartan, pero requieren selección posterior. E8.5 sigue abierto.
+
+Esta actualización solo modifica documentación: sin build, pruebas funcionales, consultas a BD,
+cambios de código/configuración, reinicios, cierre de sesiones ni envíos. Mantener correo en
+prueba y despachos apagados; sin Plesk/DNS/producción, E9, push o merge.
