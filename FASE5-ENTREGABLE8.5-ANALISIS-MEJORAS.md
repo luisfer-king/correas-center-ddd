@@ -741,3 +741,58 @@ Revisión independiente del diff y copia con desviación de ancho detectada. Evi
 backup/fase85/c-verificacion.json. Tipos frontend comprobados; build completo final de la tanda
 pendiente hasta B/I1. E8.5 abierto para revisión del propietario; A disponible y D/E/F/SEO/
 operación conservados. Sin correo ni cambio de entorno productivo.
+
+
+## Primera tanda E8.5 — bloque B implementado y medido, 22/10/2026
+
+R02: ContextoLecturasPortal por instancia de MarcoPortal reutiliza el bootstrap para CMS
+(layout y menú), Catálogo, CRM y Roles. Sin caché global/localStorage de permisos. Snapshot
+filtrado por usuario, proveedor con key de usuario para desmontar consumidores previos,
+AbortSignal descarta respuestas viejas. Efectos descartados por StrictMode no empiezan fetch.
+R07: coincidencia inducida focus+intervalo producía2GET de sesión simultáneos; ahora una sola
+petición en vuelo por efecto/sesión. Intervalo60s y focus se conservan. Al terminar correctamente
+se revalida bootstrap en segundo plano (datos anteriores del MISMO usuario mientras espera;
+fallo los retira). No es invalidación inmediata ni evita validación servidor en cada operación.
+Las recargas explícitas de consumidores afectados actualizan bootstrap;401 y cierre conservados.
+Auditoría/permisos/último superadmin en backend sin modificar; bootstrap sigue auditando contextos.
+
+Medición real Edge aislado, Vite4175/API3003, misma cuenta/viewport/contexto de navegador y
+secuencia;3vueltas por versión sin build concurrente. Entrada documento a /portal y navegación
+SPA por menú a CMS Registros, productos y CRM empresas. Contenido útil= título correcto de
+nueva ruta+primera fila+acción Editar, no tabla anterior ni contenedor. Se descartó serie inicial
+por selector que detectaba tabla anterior y otra por título CMS incorrecto; no se usaron sus
+tiempos. Estas son muestras acotadas secuenciales, no garantía estadística/producción.
+
+| Recorrido | Mediana antes→después | Peticiones API iniciadas antes→después |
+| --- | --- | --- |
+| Entrada /portal, perfil/accesos útiles |2,673→3,699s|4→2|
+| SPA /portal/cms/registros-cms |5,727→3,154s|7→2|
+| SPA /portal/catalogo/productos |2,532→2,530s|6→4|
+| SPA /portal/crm/empresas |1,832→2,373s|4→2|
+
+Peticiones cuentan intentos del navegador, incluidos abortables StrictMode, NO consultas SQL
+ni necesariamente operaciones completadas. CMS pasó3intentos capacidades+4listado a0+2;
+Catálogo conserva selector empresas y listado; CRM conserva listado. Mejora temporal consistente
+en estas3muestras CMS; entrada/CRM no mejoraron, Catálogo sin diferencia relevante. Un login
+API para preparar cada sesión tardó3,935/5,879s (una muestra cada uno, no mejora de login).
+No generalizar reducción de solicitudes a mejora total ni extrapolar a compilado/Plesk.
+
+Retorno focus+intervalo inducido: antes2GETsesión, después1GETsesión+1bootstrap; total2 pero
+sin validaciones concurrentes redundantes. No simula inactividad prolongada. Otra medición
+única focus: contenido útil conservado, sesión711ms, bootstrap final2168ms; sin línea base
+comparable de esta duración, no se declara mejora temporal del retorno. A y pico3min abiertos.
+
+Pruebas:7frontend aisladas (StrictMode/lectores, respuesta tardía al cambiar usuario, fallos de
+sección, coalescencia, cierre tardío,401/cambio de usuario, revalidación fallida y reintento),
+más7guardas HTTP/transaccionales existentes CMS/IAM:14/14. Dobles no son prueba de carrera
+real Auth/SQL. Navegación real integró consumidores del portal; cambio de usuario inducido solo
+con dobles, sin alterar identidades reales. Tipos frontend pasan. Lint dirigido comparado por
+archivo/regla con HEAD de C:16→13errores preexistentes, sin reglas/archivos con nuevos errores;
+quedan set-state-in-effect en listados/sesión/menú, convenciones usarSesion/usarCapacidadesCms
+y fast-refresh mezclado existentes. No corregir deuda general. Nuevo hook/tests sin diagnósticos.
+Revisión independiente estática sin bugs nuevos; build completo final aún pendiente de I1.
+
+Evidencias privadas b-antes-util.json/b-despues-util.json/b-focus.json y b-lint-comparado.json.
+No nuevos datos de negocio ni envíos; sesiones de prueba cerradas conservando auditoría.
+B implementado, resultado temporal parcial; propietario debe revisar. D/E/F, SEO/operación
+pendientes no descartados. E8.5 sigue abierto y no se inicia E9.

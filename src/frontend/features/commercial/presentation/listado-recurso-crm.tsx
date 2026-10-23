@@ -1,10 +1,10 @@
+import { useCapacidadesPortal } from '../../iam/presentation/capacidades-portal'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ErrorApi } from '../../../shared/api/cliente-http'
 import { MiniaturaImagen } from '../../../shared/imagenes/miniatura-imagen'
 import { ModalPortal } from '../../iam/presentation/modal-portal'
-import { crmApi } from '../api/cliente-crm'
-import type { BaseCrm, CapacidadesCrm, RecursoCrm } from '../api/tipos-crm'
+import type { BaseCrm, RecursoCrm } from '../api/tipos-crm'
 import { mostrarCrm, type ConfiguracionCrm } from './campos-crm'
 import { FormularioRecursoCrm } from './formulario-recurso-crm'
 
@@ -18,7 +18,7 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
   }) {
   const recurso = config.recurso as RecursoCrm
   const [consulta, setConsulta] = useState<Consulta<T>>({ estado: 'cargando' })
-  const [capacidades, setCapacidades] = useState<CapacidadesCrm | null>(null)
+  const { datos: capacidades, recargar: recargarCapacidades } = useCapacidadesPortal('crm')
   const [pagina, setPagina] = useState(1)
   const [revision, setRevision] = useState(0)
   const [busqueda, setBusqueda] = useState('')
@@ -32,7 +32,7 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
   const [error, setError] = useState('')
   const { id } = useParams<{ id: string }>()
   const navegar = useNavigate()
-  const actualizar = () => setRevision((valor) => valor + 1)
+  const actualizar = () => { setRevision((valor) => valor + 1); recargarCapacidades() }
 
   useEffect(() => {
     const controlador = new AbortController()
@@ -47,13 +47,6 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
     })
     return () => controlador.abort()
   }, [config, pagina, revision])
-  useEffect(() => {
-    const controlador = new AbortController()
-    void crmApi.capacidades({ signal: controlador.signal }).then((datos) => {
-      if (!controlador.signal.aborted) setCapacidades(datos)
-    }).catch(() => { if (!controlador.signal.aborted) setCapacidades(null) })
-    return () => controlador.abort()
-  }, [revision])
   useEffect(() => {
     if (!id) { setDetalle(null); setErrorDetalle(''); return }
     const controlador = new AbortController()

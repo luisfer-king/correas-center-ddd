@@ -3,6 +3,7 @@ import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { NavegacionAgrupada } from '../../../shared/navegacion/navegacion-agrupada'
 import { inicioPortalApi } from '../api/cliente-inicio-portal'
+import { ContextoLecturasPortal } from './capacidades-portal'
 import { useDatoPorUsuario } from './datos-inicio-portal'
 import { gruposPermitidos } from './navegacion-portal'
 import { usarSesion } from './sesion-portal'
@@ -16,12 +17,12 @@ const estiloEnlace = ({ isActive }: { isActive: boolean }) =>
 
 export function MarcoPortal() {
     const { pathname } = useLocation()
-    const { cerrar, estado } = usarSesion()
+    const { cerrar, estado, revision } = usarSesion()
     const usuario = estado.tipo === 'autenticado' ? estado.usuarioId : ''
     const { tema, alternar } = usarTemaPortal()
     const [cerrando, setCerrando] = useState(false)
     const [error, setError] = useState('')
-    const inicio = useDatoPorUsuario(usuario, cargarInicio)
+    const inicio = useDatoPorUsuario(usuario, cargarInicio, revision)
     const datos = inicio.datos
     const grupos = gruposPermitidos(datos?.iam ?? null, datos?.crm ?? null, datos?.catalogo ?? null, datos?.cms ?? null)
     const contextoInicio = {
@@ -46,7 +47,7 @@ export function MarcoPortal() {
         finally { setCerrando(false) }
     }
 
-    return <div className="min-h-screen w-full bg-neutral-100 text-neutral-950">
+    return <ContextoLecturasPortal.Provider key={usuario} value={inicio}><div className="min-h-screen w-full bg-neutral-100 text-neutral-950">
         <header className="w-full border-b border-neutral-200 bg-white px-6 py-4 sm:px-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="font-bold tracking-wide">Correas Center · Portal</span>
@@ -70,5 +71,5 @@ export function MarcoPortal() {
                 <Outlet context={contextoInicio} />
             </Suspense>
         </LimiteVistaPortal>
-    </div>
+    </div></ContextoLecturasPortal.Provider>
 }

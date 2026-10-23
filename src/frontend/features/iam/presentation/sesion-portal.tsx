@@ -9,6 +9,7 @@ type EstadoSesion =
     | { tipo: 'error' }
 
 interface ContextoSesion {
+    revision: number
     estado: EstadoSesion
     comprobar: () => Promise<void>
     iniciar: (email: string, password: string) => Promise<void>
@@ -19,9 +20,14 @@ const SesionContexto = createContext<ContextoSesion | null>(null)
 
 export function ProveedorSesion({ children }: { children: ReactNode }) {
     const [estado, setEstado] = useState<EstadoSesion>({ tipo: 'comprobando' })
+    const [revision, setRevision] = useState(0)
+    const usuario = estado.tipo === 'autenticado' ? estado.usuarioId : ''
 
     const comprobar = useCallback(async (signal?: AbortSignal) => {
         setEstado({ tipo: 'comprobando' })
+        // Cancelar antes de iniciar el efecto descartado por StrictMode.
+        await Promise.resolve()
+        if (signal?.aborted) return
         try {
             const sesion = await iamApi.comprobarSesion({ signal })
             if (!signal?.aborted) setEstado({ tipo: 'autenticado', usuarioId: sesion.usuarioId })
@@ -45,10 +51,17 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (estado.tipo !== 'autenticado') return
         const abortar = new AbortController()
+        let pendiente: Promise<void> | undefined
         const verificar = () => {
-            void iamApi.comprobarSesion({ signal: abortar.signal }).catch((error: unknown) => {
+            if (pendiente) return
+            pendiente = iamApi.comprobarSesion({ signal: abortar.signal }).then(sesion => {
+                if (abortar.signal.aborted) return
+                if (sesion.usuarioId !== usuario) setEstado({ tipo: 'autenticado', usuarioId: sesion.usuarioId })
+                // Revalidar el snapshot de capacidades después de comprobar la sesión.
+                setRevision(r => r + 1)
+            }).catch((error: unknown) => {
                 if (!abortar.signal.aborted && error instanceof ErrorApi && error.estado === 401) setEstado({ tipo: 'anonimo' })
-            })
+            }).finally(() => { pendiente = undefined })
         }
         const intervalo = window.setInterval(verificar, 60_000)
         window.addEventListener('focus', verificar)
@@ -57,7 +70,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
             window.clearInterval(intervalo)
             window.removeEventListener('focus', verificar)
         }
-    }, [estado.tipo])
+    }, [estado.tipo, usuario])
 
     const iniciar = async (email: string, password: string) => {
         await iamApi.iniciarSesion(email, password)
@@ -78,7 +91,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
         }
     }
 
-    return <SesionContexto.Provider value={{ estado, comprobar: () => comprobar(), iniciar, cerrar }}>
+    return <SesionContexto.Provider value={{ estado, revision, comprobar: () => comprobar(), iniciar, cerrar }}>
         {children}
     </SesionContexto.Provider>
 }

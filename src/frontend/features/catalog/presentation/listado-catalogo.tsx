@@ -1,11 +1,11 @@
+import { useCapacidadesPortal } from '../../iam/presentation/capacidades-portal'
 import { ModalSolucionesIndustria } from './modal-soluciones-industria'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ErrorApi } from '../../../shared/api/cliente-http'
 import { MiniaturaImagen } from '../../../shared/imagenes/miniatura-imagen'
 import { ModalPortal } from '../../iam/presentation/modal-portal'
-import { catalogoApi } from '../api/cliente-catalogo'
-import type { BaseCatalogo, CapacidadesCatalogo } from '../api/tipos-catalogo'
+import type { BaseCatalogo } from '../api/tipos-catalogo'
 import { presentarValor, valorCampo, type ConfiguracionCatalogo } from './configuracion-catalogo'
 import { FormularioCatalogo } from './formulario-catalogo'
 import { ModalMarcasProducto } from './modal-marcas-producto'
@@ -22,7 +22,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const [estado, setEstado] = useState('todos')
   const [revision, setRevision] = useState(0)
   const [consulta, setConsulta] = useState<Consulta<T>>({ tipo: 'cargando' })
-  const [capacidades, setCapacidades] = useState<CapacidadesCatalogo | null>(null)
+  const { datos: capacidades, recargar: recargarCapacidades } = useCapacidadesPortal('catalogo')
   const [detalle, setDetalle] = useState<T | null>(null)
   const [errorDetalle, setErrorDetalle] = useState('')
   const [formulario, setFormulario] = useState<T | 'nuevo' | null>(null)
@@ -32,7 +32,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
-  const actualizar = () => setRevision(n => n + 1)
+  const actualizar = () => { setRevision(n => n + 1); recargarCapacidades() }
   useEffect(() => {
     if (config.filtro?.obligatorio && !filtro) { setConsulta({ tipo: 'listo', filas: [] }); return }
     const controlador = new AbortController()
@@ -47,13 +47,6 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
       })
     return () => controlador.abort()
   }, [config, pagina, filtro, revision])
-  useEffect(() => {
-    const controlador = new AbortController()
-    void catalogoApi.capacidades({ signal: controlador.signal }).then(datos => {
-      if (!controlador.signal.aborted) setCapacidades(datos)
-    }).catch(() => { if (!controlador.signal.aborted) setCapacidades(null) })
-    return () => controlador.abort()
-  }, [revision])
   useEffect(() => {
     if (!id) { setDetalle(null); setErrorDetalle(''); return }
     const controlador = new AbortController()

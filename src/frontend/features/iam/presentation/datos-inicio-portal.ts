@@ -19,18 +19,20 @@ export const useInicioPortal = () => useOutletContext<InicioPortalContexto>()
 
 // La identidad forma parte del resultado para ocultar datos de otra sesión
 // incluso durante el render anterior a la limpieza del efecto.
-export function useDatoPorUsuario<T>(usuario: string, cargar: (signal: AbortSignal) => Promise<T>) {
+export function useDatoPorUsuario<T>(usuario: string, cargar: (signal: AbortSignal) => Promise<T>, revision = 0) {
     const [resultado, setResultado] = useState<{ usuario: string; datos?: T; error?: boolean }>({ usuario: '' })
     const [intento, setIntento] = useState(0)
     useEffect(() => {
         const controlador = new AbortController()
-        if (usuario) void cargar(controlador.signal).then(datos => {
+        if (usuario) void Promise.resolve().then(() => {
+            if (!controlador.signal.aborted) return cargar(controlador.signal)
+        }).then(datos => {
             if (!controlador.signal.aborted) setResultado({ usuario, datos })
         }).catch(() => {
             if (!controlador.signal.aborted) setResultado({ usuario, error: true })
         })
         return () => controlador.abort()
-    }, [usuario, cargar, intento])
+    }, [usuario, cargar, intento, revision])
     const vigente = resultado.usuario === usuario ? resultado : undefined
     return {
         datos: usuario ? vigente?.datos : undefined,

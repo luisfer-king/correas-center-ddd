@@ -1,10 +1,10 @@
 import { Outlet } from 'react-router-dom'
-import { ProveedorCapacidadesCms, usarCargaCapacidadesCms } from './capacidades-cms'
+import { ProveedorCapacidadesCms, useCargaCapacidadesCms } from './capacidades-cms'
 import './cms.css'
 
 /** Layout de permisos. Todas las rutas se declaran en app/rutas.tsx. */
 export function PortalCms() {
-  const { datos, error, recargar } = usarCargaCapacidadesCms()
+  const { datos, error, recargar } = useCargaCapacidadesCms()
   if (error) return <main className="cms-shell"><section className="cms-panel" style={{ gridColumn: '1 / -1' }}>
     <h1>CMS</h1><p role="alert" className="cms-error">{error}</p><button onClick={recargar}>Reintentar</button>
   </section></main>

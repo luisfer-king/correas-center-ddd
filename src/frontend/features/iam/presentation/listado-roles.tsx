@@ -1,8 +1,9 @@
+import { useCapacidadesPortal } from './capacidades-portal'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ErrorApi } from '../../../shared/api/cliente-http'
 import { iamApi } from '../api/cliente-iam'
-import type { CapacidadesRoles, EstadoRol, RolIam } from '../api/tipos-iam'
+import type { EstadoRol, RolIam } from '../api/tipos-iam'
 import { EstadoRolEtiqueta } from './datos-rol'
 import { ModalBajaRol } from './modal-baja-rol'
 import { ModalDetalleRol } from './modal-detalle-rol'
@@ -15,7 +16,7 @@ type Modal = { tipo: 'crear' } | { tipo: 'detalle' | 'editar' | 'permisos' | 'ba
 
 export function ListadoRoles() {
     const [consulta, setConsulta] = useState<Consulta>({ tipo: 'cargando' })
-    const [capacidades, setCapacidades] = useState<CapacidadesRoles | null>(null)
+    const { datos: capacidades, recargar: recargarCapacidades } = useCapacidadesPortal('iam')
     const [modal, setModal] = useState<Modal | null>(null)
     const [errorDetalle, setErrorDetalle] = useState('')
     const [mensaje, setMensaje] = useState('')
@@ -38,13 +39,6 @@ export function ListadoRoles() {
         return () => controlador.abort()
     }, [revision])
 
-    useEffect(() => {
-        const controlador = new AbortController()
-        void iamApi.capacidadesRoles({ signal: controlador.signal }).then((valor) => {
-            if (!controlador.signal.aborted) setCapacidades(valor)
-        }).catch(() => { if (!controlador.signal.aborted) setCapacidades(null) })
-        return () => controlador.abort()
-    }, [revision])
 
     useEffect(() => {
         if (!id) { setErrorDetalle(''); setModal((actual) => actual?.tipo === 'detalle' ? null : actual); return }
@@ -83,7 +77,7 @@ export function ListadoRoles() {
     function confirmadoEstado(accion: 'activar' | 'inactivar' | 'eliminar') {
         cerrarModal()
         setMensaje(accion === 'activar' ? 'Rol reactivado.' : accion === 'inactivar' ? 'Rol inactivado.' : 'Rol dado de baja.')
-        setRevision((n) => n + 1)
+        setRevision((n) => n + 1); recargarCapacidades()
     }
 
     return <main className="w-full px-6 py-10 sm:px-10">
@@ -94,7 +88,7 @@ export function ListadoRoles() {
             <div className="flex flex-wrap gap-3">
                 {capacidades?.crearRol && <button type="button" onClick={() => setModal({ tipo: 'crear' })}
                     className="rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white">Crear rol</button>}
-                <button type="button" onClick={() => setRevision((n) => n + 1)}
+                <button type="button" onClick={() => { setRevision((n) => n + 1); recargarCapacidades() }}
                     className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold">Actualizar listado</button>
             </div>
         </div>
