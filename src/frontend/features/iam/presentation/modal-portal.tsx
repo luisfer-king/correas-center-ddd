@@ -8,8 +8,13 @@ export function ModalPortal({ titulo, children, cerrar, bloqueado = false }: {
     useEffect(() => {
         const nodo = dialogo.current
         if (!nodo) return
+        const anterior = document.activeElement
         nodo.showModal()
-        return () => { if (nodo.open) nodo.close() }
+        return () => {
+            if (nodo.open) nodo.close()
+            // React puede desmontar el diálogo antes de que el navegador restaure el foco.
+            if (anterior instanceof HTMLElement && anterior.isConnected) anterior.focus({ preventScroll: true })
+        }
     }, [])
     return <dialog ref={dialogo} aria-labelledby={tituloId}
         onCancel={(e) => {

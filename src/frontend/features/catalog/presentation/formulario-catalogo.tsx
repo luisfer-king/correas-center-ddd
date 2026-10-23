@@ -62,7 +62,7 @@ export function FormularioCatalogo<T extends BaseCatalogo>({ config, registro, c
   }
   const campos = config.campos.filter(c => !(config.recurso==='atributos-tecnicos'&&c.clave==='valores.valorNumerico'&&datos.tipoDato!=='numero') && (!registro || !c.soloCrear) && (!automatico || c.clave !== 'slug'))
   return <ModalPortal titulo={`${registro ? 'Editar' : 'Crear'} · ${config.titulo}`} cerrar={cerrar} bloqueado={ocupado}>
-    <form onSubmit={e => void enviar(e)} className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={e => void enviar(e)} className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
       {campos.map(c => {
         const actualizar = (valor: unknown) => setDatos(actual => ({
           ...actual, [c.clave]: valor,

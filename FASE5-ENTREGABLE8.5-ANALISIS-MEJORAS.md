@@ -719,3 +719,25 @@ seguridad/expiración remota aplazada, compatibilidad Plesk/HTTPS, validación i
 restauración aislada del respaldo definitivo emparejado con archivos antes de producción.
 E8.5 permanece abierto a selección y revisión del propietario; E9 validación/despliegue y
 E10 corte se mantienen sin iniciar. No push ni merge.
+
+
+## Primera tanda E8.5 — bloque C implementado, 22/10/2026
+
+F01 corregido: el ancho intrínseco del input file y tracks grid automáticos ensanchaban el
+formulario. CampoImagen ahora usa una columna minmax reducible y file width/max-width100%,
+min-width0; FormularioCatalogo declara columna móvil reducible, conservando dos en sm.
+No cambian editor, API, reglas ni datos. ModalPortal restaura explícitamente foco al elemento
+anterior conectado al desmontar: prueba real detectó que depender solo de close() no bastaba.
+
+Edge aislado real local, sin Chrome:320/390/1440px, ambos temas (6combinaciones), scroll
+vertical y Guardar dentro del dialog, cero controles fuera horizontalmente; Tab/ShiftTab,
+foco visible, sin enfocar contenido de fondo, Escape y retorno a Editar aprobados. En390px
+client/scroll pasó350/417→350/350; en320px280/280 y escritorio718/718. CMS adicional sin
+desborde. Sin errores pageerror. Capturas privadas inspeccionadas; no certificación global
+de contraste. Editor real abrió PNG sintético y aplicó recorte; subida y preview resultante
+simulados por HTTP, una solicitud, Guardar habilitado tras completar; ningún registro guardado
+ni objeto real creado. No repetir E5 como si esta simulación acreditara Storage remoto.
+Revisión independiente del diff y copia con desviación de ancho detectada. Evidencia privada
+backup/fase85/c-verificacion.json. Tipos frontend comprobados; build completo final de la tanda
+pendiente hasta B/I1. E8.5 abierto para revisión del propietario; A disponible y D/E/F/SEO/
+operación conservados. Sin correo ni cambio de entorno productivo.

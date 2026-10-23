@@ -85,9 +85,9 @@ export function CampoImagen({ etiqueta, valor, endpoint, actualizar, actividad, 
     finally { if (vivo.current) setOcupado(false) }
   }
   const deshabilitado = ocupado || bloqueado
-  return <div className="grid gap-3 sm:col-span-2 rounded border border-neutral-300 p-3">
+  return <div className="grid min-w-0 grid-cols-1 gap-3 sm:col-span-2 rounded border border-neutral-300 p-3">
     <label htmlFor={id} className="text-sm font-medium">{etiqueta}</label>
-    <input id={id} type="file" accept="image/png,image/jpeg,image/webp" disabled={deshabilitado}
+    <input id={id} type="file" accept="image/png,image/jpeg,image/webp" disabled={deshabilitado} className="w-full min-w-0 max-w-full"
       onChange={e => { void seleccionar(e.target.files?.[0]); e.target.value = '' }} />
     {!editor && valor && <MiniaturaImagen url={valor} nombre={`Vista previa: ${etiqueta}`} grande />}
     {!editor && valor && <button type="button" disabled={deshabilitado} onClick={() => void editarActual()} className="justify-self-start rounded border px-3 py-2">Editar imagen actual</button>}
