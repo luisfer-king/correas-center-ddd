@@ -7,7 +7,7 @@
 | Lote | Aceptación | Estado |
 |---|---|---|
 | N01: secciones públicas vacías | Éxito sin contenido: sin título/aviso/wrapper/espacio. Nulos/blancos/HTML vacío omitidos; cero/falso conservados. Carga/error/reintento y administración intactos | Implementado, revisión humana pendiente |
-| N02: filas sin grupo | Datos/orden/filtros/columnas/scroll intactos, sin encabezado «Sin grupo» ni sustituto público; identificación administrativa conservada | Autorizado, siguiente |
+| N02: filas sin grupo | Datos/orden/filtros/columnas/scroll intactos, sin encabezado «Sin grupo» ni sustituto público; identificación administrativa conservada | Implementado, revisión humana pendiente |
 | N03: metadatos/SEO | Idioma, etiquetas únicas/actuales, URLs públicas válidas, ensayo/privado noindex; matriz HTML inicial/DOM y límites | Autorizado, pendiente |
 | N04: contenido técnico | Marca/perfil/clasificación respaldados por fuentes oficiales, unidades/estructura adecuadas, sin duplicados ni descripciones; persistencia/auditoría y datos reales conservados | Investigación, sin escrituras |
 
@@ -39,3 +39,11 @@ Evidencias/arneses privados: backup/fase85/ampliacion. Prueba de BD, manifiestos
 ### Revisión del propietario
 
 /products/correas/trapezoidales, /products/correas/sincronas y /products/correas/acanaladas: no Características generales sin atributos publicados; descripción/imágenes reales conservadas y contenido configurado visible. Móvil/escritorio. Inicio/Nosotros/Sucursales: bloques con datos siguen visibles y vacíos sin bandas. No editar registros reales para forzar variantes. N01 espera aprobación humana; pendientes de rendimiento, seguridad, indexación, Plesk y recuperación/respaldos antes de producción permanecen.
+
+## N02 — Filas públicas sin encabezado de grupo ausente
+
+Una condición de TablaGamaPublica ahora genera scope=rowgroup únicamente para un grupo existente. Se conserva tbody sin encabezado para las filas no agrupadas: no «Sin grupo» ni sustituto, sin borrar/ocultar sus filas o celdas. Sin cambios de agrupador, orden, búsqueda, límite, columnas, unidades, relaciones, BD o administración. No se editan BB/3VX ni otros registros reales.
+
+4/4 pruebas dirigidas aprobadas (regresión nueva con fila sintética sin grupo, orden global, Mostrar más/filtro y tabla administrativa). Datos simulados/JSDOM, sin mutación del fixture; no se confunden con BD real. Edge aislado4176/API real:320/390/1440/1920, sin encabezado público Sin grupo;24filas y6columnas técnicas conservadas. Tabla832px dentro de278/348px móviles, scroll ArrowRight y página sin overflow; escritorio1214px. Sin Chrome conectado. Una lectura diagnóstica anterior aún estaba cargando a20segundos: no fallo de datos demostrado ni mejora de rendimiento atribuida; se conserva el pendiente de latencia pública/extrema.
+
+Lint dirigido0nuevos; revisión independiente estática sin bloqueos. pnpm build final aprobado, tipos frontend/backend y paquete offline/156 locks coherentes, sin conexión BD/migración/seed. No datos ni objetos nuevos, no limpieza de información real, no correos. Fuentes: gama-categoria-publica.tsx y regresión en verificar-gamas-presentacion-e85.test.tsx. Revisar /products/correas/trapezoidales y confirmar filas no agrupadas legibles, sin encabezado de ausencia; administración conserva su etiqueta/asignación. N02 pendiente del propietario; E8.5 abierto, N03 siguiente.

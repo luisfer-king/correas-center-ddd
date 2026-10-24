@@ -2,6 +2,8 @@
 
 ## Actualización vigente — revisión visual general, 24/10/2026
 
+Actualización N02: filas sin grupo ya no muestran encabezado de ausencia en público; datos y administración intactos.4/4 regresiones, render Edge aislado/API real en cuatro tamaños, lint0nuevos y build/tipos aprobados. N01/N02 esperan revisión del propietario; ver informe de ampliación para causas, límites y pasos. N03 continúa autorizado, no V04–V09/I2/E9.
+
 Ampliación autorizada N01–N04 documentada en [Ampliación pública y técnica](FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md). N01 implementado con5/5 regresiones, tipos/build y lint dirigido sin nuevos diagnósticos; pruebas reales/simuladas y recorridos visuales incompletos diferenciados allí. Pendiente revisión del propietario, igual que V03. N02–N04 siguientes, sin iniciar V04–V09/I2/E9. Se conservan evidencias históricas y pendientes anteriores.
 
 E8.5 sigue abierto. Se conserva509100dfbe2a9a409db7ab3dc524661d1fb75dff y la mejora de Gamas

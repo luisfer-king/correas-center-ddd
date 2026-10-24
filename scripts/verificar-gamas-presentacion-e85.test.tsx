@@ -18,6 +18,23 @@ const grupos=[{id:'b',nombre:'Segundo',codigo:'B',orden:2},{id:'a',nombre:'Prime
 const filas=Array.from({length:62},(_,i)=>({id:String(i).padStart(3,'0'),grupoId:i%2?'a':'b',codigo:'F'+i,nombre:'Fila '+i,orden:62-i,descripcion:null,enlaceDetalle:null}))
 const columnas=[{id:'cb',grupoId:'b',nombre:'B',unidadMedida:null,tipoDato:'texto' as const,orden:1},{id:'ca',grupoId:'a',nombre:'A',unidadMedida:null,tipoDato:'texto' as const,orden:2}]
 const gama:GamaPublica={id:'g',categoriaId:'c',productoId:'p',titulo:'Sintética E8.5',descripcion:null,imagen:null,gruposFilas:grupos,gruposColumnas:grupos,columnas,filas,valores:filas.flatMap(f=>columnas.map(c=>({filaId:f.id,columnaId:c.id,valor:f.id+':'+c.id})))}
+
+test('filas públicas sin grupo conservan valores sin encabezado ni sustituto',async()=>{
+ const sin={...filas[0]!,id:'sin',codigo:'SIN-SINTETICO',grupoId:null,orden:0}
+ const muestra={...gama,filas:[filas[0]!,sin],valores:[...gama.valores,{filaId:'sin',columnaId:'ca',valor:'dato-sin-grupo'}]}
+ const antes=JSON.stringify(muestra),root=createRoot(document.getElementById('root')!)
+ try{
+  await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={muestra}/></MemoryRouter>))
+  assert(!document.body.textContent?.includes('Sin grupo'))
+  assert.deepEqual(Array.from(document.querySelectorAll('tbody [scope=rowgroup]')).map(e=>e.textContent),['Segundo'])
+  assert.equal(document.querySelectorAll('tbody tr:has(td)').length,2)
+  assert.equal(document.querySelectorAll('thead tr:last-child th').length,2)
+  assert(document.body.textContent?.includes('SIN-SINTETICO'));assert(document.body.textContent?.includes('dato-sin-grupo'))
+  const cuerpo=Array.from(document.querySelectorAll('tbody')).find(t=>t.textContent?.includes('SIN-SINTETICO'))!
+  assert.equal(cuerpo.querySelector('[scope=rowgroup]'),null)
+  assert.equal(JSON.stringify(muestra),antes)
+ }finally{await act(async()=>root.unmount())}
+})
 test('orden global estable, grupo inexistente al final, sin mutar asociaciones ni perder filas',()=>{
  const elementos=[...filas,{...filas[0]!,id:'huerfana',grupoId:'desconocido',orden:0},{...filas[0]!,id:'sin',grupoId:null,orden:1}]
  const antes=JSON.stringify({elementos,grupos})
