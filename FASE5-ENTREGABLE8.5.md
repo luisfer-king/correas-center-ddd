@@ -1079,3 +1079,59 @@ Build final pnpm build exit0: comprobación de tipos frontend/backend, paquete r
 Prueba vertical adicional real a320×360px, claro y oscuro: diálogo322px de alto útil/414px de contenido, scroll vertical operativo y acciones alcanzables sin overflow horizontal. No se añadieron alturas fijas. Salud directa3003 y proxy4175 comprobados al cierre; servicios originales conservados en ejecución, sin reinicio. Finaliza la pausa V01 y el propietario puede retomar edición; siguientes unidades requieren nueva coordinación. Chrome/revisión humana siguen pendientes.
 
 Revisión de exclusiones:6 archivos propios preparados;19 valores privados configurados contrastados contra staged y909 archivos release,0coincidencias y0privados versionados detectados. Diff cached/whitespace revisado; docs/GA, docs/masterclass, backup, node_modules y release fuera del commit. Cambios IAM/backend desde2bae314: ninguno. Sin push ni merge.
+
+## Confirmación del propietario — V01 y V10 cerrados (24/10/2026)
+
+El propietario confirmó expresamente que V01 y V10 se ven bien y funcionan correctamente. Se cierran ambos lotes dentro de E8.5. Es una aprobación manual del propietario, separada de las pruebas del agente en Edge aislado. No se registra como prueba automatizada ni como acceso de la herramienta a Chrome conectado. No supone aprobación de otros lotes ni cierre de E8.5. Se conserva la evidencia de2bae314 (V10) y783d776 (V01), sin repetir cargas, limpieza o pruebas de esas unidades.
+
+## V02 — Contraste de interacción del portal (24/10/2026)
+
+Estado: implementado y verificado por el agente en muestras representativas; pendiente de revisión visual del propietario. E8.5 continúa abierto. La lista consolidada de estados permanece en FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. V03/I2/E9 no iniciados.
+
+### Causa, alcance y cambio
+
+El tema oscuro adaptaba fondos neutros normales, pero hover:bg-neutral-100 recuperaba el fondo claro mientras conservaba texto claro. Medición inicial a1440px: contraste texto/fondo de1,04:1 en controles de tema/menú/cierre y1,73:1 en acceso rápido; foco mínimo2,42:1. Algunas variantes de mensaje (green-900/amber-800) no estaban en el mapeo oscuro. Además, el foco azul de CMS claro medía2,73:1 y los bordes de campos no se distinguían suficientemente:1,33–1,48:1 en claro y1,67–2,41:1 en oscuro en las muestras iniciales. Son pares medidos, no una conclusión inferida de capturas ni un error de datos.
+
+Solo se modifica src/frontend/styles.css. Se limita hover a controles del portal que ya declaran hover:bg-neutral-100; fondo oscuro coherente, foco visible rojo claro, tonos existentes de aviso/éxito/error y foco CMS claro con su --cms-brand existente. Campos de texto/select/textarea usan el token neutral-500 existente; aria-invalid=true conserva tono de error específico. Checkbox/radio quedan fuera de esos bordes. No se cambian grosores, tamaños, estructura, contratos, handlers, permisos, validaciones o guardados. Acceso conserva su foco específico de3px; CMS mantiene su grosor existente. Consumidores revisados: MarcoPortal/NavegacionAgrupada, PortalBase, ModalPortal, LimiteVistaPortal, formularios IAM/Catálogo/CRM y estilos CMS. No se modifican los componentes de imagen/avatares ni las correcciones de V01/Gamas.
+
+Preparación en copia aislada; nueva pausa expresa del propietario antes de incorporar CSS al árbol activo. HMR autorizado durante esta intervención; ningún reinicio ni instancia adicional3003/4175. No interpretar una autorización antigua como pausa vigente para futuros lotes.
+
+### Evidencia real de navegador
+
+Navegador utilizado: Edge headless aislado con Playwright ya instalado. IAB no disponible en esta continuación y Chrome conectado continúa bloqueado; sin reintentos indefinidos ni elusión. Estas pruebas NO se atribuyen a Chrome del propietario.
+
+- Matriz de controles:320/390/1440/1920px, ambos temas,8 combinaciones completas y96 observaciones. Hover y foco de cabecera, menú, acceso rápido y cierre de diálogo; hover mínimo final4,93:1. Teclado/Tab, apertura del menú, ArrowDown, Escape y retorno natural al disparador comprobados en las muestras. No se fuerza foco desde el arnés para hacer pasar la prueba.
+- Formularios vacíos reales de Usuarios IAM, Productos Catálogo, Empresas CRM y Tipos de sección CMS:320px oscuro y1440px claro,8 muestras. Apertura, foco de campo, cierre/Escape y retorno; sin rellenar ni guardar. Comprobación final dirigida de los ocho campos tras corregir bordes:3,28:1 en oscuro y4,74:1 en claro contra superficie exterior; foco mínimo de esta muestra7,48:1. CMS claro pasó de2,73:1 a7,48:1 sin cambiar grosor. Capturas de Empresas320 oscuro y CMS1440 claro inspeccionadas: acciones visibles y campos contenidos. No equivale a todos los controles de todas las pantallas en cada resolución.
+- Guardar foto deshabilitado: atributo disabled y opacity0.6 comprobados, capturas de ambos temas inspeccionadas; no se hizo clic ni cambió la foto del administrador. Los cocientes calculados sin componer opacity no se presentan como contraste real del estado deshabilitado.
+- No datos de negocio ni archivos de Storage creados/modificados. No nuevas cargas, pruebas de persistencia o limpieza V01/V10, porque esta unidad no toca su lógica y el propietario ya los aprobó. Se conservan auditoría y datos recientes; únicamente autenticación/lecturas ordinarias y cierre de sesiones propias del arnés, sin cierre global ni cambio de contraseña/roles.
+
+### Pruebas sintéticas y límites
+
+Se renderizaron muestras DOM identificadas de mensajes y reintento usando CSS real, sin ejecutar acciones de negocio. Ocho pares en ambos temas: mensaje verde oscuro pasó de1,36:1 a9,57:1; aviso ámbar de1,72:1 a8,66:1; reintento de1,11:1 a7,68:1. Otros cuatro pares de campo normal/inválido, ambos temas: borde inválido6,42:1 claro y8,23:1 oscuro. Esto verifica presentación de clases/aria-invalid, NO validaciones del backend ni recuperación de un fallo real de proveedor. Capturas de estas muestras inspeccionadas.
+
+Referencia acotada: contraste de texto normal4,5:1 y controles/indicadores significativos3:1, con las excepciones de inactivos de [WCAG contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) y [contraste no textual](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). No se declara conformidad global WCAG, evaluación exhaustiva de contraste, lector de pantalla, todos los estados de selección nativa o dispositivo físico.
+
+Dos intentos iniciales agotaron espera antes de entrar a las vistas: no se aprobaron ni se atribuyeron al CSS, Supabase o a la causa del pico extremo. El arnés después distinguió login/arranque de Edge. Dos comprobaciones instantáneas de retorno del foco se corrigieron para esperar la condición natural menú cerrado/foco al disparador; no se cambió lógica del producto. La matriz completa solo incluye casos terminados correctamente. Evidencia privada en backup/fase85/v02, excluida de Git.
+
+### Verificación técnica y revisión independiente
+
+Ocho pruebas dirigidas de portal compartido/límite de vista aprobadas con `node node_modules/tsx/dist/cli.mjs --tsconfig tsconfig.app.json --test tests/frontend/portal-compartido.test.ts scripts/verificar-limite-vista-portal.test.tsx`. Son pruebas con dobles/JSDOM; no sustituyen render real. La primera invocación con configuración JSX por defecto obtuvo React is not defined en3 casos; la invocación con tsconfig.app.json y react-jsx real resolvió el arnés sin cambiar código/tests del producto.
+
+Lint dirigido de cinco consumidores: un react-hooks/set-state-in-effect preexistente en NavegacionAgrupada, archivo idéntico a HEAD; los otros consumidores sin diagnósticos. CSS no tiene linter configurado (ESLint lo ignora); no se declara limpio el lint general ni se instala una herramienta. Sintaxis CSS comprobada mediante build y navegador. Tipos frontend/backend y paquete se verifican con pnpm build final, sin conexión BD/migraciones/seeds y con prisma7.config.ts intacto.
+
+Revisión independiente estática confirmó alcance CSS y exclusiones; detectó la necesidad de excluir checkbox/radio también de la regla inválida, corregida antes del cierre. Calibración de una copia temporal detectó hover claro plantado; copia retirada. Es revisión de fuente, no certificación de todos los estados renderizados.
+
+### Revisión breve del propietario
+
+1. http://localhost:4175/portal: alternar temas, pasar por Tema/menú/accesos rápidos; Tab y Escape deben mantener texto y foco visibles.
+2. http://localhost:4175/portal/crm/empresas: abrir Crear registro sin guardar, comprobar campos, Cancelar/Guardar y cierre a320/390px y escritorio. No seleccionar logo si no se desea subir uno.
+3. http://localhost:4175/portal/usuarios y http://localhost:4175/portal/cms/tipos-seccion: abrir formulario vacío, Tab entre controles, revisar bordes/foco en ambos temas y cerrar. Mi perfil conserva avatar y Guardar foto inactivo hasta un cambio real.
+4. No se requiere modificar registros reales para revisar este lote. V02 espera su aprobación explícita, sin sustituir revisiones anteriores pendientes.
+
+Pendientes intactos: lentitud pública sin mejora consistente demostrada, pico de tres minutos sin causa correlacionada, D/E/F, restantes lotes, SEO/seguridad/expiración aplazada, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage antes de producción. Correo en prueba y despacho apagado, sin envíos ni cambios de configuración. No I2/E9/Plesk/DNS/producción/push/merge.
+
+### Cierre técnico V02
+
+Build final después del último ajuste de bordes: pnpm build exit0; tipos frontend/backend, Prisma offline y release/plesk verificado,156 versiones/integridades coherentes. Sin instalación ni conexión BD/migraciones/seeds; advertencia informativa de tiempos de Tailwind, sin afirmar mejora de rendimiento del sitio o compatibilidad Linux/Plesk. Revisión de5archivos propios preparados y diff --cached;19 valores privados contrastados con staged y909 archivos del paquete:0 coincidencias,0 privados versionados detectados. docs/GA y docs/masterclass ajenos conservados sin seguimiento; ningún secreto, respaldo, captura, artefacto generado o node_modules preparado.
+
+Servicios originales al cierre: backend127.0.0.1:3003 PID37232 y Vite[::1]:4175 PID13416, una escucha en cada puerto. Salud directa backend, proxy http://localhost:4175/api/health y documento /portal respondieron200. El intento a127.0.0.1:4175 no respondió porque Vite escucha IPv6 local; localhost sí está disponible. No se cambió escucha ni se reinició. Disponibilidad más recorridos UI reales descritos arriba, no solo health. Servicios quedan ejecutándose y el propietario puede retomar edición; termina esta pausa. Próximos cambios que provoquen HMR/reinicio requieren nueva coordinación. V02 pendiente de aprobación humana, E8.5 abierto.

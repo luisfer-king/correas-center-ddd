@@ -266,3 +266,15 @@ Autorizado e implementado independientemente de V01–V09. Fuente única Perfil.
 ## Actualización V01
 
 Implementado bajo autorización expresa posterior a este plan: contención de formulario/selector CRM, sin cambios compartidos de imágenes o V10. Edge aislado8combinaciones, guardado real sintético y límites documentados en FASE5-ENTREGABLE8.5.md. La especificación y evidencia anterior se conservan como historia; el estado vigente único es la tabla consolidada del informe de análisis. Aprobación humana pendiente, sin habilitarV02.
+
+## Confirmación del propietario — V01 y V10 cerrados (24/10/2026)
+
+El propietario confirmó expresamente que V01 y V10 se ven bien y funcionan correctamente. Se cierran ambos lotes dentro de E8.5. Es una aprobación manual del propietario, separada de las pruebas del agente en Edge aislado. No se registra como prueba automatizada ni como acceso de la herramienta a Chrome conectado. No supone aprobación de otros lotes ni cierre de E8.5. Se conserva la evidencia de2bae314 (V10) y783d776 (V01), sin repetir cargas, limpieza o pruebas de esas unidades.
+
+## Actualización V02 — implementado, revisión del propietario pendiente
+
+Solo src/frontend/styles.css, incorporado tras nueva pausa expresa: hover/foco oscuro, colores de mensajes, foco CMS claro y bordes de campos normales/inválidos. Se conservan medidas/estructura, imágenes, avatares, guardados y permisos. Causas medidas, matriz y límites en la sección V02 de FASE5-ENTREGABLE8.5.md; estado único en el análisis principal.
+
+Edge headless aislado real sobre4175:320/390/1440/1920px y ambos temas,96 observaciones; ocho formularios de IAM/Catálogo/CRM/CMS y revisión final de bordes de campo. Hover mínimo4,93:1; bordes de campo3,28:1 oscuro/4,74:1 claro contra superficie exterior; foco CMS claro7,48:1. Tab, menú, Escape y retorno comprobados en muestras. Capturas inspeccionadas de formulario CRM móvil oscuro, CMS escritorio claro y Guardar foto inactivo en ambos temas. Estados de mensaje/error complementados con DOM sintético, sin persistencia ni fallos reales inducidos. No se modificaron registros ni fotos reales; no correos.
+
+Chrome conectado sigue sin comprobarse y no se confunde con Edge aislado. No auditoría exhaustiva de accesibilidad ni prueba de cada control/estado/resolución. Revisar manualmente /portal, /portal/crm/empresas, /portal/usuarios y /portal/cms/tipos-seccion, alternando temas y usando hover/Tab/Escape en formularios vacíos. No es necesario guardar ni cargar imágenes para revisar V02. E8.5 abierto, V03/I2/E9 no iniciados.

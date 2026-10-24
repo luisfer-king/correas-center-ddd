@@ -5,16 +5,16 @@
 Esta sección es la **lista vigente única de estados**. Las recomendaciones y estados
 fechados de las secciones posteriores son históricos y deben leerse con esta actualización;
 en particular, no volver a proponer B/C como si no se hubieran implementado. E8.5 está abierto.
-Base conservada:2bae31458ab74119c7fc6b6927e2480d02927981, V10 intacto. Solo V01 se implementa en esta continuación.
+Bases conservadas:2bae31458ab74119c7fc6b6927e2480d02927981 (V10) y783d776adfa3df46d2e63c3d278563234404315f (V01), intactas. La continuación actual implementa únicamente V02.
 
 Cobertura, rutas reales, evidencia y especificación completa de lotes:
 [Revisión visual general y lotes](FASE5-ENTREGABLE8.5-REVISION-VISUAL.md).
-Actualización V01: autorizado e implementado de forma independiente; V10 conserva su implementación previa. Ambos pendientes de revisión del propietario. V02–V09 sin autorización. Evidencias y límites en las secciones respectivas del informe E8.5. Para V01 se obtuvo una nueva pausa con formularios guardados; incorporación de dos fuentes y HMR, sin reinicios ni cambios backend. Edge aislado real es distinto de Chrome conectado/IAB pendientes. Sin aprobación general ni cierre E8.5.
+Actualización V02: V01 y V10 cerrados por confirmación manual expresa del propietario, separada de Edge aislado y sin atribuirla a automatización en Chrome. V02 implementado y comprobado en muestras por el agente, pendiente de revisión del propietario; V03–V09 sin autorización. E8.5 abierto. Nueva pausa V02 confirmada con formularios guardados; preparación aislada e incorporación solo de estilos, sin reiniciar servicios.
 
 | Identificador / bloque | Estado vigente | Decisión o límite que se conserva |
 |---|---|---|
 | F01 / C, producto | Implementado y verificado por el agente,0681e53 | Revisión del propietario pendiente; subida HTTP original simulada, no nueva prueba de guardado real |
-| F01 / V01, excepción CRM | Corregido y comprobado por el agente; revisión humana pendiente | Contención grid/selector CRM; Edge aislado8combinaciones y guardados sintéticos reales, sin reabrir Producto |
+| F01 / V01, excepción CRM | Cerrado: aprobación manual del propietario24/10/2026 | Contención grid/selector CRM; Edge aislado8combinaciones y guardados sintéticos reales, sin reabrir Producto |
 | F02 / E | Defecto de alcance de búsqueda por página documentado; pendiente | No afecta del mismo modo al catálogo público/search/gama; contrato global antes de extensión |
 | R01 / A | Captura disponible, causa del pico3min sin demostrar | No eliminado; no nuevas mediciones repetitivas por este análisis |
 | R02 / B | Implementado1d6c236; mejora temporal medida en CMS | No mejora general demostrada; revisión del propietario pendiente |
@@ -29,7 +29,7 @@ Actualización V01: autorizado e implementado de forma independiente; V10 conser
 | U03 público | Implementado509100, IAB1440/1920/320/390 | Pendiente revisión del propietario; conservar todas las columnas, grupos y filtros |
 | U03 administración / V05 | Presentación/scroll propuesta pendiente | No confundir con guardado de grupo ya confirmado por propietario |
 | U05 / G,J → V06 | Gamas55f corregido/pruebas aisladas y backend real; manual pendiente | En otros listados solo hipótesis estática, no nuevo fallo reproducido |
-| U06 / V02 | Corrección55f de tema explícito conservada; defecto residual de hover confirmado | Botón tema claro casi ilegible al interactuar en oscuro; sin rehacer paleta global |
+| U06 / V02 | Implementado y comprobado en muestras por el agente; revisión del propietario pendiente | Hover/foco oscuro, mensajes, foco CMS claro y bordes de campo; Edge aislado, no Chrome conectado; detalle y límites en informe E8.5 |
 | U07 / V03,V09 | Desborde de filtro público confirmado; compactación es mejora opcional separada |305/434 y375/434px; selector414px; no ocultar filtros para resolverlo |
 | U08 / H,V09 | Mejoras de imágenes propuestas, pendientes | No nuevos archivos rotos demostrados ni repetición de E5 |
 | U09 / V07 | Identifica observación WhatsApp ya registrada509100; propuesta pendiente | Superposición móvil observada; no bloqueo permanente demostrado |
@@ -46,9 +46,10 @@ Actualización V01: autorizado e implementado de forma independiente; V10 conser
 | S01–S03 | Metadatos/dominio/indexación pendientes | Sin SSR ni cambios de arquitectura/hosting implícitos |
 | S04 / V08 | SEO HTTP previo pendiente; incoherencia enlace humano confirmada |«Mapa del Sitio» lleva a /branches; decisión editorial antes de crear índice nuevo |
 | S05 | Datos estructurados propuestos, aplazables | Solo datos reales, sin garantías de resultados enriquecidos |
-| V10 | Implementado y probado por el agente; revisión del propietario pendiente | Avatar privado IAM, fuente única existente; Edge aislado/API/Storage reales y fallos inducidos diferenciados; sin migración |
-| V01 | Implementado; pendiente revisión del propietario | Formulario Empresas móvil, preparación aislada/pausa autorizada; pruebas y límites en sección V01 del informe E8.5 |
-| V02–V03 | Propuestos después, como unidades separadas | Contraste interactivo compartido y filtros públicos; no implementados |
+| V10 | Cerrado: aprobación manual del propietario24/10/2026 | Avatar privado IAM, fuente única existente; Edge aislado/API/Storage reales y fallos inducidos diferenciados; sin migración |
+| V01 | Cerrado: aprobación manual del propietario24/10/2026 | Formulario Empresas móvil, preparación aislada/pausa autorizada; pruebas y límites en sección V01 del informe E8.5 |
+| V02 | Implementado; pendiente de revisión visual del propietario | Solo CSS del portal, sin lógica/datos; matriz de controles y formularios de cuatro contextos |
+| V03 | Propuesto, sin autorización | Filtros públicos, no implementado |
 | V04–V09 | Propuestos para selección posterior | Navegación, tablas, errores confirmados por pantalla, WhatsApp, footer y ritmo público |
 
 La revisión nueva no sustituye las confirmaciones manuales pendientes de C/B,55f o509100.

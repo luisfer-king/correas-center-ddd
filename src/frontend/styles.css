@@ -32,6 +32,8 @@ body {
     --text-h: #171717;
     --bg: #fff;
     --border: #d4d4d4;
+    --portal-control-border: var(--color-neutral-500);
+    --portal-control-error: var(--color-red-700);
 }
 
 /* Solo el portal usa este tema; el index.css público puede conservar sus variables. */
@@ -44,6 +46,9 @@ body {
     --bg: #121419;
     --border: #383d48;
     --accent: #f87171;
+    --portal-hover-bg: #414754;
+    --portal-focus-outline: #fda4af;
+    --portal-control-error: #fda4af;
 }
 .portal-admin[data-portal-theme="oscuro"] :is(h1, h2, h3) {
     color: #f5f5f6;
@@ -74,13 +79,14 @@ body {
 .portal-admin[data-portal-theme="oscuro"] :is(.bg-red-50, .bg-amber-50) {
     background-color: #433038 !important;
 }
-.portal-admin[data-portal-theme="oscuro"] :is(.text-red-800, .text-amber-900) {
+.portal-admin[data-portal-theme="oscuro"]
+    :is(.text-red-800, .text-amber-800, .text-amber-900) {
     color: #fecdd3 !important;
 }
 .portal-admin[data-portal-theme="oscuro"] .bg-green-50 {
     background-color: #183b32 !important;
 }
-.portal-admin[data-portal-theme="oscuro"] .text-green-800 {
+.portal-admin[data-portal-theme="oscuro"] :is(.text-green-800, .text-green-900) {
     color: #a7f3d0 !important;
 }
 .portal-admin[data-portal-theme="oscuro"] :is(input, select, textarea) {
@@ -91,6 +97,27 @@ body {
 .portal-admin[data-portal-theme="oscuro"] dialog {
     background: #20242c;
     color: #f0f1f4;
+}
+.portal-admin[data-portal-theme="oscuro"]
+    :is(a, button, input, select, textarea)[class~="hover:bg-neutral-100"]:hover {
+    background-color: var(--portal-hover-bg) !important;
+}
+.portal-admin[data-portal-theme="oscuro"]
+    :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--portal-focus-outline);
+    outline-offset: 2px;
+}
+.portal-admin[data-portal-theme="claro"]
+    :is(.cms-shell, .cms-dialog, .cms-menu) :focus-visible {
+    outline-color: var(--cms-brand);
+}
+.portal-admin[data-portal-theme]
+    :is(input, select, textarea):not([type="checkbox"], [type="radio"], [aria-invalid="true"]) {
+    border-color: var(--portal-control-border) !important;
+}
+.portal-admin[data-portal-theme]
+    :is(input, select, textarea)[aria-invalid="true"]:not([type="checkbox"], [type="radio"]) {
+    border-color: var(--portal-control-error) !important;
 }
 .portal-admin dialog::backdrop {
     background: rgba(3, 5, 10, 0.72);
