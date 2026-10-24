@@ -1,1 +1,30 @@
-.publico .gama-publica{margin-top:48px;border-top:1px solid #e5e7eb;padding-top:32px}.publico .gama-publica h2{font-size:28px;font-weight:700;color:#111827;margin-bottom:20px}.publico .gama-ilustracion{display:block;width:100%;max-width:600px;height:280px;object-fit:contain;margin:24px auto}.publico .gama-buscar{display:flex;flex-direction:column;gap:8px;max-width:400px;margin:24px 0;font-size:14px}.publico .gama-buscar input{background:white;color:#111827;border:1px solid #d1d5db;border-radius:8px;padding:12px;min-height:44px}.publico .gama-tabla-scroll{overflow-x:auto;border:1px solid #e5e7eb;border-radius:12px;margin:20px 0;scrollbar-width:thin}.publico .gama-publica table{border-collapse:collapse;width:100%;font-size:14px;color:#374151}.publico .gama-publica caption{text-align:left;padding:16px;background:#f9fafb;font-weight:650;color:#111827}.publico .gama-publica thead{background:#111827;color:white}.publico .gama-publica th,.publico .gama-publica td{padding:16px;border-bottom:1px solid #e5e7eb;text-align:center;min-width:105px;vertical-align:middle}.publico .gama-publica tbody th{text-align:left;min-width:180px;color:#111827;background:#f9fafb}.publico .gama-publica tbody th>span{display:block;font-size:12px;font-weight:400;color:#6b7280;margin-top:6px}.publico .gama-publica tbody tr:nth-child(even) td{background:#f9fafb}.publico .gama-publica .gama-unidad{display:block;color:#d1d5db;font-size:12px;font-weight:400;margin-top:6px}.publico .gama-publica .gama-grupo-filas th{background:#ea0a2a;color:white;font-weight:700;text-align:left}.publico .gama-publica details{font-size:12px;font-weight:400;margin-top:10px}.publico .gama-publica summary{cursor:pointer;color:#ea0a2a}.publico .gama-publica details p{white-space:normal;max-width:360px;line-height:1.6;margin-top:10px}.publico .gama-publica th>a{display:block;font-size:12px;color:#ea0a2a;margin-top:10px}.publico .gama-publica button{border:0;border-radius:8px;padding:12px 20px;background:#ea0a2a;color:white}.publico .gama-publica :focus-visible{outline:3px solid #ea0a2a;outline-offset:3px}@media(max-width:639px){.publico .gama-publica th,.publico .gama-publica td{padding:12px}.publico .gama-ilustracion{height:220px}}
+.publico .gama-publica{margin-top:48px;border-top:1px solid #e5e7eb;padding-top:32px;min-width:0;color:#374151;line-height:1.6}
+.publico .gama-publica h2{font-size:28px;line-height:1.25;font-weight:700;color:#111827;margin-bottom:20px;overflow-wrap:anywhere}
+.publico .gama-ilustracion{display:block;width:100%;max-width:600px;height:auto;max-height:320px;object-fit:contain;margin:24px auto}
+.publico .gama-buscar{display:flex;flex-direction:column;gap:8px;width:100%;max-width:400px;margin:24px 0;font-size:16px;font-weight:650;color:#111827}
+.publico .gama-buscar input{background:white;color:#111827;border:1px solid #d1d5db;border-radius:8px;padding:12px;min-height:44px;font-size:16px;font-weight:400;min-width:0}
+.publico .gama-orientacion{font-size:14px;color:#4b5563;margin:8px 0 12px}
+.publico .gama-tabla-scroll{container-type:inline-size;overflow-x:auto;max-width:100%;min-width:0;border:1px solid #e5e7eb;border-radius:12px;margin:20px 0;scrollbar-width:thin}
+.publico .gama-publica table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;color:#374151}
+.publico .gama-publica caption{text-align:left;padding:20px;background:#f9fafb;font-size:18px;font-weight:650;color:#111827;overflow-wrap:anywhere}
+.publico .gama-publica thead{background:#111827;color:white}
+.publico .gama-publica th,.publico .gama-publica td{padding:16px;border-bottom:1px solid #e5e7eb;border-right:1px solid #e5e7eb;text-align:center;min-width:112px;max-width:360px;vertical-align:middle;overflow-wrap:anywhere;white-space:normal}
+.publico .gama-publica tr>:last-child{border-right:0}
+.publico .gama-publica thead th{font-weight:650}
+.publico .gama-publica td{font-variant-numeric:tabular-nums}
+.publico .gama-publica tbody th{text-align:left;min-width:180px;color:#111827;background:#f9fafb}
+.publico .gama-publica tbody th>span{display:block;font-size:14px;font-weight:400;color:#4b5563;margin-top:8px}
+.publico .gama-publica tbody tr:nth-child(even) td{background:#f9fafb}
+.publico .gama-publica .gama-unidad{display:block;color:#d1d5db;font-size:14px;font-weight:400;margin-top:8px}
+.publico .gama-publica .gama-grupo-filas th{background:#111827;color:white;font-weight:700;text-align:left;padding-top:20px;padding-bottom:20px;border-top:4px solid white}
+.publico .gama-publica details{font-size:14px;font-weight:400;margin-top:12px}
+.publico .gama-publica summary{cursor:pointer;color:#c90825;padding:8px 0}
+.publico .gama-publica details p{white-space:normal;max-width:360px;line-height:1.6;margin-top:12px}
+.publico .gama-publica th>a{display:block;font-size:14px;color:#c90825;margin-top:12px;padding:8px 0}
+.publico .gama-publica button{border:0;border-radius:8px;padding:12px 20px;background:#c90825;color:white;font-size:16px;font-weight:650;min-height:44px;cursor:pointer}
+.publico .gama-publica button:hover{background:#111827}
+.publico .gama-publica summary:hover,.publico .gama-publica th>a:hover{text-decoration:underline}
+.publico .gama-publica :focus-visible{outline:3px solid #ea0a2a;outline-offset:3px}
+@media(max-width:639px){.publico .gama-publica th,.publico .gama-publica td{padding:12px}.publico .gama-publica caption{padding:16px}.publico .gama-publica tbody th{min-width:160px}}
+.publico .gama-publica .gama-grupo-filas th>.gama-grupo-nombre{display:block;font:inherit;color:inherit;margin:0;max-inline-size:calc(100vw - 104px);overflow-wrap:anywhere}
+@supports(width:1cqi){.publico .gama-publica .gama-grupo-filas th>.gama-grupo-nombre{max-inline-size:calc(100cqi - 32px)}}

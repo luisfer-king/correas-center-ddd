@@ -846,3 +846,109 @@ E9, cambios de permisos, migraciones, Plesk, DNS, producción, push o merge.
 - **Exclusiones:** conservar fuera del commit las carpetas ajenas docs/GA y docs/masterclass,
   configuración privada, manifiesto/arneses del ensayo bajo backup, respaldos, release generado
   y node_modules. Revisión y escaneo de secretos del contenido preparado antes de crear commit.
+
+## Presentación pública de la gama seleccionada — 24 de octubre de 2026
+
+Unidad visual acotada autorizada después del commit55f050e. El propietario confirmó nuevamente
+«Pausa autorizada; formularios guardados» antes de editar archivos servidos. Se aplicó HMR
+durante esa ventana; no se reiniciaron servicios ni se alteraron datos, esquemas o permisos.
+No constituye aprobación manual de la unidad anterior ni cierre de E8.5.
+
+### Comparación y solución
+
+La vista afectada es `CategoriaCatalogo`/`TablaGamaPublica`, NO la tabla administrativa.
+Las secciones vecinas usan `publico-inicio-contenedor` (máximo1280px, márgenes automáticos,
+padding lateral32px/20px móvil). La gama estaba fuera del grid lateral correctamente, pero
+`entrega5.css` le daba ancho ilimitado y padding propio. Su tipografía era14px para datos y
+12px para nombres/unidades. Esta comparación inicial procede de fuente; no se capturó una
+línea base visual antes de incorporar el cambio y no se inventa una comparación de capturas.
+
+- La sección reutiliza el contenedor común, manteniéndose fuera de la columna de detalle y
+  cotización. Se retiran los overrides de ancho y padding duplicado, sin ampliar el contenedor
+  global ni cambiar otras páginas. A1920px no se estira la tabla hasta los bordes del viewport.
+- Datos/cabeceras16px, auxiliares/unidades14px, título28px y caption18px. Padding y líneas de
+  celda distinguen niveles; grupos negro/blanco, acciones rojas y cifras tabulares. No se cambian
+  textos comerciales, contenido CMS ni asociaciones. Imágenes con altura automática y contain.
+- Scroll regional con foco y orientación discreta asociada por aria-describedby/useId.
+  Nombres largos de grupos envueltos al ancho visible mediante unidades de contenedor y
+  fallback por viewport; no se limita el colspan ni se ocultan celdas. Sin primera columna
+  fija para evitar que cubra datos en móvil; no se convierte la tabla en tarjetas.
+- Filtro, orden global, grupos, límite inicial50, Mostrar más, enlaces, descripciones y
+  correspondencia de valores/unidades permanecen intactos.
+- UI Consistency disponible y utilizado para referencia/checklist/implementación/revisión
+  independiente. Better Design disponible: se consultó get_ui_principle sobre tipografía y
+  datos tabulares; se reutilizó la identidad existente, sin instalar kits/dependencias.
+
+Archivos funcionales: `detalle-catalogo-publico.tsx`, `entrega5.css`,
+`gama-categoria-publica.tsx` y `gama-publica.css`. Test afectado:
+`scripts/verificar-cierre-entrega5.test.tsx`. No cambios en administración, sus guardados,
+errores, borradores, transacciones ni validaciones.
+
+### Renderizado real complementario: navegador integrado (IAB)
+
+Chrome no se reconectó ni se intentó eludir su bloqueo. Se anunció y utilizó una pestaña
+dedicada del navegador integrado, sin autenticación, sobre:
+`http://localhost:4175/products/correas/trapezoidales`.
+Se navegó desde el enlace real de Correas, se inspeccionaron capturas y geometría DOM final,
+y se restableció la modificación temporal del viewport al terminar.
+
+| Viewport | Contenedor vecino / gama | Scroll de página / ancho útil | Región / tabla | Filas / columnas técnicas |
+|---|---|---|---|---|
+|1440px|1280px, mismo x72,5|1425 /1425px|1214 /1214px|17 /6|
+|1920px|1280px, mismo x312,5|1905 /1905px|1214 /1214px|17 /6|
+|320px|305px, mismo x0|305 /305px|263 /832px|17 /6|
+|390px|375px, mismo x0|375 /375px|333 /832px|17 /6|
+
+Los15px de diferencia viewport/ancho útil corresponden al scrollbar vertical del IAB.
+No hay overflow horizontal de toda la página. En móvil la tabla conserva sus columnas en
+scroll propio; texto de grupo limitado a231/301px respectivamente, con salto de línea sin
+ellipsis. Valores16px en los cuatro tamaños. Capturas revisadas en escritorio y móvil.
+
+Interacciones reales IAB: Tab enfoca región, flechas derechas desplazan80px y mantienen
+outline sólido visible. Buscar «Cuña» muestra4 filas de2 grupos; limpiar devuelve17.
+Se comparó la matriz DOM completa con una lectura nueva del API público, usando el orden
+compartido:17 filas×6 columnas, códigos, valores y unidades coincidentes. Solo lecturas,
+sin usar registros reales para ensayar cambios ni guardar asociaciones.
+
+Colores efectivos comprobados en DOM: datos rgb55,65,81 sobre249,250,251; encabezados/grupos
+blancos sobre17,24,39; unidades209,213,219 sobre17,24,39; ayuda75,85,99 sobre blanco; entrada
+17,24,39 sobre blanco. No es una auditoría WCAG completa. El sitio público tiene presentación
+clara fija con estas superficies; no ofrece selector claro/oscuro. El tema administrativo no
+comparte estos selectores ni se da por revisado visualmente de nuevo.
+
+Evidencias/capturas y comparación privada bajo `backup/fase85/gama-publica-20261024`, fuera de
+Git. Se observó el botón flotante público de WhatsApp preexistente superpuesto a parte del
+borde inferior en móvil; los datos siguen accesibles al desplazar verticalmente. Revisar su
+posición como propuesta separada si molesta, sin modificarlo automáticamente en esta unidad.
+
+### Pruebas y límites
+
+-4/4 pruebas dirigidas del archivo afectado: contenedor y tabla sintética de12 columnas con
+  unidades/valores/nombre largo, además de las2 pruebas existentes de navegación del archivo.
+  Render React/JSDOM con CSS omitido: no equivalen a capturas ni persistencia real.
+-1 regresión pública dirigida de agrupación global, búsqueda, Mostrar más50→62 y matriz de
+  celdas aprobada en `verificar-gamas-presentacion-e85.test.tsx`, sin repetir la parte admin.
+  Los datos reales tienen17 filas: Mostrar más se verificó con fixture sintético, no en vivo.
+- TypeScript frontend y build final exit0: ambos componentes y release/plesk,156 locks
+  coherentes, sin conexión a BD/migraciones/seed. Se repitió el build tras el ajuste de nombres
+  largos detectado al renderizar, no como nueva medición de rendimiento.
+- Lint dirigido:1 error preexistente react-refresh/only-export-components en la exportación
+  cabecerasGama. Comparación HEAD/actual con mismo filePath/config: mismo diagnóstico,0 nuevos.
+  No se corrigió deuda ajena ni se ejecutó la suite general.
+- Revisión independiente de fuente sin defectos nuevos; calibración detectó una tipografía8px
+  deliberadamente incorrecta en una copia temporal, nunca en la página servida.
+
+Pendiente revisión del propietario en esa ruta a1440/1920/320/390: alineación, tamaño real,
+grupos largos, búsqueda y desplazamiento completo; comparar todas las columnas y unidades.
+Esta comprobación IAB NO acredita Chrome, Plesk o publicación productiva. La revisión manual
+administrativa de55f050e sigue pendiente; también lentitud pública/pico extremo, I2 sin
+autorización y requisitos de seguridad/SEO, HTTPS/Plesk y restauración aislada antes de producción.
+Correo en prueba y despachos apagados, sin envíos ni cambios de configuración. E8.5 abierto;
+sin I2, E9, push, merge, Plesk, DNS ni producción.
+
+Al terminar la incorporación, salud de API3003 y proxy4175 comprobadas con200; servicios
+conservados ejecutándose. Finaliza la pausa coordinada de esta unidad, sin más cambios de
+fuente previstos. Esto no certifica los recorridos administrativos todavía pendientes de
+revisión manual. Escaneo de secretos/exclusiones del paquete y staged:0coincidencias con los
+valores privados configurados; docs/GA, docs/masterclass, backup, release y node_modules fuera
+del commit. Sin cambios propios ajenos a esta unidad.

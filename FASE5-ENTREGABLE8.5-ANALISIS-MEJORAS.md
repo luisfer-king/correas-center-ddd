@@ -955,3 +955,24 @@ diagnósticos preexistentes idénticos, sin nuevos en esa comparación; no lint 
 Servicios3003/4175 responden, pero la revisión Chrome/manual sigue siendo condición pendiente,
 incluido impacto de los textos secundarios compartidos. No atribuir esta unidad al cierre
 de rendimiento público ni del pico extremo. No se implementaron otros bloques o I2.
+
+## Unidad visual pública de Gamas — 24 de octubre de 2026
+
+Implementación acotada autorizada, sin reemplazar identificadores/bloques anteriores:
+alineación con contenedor común1280 en vez de ancho ilimitado de entrega5.css; escala16px
+datos/14auxiliares; grupos diferenciados, nombre largo envuelto al ancho visible, scroll
+regional y orientación accesible. Administración y reglas intactas. Se obtuvo pausa nueva del
+propietario paraHMR, sin reinicios ni mutaciones de datos reales.
+
+Evidencia real complementaria IAB en/products/correas/trapezoidales a1440/1920/320/390:
+contendores iguales a vecinas, sin overflow de página,17×6 datos conservados y comparados contra
+API público; filtro Cuña4/limpiar17, teclado y foco de región. No conexión Chrome ni aprobación
+del usuario; no cerrar revisión administrativa previa. Público de tema claro fijo, sin nuevo
+modo oscuro. Mostrar más50→62 y12columnas/nombres largos comprobados con fixturesJSDOM aparte.
+5pruebas dirigidas, tipos/buildfinal aprobados; lint1errorpreexistenteigual aHEAD,0nuevos.
+
+Propuesta separada pendiente, no implementada: revisar el botón público flotante de WhatsApp
+en móvil porque puede superponerse a parte del borde inferior de la tabla. No se altera su
+comportamiento, configuración ni enlaces en esta unidad. No añadir otros rediseños por defecto.
+El detalle de archivos, medidas y límites se registra en E8.5. Mantener abiertos rendimiento
+público y episodio extremo; esta mejora visual no demuestra una mejora temporal del código.

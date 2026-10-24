@@ -811,3 +811,30 @@ Vite puede escuchar en loopback IPv6: usar localhost:4175 y no diagnosticar caí
 Chrome administrativo continúa pendiente: propietario confirma fallo persistente de extensión,
 no hubo conexión ni revisión por esa vía. Se entregan pasos manuales; no certificar aún todos
 los recorridos, temas, móvil/foco, guardado desde interfaz ni resultado público. E8.5 abierto.
+
+## Unidad visual pública de Gamas — 24 de octubre de 2026
+
+Propietario autorizó pausa nueva con formularios guardados antes de HMR; no asumir continuidad
+indefinida de esa pausa para otras tareas. Cambio público exclusivamente: sección de gama de
+la categoría usa el contenedor1280 ypadding32/20 de sus vecinas, fuera de grid lateral; tabla
+16px y auxiliares14px, grupos/cabeceras diferenciados, nombres largos envueltos, scroll interno
+con orientación/foco. Sin ocultar columnas ni cambiar orden/filtros/Mostrar más/valores/unidades.
+Sin modificaciones de administración, backend, datos, permisos, esquemas, dependencias o temas
+globales. UI Consistency y Better Design disponibles y usados sin instalar kits.
+
+Se logró render real público en IAB (navegador integrado), NO Chrome, cuya conexión no se
+repitió. Ruta exacta: http://localhost:4175/products/correas/trapezoidales. Mediciones/capturas
+en1440/1920/320/390: mismo ancho/x que vecinas, sin overflow de página,17filas/6columnas,
+scroll propio móvil; grupo largo ajustado al área visible. Filtro Cuña4filas/2grupos y limpiar17,
+teclado/foco de región comprobados. Matriz DOM vs API público coincidente; solo lecturas reales.
+Público con tema claro fijo; no se inventa selector oscuro ni se revalida administración.
+
+5 pruebas dirigidas aprobadas (4del archivo afectado+1agrupación/Mostrar más confixture62filas),
+TypeScript ybuild final exit0; lint1diagnósticoidénticoaHEAD,0nuevos en comparación. Fixture
+12columnas soloReact/JSDOM; no persistencia ni datos nuevos. Evidencia privada bajo backup.
+Ver E8.5 para archivos ytabla de medidas. Propuesta no implementada: botón WhatsApp flotante
+puede superponerse en parte inferior móvil, aunque datos pueden leerse con scroll vertical.
+
+E8.5 permanece abierto y espera revisión del propietario. La revisión administrativa manual
+anterior55f050e NO queda aprobada por esta unidad. Se mantienen todos los pendientes de
+rendimiento/seguridad/SEO/operación/producción; sin I2/E9, Plesk, correos, push o merge.
