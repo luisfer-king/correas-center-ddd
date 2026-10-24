@@ -1,5 +1,61 @@
 # E8.5 · Análisis y propuestas de mejora
 
+## Estado consolidado — revisión visual general, 24/10/2026
+
+Esta sección es la **lista vigente única de estados**. Las recomendaciones y estados
+fechados de las secciones posteriores son históricos y deben leerse con esta actualización;
+en particular, no volver a proponer B/C como si no se hubieran implementado. E8.5 está abierto.
+Base de esta continuación:509100dfbe2a9a409db7ab3dc524661d1fb75dff, conservado sin cambios funcionales.
+
+Cobertura, rutas reales, evidencia y especificación completa de lotes:
+[Revisión visual general y lotes](FASE5-ENTREGABLE8.5-REVISION-VISUAL.md).
+Solo revisión/documentación autorizadas; ningún lote nuevo implementado. IAB real es distinto
+de Chrome del propietario. Administración en uso activo: sin pausa vigente, fuentes funcionales
+intactas, sin reinicios, guardados, migraciones o correos. No hay aprobación general del usuario.
+
+| Identificador / bloque | Estado vigente | Decisión o límite que se conserva |
+|---|---|---|
+| F01 / C, producto | Implementado y verificado por el agente,0681e53 | Revisión del propietario pendiente; subida HTTP original simulada, no nueva prueba de guardado real |
+| F01 / V01, excepción CRM | Defecto confirmado NUEVO en formulario Empresas, no reapertura del producto | IAB390claro/oscuro y320oscuro: Guardar recortado; lote propuesto primero, sin implementar |
+| F02 / E | Defecto de alcance de búsqueda por página documentado; pendiente | No afecta del mismo modo al catálogo público/search/gama; contrato global antes de extensión |
+| R01 / A | Captura disponible, causa del pico3min sin demostrar | No eliminado; no nuevas mediciones repetitivas por este análisis |
+| R02 / B | Implementado1d6c236; mejora temporal medida en CMS | No mejora general demostrada; revisión del propietario pendiente |
+| R03 / D | Optimización transaccional pendiente |26consultas previas; conservar atomicidad, versiones, locks y auditoría |
+| R04–R05 / F | Diagnóstico/optimización pública pendientes | Sin mejora temporal consistente demostrada; Vite vs compilado no acredita mejora de código |
+| R06 / H | Hipótesis de coste de editor/bundle, pendiente de perfil | No añadir lazy por intuición ni dependencias |
+| R07 / B | Coalescencia focus/intervalo implementada y comprobada con pruebas dirigidas | Login/retorno prolongado no optimizados en general ni explicados por I1 |
+| R08 | Invalidación de caché propuesta, pendiente | No refrescar borradores ni compartir información entre identidades |
+| R09–R10 / H | Hipótesis/perfil pendientes | No declarar cuello CPU/imagen sin medida ni sustituir Storage |
+| U01 / G → V04 | Mejora propuesta, evidencia móvil actual complementaria | No cambio de navegación aún |
+| U02/U04 / G → V05 | Propuestas de densidad/etiquetas, pendientes | Nombres/acciones y permisos íntegros; piloto por familia |
+| U03 público | Implementado509100, IAB1440/1920/320/390 | Pendiente revisión del propietario; conservar todas las columnas, grupos y filtros |
+| U03 administración / V05 | Presentación/scroll propuesta pendiente | No confundir con guardado de grupo ya confirmado por propietario |
+| U05 / G,J → V06 | Gamas55f corregido/pruebas aisladas y backend real; manual pendiente | En otros listados solo hipótesis estática, no nuevo fallo reproducido |
+| U06 / V02 | Corrección55f de tema explícito conservada; defecto residual de hover confirmado | Botón tema claro casi ilegible al interactuar en oscuro; sin rehacer paleta global |
+| U07 / V03,V09 | Desborde de filtro público confirmado; compactación es mejora opcional separada |305/434 y375/434px; selector414px; no ocultar filtros para resolverlo |
+| U08 / H,V09 | Mejoras de imágenes propuestas, pendientes | No nuevos archivos rotos demostrados ni repetición de E5 |
+| U09 / V07 | Identifica observación WhatsApp ya registrada509100; propuesta pendiente | Superposición móvil observada; no bloqueo permanente demostrado |
+| Guardado de grupo de fila | Confirmado específicamente por el propietario | No reabrir su prueba como fallo activo ni interpretar como cierre E8.5 |
+| Correctiva55f, validación/errores/temas/arranque | Implementada y comprobada según sus modalidades registradas | Chrome/manual aún pendiente; este recorrido sin guardar no certifica persistencia desde UI |
+| N01 / I1 | Diagnóstico aislado e instrumentación000cfd6 completados | I2 no autorizado; no atribuirle espera3min |
+| N02 / I2 | Propuesta pendiente, NO autorizada | No cambiar coordinación de identidades |
+| N03 / J | Contratos de errores propuestos; pendiente | V06 no autoriza refactor de API completo |
+| N04 / K | Ciclo de vida de cargas propuesto; pendiente de retención/decisión | Sin limpieza global de objetos ni alteración de93migrados |
+| N05 | Runbook/activación posterior de envíos pendiente antes de producción | Prueba y despachos apagados; ninguna nueva autorización de envío |
+| N06 | Matriz de invariantes incremental, pendiente por cambio | Reutilizar pruebas válidas, no cantidad de tests como cobertura |
+| N07 / J | Contratos Prisma propuestos; pendiente | Sin esquema/migración/cast nuevo en esta revisión |
+| N08 / K | Runbook de respaldos propuesto; pendiente | Restauración aislada definitiva BD+Storage previa a producción sigue obligatoria |
+| S01–S03 | Metadatos/dominio/indexación pendientes | Sin SSR ni cambios de arquitectura/hosting implícitos |
+| S04 / V08 | SEO HTTP previo pendiente; incoherencia enlace humano confirmada |«Mapa del Sitio» lleva a /branches; decisión editorial antes de crear índice nuevo |
+| S05 | Datos estructurados propuestos, aplazables | Solo datos reales, sin garantías de resultados enriquecidos |
+| V01 | Propuesto primero para aprobación | Formulario CRM móvil; esfuerzo bajo–medio, pausa futura para HMR |
+| V02–V03 | Propuestos después, como unidades separadas | Contraste interactivo compartido y filtros públicos; no implementados |
+| V04–V09 | Propuestos para selección posterior | Navegación, tablas, errores confirmados por pantalla, WhatsApp, footer y ritmo público |
+
+La revisión nueva no sustituye las confirmaciones manuales pendientes de C/B,55f o509100.
+No build/suites por este cambio documental; no Plesk/DNS/producción, I2, E9, push o merge.
+Correo conservado en prueba y despacho apagado, sin intervención en configuración remota.
+
 22 de octubre de 2026 · Ensayo remoto de desarrollo · Rama `feature/fase-5`.
 Base del análisis: `19800b141eea946505b2c5012d9775773602ec4b`.
 

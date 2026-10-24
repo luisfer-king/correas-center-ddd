@@ -1,5 +1,50 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
+## Actualización vigente — revisión visual general, 24/10/2026
+
+E8.5 sigue abierto. Se conserva509100dfbe2a9a409db7ab3dc524661d1fb75dff y la mejora de Gamas
+públicas; esta continuación NO sustituye la revisión del propietario de esa unidad ni de
+las correcciones administrativas previas. Tampoco autoriza implementar nuevos lotes.
+
+Se realizó análisis/documentación con inspección real IAB (no Chrome) y código. La lista única
+de estados está en «Estado consolidado — revisión visual general» de
+[análisis principal](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md). El inventario de rutas, cobertura
+por muestra/excepciones, medidas y lotes está en
+[revisión visual general](FASE5-ENTREGABLE8.5-REVISION-VISUAL.md).
+
+Hallazgos prioritarios: Crear Empresas CRM recorta Guardar en móvil; interacción del botón de
+tema deja texto claro sobre fondo claro en oscuro; filtro de catálogo público desborda la
+página móvil. Se diferencian de Estructura Gamas, cuyas acciones fuera de vista pertenecen al
+scroll horizontal, y de los estados vacíos de contenido, que no prueban fallos de datos.
+Primero se propone V01 (extensión acotada de F01/C a CRM), luego V02/U06 y V03/U07 por separado.
+V04–V09 desarrollan G/H/S04 sin duplicar bloques. No se implementó ninguno.
+
+El propietario está utilizando la administración: pausa anterior terminada. Solo archivos MD
+modificados; fuentes servidas, servicios3003/4175 y configuración intactos, sin reinicios.
+Autenticación ordinaria propia con cuenta autorizada, sin revocar sesiones ni cambiar roles;
+lecturas/formularios vacíos, cerrados sin guardar, no nuevas fixtures u objetos. Sin contactos,
+suscripciones, correos ni consumo de tokens. No hay limpieza de datos que efectuar.
+
+Evidencia real de geometría: empresa390client335/scroll368,320client265/scroll368; también
+390claro335/368, escritorio718/718. Formulario287px con track/inputfile344px: contención
+intrínseca insuficiente en FormularioGeneralCrm/SelectorLogoEmpresa, no fallo probado del
+modal de producto ya corregido. Público/products320client305/scroll434 y390client375/scroll434,
+selector414px. Evidencia privada en backup/fase85/revision-visual-general-20261024, fuera de Git.
+
+No nuevas pruebas de persistencia ni inyección de errores: no se certifican guardados,
+conflictos, carreras o conservación del borrador por haber abierto un formulario. Se reutilizan
+evidencias previas válidas; no build ni suites por este cambio documental. No auditoría visual
+exhaustiva de todas las combinaciones de ruta/tamaño/tema, ni WCAG/Plesk/Chrome acreditados.
+
+Se mantienen C/B pendientes del propietario y sus límites (upload simulado de C; mejora CMS
+acotada de B), I1 aislado e I2 no autorizado, D/E/F, lentitud pública/pico extremo, seguridad,
+SEO, recuperación4175, Plesk/HTTPS y restauración aislada definitiva BD+Storage antes de
+producción. Modo correo prueba/despachos apagados sin cambios; sin I2/E9, push, merge o producción.
+
+Próxima decisión: autorizar V01. Su incorporación futura exige coordinar pausa de HMR; esta
+revisión no concede esa pausa. El lote debe verificar creación/edición/recarga de sintéticos,
+logo si se afecta, permisos/auditoría/borrador y ambos temas/móvil/escritorio antes de entrega.
+
 22 de octubre de 2026, America/La_Paz. Ensayo remoto de desarrollo del proyecto
 waeagbxknzkygvhpijcq. Rama feature/fase-5. Base inicial limpia: a948684c119eeb9526c55d1b0a832080abc8e822.
 

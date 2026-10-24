@@ -1,4 +1,37 @@
-## Estado vigente: E5 CERRADO en ensayo remoto (20 de octubre de 2026)
+## Estado vigente — 24/10/2026: E8.5 abierto, revisión visual general documentada
+
+Se conserva509100dfbe2a9a409db7ab3dc524661d1fb75dff (Gamas públicas); revisión del propietario
+pendiente, también las revisiones manuales anteriores. Este estado prevalece sobre los títulos
+históricos siguientes. NO iniciar E9/I2 ni nuevas implementaciones por interpretar este informe.
+
+Continuación autorizada solo de inspección/documentación: IAB integrado real, distinto de
+Chrome del propietario cuya extensión sigue bloqueada. Login ordinario autorizado, lecturas
+y apertura/cierre de formularios vacíos sin guardar; no datos nuevos, objetos, contactos,
+suscripciones, correos o consumo de enlaces. No revocar sesiones/cambiar roles ni configuración.
+Sin fuentes funcionales editadas, reinicios3003/4175, build o suites. Administración en uso activo;
+la pausa anterior terminó y cualquier incorporación futura debe coordinar HMR antes de aplicar.
+
+Lista única de estados/propuestas y lotes: sección inicial de
+FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. Cobertura real/código/pendiente y especificaciones:
+FASE5-ENTREGABLE8.5-REVISION-VISUAL.md, enlazado desde el análisis. No convertir inventario de
+rutas en aprobación de todos sus estados ni capturas en pruebas reales de persistencia.
+
+Recomendación para aprobación: V01, extensión F01/C a formulario CRM Empresas cuyo Guardar se
+recorta en móvil (390:335/368px;320:265/368; claro390 también; escritorio718/718). Causa de
+sizing intrínseco de grid/selector de logo, sin culpar al producto corregido. Después V02/U06,
+hover del control de tema oscuro casi ilegible, y V03/U07, filtro público /products414px que
+ensancha página a434px en320/390. Sin implementación autorizada aún. V04–V09 pendientes de
+selección: navegación, tablas, errores por pantalla, WhatsApp, enlace footer y ritmo público.
+
+Conservar distinciones: grupo de fila guardado confirmado específicamente por propietario;
+C con visual/editor y upload simulado; B con mejora medida solo CMS; I1 aislado, I2 pendiente;
+55f correctiva y509100 conservadas sin sustituir revisión humana. Rendimiento público y pico
+de3min sin mejora consistente/causa demostrada. D/E/F, SEO/seguridad/expiración aplazada,
+recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage previos a
+producción siguen vigentes. Correo prueba y despachos apagados, sin cambios de configuración.
+Sin push/merge/Plesk/DNS/producción. Excluir docs/GA y docs/masterclass y todo privado del commit.
+
+## Estado histórico: E5 CERRADO en ensayo remoto (20 de octubre de 2026)
 
 El propietario confirmó manualmente miniaturas/detalles donde corresponden, edición/preview,
 carga/sustitución, persistencia al recargar, público, ambos temas y móvil según la guía.
