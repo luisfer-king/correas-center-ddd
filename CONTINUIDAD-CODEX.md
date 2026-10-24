@@ -1,4 +1,18 @@
-## Estado vigente — 24/10/2026: V10 implementado, E8.5 abierto
+## Estado vigente — 24/10/2026: V01 implementado, E8.5 abierto
+
+Se verificó y conservó2bae31458ab74119c7fc6b6927e2480d02927981 (V10), sin trabajo funcional incompleto. V10 permanece pendiente de revisión manual: no se repitieron sus cargas, limpieza o pruebas. V01 autorizado posteriormente y aplicado solo a contención de formulario/selector de logo CRM, sin modificar ModalPortal, MiniaturaImagen ni avatares. Preparación en worktree aislado e incorporación tras pausa expresa con formularios guardados; no reinicios3003/4175.
+
+Causa actual reproducida: grid móvil auto con mínimo intrínseco367px del selector de archivo, mayor que formulario232/302px. Corrección de clases min-w-0/grid-cols-1/max-w-full y acciones flex-wrap; sin cambios de lógica, temas, permisos, datos reales o backend. Edge headless aislado real sobre4175,8combinaciones320/390/1440/1920 y ambos temas sin desborde; Tab, foco, Escape y retorno comprobados. No Chrome conectado ni IAB, siguen pendientes por su limitación técnica. V01 también pendiente de revisión del propietario; E8.5 abierto.
+
+Creación sintética por UI con logo y lectura persistida reales; edición/recarga dirigida con otra empresa sin logo. Primera espera de edición falló por localizador del arnés detrás del detalle: no se aprobó ese tramo ni se atribuyó a la aplicación. Dos empresas sintéticas dadas de baja tras revisar todas sus FK, solo el logo propio retirado sin referencias, auditoría conservada. Sin correos.6/6 pruebas dirigidas de clientes CRM/carga de páginas y lint comparado de2fuentes sin nuevos diagnósticos; build final pnpm build aprobado,156 locks coherentes, public/server separados y sin conexión BD.
+
+Estados/evidencias: sección V01 de FASE5-ENTREGABLE8.5.md; lista única en FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. Ruta: http://localhost:4175/portal/crm/empresas, Crear registro o Editar desde la fila. Revisar móvil/ambos temas y confirmar antes de cerrar. Logo conserva subida inmediata al seleccionar, no añadir promesa de carga solo al guardar.
+
+Administración sigue en uso activo; datos recientes, versiones, auditoría, sesiones y borradores deben preservarse. Al finalizar V01 termina esta pausa y futuras incorporaciones/HMR/reinicios deben coordinarse nuevamente. No reutilizar una pausa antigua. No restaurar BD ni fixtures para ajustar evidencias.
+
+V02–V09 no autorizados; I2/E9 no iniciados. Conservar rendimiento público y pico extremo pendientes, D/E/F, revisiones anteriores, SEO/seguridad/expiración aplazada, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage antes de producción. Correo en prueba y despacho apagado, sin cambios; no push/merge/Plesk/DNS/producción. docs/GA y docs/masterclass ajenos conservados fuera de Git, igual que secretos/backup/release/node_modules.
+
+## Estado histórico — cierre técnico V10
 
 Esta actualización prevalece sobre instrucciones históricas siguientes. Se recuperó y verificó el commit3c18a928cba24b4b799f702a471aa4776b0c98f5. V10 autorizado independientemente; V01–V09 sin autorización. Propietario pausó expresamente edición con borradores guardados para incorporar y arrancar3003/4175; no asumir esa pausa para futuras unidades.
 

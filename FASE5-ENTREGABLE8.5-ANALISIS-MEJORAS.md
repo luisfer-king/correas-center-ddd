@@ -5,17 +5,16 @@
 Esta sección es la **lista vigente única de estados**. Las recomendaciones y estados
 fechados de las secciones posteriores son históricos y deben leerse con esta actualización;
 en particular, no volver a proponer B/C como si no se hubieran implementado. E8.5 está abierto.
-Base conservada:3c18a928cba24b4b799f702a471aa4776b0c98f5; mejora509100 intacta. V10 es la única implementación nueva autorizada.
+Base conservada:2bae31458ab74119c7fc6b6927e2480d02927981, V10 intacto. Solo V01 se implementa en esta continuación.
 
 Cobertura, rutas reales, evidencia y especificación completa de lotes:
 [Revisión visual general y lotes](FASE5-ENTREGABLE8.5-REVISION-VISUAL.md).
-Actualización V10: foto de perfil e iniciales autorizada e implementada de forma independiente; V01–V09 siguen sin implementar. Evidencia detallada en la sección V10 del informe E8.5. IAB real es distinto
-de Chrome del propietario. Para V10 se autorizó expresamente una pausa, incorporación y arranque3003/4175. Guardados sintéticos y lecturas reales, sin migraciones ni correos; sin aprobación general del usuario. Futuras intervenciones deben coordinarse de nuevo.
+Actualización V01: autorizado e implementado de forma independiente; V10 conserva su implementación previa. Ambos pendientes de revisión del propietario. V02–V09 sin autorización. Evidencias y límites en las secciones respectivas del informe E8.5. Para V01 se obtuvo una nueva pausa con formularios guardados; incorporación de dos fuentes y HMR, sin reinicios ni cambios backend. Edge aislado real es distinto de Chrome conectado/IAB pendientes. Sin aprobación general ni cierre E8.5.
 
 | Identificador / bloque | Estado vigente | Decisión o límite que se conserva |
 |---|---|---|
 | F01 / C, producto | Implementado y verificado por el agente,0681e53 | Revisión del propietario pendiente; subida HTTP original simulada, no nueva prueba de guardado real |
-| F01 / V01, excepción CRM | Defecto confirmado NUEVO en formulario Empresas, no reapertura del producto | IAB390claro/oscuro y320oscuro: Guardar recortado; lote propuesto primero, sin implementar |
+| F01 / V01, excepción CRM | Corregido y comprobado por el agente; revisión humana pendiente | Contención grid/selector CRM; Edge aislado8combinaciones y guardados sintéticos reales, sin reabrir Producto |
 | F02 / E | Defecto de alcance de búsqueda por página documentado; pendiente | No afecta del mismo modo al catálogo público/search/gama; contrato global antes de extensión |
 | R01 / A | Captura disponible, causa del pico3min sin demostrar | No eliminado; no nuevas mediciones repetitivas por este análisis |
 | R02 / B | Implementado1d6c236; mejora temporal medida en CMS | No mejora general demostrada; revisión del propietario pendiente |
@@ -48,7 +47,7 @@ de Chrome del propietario. Para V10 se autorizó expresamente una pausa, incorpo
 | S04 / V08 | SEO HTTP previo pendiente; incoherencia enlace humano confirmada |«Mapa del Sitio» lleva a /branches; decisión editorial antes de crear índice nuevo |
 | S05 | Datos estructurados propuestos, aplazables | Solo datos reales, sin garantías de resultados enriquecidos |
 | V10 | Implementado y probado por el agente; revisión del propietario pendiente | Avatar privado IAM, fuente única existente; Edge aislado/API/Storage reales y fallos inducidos diferenciados; sin migración |
-| V01 | Propuesto primero para aprobación | Formulario CRM móvil; esfuerzo bajo–medio, pausa futura para HMR |
+| V01 | Implementado; pendiente revisión del propietario | Formulario Empresas móvil, preparación aislada/pausa autorizada; pruebas y límites en sección V01 del informe E8.5 |
 | V02–V03 | Propuestos después, como unidades separadas | Contraste interactivo compartido y filtros públicos; no implementados |
 | V04–V09 | Propuestos para selección posterior | Navegación, tablas, errores confirmados por pantalla, WhatsApp, footer y ritmo público |
 

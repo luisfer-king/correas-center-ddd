@@ -262,3 +262,7 @@ de C/B,55f y509100 no se dan por confirmadas por este informe. E8.5 continúa ab
 ## V10 — Foto de perfil e iniciales
 
 Autorizado e implementado independientemente de V01–V09. Fuente única Perfil.avatarUrl; Storage privado y endpoints IAM, sin migración. Usuarios (listado/detalle/creación/edición), Mi perfil y cabecera comparten componentes. Evidencias reales Edge aislado/API/Storage, simulaciones, limpieza y límites se detallan en la sección V10 de FASE5-ENTREGABLE8.5.md. Chrome/IAB no verificados en esta continuación; aprobación del propietario pendiente. Estado consolidado único en el informe principal de análisis.
+
+## Actualización V01
+
+Implementado bajo autorización expresa posterior a este plan: contención de formulario/selector CRM, sin cambios compartidos de imágenes o V10. Edge aislado8combinaciones, guardado real sintético y límites documentados en FASE5-ENTREGABLE8.5.md. La especificación y evidencia anterior se conservan como historia; el estado vigente único es la tabla consolidada del informe de análisis. Aprobación humana pendiente, sin habilitarV02.
