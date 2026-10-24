@@ -1,3 +1,4 @@
+import type { AlmacenAvatares } from '../../ports/avatares.js'
 import { argon2id, hash } from 'argon2'
 import { Email } from '../../../../../shared/domain/value-objects.js'
 import { texto, uuid } from '../../../domain/iam-values.js'
@@ -7,7 +8,8 @@ import { ExigirPermiso } from '../autorizacion/exigir-permiso.js'
 
 export class AdministrarUsuarios {
     constructor(private readonly perfiles: RepositorioPerfiles,
-        private readonly escritura: RepositorioAdministracionUsuarios, private readonly autorizar: ExigirPermiso) { }
+        private readonly escritura: RepositorioAdministracionUsuarios, private readonly autorizar: ExigirPermiso,
+        private readonly avatares?: AlmacenAvatares) { }
 
     private validar(datos: { nombreCompleto: string; email: string; telefono: string | null }) {
         return {
@@ -16,7 +18,7 @@ export class AdministrarUsuarios {
         }
     }
 
-    async crear(actorId: string, datos: { nombreCompleto: string; email: string; telefono: string | null; password: string }) {
+    async crear(actorId: string, datos: { nombreCompleto: string; email: string; telefono: string | null; password: string; avatarBase64?: string }) {
         await this.autorizar.ejecutar(actorId, 'iam.usuarios.create')
         const validos = this.validar(datos)
         if (datos.password.length < 12 || datos.password.length > 256) throw new Error('Contraseña inicial inválida')
@@ -24,7 +26,12 @@ export class AdministrarUsuarios {
             type: argon2id,
             memoryCost: 19456, timeCost: 2, parallelism: 1
         })
-        return this.escritura.crear({ ...validos, hash: clave }, actorId)
+        let avatarUrl: string | undefined
+        if (datos.avatarBase64 !== undefined) {
+            if (!this.avatares) throw new Error('Almacén privado de avatares no disponible')
+            avatarUrl = await this.avatares.guardar(datos.avatarBase64)
+        }
+        return this.escritura.crear({ ...validos, hash: clave, ...(avatarUrl ? { avatarUrl } : {}) }, actorId)
     }
 
     async editar(actorId: string, id: string, datos: {

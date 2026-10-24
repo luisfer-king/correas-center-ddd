@@ -9,8 +9,8 @@ import { ListadoUsuarios } from '../src/frontend/features/iam/presentation/lista
 for (const escenario of ['sin-capacidad', 'restaurado', 'sincronizacion-fallida'] as const) test(`restauración de usuario: ${escenario}`, async () => {
     const permitido = escenario !== 'sin-capacidad'
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/portal/usuarios' })
-    const anteriores = { window: globalThis.window, document: globalThis.document, fetch: globalThis.fetch }
-    Object.assign(globalThis, { window: dom.window, document: dom.window.document, React, IS_REACT_ACT_ENVIRONMENT: true })
+    const anteriores = { window: globalThis.window, document: globalThis.document, fetch: globalThis.fetch, HTMLElement: globalThis.HTMLElement }
+    Object.assign(globalThis, { window: dom.window, document: dom.window.document, HTMLElement: dom.window.HTMLElement, React, IS_REACT_ACT_ENVIRONMENT: true })
     // jsdom no implementa la apertura modal nativa; esta prueba verifica la integración y los eventos.
     dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true }
     dom.window.HTMLDialogElement.prototype.close = function () { this.open = false }
@@ -57,7 +57,7 @@ for (const escenario of ['sin-capacidad', 'restaurado', 'sincronizacion-fallida'
             assert.match(document.querySelector('[role="alert"]')!.textContent!, /El cambio puede haberse guardado localmente/)
             assert.match(document.querySelector('[role="alert"]')!.textContent!, /completa la sincronización antes de permitir el acceso/)
             assert.doesNotMatch(document.body.textContent!, /Usuario restaurado/)
-            const fila = [...document.querySelectorAll('tbody tr')].find((tr) => tr.querySelector('th')?.textContent === 'Usuario eliminado')!
+            const fila = [...document.querySelectorAll('tbody tr')].find((tr) => tr.querySelector('th')?.textContent?.endsWith('Usuario eliminado'))!
             assert.equal(fila.querySelectorAll('td')[1].textContent, 'activo')
         } else assert.match(document.body.textContent!, /Usuario restaurado/)
     } finally {

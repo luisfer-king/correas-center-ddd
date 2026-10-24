@@ -33,7 +33,7 @@ export function registrarInicioPortal(app: FastifyInstance, fuentes: Fuentes, co
                 leer('perfil', async () => {
                     const p = await fuentes.iam.miPerfil.obtener(actor)
                     await fuentes.iam.registrarLectura.ejecutar(actor, 'mi-perfil', actor)
-                    return { nombreCompleto: p.nombreCompleto }
+                    return { id: p.id, nombreCompleto: p.nombreCompleto, avatarUrl: p.avatarUrl, actualizadoEn: p.actualizadoEn.toISOString() }
                 }),
                 leer('iam', async () => {
                     const c = await fuentes.iam.capacidadesRoles.ejecutar(actor)

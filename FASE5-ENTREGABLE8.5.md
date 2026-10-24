@@ -997,3 +997,51 @@ fuente previstos. Esto no certifica los recorridos administrativos todavía pend
 revisión manual. Escaneo de secretos/exclusiones del paquete y staged:0coincidencias con los
 valores privados configurados; docs/GA, docs/masterclass, backup, release y node_modules fuera
 del commit. Sin cambios propios ajenos a esta unidad.
+
+## V10 — Foto de perfil e iniciales (24/10/2026)
+
+Unidad autorizada independiente de V01–V09. Implementada; pendiente revisión del propietario. E8.5 continúa abierto. Se verificó la existencia del cierre documental anterior 3c18a928cba24b4b799f702a471aa4776b0c98f5; no se repitió la revisión general. Al recuperar el entorno no había escucha en 3003/4175; el propietario autorizó expresamente la pausa y el arranque controlado. Preparación en worktree aislado e incorporación durante esa pausa; sin dependencias nuevas.
+
+### Modelo, autorización y persistencia
+
+Se reutiliza Perfil.avatarUrl (cc_iam.perfiles.avatar_url en operativo), sin columnas, migraciones ni segunda fuente en Auth. Nombre completo es un campo libre: hasta dos iniciales de sus partes alfabéticas, normalización Unicode, acentos conservados; un nombre produce una inicial y ausencia de nombre produce icono neutral.
+
+Puerto AlmacenAvatares, caso Avatares, adaptadores PrismaAvatares/ArchivosAvatares y rutas IAM. El propio usuario se obtiene de la sesión; administrar otro exige iam.usuarios.update y la restricción existente sobre superadministradores. Lectura ajena exige iam.usuarios.read y su visibilidad correspondiente. No se reciben referencias arbitrarias ni destinatarios/roles/contraseñas por la operación de foto.
+
+Imágenes PNG/JPEG/WebP reales, hasta2MB/24MP, una imagen estática; decodificación Sharp, orientación/metadatos normalizados y reducción máxima256×256 conservando proporción. Recorte circular solo visual. Nombres UUID generados en servidor bajo iam/avatares, upload sin sobrescribir y lectura/hash antes de asociar. Operativo reutiliza cc-archivos-privados, cuya condición public:false se comprueba; sin políticas nuevas. No se almacenan URLs firmadas ni URLs temporales. Lectura mediante API autenticada, respuesta no-store y lotes de hasta50, con caché solo en el ámbito de usuario/sesión/referencia y cancelación al cambiar ese ámbito; sin consulta Prisma por cada fila.
+
+La transferencia no retiene transacción SQL. Asociación posterior con versión, autorización nuevamente, transacción serializable y auditoría de conFoto/operación, sin binarios ni URLs firmadas. Conflicto409 conserva selección y borradores. Guardar foto es independiente de Guardar usuario en edición: los demás campos/roles/contraseña no se alteran. La creación incluye referencia en la transacción existente de usuario/perfil; ante resultado ambiguo no se anuncia éxito ni se permite duplicar automáticamente la creación: conciliar listado/Auth según el procedimiento existente. No se implementó I2.
+
+Retirar foto vuelve a iniciales y no borra automáticamente Storage. Un fallo SQL posterior al upload puede dejar objeto sin referencia; se conserva bajo la política existente, sin limpieza global. Modo local mantiene el mismo modelo y guarda fuera de public/release, por defecto backup/archivos-locales-iam o IAM_AVATARES_DIR; operativo usa la configuración privada Storage existente del servidor. Respaldar BD y objetos privados con referencias coherentes; el respaldo PostgreSQL no contiene esos binarios. Mantener restauración aislada del respaldo definitivo BD+Storage antes de producción.
+
+### Superficies y archivos
+
+Listado, detalle/roles y edición de /portal/usuarios; creación con selección opcional. /portal/mi-perfil permite seleccionar, previsualizar, sustituir o quitar y confirmar con Guardar foto. Cabecera actualizada por evento de perfil, sin cerrar sesión ni recargar toda la aplicación. Proveedor compartido, AvatarUsuario, CampoAvatar, cola y CSS acotado a administración; bootstrap reutiliza la consulta existente. Se mantienen borradores en errores/eventos y se bloquea guardar mientras FileReader trabaja. Selección sin confirmar no sustituye la imagen persistida.
+
+Archivos: puertos/caso/adaptadores/rutas IAM nuevos; composición, administración de usuarios y bootstrap adaptados; cliente IAM, marco/listado/modales/Mi perfil y componentes de avatar; tres archivos de pruebas V10 y fixture de prueba de restauración ajustado a iniciales/HTMLElement. Sin cambios de prisma7.config.ts, locks, esquema, permisos generales, Auth, correo, archivos reales ni93 objetos migrados.
+
+### Evidencia real y límites
+
+- Backend/API, BD operativa y Storage reales: creación sintética con imagen desde formulario, lectura nueva de la referencia, hashSHA256 del archivo normalizado, bucket privado y URL pública denegada; sustitución propia, retirada y persistencia tras recargar. Versión obsoleta409, SVG/tamaño excesivo400, usuario sin permisos403 para foto/consulta ajena y rechazo de identidad extra400. Perfil/avatar/fecha del administrador real intactos.
+- Navegador **Edge headless aislado** con Playwright ya disponible: creación/previsualización, listado/detalle/edición y Mi perfil, actualización real de imagen de cabecera sin recarga; nombres/roles/estado y borradores conservados al guardar solo foto. No es Chrome conectado ni IAB: la herramienta integrada no estuvo disponible en esta continuación. Chrome sigue pendiente por bloqueo técnico de la extensión, sin repetir intentos ni eludirlo.
+- Mi perfil medido en320/390/1440/1920px y ambos temas:8 combinaciones, ancho de página sin desborde y controles dentro de viewport; avatar88px. Captura sintética inspeccionada. Edición administrativa recorrida a390px; no se acredita la matriz visual completa de todos sus modales en todos los tamaños. Teclado/Escape utilizado al cerrar detalle/edición; no equivale a auditoría exhaustiva de accesibilidad. Hover del tema (V02) permanece como propuesta ajena.
+- Fallo de petición inducido en navegador: conserva foto anterior/selección y borradores; reintento posterior real correcto. Respuesta de imagen corrupta inducida: iniciales. Son fallos **simulados**, no caída real de Supabase. Fallo final de persistencia y carrera de versiones cubiertos con dobles de repositorio; además409 real comprobado. No se provocaron fallos sobre identidades reales.
+-12/12 pruebas dirigidas React/JSDOM/caso/normalización y restauración existente. API/Storage sustituidos en pruebas UI y repositorios dobles en fallos transaccionales: no se confunden con persistencia real. La normalización Sharp sí se ejecutó realmente. Revisión independiente detectó y permitió corregir pérdida de selección pendiente y carrera de lectura local. Calibración estática detectó un tamaño8px deliberadamente incorrecto en copia temporal, nunca servido.
+- Arneses/evidencias privados bajo backup/fase85/v10-real, excluidos de Git. Se crearon tres cuentas sintéticas en total (dos recorridos completos y una repetición cuyo cierre de navegador falló); todas dadas de baja lógicamente, referencias retiradas, seis objetos propios eliminados tras revisar dependencias. Auditoría conservada. Un error del arnés imprimió una cabecera de sesión de la cuenta sintética; se bloqueó únicamente esa cuenta y se revocaron sus sesiones de aplicación mediante baja, después se saneó el manejo de excepciones. Sin credenciales ni sesiones reales modificadas. La repetición dirigida posterior terminó limpiamente.
+
+### Revisión del propietario
+
+1. http://localhost:4175/portal/usuarios: crear usuario de prueba con imagen opcional; comprobar iniciales, previsualización, listado y detalle. En edición usar Guardar foto para la imagen y Guardar usuario para los demás campos.
+2. http://localhost:4175/portal/mi-perfil: seleccionar PNG/JPG/WebP, comprobar que solo cambia al confirmar, recargar, sustituir y quitar. Comprobar cabecera sin volver a iniciar sesión.
+3. Archivo no permitido o >2MB: mensaje útil y selección/foto anterior conservadas. Ambos temas y tamaños móviles; Escape/cancelación no deben guardar.
+4. Confirmación humana pendiente. No usar cuentas reales para repetir variantes destructivas de prueba; las cuentas efímeras del agente ya se retiraron.
+
+Pendientes previos intactos: V01–V09 sin autorización, revisión manual anterior/Gamas, D/E/F, lentitud pública y pico3min sin demostrar resueltos, I2 no autorizado, SEO/seguridad/expiración remota aplazada, recuperación4175, Plesk/Linux/HTTPS, restauración aislada definitiva antes de producción. Correo en prueba y despachos apagados, sin envíos. No E9 ni publicación.
+
+### Cierre técnico V10
+
+Build final pnpm build exit0: tipos frontend/backend, generación offline de Prisma y release/plesk verificado;156 versiones/integridades coherentes, sin conexión a BD, migración o seed. Primer intento detectó literal de enum ensanchado a string en filtro Prisma; corregido con literal tipado y build completo repetido. Comparación ESLint HEAD/actual con mismo filePath/config sobre31 archivos TS/TSX:0 diagnósticos nuevos; no se ejecutó ni declaró limpia la suite/lint general.12/12 dirigidas aprobadas; las3 del formulario se repitieron después del ajuste final409 y pasaron.
+
+Se detuvo el backend propio mediante Ctrl+C tras completar y limpiar las escrituras sintéticas, y se arrancó una única instancia con el código final; frontend se mantuvo. API3003, proxy4175 y documentos /portal/usuarios y /portal/mi-perfil responden200. Estos200 solo certifican disponibilidad, no sustituyen los guardados reales descritos. Servicios conservados en ejecución, sin reinicios ni cambios funcionales posteriores previstos; termina esta pausa autorizada. El propietario puede retomar edición, con revisión humana/Chrome pendiente expresamente. Futuras incorporaciones requieren nueva coordinación.
+
+Revisión previa al commit:37 archivos propios preparados, diff --cached --check sin errores; escaneo de19 valores privados configurados sobre staged y909 archivos del paquete:0 coincidencias y0 archivos privados versionados detectados. docs/GA y docs/masterclass permanecen sin seguimiento y fuera del commit; no secretos, respaldos, binarios de prueba ni node_modules incluidos. Sin push ni merge.

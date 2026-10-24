@@ -5,7 +5,7 @@ import type { CapacidadesCatalogo } from '../../catalog/api/tipos-catalogo'
 import type { CapacidadesCms } from '../../cms/api/modelos-cms'
 
 export interface DatosInicioPortal {
-    perfil: { nombreCompleto: string } | null
+    perfil: { id?: string; nombreCompleto: string; avatarUrl?: string | null; actualizadoEn?: string } | null
     iam: CapacidadesRoles | null
     crm: CapacidadesCrm | null
     catalogo: CapacidadesCatalogo | null

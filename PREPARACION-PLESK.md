@@ -280,3 +280,11 @@ despachador que exige modo prueba y verificar las restricciones production/Auth 
 No se han eliminado para este entregable. Ver FASE5-ENTREGABLE7.md para estados, recuperación
 y activación pendiente. Mantener copias protegidas de la clave de cifrado fuera del paquete;
 una restauración de cola no debe reenviar mensajes ya entregados. Plesk sigue sin comprobarse.
+
+## V10 — Avatares privados IAM
+
+El paquete conserva public separado de server; no contiene imágenes persistentes de usuarios. El ensayo operativo usa el bucket existente cc-archivos-privados y la configuración Storage privada del backend, que no se expone al frontend ni se obtiene de Secrets de Edge. No hay nuevas variables obligatorias operativas, políticas o migraciones V10. No usar URLs firmadas como referencia de BD: avatar_url guarda una clave estable iam/avatares/UUID.png; la API autentica y autoriza su lectura.
+
+El entorno local habitual guarda en IAM_AVATARES_DIR o backup/archivos-locales-iam, fuera de la raíz pública y del paquete. Si se utilizase ese modo en otro entorno, la ruta debe ser persistente, privada y respaldada por separado, nunca dentro de release/public. No copiar backup ni secretos al paquete para desplegarlo.
+
+Respaldos coherentes de perfiles y objetos privados, con manifiesto privado de claves/hashes; quitar/sustituir una foto no autoriza borrar todos los objetos sin referencia. Una transferencia finalizada seguida de fallo SQL puede dejar un huérfano para conciliación bajo la política de E5. La restauración aislada definitiva debe abarcar BD y Storage antes del corte. Build en Windows no acredita Sharp/Node/Linux ni compatibilidad Plesk: esas comprobaciones siguen pendientes y no se modificó el hosting.

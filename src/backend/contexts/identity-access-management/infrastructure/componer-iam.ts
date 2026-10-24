@@ -1,3 +1,6 @@
+import { ArchivosAvatares } from './almacen-avatares.js'
+import { PrismaAvatares } from './prisma-avatares.js'
+import { Avatares } from '../application/use-cases/perfil/avatares.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import { ListarAuditoria } from '../application/use-cases/auditoria/listar-auditoria.js'
 import { RegistrarLecturaIam } from '../application/use-cases/auditoria/registrar-lectura-iam.js'
@@ -44,10 +47,11 @@ import type { ProveedorIdentidades } from '../application/ports/proveedor-identi
 export function componerIam(db: PrismaClient, secret: string, issuer: string, audience: string, proveedor?: ProveedorIdentidades) {
     const auth = proveedor ? new GestorIdentidadesAuth(db, proveedor) : undefined
     const externas = auth ? new SesionesSupabase(db, auth) : undefined
+    const archivosAvatar = new ArchivosAvatares()
     const usuarios = new PrismaUsuarios(db)
     const perfiles = new PrismaPerfiles(db)
     const administracionUsuarios = new AdministrarUsuarios(perfiles, new PrismaAdministracionUsuarios(db, auth),
-        new ExigirPermiso(new PrismaAutorizacion(db)))
+        new ExigirPermiso(new PrismaAutorizacion(db)), archivosAvatar)
     const roles = new PrismaRoles(db)
     const permisos = new PrismaPermisos(db)
     const sesiones = new PrismaSesiones(db)
@@ -63,6 +67,7 @@ export function componerIam(db: PrismaClient, secret: string, issuer: string, au
         comprobar,
         cerrar: externas ? { ejecutar: (token: string) => externas.cerrar(token) } : new CerrarSesion(local(), sesiones, reloj),
         recuperacion: auth ?? null,
+        avatares: new Avatares(new PrismaAvatares(db), archivosAvatar),
         listarRoles: new ListarRoles(roles, autorizar), obtenerRol: new ObtenerRol(roles, autorizar),
         capacidadesRoles: new ObtenerCapacidadesRoles(autorizar),
         crearRol: new CrearRol(roles, autorizar), editarRol: new EditarRol(roles, autorizar, reloj),

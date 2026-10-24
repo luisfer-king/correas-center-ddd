@@ -1,8 +1,13 @@
 import type { FastifyInstance } from 'fastify';
+import { ImagenInvalida } from '../../../shared/imagenes/almacen-imagenes.js'
 
 export function registrarErroresIam(app: FastifyInstance) {
     app.setErrorHandler((error, request, reply) => {
         const fallo = error as Error & { validation?: unknown; code?: string; statusCode?: number }
+        if (error instanceof ImagenInvalida) return reply.code(400).send({ error: error.message })
+        if (['Versión de avatar inválida', 'Solicitud de avatares inválida'].includes(fallo.message)) return reply.code(400).send({ error: fallo.message })
+        if (['Almacén privado de avatares no disponible', 'No se pudo guardar la foto. La foto anterior se conserva.',
+            'No se pudo verificar la foto. La foto anterior se conserva.'].includes(fallo.message)) return reply.code(503).send({ error: fallo.message })
         if (fallo.validation) return reply.code(400).send({ error: 'Solicitud inválida' })
         if ([400,413,415].includes(fallo.statusCode ?? 0)) return reply.code(fallo.statusCode!).send({ error: 'Solicitud inválida' })
         if (fallo.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas solicitudes' })

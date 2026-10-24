@@ -34,7 +34,7 @@ import { registrarDiagnosticoHttp } from './diagnostico-http.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
   const app = Fastify({ logger: { serializers: { req: solicitudParaLog }, redact: ['req.headers.cookie', 'req.headers.authorization',
-    'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] },
+    'req.body.imagenBase64', 'req.body.avatarBase64', 'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] },
     trustProxy: proxiesConfiables(process.env.TRUSTED_PROXY_CIDRS),
     ajv: { customOptions: { removeAdditional: false } } });
   registrarLecturasPorSolicitud(app);

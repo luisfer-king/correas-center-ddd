@@ -43,12 +43,14 @@ export const iamApi = {
     listarUsuarios: (opciones?: Senal) => solicitarApi<UsuarioIam[]>(`${base}/usuarios`, opciones),
     obtenerUsuario: (uid: string, opciones?: Senal) =>
         solicitarApi<UsuarioIam>(`${base}/usuarios/${usuarioId(uid)}`, opciones),
+    consultarAvatares: (usuarios: string[], opciones?: Senal) => solicitarApi<{imagenes: {usuarioId: string; referencia: string; base64: string}[]}>(`${base}/avatares/consultar`, { ...opciones, metodo: 'POST', cuerpo: {usuarios} }),
+    guardarAvatar: (uid: string | null, imagenBase64: string | null, version: string) => solicitarApi<UsuarioIam>(`${base}/${uid === null ? 'mi-perfil' : 'usuarios/' + usuarioId(uid)}/avatar`, {metodo: 'PUT', cuerpo: {imagenBase64,version}}),
     miPerfil: (opciones?: Senal) => solicitarApi<UsuarioIam>(`${base}/mi-perfil`, opciones),
     editarMiPerfil: (datos: { nombreCompleto: string; telefono: string | null }) =>
         solicitarApi<UsuarioIam>(`${base}/mi-perfil`, { metodo: 'PATCH', cuerpo: datos }),
     cambiarMiClave: (actual: string, nueva: string) =>
         solicitarApi<Ok>(`${base}/mi-perfil/clave`, { metodo: 'POST', cuerpo: { actual, nueva } }),
-    crearUsuario: (datos: { nombreCompleto: string; email: string; telefono: string | null; password: string }) =>
+    crearUsuario: (datos: { nombreCompleto: string; email: string; telefono: string | null; password: string; avatarBase64?: string }) =>
         solicitarApi<UsuarioIam>(`${base}/usuarios`, { metodo: 'POST', cuerpo: datos }),
     editarUsuario: (uid: string, datos: { nombreCompleto: string; email: string; telefono: string | null; password?: string }) =>
         solicitarApi<UsuarioIam>(`${base}/usuarios/${usuarioId(uid)}`, { metodo: 'PATCH', cuerpo: datos }),

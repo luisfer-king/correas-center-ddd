@@ -18,7 +18,8 @@ const editarBody = {
 }
 const crearBody = {
     ...editarBody, required: [...editarBody.required, 'password'],
-    properties: { ...campos, password: { type: 'string', minLength: 12, maxLength: 256 } }
+    properties: { ...campos, password: { type: 'string', minLength: 12, maxLength: 256 },
+        avatarBase64: { type: 'string', maxLength: 2796204 } }
 }
 export function rutasUsuarios(app: FastifyInstance, casos: CasosIam, config: SeguridadIam) {
     const actor = exigirSesion(casos, config)
@@ -43,9 +44,9 @@ export function rutasUsuarios(app: FastifyInstance, casos: CasosIam, config: Seg
         await casos.registrarLectura.ejecutar(id, 'usuarios', usuario.id)
         return usuarioDto(usuario)
     })
-    app.post<{ Body: { nombreCompleto: string; email: string; telefono: string | null; password: string } }>(
+    app.post<{ Body: { nombreCompleto: string; email: string; telefono: string | null; password: string; avatarBase64?: string } }>(
         '/api/portal/iam/usuarios', {
-            onRequest: origen,
+            onRequest: origen, bodyLimit: 2900000,
         schema: {
             ...base, summary: 'Crear cuenta y perfil de usuario', body: crearBody,
             response: { 201: usuarioSchema, ...errors }

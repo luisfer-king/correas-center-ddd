@@ -3,6 +3,8 @@ import { ErrorApi } from '../../../shared/api/cliente-http'
 import { iamApi } from '../api/cliente-iam'
 import type { CapacidadesRoles, RolIam, UsuarioIam } from '../api/tipos-iam'
 import { ModalPortal } from './modal-portal'
+import { AvatarUsuario } from './avatar-usuario'
+import { EVENTO_PERFIL_ACTUALIZADO } from './actualizacion-perfil'
 
 const fecha = (valor: string | null) => valor ? new Date(valor).toLocaleString('es-BO') : 'Sin registro'
 
@@ -23,6 +25,15 @@ export function ModalRolesUsuario({ usuario, capacidades, cerrar, actualizado }:
     const [mensaje, setMensaje] = useState('')
     const [busqueda, setBusqueda] = useState('')
     const [filtro, setFiltro] = useState<'todos' | 'asignados' | 'disponibles' | 'inactivos'>('todos')
+
+    useEffect(() => {
+        const actualizar = (evento: Event) => {
+            const nuevo = (evento as CustomEvent<UsuarioIam>).detail
+            if (nuevo?.id === usuario.id) setActual(nuevo)
+        }
+        window.addEventListener(EVENTO_PERFIL_ACTUALIZADO, actualizar)
+        return () => window.removeEventListener(EVENTO_PERFIL_ACTUALIZADO, actualizar)
+    }, [usuario.id])
 
     useEffect(() => {
         if (!capacidades?.leerRoles) return
@@ -111,6 +122,10 @@ export function ModalRolesUsuario({ usuario, capacidades, cerrar, actualizado }:
     }
 
     return <ModalPortal titulo={`Usuario: ${actual.nombreCompleto}`} cerrar={cerrar} bloqueado={ocupado}>
+        <div className="mb-5 flex items-center gap-4">
+            <AvatarUsuario id={actual.id} nombreCompleto={actual.nombreCompleto} avatarUrl={actual.avatarUrl} tamano="grande" />
+            <p className="min-w-0 break-words font-semibold">{actual.nombreCompleto}</p>
+        </div>
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
             <div><dt className="text-neutral-600">Identificación</dt><dd className="break-all">{actual.id}</dd></div>
             <div><dt className="text-neutral-600">Estado</dt><dd>{actual.estado}</dd></div>

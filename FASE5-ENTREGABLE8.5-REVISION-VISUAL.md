@@ -258,3 +258,7 @@ Evidencia privada de geometría y captura del formulario sintético vacío:
 `backup/fase85/revision-visual-general-20261024/medidas.json` y `crm-390-claro.png`, fuera de Git.
 No hay datos sintéticos persistidos nuevos que limpiar. Las revisiones manuales del propietario
 de C/B,55f y509100 no se dan por confirmadas por este informe. E8.5 continúa abierto.
+
+## V10 — Foto de perfil e iniciales
+
+Autorizado e implementado independientemente de V01–V09. Fuente única Perfil.avatarUrl; Storage privado y endpoints IAM, sin migración. Usuarios (listado/detalle/creación/edición), Mi perfil y cabecera comparten componentes. Evidencias reales Edge aislado/API/Storage, simulaciones, limpieza y límites se detallan en la sección V10 de FASE5-ENTREGABLE8.5.md. Chrome/IAB no verificados en esta continuación; aprobación del propietario pendiente. Estado consolidado único en el informe principal de análisis.

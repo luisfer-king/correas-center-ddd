@@ -4,7 +4,7 @@ import type { GrupoPortal } from './navegacion-portal'
 
 export interface InicioPortalContexto {
     perfil: {
-        datos?: { nombreCompleto: string }
+        datos?: { id?: string; nombreCompleto: string; avatarUrl?: string | null }
         cargando: boolean
         error: boolean
         recargar: () => void

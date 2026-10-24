@@ -11,7 +11,7 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
     constructor(private readonly db: PrismaClient, private readonly auth?: GestorIdentidadesAuth) { }
     async sincronizarClave(id: string, password: string) { if (this.auth) await this.auth.sincronizar(id, password, 'clave_ajena') }
 
-    async crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string }, actorId: string) {
+    async crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string; avatarUrl?: string }, actorId: string) {
         const perfil = await this.db.$transaction(async (tx) => {
             await exigirPermisoEnTransaccion(tx, actorId, 'iam.usuarios.create')
             const cuenta = await tx.usuario.create({ data: { email: datos.email, encryptedPassword: datos.hash } })
@@ -19,6 +19,7 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
             const fila = await tx.perfil.create({
                 data: {
                     id: cuenta.id, nombreCompleto: datos.nombreCompleto, telefono: datos.telefono,
+                    ...(datos.avatarUrl ? { avatarUrl: datos.avatarUrl } : {}),
                     email: datos.email, emailVerifiedAt: new Date(), estado: 'activo',
                 }, include: { relUsuarioRol: true }
             })

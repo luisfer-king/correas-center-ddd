@@ -1,3 +1,4 @@
+import '../features/iam/presentation/avatar-usuario.css'
 import { lazy, Suspense } from 'react'
 const VistaGamaCategoria = lazy(() => import('../features/catalog/presentation/vista-gama-categoria').then(m => ({ default: m.VistaGamaCategoria })))
 // CMS: integración explícita y navegación central v2

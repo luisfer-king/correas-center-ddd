@@ -1,3 +1,4 @@
+import { rutasAvatares } from './rutas-avatares.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosIam } from '../infrastructure/componer-iam.js'
 import { conContextoAuditoriaHttp } from '../infrastructure/contexto-auditoria-http.js'
@@ -26,5 +27,6 @@ export async function registrarRutasIam(app: FastifyInstance, casos: CasosIam, c
     rutasPermisos(app, casos, config)
     rutasUsuarios(app, casos, config)
     rutasMiPerfil(app, casos, config)
+    rutasAvatares(app, casos, config)
     rutasAuditoria(app, casos, config)
 }

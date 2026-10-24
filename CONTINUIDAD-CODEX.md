@@ -1,4 +1,16 @@
-## Estado vigente — 24/10/2026: E8.5 abierto, revisión visual general documentada
+## Estado vigente — 24/10/2026: V10 implementado, E8.5 abierto
+
+Esta actualización prevalece sobre instrucciones históricas siguientes. Se recuperó y verificó el commit3c18a928cba24b4b799f702a471aa4776b0c98f5. V10 autorizado independientemente; V01–V09 sin autorización. Propietario pausó expresamente edición con borradores guardados para incorporar y arrancar3003/4175; no asumir esa pausa para futuras unidades.
+
+V10 reutiliza Perfil.avatarUrl/avatar_url, sin migración ni duplicar Auth. Avatares privados en cc-archivos-privados, rutas IAM autorizadas, tamaños/tipo real normalizados y versión/auditoría al asociar. Selección/previsualización/retirada en Usuarios y Mi perfil, componente compartido en listado/detalle/cabecera; actualización sin cerrar sesión ni perder borradores. Creación conjunta cuenta/perfil/foto; resultado ambiguo exige conciliación, no reenvío ciego. Local conserva almacenamiento privado fuera de public/release (IAM_AVATARES_DIR o backup/archivos-locales-iam). No limpieza global de objetos huérfanos.
+
+Pruebas HTTP/BD/Storage reales y Edge headless aislado sobre4175: creación, edición administrativa, sustitución/retirada, persistencia, permisos/versión y cabecera. Mi perfil320/390/1440/1920 en ambos temas sin desborde. No atribuir a Chrome o IAB: herramienta no disponible; extensión Chrome bloqueada. Fallos de red/imagen inducidos y transacción con dobles separados de pruebas reales.12/12 dirigidas, revisión independiente9/9 sin bloqueos nuevos. Tres cuentas sintéticas dadas de baja y seis objetos propios retirados tras verificar referencias; auditoría preservada. Incidente del arnés limitado a sesión sintética saneado y cuenta bloqueada, sin tocar identidades reales.
+
+Evidencias y pasos: sección V10 de FASE5-ENTREGABLE8.5.md. Lista única de estados en FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md; revisión visual enlazada. Pendiente aprobación del propietario de V10 y revisiones anteriores; E8.5 sigue abierto. Conservar datos actuales, roles/superadmin, permisos, versiones, auditoría, borradores y originales. Datos están en uso activo: próximas incorporaciones/HMR/reinicios requieren nueva coordinación. No restaurar snapshots para cuadrar evidencias.
+
+Pendientes conservados: D/E/F, lentitud pública y pico extremo no resueltos, I2 no autorizado, SEO/seguridad/expiración aplazada, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage antes de producción. Correo en prueba/despachos apagados, sin envíos ni cambios de configuración. Sin E9, push, merge, Plesk, DNS o producción. Excluir docs/GA, docs/masterclass, backup, secretos, release y node_modules.
+
+## Estado histórico — revisión visual general anterior a V10
 
 Se conserva509100dfbe2a9a409db7ab3dc524661d1fb75dff (Gamas públicas); revisión del propietario
 pendiente, también las revisiones manuales anteriores. Este estado prevalece sobre los títulos
@@ -871,3 +883,7 @@ puede superponerse en parte inferior móvil, aunque datos pueden leerse con scro
 E8.5 permanece abierto y espera revisión del propietario. La revisión administrativa manual
 anterior55f050e NO queda aprobada por esta unidad. Se mantienen todos los pendientes de
 rendimiento/seguridad/SEO/operación/producción; sin I2/E9, Plesk, correos, push o merge.
+
+### Cierre técnico de la incorporación V10
+
+Build final aprobado,31 archivos comparados con lint0 nuevos. Backend3003 reiniciado controladamente después de limpiar pruebas y frontend4175 conservado; salud directa/proxy y rutas principales responden200. Servicios quedan ejecutándose. Finaliza la pausa V10; propietario puede retomar edición. No atribuir a esos healthchecks las pruebas reales de persistencia ya detalladas ni marcar Chrome verificado. Nueva unidad exige coordinación si provoca HMR o reinicios.

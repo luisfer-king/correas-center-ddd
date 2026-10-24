@@ -6,6 +6,8 @@ import type { CapacidadesRoles, UsuarioIam } from '../api/tipos-iam'
 import { ModalFormularioUsuario } from './modal-formulario-usuario'
 import { ModalRolesUsuario } from './modal-roles-usuario'
 import { ModalPortal } from './modal-portal'
+import { AvatarUsuario } from './avatar-usuario'
+import { EVENTO_PERFIL_ACTUALIZADO } from './actualizacion-perfil'
 
 type Consulta = { tipo: 'cargando' } | { tipo: 'lista'; usuarios: UsuarioIam[] } | { tipo: 'sin-permiso' | 'error' }
 
@@ -24,6 +26,19 @@ export function ListadoUsuarios() {
     const [exitoAccion, setExitoAccion] = useState('')
     const { id } = useParams<{ id: string }>()
     const navegar = useNavigate()
+
+    useEffect(() => {
+        const actualizar = (evento: Event) => {
+            const usuario = (evento as CustomEvent<UsuarioIam>).detail
+            if (!usuario?.id) return
+            setConsulta((previo) => previo.tipo !== 'lista' ? previo : {
+                tipo: 'lista', usuarios: previo.usuarios.map((item) => item.id === usuario.id ? usuario : item),
+            })
+            setDetalle((previo) => previo?.id === usuario.id ? usuario : previo)
+        }
+        window.addEventListener(EVENTO_PERFIL_ACTUALIZADO, actualizar)
+        return () => window.removeEventListener(EVENTO_PERFIL_ACTUALIZADO, actualizar)
+    }, [])
 
     useEffect(() => {
         const controlador = new AbortController()
@@ -154,7 +169,10 @@ export function ListadoUsuarios() {
                             <th scope="col" className="px-5 py-4">Acciones</th>
                         </tr></thead>
                         <tbody>{visibles.map((usuario) => <tr key={usuario.id} className="border-t border-neutral-200">
-                            <th scope="row" className="px-5 py-4 font-semibold">{usuario.nombreCompleto}</th>
+                            <th scope="row" className="px-5 py-4 font-semibold"><div className="flex items-center gap-3">
+                                <AvatarUsuario id={usuario.id} nombreCompleto={usuario.nombreCompleto} avatarUrl={usuario.avatarUrl} tamano="pequeno" />
+                                <span>{usuario.nombreCompleto}</span>
+                            </div></th>
                             <td className="break-all px-5 py-4">{usuario.email ?? 'Sin correo'}</td>
                             <td className="px-5 py-4">{usuario.estado}</td>
                             <td className="px-5 py-4">{usuario.roles.filter((r) => r.estado === 'activo').length}</td>

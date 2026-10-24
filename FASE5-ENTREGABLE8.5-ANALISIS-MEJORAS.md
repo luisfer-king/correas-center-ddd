@@ -5,13 +5,12 @@
 Esta sección es la **lista vigente única de estados**. Las recomendaciones y estados
 fechados de las secciones posteriores son históricos y deben leerse con esta actualización;
 en particular, no volver a proponer B/C como si no se hubieran implementado. E8.5 está abierto.
-Base de esta continuación:509100dfbe2a9a409db7ab3dc524661d1fb75dff, conservado sin cambios funcionales.
+Base conservada:3c18a928cba24b4b799f702a471aa4776b0c98f5; mejora509100 intacta. V10 es la única implementación nueva autorizada.
 
 Cobertura, rutas reales, evidencia y especificación completa de lotes:
 [Revisión visual general y lotes](FASE5-ENTREGABLE8.5-REVISION-VISUAL.md).
-Solo revisión/documentación autorizadas; ningún lote nuevo implementado. IAB real es distinto
-de Chrome del propietario. Administración en uso activo: sin pausa vigente, fuentes funcionales
-intactas, sin reinicios, guardados, migraciones o correos. No hay aprobación general del usuario.
+Actualización V10: foto de perfil e iniciales autorizada e implementada de forma independiente; V01–V09 siguen sin implementar. Evidencia detallada en la sección V10 del informe E8.5. IAB real es distinto
+de Chrome del propietario. Para V10 se autorizó expresamente una pausa, incorporación y arranque3003/4175. Guardados sintéticos y lecturas reales, sin migraciones ni correos; sin aprobación general del usuario. Futuras intervenciones deben coordinarse de nuevo.
 
 | Identificador / bloque | Estado vigente | Decisión o límite que se conserva |
 |---|---|---|
@@ -48,6 +47,7 @@ intactas, sin reinicios, guardados, migraciones o correos. No hay aprobación ge
 | S01–S03 | Metadatos/dominio/indexación pendientes | Sin SSR ni cambios de arquitectura/hosting implícitos |
 | S04 / V08 | SEO HTTP previo pendiente; incoherencia enlace humano confirmada |«Mapa del Sitio» lleva a /branches; decisión editorial antes de crear índice nuevo |
 | S05 | Datos estructurados propuestos, aplazables | Solo datos reales, sin garantías de resultados enriquecidos |
+| V10 | Implementado y probado por el agente; revisión del propietario pendiente | Avatar privado IAM, fuente única existente; Edge aislado/API/Storage reales y fallos inducidos diferenciados; sin migración |
 | V01 | Propuesto primero para aprobación | Formulario CRM móvil; esfuerzo bajo–medio, pausa futura para HMR |
 | V02–V03 | Propuestos después, como unidades separadas | Contraste interactivo compartido y filtros públicos; no implementados |
 | V04–V09 | Propuestos para selección posterior | Navegación, tablas, errores confirmados por pantalla, WhatsApp, footer y ritmo público |
