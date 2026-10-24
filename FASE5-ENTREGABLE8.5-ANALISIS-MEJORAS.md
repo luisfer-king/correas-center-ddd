@@ -5,11 +5,11 @@
 Esta sección es la **lista vigente única de estados**. Las recomendaciones y estados
 fechados de las secciones posteriores son históricos y deben leerse con esta actualización;
 en particular, no volver a proponer B/C como si no se hubieran implementado. E8.5 está abierto.
-Bases conservadas:2bae31458ab74119c7fc6b6927e2480d02927981 (V10) y783d776adfa3df46d2e63c3d278563234404315f (V01), intactas. La continuación actual implementa únicamente V02.
+Bases conservadas:2bae31458ab74119c7fc6b6927e2480d02927981 (V10),783d776adfa3df46d2e63c3d278563234404315f (V01) y8f715800587046c698eeae109066c63cc7a2f999 (V02), intactas. La continuación actual implementa únicamente V03.
 
 Cobertura, rutas reales, evidencia y especificación completa de lotes:
 [Revisión visual general y lotes](FASE5-ENTREGABLE8.5-REVISION-VISUAL.md).
-Actualización V02: V01 y V10 cerrados por confirmación manual expresa del propietario, separada de Edge aislado y sin atribuirla a automatización en Chrome. V02 implementado y comprobado en muestras por el agente, pendiente de revisión del propietario; V03–V09 sin autorización. E8.5 abierto. Nueva pausa V02 confirmada con formularios guardados; preparación aislada e incorporación solo de estilos, sin reiniciar servicios.
+Actualización V03: V01, V10 y V02 cerrados por confirmación manual expresa del propietario, separada de Edge aislado y sin atribuirla a automatización en Chrome. V03 implementado; pendiente de revisión del propietario. V04–V09 sin autorización, I2/E9 no iniciados. E8.5 abierto. Preparación aislada y nueva pausa expresamente autorizada antes de incorporar. El propietario también autoriza en adelante las pausas necesarias: avisar su inicio/final, comprobar escrituras y proteger borradores/datos, sin reutilizar silenciosamente una pausa pasada.
 
 | Identificador / bloque | Estado vigente | Decisión o límite que se conserva |
 |---|---|---|
@@ -29,8 +29,8 @@ Actualización V02: V01 y V10 cerrados por confirmación manual expresa del prop
 | U03 público | Implementado509100, IAB1440/1920/320/390 | Pendiente revisión del propietario; conservar todas las columnas, grupos y filtros |
 | U03 administración / V05 | Presentación/scroll propuesta pendiente | No confundir con guardado de grupo ya confirmado por propietario |
 | U05 / G,J → V06 | Gamas55f corregido/pruebas aisladas y backend real; manual pendiente | En otros listados solo hipótesis estática, no nuevo fallo reproducido |
-| U06 / V02 | Implementado y comprobado en muestras por el agente; revisión del propietario pendiente | Hover/foco oscuro, mensajes, foco CMS claro y bordes de campo; Edge aislado, no Chrome conectado; detalle y límites en informe E8.5 |
-| U07 / V03,V09 | Desborde de filtro público confirmado; compactación es mejora opcional separada |305/434 y375/434px; selector414px; no ocultar filtros para resolverlo |
+| U06 / V02 | Cerrado: aprobación manual del propietario24/10/2026 | Hover/foco oscuro, mensajes, foco CMS claro y bordes de campo; aprobación humana distinta de Edge aislado/Chrome conectado |
+| U07 / V03,V09 | V03 implementado, revisión humana pendiente; V09 sigue propuesto | Página320/320 y390/390 tras contención; texto completo del Uso seleccionado. No se ocultan filtros ni columnas; compactación general fuera del lote |
 | U08 / H,V09 | Mejoras de imágenes propuestas, pendientes | No nuevos archivos rotos demostrados ni repetición de E5 |
 | U09 / V07 | Identifica observación WhatsApp ya registrada509100; propuesta pendiente | Superposición móvil observada; no bloqueo permanente demostrado |
 | Guardado de grupo de fila | Confirmado específicamente por el propietario | No reabrir su prueba como fallo activo ni interpretar como cierre E8.5 |
@@ -48,12 +48,14 @@ Actualización V02: V01 y V10 cerrados por confirmación manual expresa del prop
 | S05 | Datos estructurados propuestos, aplazables | Solo datos reales, sin garantías de resultados enriquecidos |
 | V10 | Cerrado: aprobación manual del propietario24/10/2026 | Avatar privado IAM, fuente única existente; Edge aislado/API/Storage reales y fallos inducidos diferenciados; sin migración |
 | V01 | Cerrado: aprobación manual del propietario24/10/2026 | Formulario Empresas móvil, preparación aislada/pausa autorizada; pruebas y límites en sección V01 del informe E8.5 |
-| V02 | Implementado; pendiente de revisión visual del propietario | Solo CSS del portal, sin lógica/datos; matriz de controles y formularios de cuatro contextos |
-| V03 | Propuesto, sin autorización | Filtros públicos, no implementado |
+| V02 | Cerrado: aprobación manual del propietario24/10/2026 | Solo CSS del portal; no se atribuye confirmación manual a automatización Chrome |
+| V03 | Implementado; pendiente de revisión visual del propietario | Filtros públicos contenidos, controles/URL/resultados conservados y Gamas sin modificaciones |
 | V04–V09 | Propuestos para selección posterior | Navegación, tablas, errores confirmados por pantalla, WhatsApp, footer y ritmo público |
 
 La revisión nueva no sustituye las confirmaciones manuales pendientes de C/B,55f o509100.
-No build/suites por este cambio documental; no Plesk/DNS/producción, I2, E9, push o merge.
+
+Observación durante V03, fuera de implementación: el recorrido final en Edge aislado registró errores de carga/CORS de un script externo al cargar y recargar. No hay correlación demostrada con el desborde ni con el pico extremo; integración sin modificar, sin envíos. Diagnóstico acotado pendiente para futura selección, sin iniciar otro bloque. Detalle/límites de arnés y pruebas en sección V03 del informe E8.5.
+La revisión visual original fue documental, sin build/suites en ese corte. La implementación posterior V03 sí ejecutó tipos/build y pruebas dirigidas, con resultados/límites en su informe. Sin Plesk/DNS/producción, I2, E9, push o merge.
 Correo conservado en prueba y despacho apagado, sin intervención en configuración remota.
 
 22 de octubre de 2026 · Ensayo remoto de desarrollo · Rama `feature/fase-5`.

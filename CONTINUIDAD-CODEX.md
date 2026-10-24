@@ -1,4 +1,20 @@
-## Estado vigente — 24/10/2026: V01/V10 cerrados por el propietario; V02 implementado
+## Estado vigente — 24/10/2026: V02 cerrado por el propietario; V03 implementado
+
+V02 aprobado manualmente por el propietario y cerrado, al igual que V01/V10. No convertir esa aprobación en prueba automatizada ni en Chrome conectado. Se conserva8f715800587046c698eeae109066c63cc7a2f999. V03 es la única implementación nueva autorizada: contención de filtros públicos /products y texto completo del Uso seleccionado. Fuentes: catalogo-publico.css y listado-productos-publico.tsx; handlers, opciones, URL, datos, permisos, guardados, avatares y Gamas intactos. V03 pendiente de revisión del propietario; E8.5 abierto.
+
+Desborde reproducido en Edge headless aislado: página320/434 y390/434; Uso414px por mínimo intrínseco de opción larga. Después320/320 y390/390; escritorio1440/1920 mantiene anchos anteriores. Lecturas públicas reales del ensayo, selección/limpieza/búsqueda/orden/vistas/recarga/Atrás-Adelante y teclado comprobados en muestras. No cambios de BD, objetos ni envíos. Gamas conserva6columnas técnicas y scroll interno832px sobre278/348px móviles, sin overflow de página. Evidencia y límites en sección V03 del informe E8.5, privados bajo backup/fase85/v03. Edge aislado NO es Chrome conectado; revisión manual V03 pendiente.
+
+Se preparó en copia temporal separada sin credenciales; API aislada3004/frontend4176 solo para lecturas y despacho deshabilitado. Al recuperar esta continuación3003/4175 estaban detenidos, no se supuso vigente la pausa anterior. Propietario autorizó nueva pausa e incorporación/arranque. Además otorgó permiso continuado para pausas necesarias: avisar inicio y fin, revisar escrituras y proteger borradores, no interrumpir silenciosamente ni cerrar sesiones globales. Se conserva condición de datos en uso activo, sin restauraciones de snapshots/fixtures. La autorización no amplía lotes ni permite cambios destructivos.
+
+Estado único consolidado en FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. No iniciar V04–V09, I2 ni E9. Correo en prueba/despacho apagado sin cambios, sin Plesk/DNS/producción/push/merge. Mantener D/E/F, lentitud pública y pico3min sin resolver, SEO/seguridad/expiración aplazada, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage antes de producción. Excluir docs/GA, docs/masterclass, secretos, backup, release/node_modules y artefactos.
+
+Build final V03 aprobado con tipos y locks156 coherentes, sin BD/migraciones/seeds. Pruebas3/3 Gamas y4/4 marco público con compatibilidad privada del arnés MutationObserver (comando original sin ella sigue fallando). Lint dirigido:2diagnósticos anteriores,0nuevos; CSS sin linter. Combinación Marca/Uso/búsqueda/orden/vista persistente y limpieza comprobadas adicionalmente en4175. Consola de esta última prueba: pares de errores de carga/CORS de script externo, observación pendiente sin modificación ni atribución causal a V03; no declarar consola global limpia.
+
+Al cierre3003 PID18072 y4175 PID39896 únicos, health directo/proxy, /products y /portal/acceso200; auxiliares3004/4176 detenidos. Servicios habituales quedan ejecutándose; puede retomar edición. Revisión de V03 por el propietario pendiente. No confundir estos200 ni pruebas públicas con nuevas pruebas de guardado administrativo.
+
+## Estado histórico — cierre técnico V02 antes de su aprobación
+
+Lo siguiente conserva la evidencia de esa fecha. Sus pendientes y autorizaciones han sido sustituidos por el estado vigente anterior; no son instrucciones actuales.
 
 El propietario aprobó expresamente V01 y V10: se cierran ambos lotes dentro de E8.5. Es confirmación manual suya, separada de las pruebas del agente en Edge aislado; no automatización en Chrome conectado. V02 autorizado, preparado en copia aislada e incorporado tras una nueva pausa expresa con formularios guardados. Solo cambia src/frontend/styles.css: hover/foco oscuro, tonos de mensajes, foco CMS claro y bordes de campos normales/inválidos. Sin cambios de lógica, guardados, permisos, datos, avatares o carga de logos; sin reiniciar3003/4175.
 
@@ -22,7 +38,7 @@ Estados/evidencias: sección V01 de FASE5-ENTREGABLE8.5.md; lista única en FASE
 
 Administración sigue en uso activo; datos recientes, versiones, auditoría, sesiones y borradores deben preservarse. Al finalizar V01 termina esta pausa y futuras incorporaciones/HMR/reinicios deben coordinarse nuevamente. No reutilizar una pausa antigua. No restaurar BD ni fixtures para ajustar evidencias.
 
-V02–V09 no autorizados; I2/E9 no iniciados. Conservar rendimiento público y pico extremo pendientes, D/E/F, revisiones anteriores, SEO/seguridad/expiración aplazada, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage antes de producción. Correo en prueba y despacho apagado, sin cambios; no push/merge/Plesk/DNS/producción. docs/GA y docs/masterclass ajenos conservados fuera de Git, igual que secretos/backup/release/node_modules.
+Estado histórico al cierre de V01: entonces V02–V09 no estaban autorizados; ahora prevalece el estado vigente (V02 cerrado y V03 autorizado). I2/E9 siguen sin iniciar. Conservar rendimiento público y pico extremo pendientes, D/E/F, revisiones anteriores, SEO/seguridad/expiración aplazada, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage antes de producción. Correo en prueba y despacho apagado, sin cambios; no push/merge/Plesk/DNS/producción. docs/GA y docs/masterclass ajenos conservados fuera de Git, igual que secretos/backup/release/node_modules.
 
 ## Estado histórico — cierre técnico V10
 

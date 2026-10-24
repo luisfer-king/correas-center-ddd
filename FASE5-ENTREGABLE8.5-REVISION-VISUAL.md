@@ -271,10 +271,20 @@ Implementado bajo autorización expresa posterior a este plan: contención de fo
 
 El propietario confirmó expresamente que V01 y V10 se ven bien y funcionan correctamente. Se cierran ambos lotes dentro de E8.5. Es una aprobación manual del propietario, separada de las pruebas del agente en Edge aislado. No se registra como prueba automatizada ni como acceso de la herramienta a Chrome conectado. No supone aprobación de otros lotes ni cierre de E8.5. Se conserva la evidencia de2bae314 (V10) y783d776 (V01), sin repetir cargas, limpieza o pruebas de esas unidades.
 
-## Actualización V02 — implementado, revisión del propietario pendiente
+## Actualización histórica V02 — cierre técnico anterior a la aprobación
+
+V02 ya fue aprobado manualmente y cerrado por el propietario en la continuación V03. Lo siguiente conserva la evidencia del agente anterior a esa confirmación, no su estado pendiente actual.
 
 Solo src/frontend/styles.css, incorporado tras nueva pausa expresa: hover/foco oscuro, colores de mensajes, foco CMS claro y bordes de campos normales/inválidos. Se conservan medidas/estructura, imágenes, avatares, guardados y permisos. Causas medidas, matriz y límites en la sección V02 de FASE5-ENTREGABLE8.5.md; estado único en el análisis principal.
 
 Edge headless aislado real sobre4175:320/390/1440/1920px y ambos temas,96 observaciones; ocho formularios de IAM/Catálogo/CRM/CMS y revisión final de bordes de campo. Hover mínimo4,93:1; bordes de campo3,28:1 oscuro/4,74:1 claro contra superficie exterior; foco CMS claro7,48:1. Tab, menú, Escape y retorno comprobados en muestras. Capturas inspeccionadas de formulario CRM móvil oscuro, CMS escritorio claro y Guardar foto inactivo en ambos temas. Estados de mensaje/error complementados con DOM sintético, sin persistencia ni fallos reales inducidos. No se modificaron registros ni fotos reales; no correos.
 
 Chrome conectado sigue sin comprobarse y no se confunde con Edge aislado. No auditoría exhaustiva de accesibilidad ni prueba de cada control/estado/resolución. Revisar manualmente /portal, /portal/crm/empresas, /portal/usuarios y /portal/cms/tipos-seccion, alternando temas y usando hover/Tab/Escape en formularios vacíos. No es necesario guardar ni cargar imágenes para revisar V02. E8.5 abierto, V03/I2/E9 no iniciados.
+
+## Actualización V03 — implementado, revisión del propietario pendiente
+
+V02 cerrado por confirmación manual del propietario, no automatización Chrome. V03 autorizado y aplicado tras preparación aislada/nueva pausa. Regla local del bloque de filtros, sin cambiar Gamas ni estilos administrativos. Uso tenía mínimo intrínseco414px y ensanchaba página a434px. Después320/320 y390/390; escritorio1440/1920 conserva anchos anteriores, además rango768 comprobado. Texto completo del Uso seleccionado visible al envolver; opciones/etiquetas/handlers/URL intactos.
+
+Edge aislado real con API de ensayo: matriz de cuatro tamaños, selección/búsqueda/orden/vistas/limpieza/recarga/Atrás-Adelante y teclado; comprobación adicional sobre4175 después de incorporar. Gamas conserva columnas y scroll interno; no datos escritos ni correos. Pruebas con dobles, intentos incompletos y compatibilidad del arnés JSDOM diferenciados en sección V03 del informe E8.5. Chrome conectado sigue sin comprobación del agente. Superposición WhatsApp continúa registrada V07, no corregida por este lote.
+
+Revisar http://localhost:4175/products, combinar filtros y leer Uso largo en móvil/escritorio, limpiar y usar historial. Luego /products/correas/trapezoidales para scroll interno. V03 pendiente de aprobación del propietario; E8.5 abierto, sin V04/I2/E9. Estado único en la tabla inicial del análisis; frases antiguas de falta de autorización son históricas y quedan sustituidas por estas autorizaciones posteriores.

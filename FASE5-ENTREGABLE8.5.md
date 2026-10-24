@@ -1036,7 +1036,7 @@ Archivos: puertos/caso/adaptadores/rutas IAM nuevos; composición, administraci�
 3. Archivo no permitido o >2MB: mensaje útil y selección/foto anterior conservadas. Ambos temas y tamaños móviles; Escape/cancelación no deben guardar.
 4. Confirmación humana pendiente. No usar cuentas reales para repetir variantes destructivas de prueba; las cuentas efímeras del agente ya se retiraron.
 
-Pendientes previos intactos: V01–V09 sin autorización, revisión manual anterior/Gamas, D/E/F, lentitud pública y pico3min sin demostrar resueltos, I2 no autorizado, SEO/seguridad/expiración remota aplazada, recuperación4175, Plesk/Linux/HTTPS, restauración aislada definitiva antes de producción. Correo en prueba y despachos apagados, sin envíos. No E9 ni publicación.
+Estado histórico al cierre técnico V10: entonces V01–V09 no estaban autorizados. Sustituido por la lista vigente (V01/V02/V10 cerrados por el propietario y V03 autorizado, pendiente de revisión). Siguen los pendientes de revisión manual anterior/Gamas, D/E/F, lentitud pública y pico3min sin demostrar resueltos, I2 no autorizado, SEO/seguridad/expiración remota aplazada, recuperación4175, Plesk/Linux/HTTPS, restauración aislada definitiva antes de producción. Correo en prueba y despachos apagados, sin envíos. No E9 ni publicación.
 
 ### Cierre técnico V10
 
@@ -1084,7 +1084,9 @@ Revisión de exclusiones:6 archivos propios preparados;19 valores privados confi
 
 El propietario confirmó expresamente que V01 y V10 se ven bien y funcionan correctamente. Se cierran ambos lotes dentro de E8.5. Es una aprobación manual del propietario, separada de las pruebas del agente en Edge aislado. No se registra como prueba automatizada ni como acceso de la herramienta a Chrome conectado. No supone aprobación de otros lotes ni cierre de E8.5. Se conserva la evidencia de2bae314 (V10) y783d776 (V01), sin repetir cargas, limpieza o pruebas de esas unidades.
 
-## V02 — Contraste de interacción del portal (24/10/2026)
+## V02 — Contraste de interacción del portal (24/10/2026, evidencia del cierre técnico)
+
+Actualización posterior: aprobado manualmente por el propietario y cerrado. Se conserva abajo el estado de comprobación del agente anterior a esa aprobación; no se atribuye la confirmación humana a Chrome automatizado.
 
 Estado: implementado y verificado por el agente en muestras representativas; pendiente de revisión visual del propietario. E8.5 continúa abierto. La lista consolidada de estados permanece en FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. V03/I2/E9 no iniciados.
 
@@ -1135,3 +1137,56 @@ Pendientes intactos: lentitud pública sin mejora consistente demostrada, pico d
 Build final después del último ajuste de bordes: pnpm build exit0; tipos frontend/backend, Prisma offline y release/plesk verificado,156 versiones/integridades coherentes. Sin instalación ni conexión BD/migraciones/seeds; advertencia informativa de tiempos de Tailwind, sin afirmar mejora de rendimiento del sitio o compatibilidad Linux/Plesk. Revisión de5archivos propios preparados y diff --cached;19 valores privados contrastados con staged y909 archivos del paquete:0 coincidencias,0 privados versionados detectados. docs/GA y docs/masterclass ajenos conservados sin seguimiento; ningún secreto, respaldo, captura, artefacto generado o node_modules preparado.
 
 Servicios originales al cierre: backend127.0.0.1:3003 PID37232 y Vite[::1]:4175 PID13416, una escucha en cada puerto. Salud directa backend, proxy http://localhost:4175/api/health y documento /portal respondieron200. El intento a127.0.0.1:4175 no respondió porque Vite escucha IPv6 local; localhost sí está disponible. No se cambió escucha ni se reinició. Disponibilidad más recorridos UI reales descritos arriba, no solo health. Servicios quedan ejecutándose y el propietario puede retomar edición; termina esta pausa. Próximos cambios que provoquen HMR/reinicio requieren nueva coordinación. V02 pendiente de aprobación humana, E8.5 abierto.
+
+## V03 — Filtros públicos sin desborde (24/10/2026)
+
+V02 cerrado por confirmación manual expresa del propietario, distinta de Edge aislado y sin automatización de Chrome conectado. Se conserva el commit8f715800587046c698eeae109066c63cc7a2f999. V03 es la única implementación autorizada en esta continuación; pendiente de revisión del propietario, E8.5 abierto. Las frases históricas sobre lotes no autorizados describen su corte original, no anulan estas autorizaciones posteriores.
+
+### Causa y cambio acotado
+
+Reproducción actual antes de modificar: Edge headless aislado, API operativa de ensayo y datos públicos reales. A320px la página medía320/434px client/scroll y a390px390/434; selector Uso414px por el mínimo intrínseco de una opción larga en flex. Marca183px, Ordenar209px en móvil; el buscador sí cabía. A1440/1920 no había desborde. No error de datos ni asociaciones.
+
+Se mantiene section.catalogo-filtros y el contenedor/márgenes públicos existentes. Labels y controles limitan su ancho y pueden reducir su mínimo; a639px o menos cada campo ocupa una fila. Gap16px y altura mínima44px existentes conservados. Anchos desktop del buscador/Marca/Uso/Ordenar:363/157/345/179px antes y después, sin ampliar contenedor ni añadir espacios. La fila de Limpiar ya se envolvía en escritorio; no se promete compactación V09 ni se oculta un control para acomodarlo.
+
+Dos archivos funcionales: catalogo-publico.css y listado-productos-publico.tsx. Solo presentación: texto completo del Uso seleccionado debajo del select, con useId/aria-describedby y etiqueta accesible Uso, para leer opciones largas aunque el control nativo no pueda mostrarlas en una línea móvil. Opciones y valores completos intactos; sin truncar ni modificar el dato. No se cambian handlers, filtrado, búsqueda, limpieza, orden, vista, paginación, URL, API o backend.
+
+Consumidores revisados antes de editar: CSS importado por CatalogoPublico y SolucionesPublicas, pero catalogo-filtros solo lo usa ListadoProductosPublico. Selectores nuevos limitados a esa región; no reglas sobre contenedor global, body, overflow de página, administración ni tabla de Gamas. Sin datos, esquemas, permisos, objetos, avatares, guardados o asociaciones modificados.
+
+### Preparación y protección del portal
+
+Git inicial en feature/fase-5, commit V02 presente; solo docs/GA y docs/masterclass ajenos sin seguimiento. Al recuperar esta continuación3003/4175 estaban detenidos. Nueva pausa autorizada expresamente; además el propietario concedió permiso continuado para pausas necesarias. Sigue siendo obligatorio avisar inicio/final, proteger borradores y comprobar escrituras, sin reutilizar silenciosamente pausas anteriores ni ampliar alcance.
+
+Copia temporal separada de fuentes sin credenciales, dependencias existentes mediante junction, frontend4176 y backend de lectura3004 con configuración privada leída en memoria y despacho explícitamente deshabilitado. No se copió .env al frontend. Fuentes incorporadas al proyecto habitual solo durante la pausa, tras comprobar ausencia de cambios concurrentes en esos dos archivos. Instancias aisladas detenidas mediante Ctrl+C al terminar; no finalización indiscriminada de procesos. Se arrancaron únicamente los servicios habituales del proyecto3003/4175 con sus comandos existentes, sin cambiar configuración de envío ni producción.
+
+### Pruebas reales, simuladas y límites
+
+- Edge headless aislado con Playwright ya disponible. Browser plugin/runtime integrado no disponible en esta continuación; Chrome conectado no se reintentó ni se atribuyen estas pruebas a la extensión del propietario. Página con contenido útil y datos públicos de API real, sin escritura. Después del cambio:320/320 y390/390;1440/1440 y1920/1920. Capturas inspeccionadas de filtros320/1920 y selección larga390/768/1920.
+- Selección de Uso largo, orden, búsqueda, vista lista/cuadrícula, limpieza, recarga y Atrás/Adelante: casos terminados a320/390/1440/1920 en copia aislada. Opciones conservadas tras limpiar, contenido de resultados comparado con el filtrado existente, texto seleccionado completo visible. Tab recorre búsqueda→Marca→Uso y Ordenar→vistas; foco visible y Enter activan vista lista. No prueba de todos los selectores nativos de todos los sistemas operativos.
+- Tras incorporar, comprobación real adicional en4175 a390 y768px (límite intermedio señalado por revisor): recorrido completo, sin errores JS. Estos casos se distinguen de la matriz aislada. La muestra leyó15productos en su momento, no un conteo operativo permanente ni una instrucción para restaurar datos.
+- Gamas Trapezoidales en cuatro tamaños:6columnas técnicas y24filas de tbody observadas, cabeceras/unidades intactas. Contenedor móvil278/348px y tabla832px, scroll interno con ArrowRight real; página320/390 sin desborde. Escritorio1214/1214px. Sin cambios de archivos de Gamas ni repetir migraciones/guardados. Primer arnés esperaba la tabla antes de activar su carga diferida: se corrigió desplazando la sección real al viewport, sin cambiar producto ni aprobar el intento fallido.
+- Muestras de marca y datos reales solo de lectura; ninguna cuenta, archivo o registro sintético creado: no hay limpieza de datos que ejecutar. No contactos, suscripciones ni correos. Las capturas conservan la superposición WhatsApp ya registrada en V07; queda fuera de V03 y no se declara corregida. Limpieza/filtros se ejercitaron realmente, no por captura solamente.
+- Algunos primeros intentos del arnés leyeron propiedades antes del commit de React o de finalizar datos tras recarga. Se añadieron esperas de estado visible y marcos de render antes de la siguiente acción; no se cambiaron handlers ni se aumentaron timeouts como solución. Solo casos terminados integran la evidencia consolidada; archivos parciales privados no se llaman pruebas completas aprobadas.
+
+Pruebas con dobles/JSDOM:3/3 de presentación/agrupación de Gamas aprobadas. Las4 de marco público fallaron inicialmente por MutationObserver ausente en el arnés existente (test y metadatos idénticos a HEAD); una primera precarga mediante CLI no llegó al proceso hijo. Ejecución directa con tsx, TSX_TSCONFIG_PATH=tsconfig.app.json y precarga privada que toma MutationObserver de la window JSDOM de cada test:4/4 aprobadas. Sin cambiar fuente/test ajenos; no se declara que el comando original pase sin esa compatibilidad. Advertencias React Router informativas existentes conservadas. Estas pruebas no son API/BD reales.
+
+Lint dirigido comparado con HEAD, mismo filePath/config:2diagnósticos previos (react-hooks/set-state-in-effect y no-unused-expressions),0nuevos comparando regla/severidad/mensaje sin extracto de fuente desplazado una línea por useId. CSS sin linter configurado: sintaxis verificada por build/render, no se declara limpio el lint general. pnpm build final aprobado: tipos frontend/backend, Prisma offline, release/plesk verificado y156 versiones/integridades coherentes, sin conexión BD/migraciones/seeds. No acredita Linux/Plesk.
+
+Revisión independiente estática sin defectos bloqueantes; pidió comprobar rango intermedio, realizado a768px. Calibración en copia temporal de un único CSS detectó mínimo480px plantado; archivo y directorio retirados sin tocar fuentes. Esta calibración prueba lectura de ese valor, no render ni todas las interacciones. Evidencias/arneses privados en backup/fase85/v03 excluidos de Git.
+
+### Revisión breve del propietario
+
+1. http://localhost:4175/products a320/390 y escritorio: todos los filtros deben quedar dentro de página. Elegir un Uso largo y leer su valor completo debajo del selector.
+2. Combinar Marca/Uso, buscar, cambiar orden y cuadrícula/lista; limpiar. Atrás/Adelante y recarga deben recuperar los filtros representados en la URL. Usar Tab/Enter sin guardar datos.
+3. http://localhost:4175/products/correas/trapezoidales: desplazar la tabla horizontalmente en móvil, conservando columnas y grupos. No debe desplazarse toda la página.
+
+V03 espera aprobación humana y E8.5 sigue abierto. V04, I2 y E9 no iniciados; pendientes de rendimiento público/pico extremo, otros lotes, SEO/seguridad/expiración, recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage permanecen. Sin push/merge/envíos/Plesk/DNS/producción.
+
+### Comprobación final y cierre técnico V03
+
+Combinación dirigida adicional en4175,390px: Marca seleccionada, Uso del producto correspondiente, búsqueda, orden descendente y vista lista; valores y query comprobados en cada paso, persistentes tras recarga, limpieza posterior correcta. La primera lectura del arnés tras seleccionar Marca era prematura (URL cambiada, DOM aún anterior); esperar su valor visible permitió completar el caso sin modificar filtros. En esta captura, consola registró4entradas de carga/CORS de script externo (dos pares al cargar/recargar); se conservan como observación separada pendiente de diagnóstico, no se declara consola global limpia ni una regresión causada/corregida por V03. Las matrices anteriores comprobaron ausencia de pageerror/overlay, no todos los errores de red. Sin acciones comerciales.
+
+Estado final: backend127.0.0.1:3003 PID18072 y frontend[::1]:4175 PID39896, una escucha por puerto; health directo/proxy, /products y /portal/acceso200. Recorrido público real descrito, sin repetir login/guardados administrativos que no cambian. Auxiliares3004/4176 detenidos; servicios habituales conservados en ejecución. Termina esta pausa y el propietario puede retomar edición. La autorización continuada para pausas no elimina avisos ni protección de escrituras/borradores.
+
+Selección nativa por teclado adicional en4175,390px: Marca con Home/ArrowDown/Enter, valor y query comprobados; Limpiar filtros con Enter y retorno a campos vacíos. No selectOption en esta comprobación específica. Evidencia privada teclado-final.json.
+
+Solo dos fuentes y cuatro documentos de E8.5/continuidad en el cierre. Git add con exclusiones y diff --cached revisados;19 valores privados contrastados con staged y909 archivos release,0 coincidencias y0 privados versionados detectados. docs/GA y docs/masterclass ajenos conservados sin seguimiento; secretos, respaldos, capturas/arneses privados, release, generados y node_modules fuera del commit. No se repite build por posteriores cambios únicamente documentales. V03 pendiente de revisión humana, E8.5 abierto.
