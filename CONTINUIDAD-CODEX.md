@@ -1,4 +1,12 @@
-## Estado vigente — 24/10/2026: V02 cerrado por el propietario; V03 implementado
+## Estado vigente — 24/10/2026: ampliación N01–N04; E8.5 abierto
+
+El propietario autoriza lotes independientes, en orden: N01 ocultar secciones públicas sin contenido, N02 filas públicas sin encabezado «Sin grupo», N03 metadatos/SEO y N04 contenido técnico. Plan/aceptación/evidencias en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01 incorporado durante pausa avisada/autorizada, solo presentación pública y regresiones; no API/BD/admin.5/5 pruebas dirigidas, build/tipos aprobados, lint15fuentes0nuevos; lecturas SQL reales muestran0 relaciones de atributos en categorías1/3/4, no pérdida de datos publicados. Distinguir render/API real de interceptaciones y promesas sintéticas; revisión completa de gama ausente/institucional tuvo esperas incompletas y queda pendiente, además de revisión humana. V03 no aprobado aún; V01/V02/V10 conservan su cierre manual.
+
+N04 aclarado por propietario: Acanaladas = Gates Micro‑V J/L y Mitsuba PK; Sincronas = Poly Chain GT Carbon, PowerGrip GT/GT2/HTD, correas de tiempo PowerGrip, poliuretano Synchro Power y GT2 Twin (verificar «Twin Part» frente al nombre oficial). Ambas sin gama/columnas actualmente; autoriza tomar estructura Trapezoidales como referencia, sin modificar plantilla compartida ni copiar medidas. Descripción vacía en filas nuevas. Investigar fuentes oficiales antes de escribir; no datos técnicos insertados todavía. No sustituir marca ni rellenar referencias/dimensiones variables.
+
+Servicios habituales3003/4175 se conservan; frontend aislado4176 temporal solo para pruebas. Avisar final de pausa tras disponibilidad final. Datos/borradores en uso activo, permiso continuado de pausas con aviso/protección de escrituras; no restaurar snapshots ni tocar sesiones globales. Correo en prueba/despacho apagado, sin envíos/Plesk/DNS/producción/push/merge. No V04–V09/I2/E9; pendientes anteriores de rendimiento, seguridad, SEO, Plesk y restauración BD+Storage conservados. Excluir docs/GA, docs/masterclass, secretos, backup, release, generados y node_modules.
+
+## Estado histórico — cierre V03 antes de la ampliación
 
 V02 aprobado manualmente por el propietario y cerrado, al igual que V01/V10. No convertir esa aprobación en prueba automatizada ni en Chrome conectado. Se conserva8f715800587046c698eeae109066c63cc7a2f999. V03 es la única implementación nueva autorizada: contención de filtros públicos /products y texto completo del Uso seleccionado. Fuentes: catalogo-publico.css y listado-productos-publico.tsx; handlers, opciones, URL, datos, permisos, guardados, avatares y Gamas intactos. V03 pendiente de revisión del propietario; E8.5 abierto.
 

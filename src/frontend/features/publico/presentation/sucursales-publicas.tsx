@@ -40,6 +40,7 @@ function DetalleSucursal({ sucursal }: { sucursal: SucursalPublica }) {
 
 export function SucursalesPublicas() {
  const { datos, error, cargando, elemento, reintentar } = useRecursoPublico(sucursalesPublicas, [] as SucursalPublica[])
+ if(!cargando&&!error&&!datos.length)return <span ref={elemento} hidden/>
  return <div className="sucursales-publicas">
   <header className="sucursales-publicas-cabecera"><div className="publico-inicio-contenedor"><span>Cerca de ti</span><h1>Sucursales</h1><p>Encuentra nuestras direcciones, horarios de atención y datos de contacto.</p></div></header>
   <section className="publico-inicio-contenedor sucursales-publicas-contenido" ref={elemento} aria-label="Nuestras sucursales">

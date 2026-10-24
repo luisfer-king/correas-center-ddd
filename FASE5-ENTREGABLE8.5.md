@@ -2,6 +2,8 @@
 
 ## Actualización vigente — revisión visual general, 24/10/2026
 
+Ampliación autorizada N01–N04 documentada en [Ampliación pública y técnica](FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md). N01 implementado con5/5 regresiones, tipos/build y lint dirigido sin nuevos diagnósticos; pruebas reales/simuladas y recorridos visuales incompletos diferenciados allí. Pendiente revisión del propietario, igual que V03. N02–N04 siguientes, sin iniciar V04–V09/I2/E9. Se conservan evidencias históricas y pendientes anteriores.
+
 E8.5 sigue abierto. Se conserva509100dfbe2a9a409db7ab3dc524661d1fb75dff y la mejora de Gamas
 públicas; esta continuación NO sustituye la revisión del propietario de esa unidad ni de
 las correcciones administrativas previas. Tampoco autoriza implementar nuevos lotes.

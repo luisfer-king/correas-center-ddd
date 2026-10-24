@@ -28,3 +28,5 @@
 @media(max-width:639px){.publico .gama-publica th,.publico .gama-publica td{padding:12px}.publico .gama-publica caption{padding:16px}.publico .gama-publica tbody th{min-width:160px}}
 .publico .gama-publica .gama-grupo-filas th>.gama-grupo-nombre{display:block;font:inherit;color:inherit;margin:0;max-inline-size:calc(100vw - 104px);overflow-wrap:anywhere}
 @supports(width:1cqi){.publico .gama-publica .gama-grupo-filas th>.gama-grupo-nombre{max-inline-size:calc(100cqi - 32px)}}
+
+.publico .catalogo-gama-ancha:has(>.gama-sin-contenido){display:none}

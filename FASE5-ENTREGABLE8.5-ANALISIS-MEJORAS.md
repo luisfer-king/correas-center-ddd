@@ -2,6 +2,8 @@
 
 ## Estado consolidado — revisión visual general, 24/10/2026
 
+Ampliación posterior autorizada: N01 secciones públicas vacías, N02 filas sin encabezado de grupo ausente, N03 metadatos/SEO y N04 datos técnicos. Orden/criterios/evidencias en [Ampliación pública](FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md). N01 implementado y pendiente de revisión; N02–N04 autorizados en preparación/investigación. No aprobación implícita de V03 ni inicio de V04–V09/I2/E9. Las frases anteriores de «única implementación V03» son históricas.
+
 Esta sección es la **lista vigente única de estados**. Las recomendaciones y estados
 fechados de las secciones posteriores son históricos y deben leerse con esta actualización;
 en particular, no volver a proponer B/C como si no se hubieran implementado. E8.5 está abierto.

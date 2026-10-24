@@ -1,3 +1,4 @@
+import { hayTextoPublico } from './contenido-publicable'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Package, ArrowRight } from 'lucide-react'
@@ -18,7 +19,7 @@ export function TarjetaProducto({producto:p,menus}:{producto:ProductoPublico;men
  return <Link className="catalogo-tarjeta" to={rutaProducto(p,menus)}><ImagenCatalogo src={p.imagen} nombre={p.nombre}/><div className="catalogo-tarjeta-texto"><h2>{p.nombre}</h2>{p.categorias?.[0]?.uso&&<span className="catalogo-etiqueta">{p.categorias[0].uso}</span>}{!!p.marcas?.length&&<><p>Marcas disponibles</p><MarcasProducto marcas={p.marcas.slice(0,8)}/>{p.marcas.length>8&&<small>+{p.marcas.length-8} marcas</small>}</>}<div className="catalogo-tarjeta-pie">{p.categorias&&<span>{p.categorias.length} categorías</span>}<span>Ver detalles <ArrowRight size={16}/></span></div></div></Link>
 }
 export function CabeceraCatalogo({titulo,descripcion,imagen}:{titulo:string;descripcion?:string|null;imagen?:string|null}) {
- return <header className="catalogo-cabecera">{imagenPublica(imagen??null)&&<img className="catalogo-cabecera-fondo" src={imagenPublica(imagen??null)} alt="" width={1920} height={600} decoding="async"/>}<div className="publico-inicio-contenedor"><span className="catalogo-etiqueta">Soluciones industriales</span><h1>{titulo}</h1>{descripcion&&<p>{descripcion}</p>}</div></header>
+ return <header className="catalogo-cabecera">{imagenPublica(imagen??null)&&<img className="catalogo-cabecera-fondo" src={imagenPublica(imagen??null)} alt="" width={1920} height={600} decoding="async"/>}<div className="publico-inicio-contenedor"><span className="catalogo-etiqueta">Soluciones industriales</span><h1>{titulo}</h1>{hayTextoPublico(descripcion)&&<p>{descripcion}</p>}</div></header>
 }
 export function SinResultado({titulo='Sin resultados'}:{titulo?:string}) {
  return <div className="catalogo-vacio"><Package size={48}/><h2>{titulo}</h2><p>Explora el catálogo o consulta con nuestro equipo.</p><Link to="/products" className="publico-cta primary">Ver productos</Link></div>
