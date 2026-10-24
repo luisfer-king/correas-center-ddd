@@ -47,3 +47,29 @@ Una condición de TablaGamaPublica ahora genera scope=rowgroup únicamente para 
 4/4 pruebas dirigidas aprobadas (regresión nueva con fila sintética sin grupo, orden global, Mostrar más/filtro y tabla administrativa). Datos simulados/JSDOM, sin mutación del fixture; no se confunden con BD real. Edge aislado4176/API real:320/390/1440/1920, sin encabezado público Sin grupo;24filas y6columnas técnicas conservadas. Tabla832px dentro de278/348px móviles, scroll ArrowRight y página sin overflow; escritorio1214px. Sin Chrome conectado. Una lectura diagnóstica anterior aún estaba cargando a20segundos: no fallo de datos demostrado ni mejora de rendimiento atribuida; se conserva el pendiente de latencia pública/extrema.
 
 Lint dirigido0nuevos; revisión independiente estática sin bloqueos. pnpm build final aprobado, tipos frontend/backend y paquete offline/156 locks coherentes, sin conexión BD/migración/seed. No datos ni objetos nuevos, no limpieza de información real, no correos. Fuentes: gama-categoria-publica.tsx y regresión en verificar-gamas-presentacion-e85.test.tsx. Revisar /products/correas/trapezoidales y confirmar filas no agrupadas legibles, sin encabezado de ausencia; administración conserva su etiqueta/asignación. N02 pendiente del propietario; E8.5 abierto, N03 siguiente.
+
+## N03 — Metadatos, configuración pública y protección del ensayo
+
+Implementado: un único controlador de etiquetas en Rutas; elimina duplicadas y datos de la ruta anterior al navegar, incluye idioma es-BO, canonical absoluto, OG/Twitter y rechaza URLs locales, credenciales y Storage firmado. Portal/recuperación/suscripción, incluso con mayúsculas, no publican canonical ni datos sociales. Recursos inexistentes y búsqueda no generan canonical. Sin SSR ni cambios de hosting, datos, permisos o esquema.
+
+CMS conserva su editor de configuración y la API pública usa allowlist: seo_url_sitio, seo_titulo, seo_descripcion, seo_imagen, seo_paginas. Esta última admite JSON por ruta con titulo/descripcion/imagen; valores inválidos o campos desconocidos se omiten, no se publica JSON arbitrario. No se crearon registros de configuración. El dominio futuro explícitamente solicitado, https://correascenter.com, se usa como base si falta configuración; su disponibilidad y rutas reales en Plesk siguen pendientes. No se usan localhost ni URLs temporales como referencia SEO.
+
+| Ruta/tipo | Fuente y corrección | Evidencia/límite |
+|---|---|---|
+| Inicio | Título/descripcion CMS global; marca CRM | Código; no se inventó texto comercial |
+| /products y detalle de producto/categoría | H1, párrafo de cabecera e imagen reales; override CMS por ruta | Edge aislado/API real: productos, Correas, Trapezoidales y retorno SPA |
+| /services | Cabecera real/configuración por ruta | Edge aislado/API real |
+| /branches y /about | Cabecera CMS/CRM/configuración por ruta | Edge aislado/API real |
+| Marcas, industrias, legales | Mismo controlador y contenido dinámico, sin etiquetas heredadas | Inspección de consumidores; no certificación visual individual |
+| /search e inexistentes | Sin canonical de recurso inexistente | Regresión JSDOM; 404 de datos no equivale a HTTP404 de SPA |
+| /portal/* y /suscripcion/* | Título neutro y noindex,nofollow, sin datos personales/códigos | Edge acceso y regresión incluyendo mayúsculas/recuperación |
+
+HTML inicial: lang es-BO y noindex,nofollow; no trae metadatos dinámicos por recurso. Después de JavaScript, público mantiene noindex,follow y privadas noindex,nofollow. robots.txt permite rastreo, no autoriza indexación ni sirve de control de acceso. El empaquetador admite únicamente public/robots.txt además de extensiones previas: no habilita archivos .txt privados en general.
+
+Pruebas: 3/3 regresiones JSDOM (URL/allowlist/navegación, errores404 y privado mayúsculas); 4/4 auditoría de paquete (incluye excepción exacta robots). Edge headless aislado4176 completó9 casos con API real y cabeceras DOM únicas, sin crear datos. No Chrome conectado ni prueba de rastreador/previsualizador. Revisión independiente estática encontró dos casos corregidos y cubiertos (404 en h2 y mayúsculas). Lint dirigido9fuentes0nuevos. Primer build detectó extensión ESM faltante y después rechazo de robots por allowlist: corregidos sin ampliar extensión .txt globalmente; build final aprobado (tipos frontend/backend, Prisma offline, paquete y156 locks coherentes). Backend reiniciado de forma controlada durante pausa, sin modificar sesiones ni configuración privada.
+
+Limitaciones antes de producción: HTML inicial noindex impide considerar habilitada la indexación; en E9 definir explícitamente política inicial/headers y probar HTTP404, canonical, sitemap y URLs/imágenes del hosting. No se acredita preview social ni mejora de posicionamiento mediante DOM. Si hacen falta etiquetas iniciales por recurso, presentar opción de generación estática/prerender selectivo frente a SSR y su compatibilidad Plesk antes de implementarla. No activar indexación del ensayo.
+
+Fuentes oficiales: [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [Open Graph](https://ogp.me/). Google distingue render JavaScript de HTML inicial y puede omitir render con noindex inicial; canonical debe ser coherente y absoluto. No se afirma el comportamiento de Twitter/X a partir de un navegador local.
+
+N03 pendiente de revisión del propietario. E8.5 sigue abierto.

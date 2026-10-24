@@ -1,5 +1,7 @@
 # E8.5 · Análisis y propuestas de mejora
 
+N03 implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 en preparación con aclaración del propietario, sin datos insertados todavía. No E9 ni habilitación productiva.
+
 ## Estado consolidado — revisión visual general, 24/10/2026
 
 Ampliación posterior autorizada: N01 secciones públicas vacías, N02 filas sin encabezado de grupo ausente, N03 metadatos/SEO y N04 datos técnicos. Orden/criterios/evidencias en [Ampliación pública](FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md). N01 implementado y pendiente de revisión; N02–N04 autorizados en preparación/investigación. No aprobación implícita de V03 ni inicio de V04–V09/I2/E9. Las frases anteriores de «única implementación V03» son históricas.

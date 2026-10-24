@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+# Ensayo: el HTML incluye noindex; no constituye control de acceso.

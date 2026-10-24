@@ -1,10 +1,11 @@
+import { MetadatosPublicos } from '../features/publico/presentation/metadatos-publicos'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { VistaPublica } from '../features/publico/presentation/entrada-publica'
 const Portal = lazy(()=>import('./rutas-portal').then(m=>({default:m.RutasPortal})))
 const Suscripcion = lazy(()=>import('../features/publico/presentation/accion-suscripcion').then(m=>({default:m.AccionSuscripcion})))
 export function Rutas() {
-  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes>
+  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><MetadatosPublicos/><Routes>
     {/* // CMS público: vista inicial v1 */}
     <Route path="/" element={<VistaPublica />} />
     <Route path="/products" element={<VistaPublica />} />

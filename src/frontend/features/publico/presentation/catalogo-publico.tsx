@@ -28,7 +28,6 @@ function DetalleCatalogo({ruta,datos}:{ruta:string;datos:DatosMarcoPublico}) {
   return()=>c.abort()
  },[ruta,datos.menus,revision])
  const nombre=categoria?.nombre??producto?.nombre??'Catálogo'
- useEffect(()=>{document.title=(ausente?'Recurso no disponible':nombre)+' | '+datos.empresa.nombre},[nombre,ausente,datos.empresa.nombre])
  return <><BreadcrumbsPublico nombre={nombre} padre={categoria?{nombre:categoria.producto.nombre,ruta:rutaProducto(categoria.producto,datos.menus)}:{nombre:'Productos',ruta:'/products'}}/>{cargando?<p className="catalogo-estado" role="status">Cargando catálogo…</p>:error?<section className="catalogo-estado" role="alert"><p>{error}</p><button onClick={()=>setRevision(r=>r+1)}>Reintentar</button></section>:ausente?<SinResultado titulo="Recurso no disponible"/>:categoria?<CategoriaCatalogo categoria={categoria} datos={datos}/>:producto?<ProductoCatalogo producto={producto} datos={datos}/>:null}</>
 }
 export function CatalogoPublico({ruta,datos}:{ruta:string;datos:DatosMarcoPublico}) {

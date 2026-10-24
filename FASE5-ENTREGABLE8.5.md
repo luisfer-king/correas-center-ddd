@@ -1,5 +1,7 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
+N03 implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 en preparación con aclaración del propietario, sin datos insertados todavía. No E9 ni habilitación productiva.
+
 ## Actualización vigente — revisión visual general, 24/10/2026
 
 Actualización N02: filas sin grupo ya no muestran encabezado de ausencia en público; datos y administración intactos.4/4 regresiones, render Edge aislado/API real en cuatro tamaños, lint0nuevos y build/tipos aprobados. N01/N02 esperan revisión del propietario; ver informe de ampliación para causas, límites y pasos. N03 continúa autorizado, no V04–V09/I2/E9.

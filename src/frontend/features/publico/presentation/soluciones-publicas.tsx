@@ -32,7 +32,6 @@ export function SolucionesPublicas({ruta,datos}:{ruta:string;datos:DatosMarcoPub
   return()=>c.abort()
  },[ruta,menu,tipo,base,listado,revision])
  const nombre=contenido&&'industria'in contenido?contenido.industria.nombre:contenido&&'servicio'in contenido?contenido.servicio.nombre:titulo
- useEffect(()=>{document.title=(ausente?'Recurso no disponible':nombre)+' | '+datos.empresa.nombre},[nombre,ausente,datos.empresa.nombre])
  const whatsapp=contenido&&'servicio'in contenido?enlaceWhatsApp({...datos.configuracion.whatsapp,mensaje:'Buenas, me interesa conocer más información sobre el servicio '+contenido.servicio.nombre}):null
  const contactoWhatsapp=enlaceWhatsApp({...datos.configuracion.whatsapp,mensaje:'Buenas, necesito información sobre soluciones para mi industria.'})
  if(contenido&&'lista'in contenido&&!contenido.lista.length)return null
