@@ -1,6 +1,6 @@
 # E8.5 · Análisis y propuestas de mejora
 
-N03 implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 en preparación con aclaración del propietario, sin datos insertados todavía. No E9 ni habilitación productiva.
+N03 guardado en ff0bad0 e implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 cargado parcialmente:27filas permanentes (24Sincronas+3Acanaladas),84celdas verificadas API pública/administrativa y auditoríaSQL; descripciones nulas. PowerGrip GT sin generación pendiente de aclaración antes de escribir. Trapezoidales/plantilla intactas. No E9 ni habilitación productiva.
 
 ## Estado consolidado — revisión visual general, 24/10/2026
 
@@ -22,7 +22,7 @@ Actualización V03: V01, V10 y V02 cerrados por confirmación manual expresa del
 | F02 / E | Defecto de alcance de búsqueda por página documentado; pendiente | No afecta del mismo modo al catálogo público/search/gama; contrato global antes de extensión |
 | R01 / A | Captura disponible, causa del pico3min sin demostrar | No eliminado; no nuevas mediciones repetitivas por este análisis |
 | R02 / B | Implementado1d6c236; mejora temporal medida en CMS | No mejora general demostrada; revisión del propietario pendiente |
-| R03 / D | Optimización transaccional pendiente |26consultas previas; conservar atomicidad, versiones, locks y auditoría |
+| R03 / D | Optimización transaccional pendiente |26consultas previas no universales; N04 detectó503/P2028 real al guardar72celdas; rollback verificado. Conservar atomicidad, versiones, locks y auditoría; no ampliar timeouts por defecto |
 | R04–R05 / F | Diagnóstico/optimización pública pendientes | Sin mejora temporal consistente demostrada; Vite vs compilado no acredita mejora de código |
 | R06 / H | Hipótesis de coste de editor/bundle, pendiente de perfil | No añadir lazy por intuición ni dependencias |
 | R07 / B | Coalescencia focus/intervalo implementada y comprobada con pruebas dirigidas | Login/retorno prolongado no optimizados en general ni explicados por I1 |
@@ -1038,3 +1038,7 @@ en móvil porque puede superponerse a parte del borde inferior de la tabla. No s
 comportamiento, configuración ni enlaces en esta unidad. No añadir otros rediseños por defecto.
 El detalle de archivos, medidas y límites se registra en E8.5. Mantener abiertos rendimiento
 público y episodio extremo; esta mejora visual no demuestra una mejora temporal del código.
+
+### Cierre de la unidad N04 (24/10)
+
+Ensayo remoto: gamas3/4, filas20–43 y44–46,7columnas/84celdas,27descripciones nulas verificadas.16casos Edge aislado/API real; no Chrome conectado ni aprobación humana. Datos permanentes, sin limpieza de originales. Fallos reales503/P2028 con72y4celdas, rollback/versiones comprobados y carga reanudada en lotes3/2; R03/D continúa pendiente, no se atribuye pico3min. Manifiesto técnico sin secretos y evidencias privadas; detalle/fuentes/matriz en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. PowerGrip GT pendiente de aclaración; no cerrar N04/E8.5. Mantener V03 pendiente y los cierres humanos V01/V02/V10.

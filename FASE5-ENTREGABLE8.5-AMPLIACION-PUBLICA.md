@@ -8,10 +8,10 @@
 |---|---|---|
 | N01: secciones públicas vacías | Éxito sin contenido: sin título/aviso/wrapper/espacio. Nulos/blancos/HTML vacío omitidos; cero/falso conservados. Carga/error/reintento y administración intactos | Implementado, revisión humana pendiente |
 | N02: filas sin grupo | Datos/orden/filtros/columnas/scroll intactos, sin encabezado «Sin grupo» ni sustituto público; identificación administrativa conservada | Implementado, revisión humana pendiente |
-| N03: metadatos/SEO | Idioma, etiquetas únicas/actuales, URLs públicas válidas, ensayo/privado noindex; matriz HTML inicial/DOM y límites | Autorizado, pendiente |
-| N04: contenido técnico | Marca/perfil/clasificación respaldados por fuentes oficiales, unidades/estructura adecuadas, sin duplicados ni descripciones; persistencia/auditoría y datos reales conservados | Investigación, sin escrituras |
+| N03: metadatos/SEO | Idioma, etiquetas únicas/actuales, URLs públicas válidas, ensayo/privado noindex; matriz HTML inicial/DOM y límites | Implementado, revisión humana pendiente |
+| N04: contenido técnico | Marca/perfil/clasificación respaldados por fuentes oficiales, unidades/estructura adecuadas, sin duplicados ni descripciones; persistencia/auditoría y datos reales conservados | 27filas verificadas; PowerGrip GT sin generación pendiente de aclaración; revisión humana pendiente |
 
-Aclaración del propietario: Acanaladas recibirá Gates Micro‑V J/L y Mitsuba PK. Sincronas: Poly Chain GT Carbon, PowerGrip GT, PowerGrip GT2, PowerGrip HTD, correas de tiempo PowerGrip, poliuretano Synchro Power y PowerGrip GT2 Twin Power (el texto recibido dice «Twin Part»: comprobar denominación oficial). Ambas categorías carecen de gama/columnas. Autoriza usar la estructura de Trapezoidales como referencia, sin copiar sus medidas ni modificar silenciosamente la plantilla compartida. Filas sin descripción; no sustituir Mitsuba por Mitsuboshi.
+Aclaración del propietario: Acanaladas recibirá Gates Micro‑V J/L y Mitsuba PK. Sincronas: Poly Chain GT Carbon, PowerGrip GT, PowerGrip GT2, PowerGrip HTD, correas de tiempo PowerGrip, poliuretano Synchro Power y PowerGrip GT2 Twin Power (el texto recibido dice «Twin Part»: comprobar denominación oficial). Ambas categorías carecían de gama/columnas antes de la carga. Autoriza usar la estructura de Trapezoidales como referencia, sin copiar sus medidas ni modificar silenciosamente la plantilla compartida. Filas sin descripción; no sustituir Mitsuba por Mitsuboshi.
 
 ## N01 — Secciones sin contenido
 
@@ -21,7 +21,7 @@ Partida:8d977f65dd8be051ea2131c356b2c703b17d7dbe, feature/fase-5; solo docs/GA y
 
 HtmlCms reutiliza DOMPurify, comprueba texto saneado visible (nbsp, saltos, blancos y caracteres sin ancho) y no genera div vacío. Helper público omite valores ausentes conservando0/false y contenido CMS real. Categorías sin atributos no muestran Características generales/aviso; descripciones vacías no reservan panel; si toda la columna textual está vacía tampoco reserva track. Producto sin categorías no muestra título/grid/aviso vacío. Resultados vacíos por búsqueda interactiva se conservan.
 
-Inicio: catálogo, marcas, sucursales y CMS sin elementos no dejan sección/CTA huérfanos tras éxito; anclas lazy ocultas sin espacio. Institucional/legales/Soluciones usan contenido realmente mostrado, sin artículos/paneles vacíos ni descripciones de relleno. El contenido legal inicial estático no se promueve como publicación CMS cuando falta el documento. Gama sin datos o sin filas/columnas no deja banda/título; una tabla filtrada a cero conserva controles/estado. N02, aún separado, decidirá los encabezados sin grupo.
+Inicio: catálogo, marcas, sucursales y CMS sin elementos no dejan sección/CTA huérfanos tras éxito; anclas lazy ocultas sin espacio. Institucional/legales/Soluciones usan contenido realmente mostrado, sin artículos/paneles vacíos ni descripciones de relleno. El contenido legal inicial estático no se promueve como publicación CMS cuando falta el documento. Gama sin datos o sin filas/columnas no deja banda/título; una tabla filtrada a cero conserva controles/estado. N02 se documenta por separado a continuación.
 
 Fuentes bajo features/publico/presentation: html-cms, contenido-publicable, detalle/componentes de catálogo, bloques de Inicio/CMS, marcas, sucursales, institucional, componentes/soluciones y gama pública. Consumidores HtmlCms solo públicos; sin administración/API/BD, permisos, avatares, versiones o guardados modificados. CSS de banda ausente usa :has; no se acredita soporte de navegadores antiguos ni Plesk.
 
@@ -46,7 +46,7 @@ Una condición de TablaGamaPublica ahora genera scope=rowgroup únicamente para 
 
 4/4 pruebas dirigidas aprobadas (regresión nueva con fila sintética sin grupo, orden global, Mostrar más/filtro y tabla administrativa). Datos simulados/JSDOM, sin mutación del fixture; no se confunden con BD real. Edge aislado4176/API real:320/390/1440/1920, sin encabezado público Sin grupo;24filas y6columnas técnicas conservadas. Tabla832px dentro de278/348px móviles, scroll ArrowRight y página sin overflow; escritorio1214px. Sin Chrome conectado. Una lectura diagnóstica anterior aún estaba cargando a20segundos: no fallo de datos demostrado ni mejora de rendimiento atribuida; se conserva el pendiente de latencia pública/extrema.
 
-Lint dirigido0nuevos; revisión independiente estática sin bloqueos. pnpm build final aprobado, tipos frontend/backend y paquete offline/156 locks coherentes, sin conexión BD/migración/seed. No datos ni objetos nuevos, no limpieza de información real, no correos. Fuentes: gama-categoria-publica.tsx y regresión en verificar-gamas-presentacion-e85.test.tsx. Revisar /products/correas/trapezoidales y confirmar filas no agrupadas legibles, sin encabezado de ausencia; administración conserva su etiqueta/asignación. N02 pendiente del propietario; E8.5 abierto, N03 siguiente.
+Lint dirigido0nuevos; revisión independiente estática sin bloqueos. pnpm build final aprobado, tipos frontend/backend y paquete offline/156 locks coherentes, sin conexión BD/migración/seed. No datos ni objetos nuevos, no limpieza de información real, no correos. Fuentes: gama-categoria-publica.tsx y regresión en verificar-gamas-presentacion-e85.test.tsx. Revisar /products/correas/trapezoidales y confirmar filas no agrupadas legibles, sin encabezado de ausencia; administración conserva su etiqueta/asignación. N02 pendiente del propietario; E8.5 abierto. En ese corte N03 era el siguiente lote; su implementación posterior se documenta abajo.
 
 ## N03 — Metadatos, configuración pública y protección del ensayo
 
@@ -73,3 +73,78 @@ Limitaciones antes de producción: HTML inicial noindex impide considerar habili
 Fuentes oficiales: [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [Open Graph](https://ogp.me/). Google distingue render JavaScript de HTML inicial y puede omitir render con noindex inicial; canonical debe ser coherente y absoluto. No se afirma el comportamiento de Twitter/X a partir de un navegador local.
 
 N03 pendiente de revisión del propietario. E8.5 sigue abierto.
+
+## N04 — Fuentes y plan de contenido técnico
+
+Aclaración del propietario: Acanaladas (categoría4, correas/acanaladas) contiene Gates Micro‑V J/L y Mitsuba PK; Sincronas (categoría3, correas/sincronas) contiene las familias síncronas solicitadas. Ambas sin gama propia antes de la intervención (API administrativa404), producto padre1. Se toma el modelo de tablas de Trapezoidales, no sus valores ni sus columnas de ángulo/longitudes, y no se selecciona/reemplaza la plantilla compartida. No se implementa una nueva funcionalidad de herencia: se conserva la copia/plantilla existente para selección posterior del propietario.
+
+Estructuras independientes: marca (texto), perfil (texto) y paso (número,mm) en ambas; altura de sección (número,mm) adicional en Acanaladas. Sin dimensiones dependientes de referencias, largos de inventario, dientes, canales, equivalencias, precios ni afirmaciones de disponibilidad. Los anchos dependen de cada referencia; no se inventan. Descripción y enlaceDetalle de cada fila nulos. Los nombres comerciales verificados se conservan; «Synchcro Power» corresponde a Synchro‑Power y el nombre oficial de la doble cara es PowerGrip GT2 Twin Power, no «Twin Part».
+
+| Familia/perfil incorporable | Datos respaldados | Fuente oficial |
+|---|---|---|
+| Gates Micro‑V J(PJ), L(PL) | Paso2,34/4,70mm; altura3,50/6,40mm | [Gates Micro‑V, PDFp2](https://www.gates.com/content/dam/documents-library/sell-sheet/gates-emea-micro-v-sell-sheet-en.pdf) |
+| Mitsuba PK convencional | Paso3,56mm; altura4,1mm; no PK+ ni Timing Belt PK Plus | [Mitsuba Automotive Belts, sección MULTI RIBBED](https://www.mitsubabelts.com/wp-content/uploads/2024/03/Automotive-Belts.pdf) |
+| Poly Chain GT Carbon | 8MGT/14MGT, paso8/14mm | [Gates manual17595, pp2–3 y tabla p113](https://www.gates.com/content/dam/documents-library/catalogs/poly-chain-gt-carbon-drive-design-manual-en.pdf) |
+| PowerGrip GT2 | Perfiles8MGT/14MGT, paso8/14mm | [Gates GT2](https://www.gates.com/us/en/power-transmission/synchronous-belts/rubber-synchronous-belts.p.9231-000000-000000.html) |
+| PowerGrip HTD | 3M/5M/8M/14M/20M, paso3/5/8/14/20mm | [Catálogo oficial2024, sección HTDpp196ss](https://assets.gates.com/content/dam/gates/home/knowledge-center/resource-library/catalogs/industrial-power-transmission-catalogue-en.pdf) |
+| Correas de tiempo PowerGrip | MXL/XL/L/H/XH/XXH; paso2,032/5,08/9,525/12,7/22,225/31,75mm | [Gates catálogo, sección PowerGrip Timing](https://www.gates.com/content/dam/gates/home/knowledge-center/resource-library/catalogs/power-transmission-catalog.pdf) |
+| Poliuretano Synchro‑Power | T2.5/T5/T10/AT5/AT10/DT5/DT10; paso2,5/5/10/5/10/5/10mm | [Gates Australia, Pitches](https://www.gatesaustralia.com.au/products/industrial-belts-sprockets-and-equipment/tpu/synchro-power-endless-belts) |
+| GT2 Twin Power | 8MGT/14MGT, paso8/14mm | [Gates, sección GT2 Twin Power](https://www.gates.com/us/en/innovations-and-solutions/industrial-and-off-highway-solutions/industrial-synchronous-belts.html), [catálogo p14](https://www.gates.com/content/dam/documents-library/catalogs/power-transmission-catalog.pdf) |
+
+El paso de Timing en mm se calcula exactamente desde las pulgadas del fabricante multiplicando25,4; no se usan redondeos9,53 como valor exacto de L. Los perfiles seleccionados no representan un catálogo exhaustivo de todas las variantes regionales/históricas de cada familia. No se copian dimensiones de poleas, placas de sujeción, SKU ni mínimos de pedido.
+
+Límites de fuentes: se consultó texto oficial HTML/PDF y tablas indexadas del propio fabricante. Algunas descargas directas de PDF dieron403/404/timeout; no se certifica la revisión visual íntegra de esos catálogos ni existencias actuales. La clasificación sí distingue acanaladas/síncronas y Mitsuba/Mitsuboshi. «PowerGrip GT» sin generación sigue pendiente de aclaración específica: no se reemplaza por GT2/GT3/GT4 automáticamente. Se continúa únicamente con los datos respaldados.
+
+Plan de recuperación: instantánea privada de lectura previa y diario de cada respuesta API en backup/fase85/ampliacion. No hay migración de esquema, SQL directo de escritura ni restauración. Operaciones con origen/autorización, versión vigente, transacción y auditoría existentes. Sin reintentos automáticos de POST: ante resultado ambiguo detener y consultar IDs/códigos antes de repetir. Cualquier corrección posterior debe comparar la versión actual y editar solo datos propios autorizados, nunca restaurar la BD ni sobreescribir trabajo del propietario.
+
+### Incidente real durante carga N04
+
+PUT de72celdas en gama nueva devolvió503; log privado saneado: P2028/transaccionVencida. Nueva consulta200 comprobó24filas,0valores y misma versión anterior: rollback real, no datos parciales ni duplicación. No se tocaron límites/validaciones/locks. Se retomó con24lotes de3celdas para Sincronas. Un intento posterior de4celdas en Acanaladas también devolvió503/P2028; lectura posterior200 comprobó0valores y versión intacta (antes hubo401 de la sesión propia vencida, renovada sin cierre global). Acanaladas se completó en6lotes de2celdas. Cada petición conserva su transacción, validaciones, locks y auditoría; ni fila acanalada ni carga completa se anuncian como una sola transacción. No se establece un umbral universal de tamaño seguro. Es evidencia adicional de R03/D, no correlación con el pico3min ni resolución del rendimiento. No se implementó optimización de persistencia ni I2.
+
+### Resultado real de N04
+
+Carga24/10/2026,21:39:32–21:59:28UTC, sobre datos actuales del ensayo; no el corte histórico15oct. Nueva gama3/categoría3:24filas,3columnas,72celdas. Nueva gama4/categoría4:3filas,4columnas,12celdas. Tipo de atributo2 y atributos7Marca,8Perfil,9Paso,10Altura de sección; no migración de esquema, permisos o identidades. Grupos de filas10–15 y16–17; columnas7–9 y10–13. Los códigos de nuevas filas son locales a sus gamas; no se renombró ningún existente.
+
+| Categoría | ID fila | Código | Valores (marca;perfil;paso mm;altura mm si corresponde) |
+|---|---|---|---|
+| 3 | 20 | poly-chain-gt-carbon-8mgt | Gates; 8MGT; 8 |
+| 3 | 21 | poly-chain-gt-carbon-14mgt | Gates; 14MGT; 14 |
+| 3 | 22 | powergrip-gt2-8mgt | Gates; 8MGT; 8 |
+| 3 | 23 | powergrip-gt2-14mgt | Gates; 14MGT; 14 |
+| 3 | 24 | powergrip-htd-3m | Gates; 3M; 3 |
+| 3 | 25 | powergrip-htd-5m | Gates; 5M; 5 |
+| 3 | 26 | powergrip-htd-8m | Gates; 8M; 8 |
+| 3 | 27 | powergrip-htd-14m | Gates; 14M; 14 |
+| 3 | 28 | powergrip-htd-20m | Gates; 20M; 20 |
+| 3 | 29 | powergrip-tiempo-mxl | Gates; MXL; 2.032 |
+| 3 | 30 | powergrip-tiempo-xl | Gates; XL; 5.08 |
+| 3 | 31 | powergrip-tiempo-l | Gates; L; 9.525 |
+| 3 | 32 | powergrip-tiempo-h | Gates; H; 12.7 |
+| 3 | 33 | powergrip-tiempo-xh | Gates; XH; 22.225 |
+| 3 | 34 | powergrip-tiempo-xxh | Gates; XXH; 31.75 |
+| 3 | 35 | synchro-power-t2-5 | Gates; T2.5; 2.5 |
+| 3 | 36 | synchro-power-t5 | Gates; T5; 5 |
+| 3 | 37 | synchro-power-t10 | Gates; T10; 10 |
+| 3 | 38 | synchro-power-at5 | Gates; AT5; 5 |
+| 3 | 39 | synchro-power-at10 | Gates; AT10; 10 |
+| 3 | 40 | synchro-power-dt5 | Gates; DT5; 5 |
+| 3 | 41 | synchro-power-dt10 | Gates; DT10; 10 |
+| 3 | 42 | powergrip-gt2-twin-power-8mgt | Gates; 8MGT; 8 |
+| 3 | 43 | powergrip-gt2-twin-power-14mgt | Gates; 14MGT; 14 |
+| 4 | 44 | gates-micro-v-j | Gates; J (PJ); 2.34; 3.5 |
+| 4 | 45 | gates-micro-v-l | Gates; L (PL); 4.7; 6.4 |
+| 4 | 46 | mitsuba-pk | Mitsuba; PK; 3.56; 4.1 |
+
+Verificación real independiente tras carga: nuevas lecturas API administrativa y pública cotejan84celdas,27filas,7columnas, valores/tipos/unidades, nombres/grupos y descripciones nulas. Lectura SQL READ ONLY con TLS al proyecto nuevo confirma24+3filas sin descripciones y auditoría: gama3 una Creación y57Ediciones; gama4 una Creación y15Ediciones. Conteos de Lectura son adicionales y cambian al revisar, no un fixture. Hash de la gama1 y referencia de plantilla cotejados antes/después sin cambios; no se restauraron datos. El diario quedó completo y los errores no se reintentaron antes de consultar persistencia/versiones.
+
+Edge headless aislado sobre4175/API real:16casos terminados. Público en320/390/1440/1920 para ambas categorías:24/3filas, columnas conservadas, sin overflow horizontal de página; tabla con scroll interno y filtros Synchro/PK utilizables. Administración en390/1440 y ambos temas, lectura de tablas/input con datos y sin alertas; cambio de tema por control real. Capturas públicas móvil390/desktop1440 y administrativas revisadas; la captura administrativa móvil muestra principalmente cabecera/entrada de tabla, no certifica legibilidad de todas las celdas ni guardado desde formulario. No son pruebas en Chrome conectado ni aprobación del propietario. Sin guardar variantes, envíos o suscripciones desde navegador.
+
+Las creaciones/valores se guardaron realmente mediante API y se comprobaron después con lecturas nuevas, no mocks ni simulación de persistencia. Casos sintéticos N01 y regresiones JSDOM N02/N03 siguen separados. Sin usuarios/archivos/registros sintéticos nuevos para retirar; estas27filas son contenido autorizado permanente y se conservan, igual que originales/respaldos. Solo la sesión propia de comprobación se retira al acabar, nunca sesiones globales.
+
+N04 solo añade el manifiesto técnico público scripts/datos-tecnicos-gamas-e85.json y documentación: no ejecuta una carga al hacer build. El importador/diario/instantáneas/cookies quedan privados en backup/fase85/ampliacion; no son un seed ni una herramienta a subir a Plesk. El build final de N03 ya valida todo el código final, tipos, Prisma offline y release/plesk; no se repite por JSON/documentos. Lint dirigido9fuentes0nuevos y3archivos de pruebas/auditoría sin diagnósticos. Revisión independiente reexaminó las2correcciones SEO sin bloqueos estáticos; no acredita navegador.
+
+Pendiente específico: PowerGrip GT sin generación, aclaración solicitada antes de insertar. Fuente adicional encontrada: [Gates PTIR, p5](https://www.gates.com/content/dam/documents-library/catalogs/ptir-catalogue-belt.pdf) distingue perfiles2GT/3GT/5GT y líneasGT2/GT3; no equivale a que el propietario quiera sustituir una línea. No se insertó esa familia ni se sustituyó por GT3/GT4.
+
+Revisión del propietario: /products/correas/sincronas y /products/correas/acanaladas (recargar si conserva caché anterior), contrastar paso/marca/perfil, filtros y scroll; /portal/catalogo/categorias/3/gama y /portal/catalogo/categorias/4/gama, revisar Estructura/Tabla técnica y descripciones vacías, sin guardar72celdas de una vez hasta resolver R03/D. No hace falta modificar contenido real para aprobar presentación. N01/N02/N03/N04 implementado parcial esperan revisión; V03 también sigue pendiente. Latencia pública/pico3min, seguridad/expiración aplazada/recuperación4175, Plesk/Linux/HTTPS y restauración aislada definitiva BD+Storage permanecen antes de producción. No I2/E9.
+
+Disponibilidad final real:3003PID34032 y4175PID39896 escuchando; HTTP200 de autenticación backend, frontend y gama pública por proxy. Sesión propia de verificación cerrada204; sin cierres globales.4176aislado detenido. Fin de pausa avisado al propietario, puede retomar edición; guardado masivo conserva el pendiente R03 descrito y Chrome conectado no se acredita. Servicios habituales quedan ejecutándose.

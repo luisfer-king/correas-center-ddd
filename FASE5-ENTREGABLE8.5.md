@@ -1,12 +1,12 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
-N03 implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 en preparación con aclaración del propietario, sin datos insertados todavía. No E9 ni habilitación productiva.
+N03 guardado en ff0bad0 e implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 cargado parcialmente:27filas permanentes (24Sincronas+3Acanaladas),84celdas verificadas API pública/administrativa y auditoríaSQL; descripciones nulas. PowerGrip GT sin generación pendiente de aclaración antes de escribir. Trapezoidales/plantilla intactas. No E9 ni habilitación productiva.
 
 ## Actualización vigente — revisión visual general, 24/10/2026
 
-Actualización N02: filas sin grupo ya no muestran encabezado de ausencia en público; datos y administración intactos.4/4 regresiones, render Edge aislado/API real en cuatro tamaños, lint0nuevos y build/tipos aprobados. N01/N02 esperan revisión del propietario; ver informe de ampliación para causas, límites y pasos. N03 continúa autorizado, no V04–V09/I2/E9.
+Actualización N02: filas sin grupo ya no muestran encabezado de ausencia en público; datos y administración intactos.4/4 regresiones, render Edge aislado/API real en cuatro tamaños, lint0nuevos y build/tipos aprobados. N01/N02 esperan revisión del propietario; ver informe de ampliación para causas, límites y pasos. N03 implementado después de ese corte; no V04–V09/I2/E9.
 
-Ampliación autorizada N01–N04 documentada en [Ampliación pública y técnica](FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md). N01 implementado con5/5 regresiones, tipos/build y lint dirigido sin nuevos diagnósticos; pruebas reales/simuladas y recorridos visuales incompletos diferenciados allí. Pendiente revisión del propietario, igual que V03. N02–N04 siguientes, sin iniciar V04–V09/I2/E9. Se conservan evidencias históricas y pendientes anteriores.
+Ampliación autorizada N01–N04 documentada en [Ampliación pública y técnica](FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md). N01 implementado con5/5 regresiones, tipos/build y lint dirigido sin nuevos diagnósticos; pruebas reales/simuladas y recorridos visuales incompletos diferenciados allí. Pendiente revisión del propietario, igual que V03. Estado histórico de ese corte: N02–N04 eran siguientes. Ahora rige el resumen superior, sin iniciar V04–V09/I2/E9. Se conservan evidencias históricas y pendientes anteriores.
 
 E8.5 sigue abierto. Se conserva509100dfbe2a9a409db7ab3dc524661d1fb75dff y la mejora de Gamas
 públicas; esta continuación NO sustituye la revisión del propietario de esa unidad ni de
@@ -1196,3 +1196,9 @@ Estado final: backend127.0.0.1:3003 PID18072 y frontend[::1]:4175 PID39896, una 
 Selección nativa por teclado adicional en4175,390px: Marca con Home/ArrowDown/Enter, valor y query comprobados; Limpiar filtros con Enter y retorno a campos vacíos. No selectOption en esta comprobación específica. Evidencia privada teclado-final.json.
 
 Solo dos fuentes y cuatro documentos de E8.5/continuidad en el cierre. Git add con exclusiones y diff --cached revisados;19 valores privados contrastados con staged y909 archivos release,0 coincidencias y0 privados versionados detectados. docs/GA y docs/masterclass ajenos conservados sin seguimiento; secretos, respaldos, capturas/arneses privados, release, generados y node_modules fuera del commit. No se repite build por posteriores cambios únicamente documentales. V03 pendiente de revisión humana, E8.5 abierto.
+
+### Cierre de la unidad N04 (24/10)
+
+Ensayo remoto: gamas3/4, filas20–43 y44–46,7columnas/84celdas,27descripciones nulas verificadas.16casos Edge aislado/API real; no Chrome conectado ni aprobación humana. Datos permanentes, sin limpieza de originales. Fallos reales503/P2028 con72y4celdas, rollback/versiones comprobados y carga reanudada en lotes3/2; R03/D continúa pendiente, no se atribuye pico3min. Manifiesto técnico sin secretos y evidencias privadas; detalle/fuentes/matriz en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. PowerGrip GT pendiente de aclaración; no cerrar N04/E8.5. Mantener V03 pendiente y los cierres humanos V01/V02/V10.
+
+Disponibilidad final real:3003PID34032 y4175PID39896 escuchando; HTTP200 de autenticación backend, frontend y gama pública por proxy. Sesión propia de verificación cerrada204; sin cierres globales.4176aislado detenido. Fin de pausa avisado al propietario, puede retomar edición; guardado masivo conserva el pendiente R03 descrito y Chrome conectado no se acredita. Servicios habituales quedan ejecutándose.
