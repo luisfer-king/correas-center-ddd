@@ -107,3 +107,14 @@ test('API plantillas: selección, retirada y ambas copias preservan versiones y 
   r=await t.app.inject({method:'POST',url:base+'/desde-plantilla',headers,payload:{categoriaId:'3',copiarFilas:'false'}});assert.equal(r.statusCode,400)
  }finally{await t.app.close()}
 })
+
+
+test('lote de valores respeta límites HTTP 1–1000 sin coerción',async()=>{
+ const t=await preparar();try{
+  for(const n of [0,1,72,1000,1001]){
+   const payload={version,cambios:Array.from({length:n},(_,i)=>({filaId:String(i+1),columnaId:'1',valor:{tipo:'numero',valor:'0'}}))}
+   const r=await t.app.inject({method:'PUT',url:base+'/10/valores',headers,payload})
+   assert.equal(r.statusCode,n===0||n===1001?400:200)
+  }
+ }finally{await t.app.close()}
+})

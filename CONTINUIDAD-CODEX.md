@@ -1,4 +1,14 @@
-## Estado vigente — 25/10/2026: plan consolidado propuesto; solo análisis autorizado
+## Estado vigente — 25/10/2026: C85-1 autorizado; guardado masivo incorporado
+
+El propietario aprobó el plan/orden C85-1→2→3→4 y el diseño de C85-2; **solo C85-1 autorizado ahora**. No iniciar C85-2 hasta revisar este resultado y recibir indicación; no I2/E9. Guardado masivo: puerto guardarLote, validación por conjuntos y escrituras parametrizadas en una sola UoW Serializable, mismos locks/versiones/permisos/snapshots/auditoría, timeout10s intacto. Sin nuevas migraciones/grants ni cambios de datos reales.
+
+Reproducción aislada75ms/op:72fallabaP2028 a10.084ms, rollback/versión intactos; candidato72en1.354–1.460ms y1000en1.564–1.656ms,25consultas. Ensayo remoto con fixture propia:72en3.543–4.018ms;1000en4.155–5.458ms, exactitud/rollback y conflicto concurrente. Edge aislado3004/4176 real72guardado/reload; PUT6.071ms, confirmación completa14.882ms (no ocultar lecturas posteriores). HTTP0/1001rechazados; borrador503/409simulado, distinto de SQL real. Sesión propia cerrada204; fixture retirada con dependencias verificadas y19auditorías conservadas. No tocar perfiles técnicos ni archivos del propietario.
+
+Regresiones28/28, integración efímera Fastify+SQL1000/versión409/límites400/ausencia401 (sesión con doble), lint0nuevos, tipos/build/paquete aprobados. Script reproducible sin .env/dumps: node --import tsx scripts/verificar-guardado-masivo-gamas.mjs. Detalle en informe E8.5; copiar valores por otros casos conserva recorrido anterior, no generalizar la optimización.
+
+Pausa anunciada; cero escrituras activas visibles antes de reiniciar solo3003. Primer sondeo llegó antes del arranque (ECONNREFUSED), luego backend/proxy200 y gama pública3filas/12celdas200.4175no se reinició;3004/4176propios detenidos; fin de pausa comunicado y propietario puede editar. Backend3003PID11684 quedó con diagnóstico de desarrollo opt-in. No secretos modificados, despachos apagados. Guardado pendiente revisión humana; primera carga pública todavía abierta y se trabaja a continuación en aislamiento/commit separado. Pico3min no atribuido ni resuelto.
+
+## Corte anterior — diseño documental del plan (superado por autorización anterior)
 
 La referencia única de estados, decisiones y orden futuro es **«Plan consolidado vigente — 25/10/2026»** en [ANALISIS-MEJORAS](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#plan-consolidado-vigente--25102026). Sustituye órdenes de lotes antiguos, sin borrar evidencia ni cambiar IDs: `AN-N01–AN-N08` designan el análisis general (IAM/contratos/operación); `PUB-N01–PUB-N04` la ampliación pública (vacíos/grupos/SEO/datos técnicos). Nunca usar N01–N04 sin prefijo/documento. V01/V02/V10 y guardado de grupo tienen confirmaciones específicas; implementados restantes conservan su revisión pendiente. «Se ve genial» solo es impresión visual, no aprobación técnica general.
 

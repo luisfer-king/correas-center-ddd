@@ -1,6 +1,46 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
-## Plan vigente propuesto — 25/10/2026, pendiente de aprobación
+## C85-1 — Guardado masivo atómico, 25/10/2026
+
+Plan y orden C85-1→C85-2→C85-3→C85-4 aprobados por el propietario. **Solo C85-1 autorizado para implementar ahora**; C85-2 espera revisión del resultado e indicación de continuar. Diseño de marcas/cuadrícula/introducción aprobado como plan, no implementado. Este recorrido y primera carga pública se documentan y se guardan en commits separados. E8.5 abierto.
+
+### Causa y corrección del guardado
+
+`PrismaValoresGama.poner/quitar` consultaba fila y columna para cada celda y efectuaba un upsert/delete por celda. El caso `GuardarValoresGama` lo repetía secuencialmente: para72celdas al menos216operaciones en ese tramo, además de permiso, locks, snapshots, validación y auditoría. Bajo latencia remota el coste crece linealmente. El fallo real P2028 de PUB-N04 era conocido; no se repitió sobre sus datos.
+
+Se reprodujo en PGlite con migraciones de esquema y fixtures nuevos, Prisma real y demora artificial75ms por operación:72celdas agotaron el límite existente10s, P2028 a10.084ms después de118consultas ejecutadas, cero celdas persistidas y versión intacta. Es reproducción aislada con latencia simulada, no una medición histórica de Supabase ni la causa del pico3min.
+
+Nuevo puerto `guardarLote` para este caso de uso: valida IDs, duplicados, pertenencia/estado y tipos por conjuntos en la misma transacción; UPSERT parametrizado por conjunto y DELETE parametrizado solo de pares solicitados. JSON tipado por el registro SQL conserva bigint/decimal sin Number; cadenas/apóstrofes, false, texto vacío y null mantienen significado. CreadoEn se conserva en sustituciones. Los identificadores SQL proceden de la allowlist local/operativa, nunca del navegador.
+
+UoW mantiene Serializable, bloqueo del producto/gama, versión, autorización dentro de transacción, snapshots completos antes/después y auditoría atómica. Timeout10s sin cambios. El lote de1–1000del contrato permanece, ahora también validado en aplicación. No se divide silenciosamente la petición; otros recorridos de copia con `poner/quitar` conservan su comportamiento y no se declaran optimizados por esta corrección.
+
+### Resultados y modalidades
+
+| Prueba | Antes | Después | Qué acredita |
+|---|---|---|---|
+| Aislada75ms/op,72celdas | P2028,10.084ms, rollback |1.428/1.354/1.460ms,25consultas cada muestra | Misma latencia/control y transacción; mediana1.428ms. Antes una reproducción suficiente del límite, no tres fallos repetidos |
+| Aislada75ms/op,1000celdas | Sin serie anterior: excedería el trabajo ya fallido |1.656/1.603/1.564ms,25consultas | Límite admitido, sin extrapolar un tiempo anterior ficticio |
+| Supabase ensayo,72celdas sintéticas | Fallo histórico no repetido |4.018/3.543/3.992ms,25consultas | Escrituras reales, mediana3.992ms, no comparación antes/después remota equivalente |
+| Supabase ensayo,1000celdas sintéticas | Sin serie anterior |4.155/5.458/4.978ms,25consultas | Persistencia real exacta y límite10s mantenido; mediana4.978ms |
+| Edge aislado4176→backend candidato3004→ensayo remoto | Sin serie anterior |72campos cambiados, PUT200 a6.071ms y confirmación tras lecturas a14.882ms | Guardado desde formulario y persistencia tras recarga. La confirmación incluye lecturas posteriores; no se vende como tiempo de transacción |
+
+El primer comparador remoto se detuvo después de persistir1000al serializar bigint en el propio verificador; se corrigió y continuó sobre **los mismos** registros sintéticos, sin crear otro conjunto ni repetir datos técnicos. Las primeras preparaciones aisladas rechazaron fecha/orden inválidos antes de llegar al recorrido; se corrigieron los fixtures sin tocar la BD compartida. Se registra para no presentar ejecuciones interrumpidas como aprobadas.
+
+Integridad aislada real SQL:1000valores de tres tipos exactos, precisión decimal, false/texto vacío, null para retirada, creadoEn conservado, auditoría antes1000/después999, pertenencia/tipo/duplicados inválidos sin cambios, permiso rechazado, versión concurrente y fallo SQL de auditoría después de escribir con rollback completo. HTTP/Fastify y SQL aislados cubren1000, versión obsoleta409, límites400 y ausencia de sesión401 (sesión de prueba con doble, no autenticación real). En ensayo remoto se comprobó exactitud1000, rollback intencional tras escritura y dos operaciones con igual versión: una aceptada y una rechazada; no se guardó el código preciso de ese rechazo, por lo que no se atribuye una clasificación más específica.
+
+Edge con autenticación real de la cuenta autorizada en contexto propio comprobó:72ediciones/guardar/reload, vacío/1001rechazados400 por el backend candidato, borrador conservado ante503y409 **interceptados/simulados**. No son fallos remotos inducidos; se complementan con SQL/rollback reales. Primer intento del arnés buscó el botón de login con etiqueta equivocada y no inició sesión; se corrigió el selector. No Chrome conectado del propietario. Solo la sesión propia se cerró204; no contraseñas/roles/avatares o sesiones globales modificados.
+
+Fixture de ensayo `SINTETICO C851 <marca temporal>`: empresa inactiva propia, producto/categoría/gama, tipo25atributos/columnas y40filas,1000celdas. Diario privado en backup/fase85/c851. Se retiró solo ese conjunto después de comprobar cero dependencias ajenas;19eventos de auditoría conservados, incluida retirada. No se tocaron BB/3VX, las30filas técnicas, fuentes ni descripciones nulas. Bases efímeras se cerraron; servidores3004/4176propios detenidos. Despacho de correo no activado.
+
+Regresiones dirigidas28/28 y lint de seis fuentes TS0nuevos. Verificación reproducible sin .env/dumps: `node --import tsx scripts/verificar-guardado-masivo-gamas.mjs`; `--medir` habilita la serie de seis muestras, no usarlo para generar carga remota. Usa solo BD efímera. Los avisos pg de query concurrente aparecen también en baseline; no se cambió el driver ni se actualizó ninguna dependencia.
+
+Build/tipos/paquete aprobados;156versiones/integridades coherentes. Integración Fastify+SQL aislados1000/409/límites400/ausencia401 pasó (sesión con doble), scriptMJS lint0. Pausa anunciada y comprobación puntual0escrituras activas; reiniciado solo3003, frontend4175intacto. Primer sondeo se anticipó al arranque y fallóECONNREFUSED; después backend/proxy200y gama pública3filas/12celdas200. BackendPID11684 con diagnóstico opt-in de desarrollo. Fin de pausa comunicado; servicios habituales quedan en ejecución. Ninguna prueba de salud sustituye las escrituras/lecturas ya comprobadas.
+
+Primera carga pública sigue sin diagnóstico nuevo en este corte; no se declara resuelta por el guardado. Revisión sugerida tras aviso de fin de pausa: conservar un borrador propio, revisar Guardar valores y mensajes/recarga en su uso normal; no ensayar fallos sobre contenido real. Los sintéticos ya retirados no deben recrearse para la revisión humana. C85-1 requiere también completar el recorrido público y revisión del propietario antes de continuar C85-2.
+
+Referencia técnica: [JSON recordsets PostgreSQL](https://www.postgresql.org/docs/current/functions-json.html), [INSERT ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html), consultadas25/10. SQL verificado con el rol operativo actual sin ampliar grants/RLS ni migrar esquemas.
+
+## Corte histórico de propuesta — previo a la aprobación de C85-1
 
 Solo análisis/diseño/documentación autorizados en esta continuación. [Plan único en ANALISIS-MEJORAS](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#plan-consolidado-vigente--25102026) consolida cuatro bloques (C85-1 fiabilidad, C85-2 marcas/gamas de categoría, C85-3 administración, C85-4 acabado público/SEO), con criterios de cierre y trazabilidad. No implica autorización de implementación ni apertura de I2/E9. Se mantienen V01/V02/V10 aprobados manualmente; otros implementados conservan revisión pendiente y modalidad de evidencia propia. La impresión visual «se ve genial» no aprueba pruebas técnicas/SEO/rendimiento o todos los recorridos.
 
