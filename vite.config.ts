@@ -7,6 +7,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  // Solo la entrada real de la aplicación: no rastrear HTML de respaldos/documentos.
+  optimizeDeps: { entries: ['index.html'] },
   server: {
     port: 4173,
     strictPort: true,

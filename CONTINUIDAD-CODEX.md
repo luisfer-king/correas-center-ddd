@@ -1,4 +1,12 @@
-## Estado vigente — 25/10/2026: C85-1 autorizado; guardado masivo incorporado
+## Estado vigente — 25/10/2026: C85-1 implementado, pendiente revisión del propietario
+
+Segunda unidad completada, separada del guardado90cb11a: primera carga pública con capturas desde inicio, recursos/módulos/tareas, API/UUID y control Prisma. Causa demostrada de desarrollo: rastreo de Tailwind a raíz y entradas HTML ajenas de Vite. Cambios solo styles.css (fuentes frontend/shared) y vite.config.ts (index.html). Sin nuevas dependencias/caché de datos ni alteración de contenido/publicación/permisos. Tres aperturas frías Vite/contexto: tabla27.414/31.435/29.436ms→11.651/10.758/11.734ms; mediana29.436→11.651ms. Recargas mediana3.250→3.466ms, no mejora; SPAuna muestra sin generalizar. Siete API mismas y92HTTP200correlacionados; error de integración no API persiste, no ocultado. No atribuir pico3min ni sondeo30s histórico sin correlación.
+
+Informe existente RENDIMIENTO-ACANALADAS actualizado con serie completa, modalidad, causas, límites y fuentes; no nuevo informe. Geometría/DOM tres categorías/cuatro tamaños y acceso ambos temas, imagen visual directa público320/accesoclaro390; nunca Chrome conectado. Shared/legal clases probadas con elemento sintético, no validación editorial. V07WhatsApp sigue fuera del alcance. Nueva pausa anunciada,0escrituras activas visibles, dos archivos incorporados y4175real comprobado (tabla3/12/acceso/foco3px). Build/tipos/paquete y lint0nuevos pasaron.3003PID11684y4175PID68212siguen,3004/4176propios cerrados; fin de pausa comunicado, propietario puede trabajar. Sin reiniciar backend en esta segunda unidad.
+
+C85-1 cubre guardado72/límite1000con integridad y mejora medida de primera carga de desarrollo, **pendiente revisión del propietario, no cerrado**. Permanecen otras latencias/recargas, pico extremo sin explicar, integración, Plesk/HTTPS/seguridad/SEO/restauración y puertas de producción previas. C85-2 tiene diseño aprobado pero NO iniciar hasta indicación tras revisión de C85-1; C85-3/4 tampoco automáticos. Mantener correo en prueba/despachos apagados, no I2/E9/push/merge/producción.
+
+## Unidad de guardado masivo incorporada
 
 El propietario aprobó el plan/orden C85-1→2→3→4 y el diseño de C85-2; **solo C85-1 autorizado ahora**. No iniciar C85-2 hasta revisar este resultado y recibir indicación; no I2/E9. Guardado masivo: puerto guardarLote, validación por conjuntos y escrituras parametrizadas en una sola UoW Serializable, mismos locks/versiones/permisos/snapshots/auditoría, timeout10s intacto. Sin nuevas migraciones/grants ni cambios de datos reales.
 

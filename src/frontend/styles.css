@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./";
+@source "../shared";
 /* El tema de administración es explícito e independiente del tema del sistema. */
 @custom-variant dark (&:where(.portal-admin[data-portal-theme="oscuro"], .portal-admin[data-portal-theme="oscuro"] *));
 

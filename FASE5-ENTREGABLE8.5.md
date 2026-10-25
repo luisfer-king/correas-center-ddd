@@ -2,6 +2,16 @@
 
 ## C85-1 — Guardado masivo atómico, 25/10/2026
 
+### Segunda unidad C85-1: primera carga pública
+
+Detalle y serie completa en [Rendimiento Acanaladas](FASE5-ENTREGABLE8.5-RENDIMIENTO-ACANALADAS.md#c85-1--primera-carga-pública-captura-completa-y-alcance-de-compilación-25102026). Captura desde inicio en Edge aislado con recursos/módulos/tareas y API correlacionadas. Causa demostrada: alcance de fuentes de Tailwind a raíz y entradas HTML de Vite fuera de la aplicación. Primera API aparecía22,53–27,29s después de navegar; generación CSS hasta16,72s en serie y35,44s exploratorio. Backend92respuestas correlacionadas200en115–2.318ms; control de gama Prisma9consultas,1.625/592/574ms, no SQL puro ni traza individual de todas las API.
+
+Corrección solo `styles.css` (source(none), frontend/shared explícitos) y `vite.config.ts` (optimizeDeps.entries index.html). Sin caché de datos nueva ni modificaciones de permisos, tablas o contenido. Tres primeras aperturas hasta tabla: antes27.414/31.435/29.436ms, candidato11.651/10.758/11.734ms; mediana29.436→11.651ms, siete API iguales y contenido completo. Recargas3.250→3.466msde mediana, **no mejora consistente**; SPA4.503→3.884msuna muestra, no generalizable. Doce fallos del recurso de integración no API persisten en ambas series; no deshabilitado para mejorar cifras. Pico histórico3min/sondeo30s anterior siguen sin correlación definitiva.
+
+DOM/geometría de tres gamas y acceso en cuatro anchos/ambos temas donde corresponde; captura visual directa público320/accesoclaro390, no Chrome conectado. Clases de shared comprobadas con elemento sintético; no se inventó contenido legal cuando el selector inicial no existía. V07WhatsApp sigue pendiente. Tras nueva pausa anunciada y0escrituras activas visibles, incorporados los dos archivos y comprobado4175real (tabla3/12y acceso/foco móvil), build/tipos/paquete y lint0nuevos aprobados. No reinicio backend; puertos propios detenidos y servicios habituales disponibles, fin de pausa comunicado.
+
+**Estado C85-1:** ambos recorridos implementados/comprobados según sus modalidades y límites, commits separados; revisión del propietario pendiente. Guardado cumple72/límite1000/rollback/versiones; primera carga mejora en serie de desarrollo, pero no declara resuelta toda latencia ni rendimiento de producción. No iniciar C85-2 hasta revisión e indicación; E8.5 abierto.
+
 Plan y orden C85-1→C85-2→C85-3→C85-4 aprobados por el propietario. **Solo C85-1 autorizado para implementar ahora**; C85-2 espera revisión del resultado e indicación de continuar. Diseño de marcas/cuadrícula/introducción aprobado como plan, no implementado. Este recorrido y primera carga pública se documentan y se guardan en commits separados. E8.5 abierto.
 
 ### Causa y corrección del guardado

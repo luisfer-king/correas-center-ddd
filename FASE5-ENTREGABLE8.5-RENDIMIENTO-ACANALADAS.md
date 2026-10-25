@@ -1,5 +1,72 @@
 # E8.5 — Diagnóstico dirigido de Acanaladas
 
+## C85-1 — Primera carga pública: captura completa y alcance de compilación, 25/10/2026
+
+Esta actualización prevalece sobre el corte anterior, que conserva su evidencia y límites. Guardado masivo es la otra unidad de C85-1, en commit90cb11a e informe principal; no se mezclan sus mediciones ni causas. C85-2 sigue sin autorización de implementación.
+
+### Causa demostrada en desarrollo
+
+Captura desde antes de navegar en Edge headless aislado, no Chrome conectado: recursos/solicitudes sin query strings ni cuerpos, módulos, tareas largas, métricas CDP, HTML/h1 y última celda visible. Cada repetición inicia proceso Vite propio4176 y caché optimizada nueva, contexto de navegador nuevo, viewport1440×1000; luego recarga el mismo contexto. Backend3003 y ensayo remoto compartidos, sin reiniciar ni cerrar conexiones del propietario para simular frío. BD/red/uso activo pueden variar: «frío» aquí se refiere a Vite/contexto, no a un servidor Supabase certificado frío.
+
+Tres primeras aperturas anteriores llegaron a contenido útil en27–31s. La primera API ni siquiera empezaba hasta22.526/27.285/24.471ms. Módulos principales esperaban hasta18–20s en sus solicitudes. No eran18–20s de ejecución JavaScript: tareas largas observadas480/3.754/1.015ms (no sumar a otras duraciones superpuestas). El mayor coste medido estaba antes del backend.
+
+`styles.css` usaba detección automática de Tailwind desde la raíz. En la primera repetición: generación16.716,71ms, búsqueda de candidatos8.658,90ms y registro de dependencias6.538,70ms; petición de ese módulo CSS17.076ms. Un sondeo exploratorio previo llegó al límite cliente60s y registró generación35.440,10ms, búsqueda28.485,10ms y registro5.449,72ms. Ese sondeo no guardó recursos completos, por lo que se conserva aparte y no se mezcla con la serie completa posterior. Es límite cliente, no duración de API ni reproducción del antiguo pico3min.
+
+Vite infería entradas de **todos** los HTML: el log enumera siete, incluidas copias de trabajo/artefactos y documentos ajenos. La detección de Tailwind también podía incorporar texto ajeno al frontend. Los documentos se observaron solo como entradas automáticas del compilador, nunca como requisitos ni contenido a implementar. No se editaron esas carpetas.
+
+Corrección acotada, sin dependencias/arquitectura nuevas:
+
+- `vite.config.ts`: `optimizeDeps.entries: ['index.html']`. Se mantiene descubrimiento de dependencias y garantías normales del optimizador; no se desactiva holdUntilCrawlEnd ni se ignoran errores. Su alcance es desarrollo, no demostrar rendimiento del hosting compilado.
+- `src/frontend/styles.css`: import con `source(none)`, fuentes explícitas frontend (`./`) y compartidas (`../shared`). Esta última conserva las clases de contenido legal inicial. Sin fuentes backend, documentos, scripts o respaldos por accidente. No se cambian colores, layout, componentes, reglas CMS ni clases existentes.
+
+En candidato, el optimizador encontró una entrada; primera generación CSS1.831,73ms (búsqueda602,36ms y dependencias244,76ms). El rastreo de dependencias de esa muestra tardó4.031,59ms frente a4.475,99ms anterior. No se atribuye toda la diferencia a entradas ni se asigna un ahorro independiente exacto a cada cambio: ambos límites se comprobaron juntos y el mayor coste aislado observado fue el escaneo CSS. CSS servido41.661→37.134bytes en primera carga; no se afirma que unos pocos KB expliquen los segundos ahorrados.
+
+### Comparación hasta contenido y tabla completos
+
+| Recorrido / muestra | Antes h1 (ms) | Antes tabla (ms) | Candidato h1 (ms) | Candidato tabla (ms) |
+|---|---:|---:|---:|---:|
+| Primera apertura1 |26.388|27.414|10.455|11.651|
+| Primera apertura2 |31.123|31.435|10.313|10.758|
+| Primera apertura3 |28.497|29.436|11.334|11.734|
+| **Mediana primeras** |**28.497**|**29.436**|**10.455**|**11.651**|
+| Recarga1 |3.073|3.463|2.391|3.577|
+| Recarga2 |2.769|3.250|2.575|2.979|
+| Recarga3 |2.971|3.235|2.513|3.466|
+| **Mediana recargas** |**2.971**|**3.250**|**2.513**|**3.466**|
+| Navegación SPA Correas→Sincronas, una muestra |1.921|4.503|2.012|3.884|
+
+La navegación SPA incluye volver a producto Correas por enlace y abrir Sincronas por su tarjeta; no es una recarga disfrazada. Una muestra no demuestra mejora general de navegación. Las recargas **no mejoraron consistentemente**: mediana de tabla216ms peor; se conserva el resultado. Tres primeras aperturas sí mejoraron todas bajo estas condiciones, sin prometer un tiempo fijo en otros equipos ni Plesk. No se compara Vite con compilado como si fuera mejora del código.
+
+Las cargas de categoría mantuvieron7API; navegación SPA4. Se conservó la tabla completa, filas3de Acanaladas y27de Sincronas en ese corte.92respuestas HTTP correlacionadas por UUID con logs de backend, todas200, duración de aplicación115–2.318ms. La primera API pasó a6.769/6.826/7.571ms en las primeras aperturas. Esas duraciones son del backend completo, no tiempo de SQL puro.
+
+Control acotado separado con Prisma/rol de ejecución/TLS y el mismo caso de lectura de gama:1.625/592/574ms, nueve consultas cada uno (empresa1/gama7/disponibilidad CMS1), tres filas/doce celdas. Primer desglose413/1.087/126ms y posteriores≈111–121/348–356/114–116ms. Duraciones del driver incluyen red y conexiones; varias consultas se solapan. Pool4conexiones y0esperando al terminar es solo foto final. No se hizo EXPLAIN de todas las API ni se pretende correlacionar cada una de esas consultas del cliente de control con cada UUID HTTP. Los HTTP acotados y la espera anterior a la primera API permiten descartar que una API de30s explique estas muestras; no justifican índices ni cambios de plan/pool.
+
+Persisten12fallos de un recurso de integración no API, uno en cada apertura/recarga de ambas series, ninguno en las API de contenido; no se ocultó ni deshabilitó la integración para obtener el resultado. Su revisión anterior de carga/CORS permanece pendiente, sin atribuirle esta demora o consumir acciones comerciales. Tiempos de red y tareas del navegador, incluidos estos fallos, quedaron en evidencia privada sin cuerpos/cookies ni URLs con query.
+
+### Regresión de presentación y límites
+
+En el candidato aplicado en memoria, Acanaladas/Sincronas/Trapezoidales completaron tabla y comprobaciones a320/390/1440/1920, sin overflow horizontal de página; columnas y scroll de tabla se conservan. Acceso en ambos temas y cuatro anchos: campos visibles, color/fondo distintos, foco mínimo2px y sin overflow. Capturas generadas públicas320/1440 y acceso390claro/oscuro; inspección visual directa limitada a público320 y acceso claro390, resto por geometría/DOM. WhatsApp sigue superponiéndose cerca del buscador móvil (V07/C85-4): no se corrige silenciosamente ni se afirma revisión completa de todas las celdas por una captura.
+
+El arnés primero buscó una clase concreta en texto legal publicado que no estaba presente y agotó60s; no era prueba de regresión de CSS. Tras revisar código se comprobó la clase compartida con un elemento sintético de navegador y la variable de paleta, sin rellenar/modificar CMS ni afirmar revisión legal completa. Los controles del acceso se ejercitaron sin login ni envío. No sustituyen las pruebas administrativas reales del guardado registradas en su unidad. No hay cambios de caché de datos, permisos, publicación, versiones ni reglas: TTL/invalidación pública anteriores conservan sus límites.
+
+Incorporación final durante nueva pausa anunciada, comprobación puntual0escrituras activas y cierre de la instancia propia4176. Solo se copiaron los dos archivos comprobados; Vite recargó su configuración, sin reiniciar backend3003. Build/tipos/paquete aprobados; compilación frontend4,43s frente a21,99s del build previo, observación auxiliar no prueba de velocidad de producción. Lint dirigido vite.config0nuevos, sin dependencias o locks modificados. No se repiten las28regresiones de backend del commit90cb11a porque no cambió ese código.
+
+En4175real con los archivos incorporados, Edge aislado volvió a comprobar tabla completa de Acanaladas3filas/12celdas y acceso visible390px/foco3px, sin autenticación/guardados nuevos.3003PID11684y4175PID68212quedan escuchando;3004/4176propios detenidos. Fin de pausa comunicado, propietario puede retomar edición. Despachos apagados/modo prueba sin cambios; no correos, migraciones, datos o producción.
+
+**Aceptación C85-1:** guardado72/1000con persistencia, atomicidad/versiones/auditoría comprobadas; causa concreta de primera carga de desarrollo corregida y tres muestras comparables favorables hasta tabla, sin ocultar regresión leve/variabilidad de recargas. Implementado y verificado en ese alcance; **pendiente revisión del propietario, no cerrado ni autorización de C85-2**. Permanecen el episodio histórico3min, sondeo30s sin correlación definitiva, costes restantes de módulos/red/API, error de integración no API y validación real del hosting. No se presenta11,65s como objetivo universal satisfecho ni como fin de toda la optimización pública.
+
+### Próxima captura y revisión manual
+
+Revisar `/products/correas/acanaladas`, primera apertura y recarga por separado; esperar título y tabla completa. Volver a Correas y abrir Sincronas, contrastar contenido y scroll. La primera apertura con dependencias ya preparadas no equivale al frío de este ensayo. No borrar cachés del servidor compartido ni reiniciarlo repetidamente para «probar velocidad».
+
+Si vuelve a aparecer una demora extrema: registrar hora/contexto; iniciar Red/Performance de Chrome **antes** de la navegación, conservar fases/documento/módulos/API y el UUID/Server-Timing de solicitudes lentas. No compartir HAR bruto, cookies, cabeceras de sesión o query strings; la captura HTTP `node scripts/capturar-carga-gama.mjs` sigue disponible y no mide renderizado. La evidencia privada de esta unidad está en backup/fase85/c851, separada de los cortes anteriores. No se reintenta la extensión bloqueada ni se presenta Edge como Chrome conectado.
+
+Fuentes consultadas25/10: [detección de clases Tailwind4.3](https://tailwindcss.com/docs/detecting-classes-in-source-files), [entradas de optimización Vite](https://vite.dev/config/dep-optimization-options#optimizedeps-entries). E9 conserva pruebas reales de Linux/Plesk/HTTPS/HTML inicial, seguridad y restauración definitiva BD+Storage; no se inicia E9 ni C85-2.
+
+---
+
+## Corte histórico: diagnóstico anterior a C85-1
+
 Trabajo del 24–25 de octubre de 2026. Ensayo remoto; E8.5 abierto y revisión del propietario pendiente. No se modificaron datos, perfiles técnicos, permisos, esquemas, conexiones, proveedor ni configuración de producción. No hubo envíos de correo.
 
 ## Sondeo anterior: qué se puede reconstruir
