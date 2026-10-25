@@ -162,3 +162,17 @@ Verificación: nuevas lecturas administrativa y pública cotejan las9celdas/3des
 Se resuelve la aclaración técnica pendiente de GT original. N04 espera revisión del propietario en /products/correas/sincronas y /portal/catalogo/categorias/3/gama; comprobar grupo PowerGrip GT y perfiles2GT/3GT/5GT. Permanecen R03/guardado masivo, latencia pública/pico3min y los demás pendientes de producción; E8.5 abierto, sin I2/E9. No correos, reinicios/HMR, cierre global de sesiones, Plesk, DNS o producción.
 
 Disponibilidad al acabar esta incorporación: backend y frontend200; sesión propia cerrada204. Un sondeo público de Acanaladas agotó30s, no se aprueba ese intento ni se declara resuelta latencia. Lectura acotada posterior de Sincronas200/27filas en2717ms; es una muestra de disponibilidad, no una comparación de rendimiento. Sin reinicios ni cambios de puertos; servicios habituales conservados.
+
+## Consolidación vigente de trabajos autorizados — 24/10/2026
+
+Ninguna confirmación de recepción o aclaración técnica se interpreta como aprobación visual general. E8.5 abierto.
+
+| Unidad / commit | Implementado | Verificación del agente | Revisión del propietario | Pendientes/límites |
+|---|---|---|---|---|
+| V03 /8d977f6 | Filtros públicos contenidos; texto completo de Uso, sin quitar opciones/URL/acciones | Edge aislado320/390/1440/1920; selección/limpieza/búsqueda/orden/vistas/URL/Atrás-Adelante y teclado, lecturas reales; build/tipos y lint0nuevos | Pendiente | No equivale a Chrome conectado; scripts externos de carga/CORS pendientes |
+| N01 /d937e80 | Oculta secciones completas tras éxito vacío; HTML vacío, null/blancos; conserva0/false, carga/error y avisos administrativos |5/5JSDOM; lecturas SQL/API reales de categorías;15casos Edge con muestras reales y respuestas interceptadas distinguidas; build/tipos | Pendiente | Revisión completa de ausencia de gama/institucional/legal tuvo esperas incompletas; no aprobada; comprobar manualmente esos estados |
+| N02 /c8a9e77 | Filas públicas conservadas sin encabezado de grupo ausente; administración intacta |4/4regresiones; Edge/API real cuatro tamaños,24filas/6columnas en su corte y scroll/teclado; build/tipos | Pendiente | Los conteos son históricos, no fixtures ni requisito para revertir datos actuales |
+| N03 /ff0bad0 | Etiquetas únicas/actuales, canonical/OG/Twitter con URLs públicas, configuración CMS limitada, idioma/noindex |3regresiones JSDOM,4auditoría paquete,9casos Edge/API real; revisión estática independiente y build/tipos | Pendiente | HTML inicial solo lang/noindex; etiquetas por recurso llegan porJS. No acredita buscadores/previews ni indexación productiva; política inicial/HTTP404/sitemap/hosting enE9 |
+| N04 /a425f0e +ff31b9f | Gamas independientes Sincronas/Acanaladas,30filas/93celdas en corte final; PowerGrip GT original2GT/3GT/5GT; descripciones nulas | Creaciones y lecturas reales API+SQL/auditoría; datos anteriores/plantilla intactos;16casos Edge más2paraGT; fuentes oficiales y manifiesto técnico | Pendiente | No catálogo exhaustivo de todos los SKU/variantes. Guardado masivoP2028 sigueR03/D; carga completada con lotes acotados. No repetir importación ni retirar datos permanentes |
+
+Fuentes, rutas y distinción real/simulada en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. Nueva unidad autorizada: diagnóstico/corrección del flujo de Acanaladas, sin abrir lotes visuales/I2/E9. No se modifican datos de negocio para igualar evidencias.

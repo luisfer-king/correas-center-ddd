@@ -1,5 +1,19 @@
 ## Estado vigente — 24/10/2026: ampliación N01–N04; E8.5 abierto
 
+## Consolidación vigente de trabajos autorizados — 24/10/2026
+
+Ninguna confirmación de recepción o aclaración técnica se interpreta como aprobación visual general. E8.5 abierto.
+
+| Unidad / commit | Implementado | Verificación del agente | Revisión del propietario | Pendientes/límites |
+|---|---|---|---|---|
+| V03 /8d977f6 | Filtros públicos contenidos; texto completo de Uso, sin quitar opciones/URL/acciones | Edge aislado320/390/1440/1920; selección/limpieza/búsqueda/orden/vistas/URL/Atrás-Adelante y teclado, lecturas reales; build/tipos y lint0nuevos | Pendiente | No equivale a Chrome conectado; scripts externos de carga/CORS pendientes |
+| N01 /d937e80 | Oculta secciones completas tras éxito vacío; HTML vacío, null/blancos; conserva0/false, carga/error y avisos administrativos |5/5JSDOM; lecturas SQL/API reales de categorías;15casos Edge con muestras reales y respuestas interceptadas distinguidas; build/tipos | Pendiente | Revisión completa de ausencia de gama/institucional/legal tuvo esperas incompletas; no aprobada; comprobar manualmente esos estados |
+| N02 /c8a9e77 | Filas públicas conservadas sin encabezado de grupo ausente; administración intacta |4/4regresiones; Edge/API real cuatro tamaños,24filas/6columnas en su corte y scroll/teclado; build/tipos | Pendiente | Los conteos son históricos, no fixtures ni requisito para revertir datos actuales |
+| N03 /ff0bad0 | Etiquetas únicas/actuales, canonical/OG/Twitter con URLs públicas, configuración CMS limitada, idioma/noindex |3regresiones JSDOM,4auditoría paquete,9casos Edge/API real; revisión estática independiente y build/tipos | Pendiente | HTML inicial solo lang/noindex; etiquetas por recurso llegan porJS. No acredita buscadores/previews ni indexación productiva; política inicial/HTTP404/sitemap/hosting enE9 |
+| N04 /a425f0e +ff31b9f | Gamas independientes Sincronas/Acanaladas,30filas/93celdas en corte final; PowerGrip GT original2GT/3GT/5GT; descripciones nulas | Creaciones y lecturas reales API+SQL/auditoría; datos anteriores/plantilla intactos;16casos Edge más2paraGT; fuentes oficiales y manifiesto técnico | Pendiente | No catálogo exhaustivo de todos los SKU/variantes. Guardado masivoP2028 sigueR03/D; carga completada con lotes acotados. No repetir importación ni retirar datos permanentes |
+
+Fuentes, rutas y distinción real/simulada en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. Nueva unidad autorizada: diagnóstico/corrección del flujo de Acanaladas, sin abrir lotes visuales/I2/E9. No se modifican datos de negocio para igualar evidencias.
+
 N04 completó la familia PowerGrip GT original confirmada por el propietario:3filas nuevas (47–49),9celdas, descripción nula; total30filas/93celdas entre Sincronas y Acanaladas. API administrativa/pública y auditoríaSQL comprobadas; Edge aislado320/1440, no Chrome conectado. Sin cambios de código funcional, esquema, permisos o datos previos. Pendiente revisión humana, E8.5 abierto.
 
 N03 guardado en ff0bad0 e implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 incorporado:30filas permanentes (27Sincronas+3Acanaladas),93celdas verificadas, descripciones nulas. PowerGrip GT original confirmado e incorporado, sin sustitución por GT3/GT4. Trapezoidales/plantilla intactas. No E9 ni habilitación productiva.
