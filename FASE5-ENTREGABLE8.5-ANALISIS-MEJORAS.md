@@ -1,5 +1,13 @@
 # E8.5 · Análisis y propuestas de mejora
 
+## Actualización vigente — 25/10/2026: R04 / carga de Acanaladas
+
+La consolidación de V03/N01–N04 está en la tabla vigente de CONTINUIDAD-CODEX.md y E8.5 (`66ff0ab`); todos esperan revisión del propietario. Las menciones inferiores a N02–N04 «en preparación» y a «única implementación V03» son históricas, superadas por sus commits. No repetir cargas técnicas ni proponer GT original como pendiente.
+
+Se implementó una corrección acotada dentro del flujo autorizado: consulta directa de categoría canónica, verificación de IDs CMS y conservación del recorrido por alias. No se abre un lote visual nuevo ni I2. [Evidencia y límites](FASE5-ENTREGABLE8.5-RENDIMIENTO-ACANALADAS.md): mediana de tres recargas equivalentes hasta tabla completa 4.378 → 3.662 ms, API nueve → siete. Primera carga empeoró 9.316 → 12.443 ms; después de reiniciar 4175 se observaron 31.140 ms. No se declara solucionada la lentitud pública consistente ni el pico de tres minutos. Diagnóstico de conexión/SQL no justifica índices o recursos adicionales. Mantener R04 y captura A abiertos; siguiente hipótesis: localizar espera de primera navegación con recursos/tareas desde su inicio, no repetir lecturas sin esa captura.
+
+No se añadieron caché privada, dependencias, arquitectura o costes. Publicación/empresa/permisos siguen en servidor; cancela resultados de otra navegación y no convierte fallos en datos vacíos. Build/tipos/paquete y lint dirigido comprobados; Edge aislado y lecturas reales separados de pruebas con dobles. Revisión manual pendiente. Resto de propuestas y pendientes de operación/SEO conservados.
+
 N04 completó la familia PowerGrip GT original confirmada por el propietario:3filas nuevas (47–49),9celdas, descripción nula; total30filas/93celdas entre Sincronas y Acanaladas. API administrativa/pública y auditoríaSQL comprobadas; Edge aislado320/1440, no Chrome conectado. Sin cambios de código funcional, esquema, permisos o datos previos. Pendiente revisión humana, E8.5 abierto.
 
 N03 guardado en ff0bad0 e implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 incorporado:30filas permanentes (27Sincronas+3Acanaladas),93celdas verificadas, descripciones nulas. PowerGrip GT original confirmado e incorporado, sin sustitución por GT3/GT4. Trapezoidales/plantilla intactas. No E9 ni habilitación productiva.

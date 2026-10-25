@@ -1,4 +1,12 @@
-## Estado vigente — 24/10/2026: ampliación N01–N04; E8.5 abierto
+## Estado vigente — 25/10/2026: consolidación y rendimiento de Acanaladas; E8.5 abierto
+
+Consolidación documental guardada en `66ff0ab`; los commits V03/N01/N02/N03/N04 y los perfiles GT original se conservaron, sin repetir cargas. La tabla de estados inferior sigue vigente: todas esas unidades esperan revisión del propietario; no hay aprobación general implícita.
+
+Unidad de rendimiento: resolución directa de categoría canónica con verificación de IDs CMS, conservando alias, publicación, errores, cancelación y caché existente. Comparación Edge aislado/desarrollo hasta tabla completa: tres recargas, mediana 4.378 → 3.662 ms, API 9 → 7; primera carga 9.316 → 12.443 ms (empeoró). No mejora pública general demostrada. Tras reiniciar el habitual hubo una primera apertura de 31.140 ms y otra con servidor preparado de 5.775 ms: no se declara resuelta la primera carga ni el pico histórico. No se modifica I2.
+
+Informe y límites: [Rendimiento Acanaladas](FASE5-ENTREGABLE8.5-RENDIMIENTO-ACANALADAS.md). Captura segura: `node scripts/capturar-carga-gama.mjs` (dos lecturas, sin cookies ni cuerpos guardados); correlación de diagnóstico solo opt-in de desarrollo. Sondeo histórico de 30 s sin ID no acredita 30 s de servidor; log candidato respondió en 2,12 s. Pendiente captura de recursos/tareas desde inicio de un episodio lento; no atribuirlo al histórico de tres minutos.
+
+Build/tipos/paquete y lint dirigido cero nuevos; pruebas dirigidas con dobles/HTTP sintético diferenciadas de lecturas reales y Edge aislado, nunca Chrome conectado. No escrituras de negocio ni datos de prueba que limpiar. Reinicio controlado durante pausa anunciada: solo 3003/4175; 4176 detenido. Backend de desarrollo iniciado con diagnóstico opt-in, configuración privada y despacho sin cambios. Conservar los pendientes de producción y revisión manual.
 
 ## Consolidación vigente de trabajos autorizados — 24/10/2026
 

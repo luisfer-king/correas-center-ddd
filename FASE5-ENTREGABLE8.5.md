@@ -1,5 +1,13 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
+## Unidad de rendimiento de Acanaladas — 25/10/2026
+
+Consolidación anterior en `66ff0ab`. [Informe técnico y mediciones](FASE5-ENTREGABLE8.5-RENDIMIENTO-ACANALADAS.md): una cadena redundante corregida en la resolución de categoría canónica, sin cambiar presentación, datos, permisos o caché. Se conserva la correspondencia CMS por IDs y los alias. Tres recargas equivalentes en Edge aislado: mediana hasta tabla completa 4.378 → 3.662 ms, nueve → siete API, cero fallos en ambas series. La primera carga empeoró 9.316 → 12.443 ms; no se oculta ese resultado ni se declara mejora pública consistente.
+
+Pruebas posteriores en 4175: tres tablas completas y detalle de producto, solo lecturas. Primera apertura tras reiniciar: 31.140 ms; nueva apertura con servidor preparado: 5.775 ms. Falta traza de recursos/tareas del primer episodio para localizar la demora anterior o entre API; las duraciones del backend no muestran una petición de 30 s. Sondeo histórico de 30 s no correlacionado; pico histórico de tres minutos tampoco explicado. Capturador seguro nuevo y UUID opt-in de desarrollo disponibles. Ninguna relación causal con I1/I2 demostrada.
+
+Build/tipos y paquete aprobados, lint dirigido cero nuevos; pruebas con dobles diferenciadas de HTTP/SQL y Edge reales. Servicios habituales reiniciados de forma controlada durante pausa, datos actuales y PowerGrip GT intactos. Sin nuevas migraciones, correos o cambios de configuración privada. El despacho no se activó. Revisión del propietario pendiente en esta unidad y V03/N01–N04. E8.5 abierto; no I2/E9 ni nuevos lotes visuales.
+
 ## Consolidación vigente de trabajos autorizados — 24/10/2026
 
 Ninguna confirmación de recepción o aclaración técnica se interpreta como aprobación visual general. E8.5 abierto.
