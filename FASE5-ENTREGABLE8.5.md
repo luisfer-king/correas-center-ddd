@@ -1,5 +1,13 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
+## Plan vigente propuesto — 25/10/2026, pendiente de aprobación
+
+Solo análisis/diseño/documentación autorizados en esta continuación. [Plan único en ANALISIS-MEJORAS](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#plan-consolidado-vigente--25102026) consolida cuatro bloques (C85-1 fiabilidad, C85-2 marcas/gamas de categoría, C85-3 administración, C85-4 acabado público/SEO), con criterios de cierre y trazabilidad. No implica autorización de implementación ni apertura de I2/E9. Se mantienen V01/V02/V10 aprobados manualmente; otros implementados conservan revisión pendiente y modalidad de evidencia propia. La impresión visual «se ve genial» no aprueba pruebas técnicas/SEO/rendimiento o todos los recorridos.
+
+Identificadores desambiguados: AN-N01–AN-N08 = análisis general; PUB-N01–PUB-N04 = ampliación pública. Tablas/órdenes inferiores son históricos donde difieran del plan único. Nuevas marcas por categoría, sección pública e introducción automática son propuestas: no tabla, endpoints, metadato de columna o datos nuevos implementados. Lectura actual: producto_marca25, pares duplicados0, categorías no eliminadas64; no categoria_marca. Esquema y código mantienen padre de categoría inmutable. No se cargan asociaciones automáticamente ni se infieren marcas comerciales desde fabricantes técnicos.
+
+P2028 sigue abierto pese a carga en lotes pequeños; primera carga pública sigue sin mejora consistente y el pico3min sin explicar. No se repitió build ni suites por documentos; sin cambios en servicios, formularios, datos o configuración. Reversión futura solo de código responsable, no restauración de datos antiguos sobre uso activo. La aceptación de cada bloque y las puertas de E9/E10 permanecen explícitas en el plan.
+
 ## Unidad de rendimiento de Acanaladas — 25/10/2026
 
 Consolidación anterior en `66ff0ab`. [Informe técnico y mediciones](FASE5-ENTREGABLE8.5-RENDIMIENTO-ACANALADAS.md): una cadena redundante corregida en la resolución de categoría canónica, sin cambiar presentación, datos, permisos o caché. Se conserva la correspondencia CMS por IDs y los alias. Tres recargas equivalentes en Edge aislado: mediana hasta tabla completa 4.378 → 3.662 ms, nueve → siete API, cero fallos en ambas series. La primera carga empeoró 9.316 → 12.443 ms; no se oculta ese resultado ni se declara mejora pública consistente.

@@ -3,10 +3,11 @@
 24 de octubre de 2026. Base: `509100dfbe2a9a409db7ab3dc524661d1fb75dff`.
 
 Este documento contiene cobertura, evidencia y especificaciones de los lotes, **no una
-autorización para implementarlos**. La única lista vigente de estados de propuestas y lotes
-está en la sección «Estado consolidado — revisión visual general» de
+autorización para implementarlos**. La única lista vigente de estados y orden consolidado
+está en la sección «Plan consolidado vigente — 25/10/2026» de
 [FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md).
 Las tablas anteriores de ese informe conservan sus identificadores y evidencia histórica.
+Actualización documental25/10: V01/V02/V10 aprobados por propietario; V03 implementado pendiente de revisión; V04–V09 propuestos se integran solo por alcance en C85-3/C85-4 (V05 de categorías también C85-2). No hay autorización automática ni reinicio de lo completado. AN-N y PUB-N distinguen los identificadores antiguos; prevalece el plan único.
 
 ## Método y protección del portal en uso
 

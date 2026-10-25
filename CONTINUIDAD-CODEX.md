@@ -1,4 +1,16 @@
-## Estado vigente — 25/10/2026: consolidación y rendimiento de Acanaladas; E8.5 abierto
+## Estado vigente — 25/10/2026: plan consolidado propuesto; solo análisis autorizado
+
+La referencia única de estados, decisiones y orden futuro es **«Plan consolidado vigente — 25/10/2026»** en [ANALISIS-MEJORAS](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#plan-consolidado-vigente--25102026). Sustituye órdenes de lotes antiguos, sin borrar evidencia ni cambiar IDs: `AN-N01–AN-N08` designan el análisis general (IAM/contratos/operación); `PUB-N01–PUB-N04` la ampliación pública (vacíos/grupos/SEO/datos técnicos). Nunca usar N01–N04 sin prefijo/documento. V01/V02/V10 y guardado de grupo tienen confirmaciones específicas; implementados restantes conservan su revisión pendiente. «Se ve genial» solo es impresión visual, no aprobación técnica general.
+
+Cuatro bloques **propuestos, NO autorizados para implementar**: C85-1 fiabilidad de carga/guardado (P2028 y primera carga, mediciones separadas); C85-2 categoría comercial/gama (selección explícita de marcas, sección de logos/nombres e introducción derivada); C85-3 administración (búsqueda global, navegación/tablas/formularios); C85-4 acabado público/SEO restante. Tabla completa con trazabilidad, BD/backend/admin/público, riesgos, aceptación, esfuerzo y exclusiones en el plan único. No crear un quinto informe ni reimplementar lo aprobado.
+
+Diagnóstico de datos por lectura READ ONLY: 25 producto_marca, cero pares duplicados, 64 categorías no eliminadas y ausencia de categoria_marca en el corte. El padre de categoría hoy es readonly/soloCrear; conservarlo. Propuesta de tabla categoria_marca vacía al transicionar, UNIQUE/FK compuestas, versiones y autorización transaccional. No copiar todas las marcas del producto ni derivar disponibilidad comercial de celdas de gama. Retirada de vínculo padre con dependencias se propone como conflicto/retirada explícita auditada, nunca borrado silencioso. No se aplicó esta propuesta.
+
+Trapezoidales tiene introducción editorial con lista/glosario; Sincronas/Acanaladas tienen descripción null. Reutilizar descripción de gama y derivar resumen completo antes de filtros, con ayuda de atributos existentes. Marca técnica conserva procedencia por familia/fila; cuadrícula comercial no implica que todas las marcas fabriquen todos los perfiles. Propuesta conservadora de comprimir repetición solo con rol semántico explícito y atribución inequívoca; datos/columnas administrativos y fuentes permanecen.
+
+Esta continuación solo modifica documentos. Sin cambios funcionales, datos, migraciones, configuración, HMR, pausas, reinicios, correos, build o suites. Portal en uso activo no intervenido. E8.5 abierto, esperar selección/aprobación antes de implementar; no I2/E9/Plesk/producción. Permanecen primera carga pública lenta, P2028 masivo, pico3min sin explicar, SEO inicial/hosting y puertas de seguridad/recuperación/operación anteriores. E9/E10 conservan su nombre y alcance.
+
+## Estado anterior — consolidación y rendimiento de Acanaladas
 
 Consolidación documental guardada en `66ff0ab`; los commits V03/N01/N02/N03/N04 y los perfiles GT original se conservaron, sin repetir cargas. La tabla de estados inferior sigue vigente: todas esas unidades esperan revisión del propietario; no hay aprobación general implícita.
 
