@@ -1,6 +1,6 @@
 {
   "proyecto": "waeagbxknzkygvhpijcq",
-  "nota": "Perfiles de fabricante; no implican existencias ni equivalencias. Descripciones de filas nulas. GT sin generación pendiente.",
+  "nota": "Perfiles de fabricante; no implican existencias ni equivalencias. Descripciones de filas nulas. PowerGrip GT original confirmado por el propietario.",
   "columnas": [
     {
       "clave": "marca",
@@ -310,6 +310,42 @@
                 "marca": "Gates",
                 "perfil": "14MGT",
                 "paso": "14"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "powergrip-gt",
+          "nombre": "PowerGrip GT",
+          "filas": [
+            {
+              "codigo": "powergrip-gt-2gt",
+              "nombre": "PowerGrip GT · 2GT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "2GT",
+                "paso": "2"
+              }
+            },
+            {
+              "codigo": "powergrip-gt-3gt",
+              "nombre": "PowerGrip GT · 3GT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "3GT",
+                "paso": "3"
+              }
+            },
+            {
+              "codigo": "powergrip-gt-5gt",
+              "nombre": "PowerGrip GT · 5GT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "5GT",
+                "paso": "5"
               }
             }
           ]

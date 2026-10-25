@@ -1,6 +1,8 @@
 # Fase 5 · E8.5 · Rendimiento y agrupación de gamas
 
-N03 guardado en ff0bad0 e implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 cargado parcialmente:27filas permanentes (24Sincronas+3Acanaladas),84celdas verificadas API pública/administrativa y auditoríaSQL; descripciones nulas. PowerGrip GT sin generación pendiente de aclaración antes de escribir. Trapezoidales/plantilla intactas. No E9 ni habilitación productiva.
+N04 completó la familia PowerGrip GT original confirmada por el propietario:3filas nuevas (47–49),9celdas, descripción nula; total30filas/93celdas entre Sincronas y Acanaladas. API administrativa/pública y auditoríaSQL comprobadas; Edge aislado320/1440, no Chrome conectado. Sin cambios de código funcional, esquema, permisos o datos previos. Pendiente revisión humana, E8.5 abierto.
+
+N03 guardado en ff0bad0 e implementado: metadatos centralizados, allowlist SEO CMS, canonical público validado y noindex del ensayo/privadas. Evidencias y límites HTML inicial/DOM en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. N01/N02/N03 pendientes de revisión humana; N04 incorporado:30filas permanentes (27Sincronas+3Acanaladas),93celdas verificadas, descripciones nulas. PowerGrip GT original confirmado e incorporado, sin sustitución por GT3/GT4. Trapezoidales/plantilla intactas. No E9 ni habilitación productiva.
 
 ## Actualización vigente — revisión visual general, 24/10/2026
 
@@ -1199,6 +1201,6 @@ Solo dos fuentes y cuatro documentos de E8.5/continuidad en el cierre. Git add c
 
 ### Cierre de la unidad N04 (24/10)
 
-Ensayo remoto: gamas3/4, filas20–43 y44–46,7columnas/84celdas,27descripciones nulas verificadas.16casos Edge aislado/API real; no Chrome conectado ni aprobación humana. Datos permanentes, sin limpieza de originales. Fallos reales503/P2028 con72y4celdas, rollback/versiones comprobados y carga reanudada en lotes3/2; R03/D continúa pendiente, no se atribuye pico3min. Manifiesto técnico sin secretos y evidencias privadas; detalle/fuentes/matriz en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. PowerGrip GT pendiente de aclaración; no cerrar N04/E8.5. Mantener V03 pendiente y los cierres humanos V01/V02/V10.
+Ensayo remoto: gamas3/4, filas20–43 y44–46,7columnas/84celdas,27descripciones nulas verificadas.16casos Edge aislado/API real; no Chrome conectado ni aprobación humana. Datos permanentes, sin limpieza de originales. Fallos reales503/P2028 con72y4celdas, rollback/versiones comprobados y carga reanudada en lotes3/2; R03/D continúa pendiente, no se atribuye pico3min. Manifiesto técnico sin secretos y evidencias privadas; detalle/fuentes/matriz en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. En ese corte PowerGrip GT estaba pendiente de aclaración; resuelto en la actualización posterior, sin cerrar E8.5 ni anticipar revisión humana. Mantener V03 pendiente y los cierres humanos V01/V02/V10.
 
 Disponibilidad final real:3003PID34032 y4175PID39896 escuchando; HTTP200 de autenticación backend, frontend y gama pública por proxy. Sesión propia de verificación cerrada204; sin cierres globales.4176aislado detenido. Fin de pausa avisado al propietario, puede retomar edición; guardado masivo conserva el pendiente R03 descrito y Chrome conectado no se acredita. Servicios habituales quedan ejecutándose.
