@@ -1,3 +1,11 @@
+## Decisión vigente C85-2 — Sustitución editorial de la presentación anterior
+
+La instrucción posterior del propietario reemplaza el resumen automático y la Referencia técnica pública, sin borrar sus datos ni administración. Estado: implementado/verificado por el agente, **pendiente de aprobación visual**. Orden: título → descripción BD opcional → marcas asignadas/publicables → búsqueda → resultados/ayuda → tabla. Marcas sin gama quedan tras introducción, sin gama ficticia. Se conservan asociaciones, semántica fabricante/perfil, medidas y fuentes; fabricante continúa oculto como columna pública.
+
+Las descripciones de Trapezoidales, Síncronas y Acanaladas se guardaron de forma permanente con versión y auditoría. No son listas calculadas en render ni una regla de autogeneración futura. Textos finales, archivos y comprobaciones: inicio de FASE5-ENTREGABLE8.5.md; continuidad actualizada. Las propuestas históricas de panel automático y atribución pública de C85-2 quedan **sustituidas por esta decisión**, no pendientes de reimplementación.
+
+Evidencias: lectura/guardado/persistencia/auditoría reales, 12 combinaciones de categorías/tamaños en Edge aislado real, formularios editoriales editables; vacíos/error simulados por interceptación y nueve regresiones. Tipos/lint dirigido sin nuevos/build aprobados. Chrome conectado y aprobación del propietario pendientes. No nueva conclusión de rendimiento: primera carga y pico extremo mantienen sus límites previos. C85-3/4, I2/E9 no se inician. Sin cambios de arquitectura, permisos, migraciones o disponibilidad comercial.
+
 # E8.5 · Análisis y propuestas de mejora
 
 ## Plan consolidado vigente — 25/10/2026

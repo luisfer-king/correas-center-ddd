@@ -1,3 +1,15 @@
+## Estado vigente — C85-2 corregido, pendiente de aprobación visual (25/10 local; 26/10 UTC)
+
+La decisión más reciente sustituye la presentación anterior: título → descripción editorial persistida → marcas explícitas publicables → buscador → contador/ayuda → tabla. Sin resumen automático ni Referencia técnica pública; procedencias y datos técnicos conservados en administración/BD. Sin gama, marcas tras introducción; sin descripción/marcas no hay relleno. Errores siguen explícitos.
+
+Descripciones permanentes de gamas 1/3/4 guardadas por API con versión y auditoría; técnica completa comparada antes/después, sin editar filas ni repetir cargas. Textos finales y evidencia detallada al inicio de FASE5-ENTREGABLE8.5.md. La descripción seguirá siendo editorial, nunca un resumen reescrito automáticamente. categoria_marca/asignaciones/permisos intactos.
+
+Estado final comprobado: 4175 PID68212 y 3003 PID55184; acceso y configuración pública directa/proxy HTTP200. Auxiliar4176 cerrada, sin reiniciar servicios habituales. Fin de pausa comunicado; el propietario puede retomar la edición.
+
+Verificado: Edge aislado real 4175/3003, tres categorías × cuatro tamaños 320/390/1440/1920, búsqueda/limpieza/foco/recarga/tabla y logos; lectura editable real de las tres descripciones desde Editar gama sin nuevos guardados. Casos vacíos/error interceptados y JSDOM son simulados, no persistencia. Nueve regresiones, tipos, lint dirigido cero nuevos y build aprobados; sin evidencia nueva de mejora de rendimiento. Chrome conectado no comprobado. Sondeo aislado previo agotó30s esperando contenedor: no confundir con tiempo SQL/API ni con pico3min. Revisión independiente estática sin hallazgos.
+
+Pausa anunciada para incorporación/HMR, sin reiniciar backend ni modificar sesiones globalmente. No fixtures persistentes nuevos; conservar las tres descripciones reales. Estado de servicios y cierre Git se comunican al finalizar. E8.5/C85-2 abiertos a revisión; C85-3/4, I2 y E9 no iniciados; correo en prueba/despacho apagado, sin correos/Plesk/producción. Restantes pendientes previos vigentes. Las secciones inferiores sobre resumen automático o marcas encima del título son historia sustituida.
+
 ## Estado vigente — C85-2 implementado en ensayo, pendiente revisión del propietario (25/10; verificaciones UTC 26/10)
 
 Autorización vigente: texto adjunto del propietario sobre C85-2. C85-1 se conserva (90cb11a/b3296e8) y su revisión manual sigue pendiente. El pico histórico de tres minutos no está explicado ni declarado resuelto. C85-3/4, I2 y E9 siguen sin iniciar. Los apartados inferiores son cortes históricos cuando contradicen este estado.

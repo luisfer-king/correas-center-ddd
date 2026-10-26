@@ -1,3 +1,39 @@
+## C85-2 — Corrección de presentación y descripción editorial (25/10/2026 local; ejecución 26/10 UTC)
+
+**Implementado y comprobado por el agente; pendiente de aprobación visual del propietario. E8.5 sigue abierto.** Esta decisión sustituye expresamente la ubicación anterior de marcas, el resumen automático y la atribución técnica pública de C85-2. Los apartados inferiores conservan evidencia histórica, no una instrucción de mantener esos paneles.
+
+### Presentación vigente
+
+Orden público: título de gama → descripción editorial de BD, si tiene contenido visible → única cuadrícula de marcas asignadas/publicables → buscador → contador de resultados y ayuda de desplazamiento → tabla técnica. Se retiraron tarjeta automática, contador introductorio, listados/desplegables de perfiles/grupos/unidades y Referencia técnica. Se eliminaron sus cálculos y estilos sin uso; no se borraron datos, fuentes ni procedencias. La columna con rol fabricante continúa fuera de la tabla pública; los grupos reales, filas sin grupo sin etiqueta, columnas restantes, celdas, búsqueda, orden y scroll se conservan. La ilustración opcional de gama se conserva al final, sin interrumpir el orden introductorio.
+
+Sin gama publicable, las marcas permanecen tras la introducción de categoría, sin fabricar una gama vacía. Sin marcas no se genera bloque; sin descripción no se genera aviso ni texto alternativo. Un error de consulta conserva mensaje/reintento explícitos y no se trata como ausencia. No hubo cambios en categoria_marca, permisos, contratos, migraciones, cargas técnicas, imágenes ni asignaciones del propietario.
+
+### Descripciones permanentes guardadas
+
+Fuente: lectura actual de las filas publicadas y sus columnas/unidades; Li/Le/Lp comprobados en la ayuda técnica existente. Campo existente Descripción de Editar gama, sin modificar descripciones de filas. Son contenido permanente y no fixtures. No se recalculan ni sobrescriben al cambiar filas.
+
+- **Trapezoidales:** Perfiles disponibles en Correas Center: A, AX, AA, B, BX, BB, C, CX, CC, SPZ, XPZ, SPA, XPA, 3V, 3VX, 5V y 5VX. Dimensiones de sección y extremos de longitudes catalogadas en milímetros (mm); ángulo de sección en grados (°). Designaciones de longitud: Li, interior; Le, exterior; Lp, primitiva.
+- **Síncronas:** Perfiles de la gama por familia: Poly Chain GT Carbon y PowerGrip GT2 (8MGT y 14MGT); PowerGrip HTD (3M, 5M, 8M, 14M y 20M); correas de tiempo PowerGrip (MXL, XL, L, H, XH y XXH); poliuretano Synchro-Power (T2.5, T5, T10, AT5, AT10, DT5 y DT10); PowerGrip GT2 Twin Power (8MGT y 14MGT); y PowerGrip GT original (2GT, 3GT y 5GT). La tabla indica el perfil y su paso en milímetros (mm). Los códigos compartidos se interpretan dentro de su familia.
+- **Acanaladas:** Perfiles acanalados Micro‑V J (PJ), Micro‑V L (PL) y PK. Medidas de paso y altura de sección expresadas en milímetros (mm).
+
+Guardado real por PATCH /api/portal/catalogo/gamas/:id con sesión autorizada, versión recién leída y título/imagen conservados. Comparación previa frente al corte publicado y comprobación posterior exacta de grupos, columnas, filas y valores, tanto administrativa como pública. Tres versiones cambiadas y tres eventos de edición coincidentes verificados en auditoría, con filas/valores intactos. Una aserción inicial del verificador privado interpretó erróneamente la versión ISO como entero después del primer guardado: se comprobó lo ya persistido y se reanudó sin repetir ese guardado. No hubo sobrescritura por reintento ni modificación de registros ajenos.
+
+Archivos funcionales afectados: src/frontend/features/publico/presentation/{detalle-catalogo-publico.tsx,gama-categoria-publica.tsx,gama-publica.css,resumen-gama-publica.ts}; regresiones tests/frontend/{marcas-y-resumen-gama.test.ts,gama-editorial-publica.test.tsx}. Sin cambios de backend ni de componentes administrativos.
+
+### Evidencias y límites de esta corrección
+
+- **Reales, API/BD:** persistencia de las tres descripciones; exactitud técnica antes/después; auditoría; conservación de asignaciones. No se repitieron migraciones, carga técnica ni C85-1.
+- **Reales, Edge aislado contra el portal habitual 4175/3003:** Trapezoidales, Síncronas y Acanaladas a 320/390/1440/1920 px (12 combinaciones); tabla completa, búsqueda sin resultados y limpieza, contador, recarga, foco al pasar del buscador al scroll; sin desbordamiento horizontal de página. Logos existentes de Trapezoidales únicos y object-fit contain; Síncronas/Acanaladas sin bloque al no tener marcas publicables asignadas en esta lectura, sin inferirlas de los fabricantes técnicos. Capturas de introducción y tabla en móvil/escritorio inspeccionadas. Formularios reales Editar gama abiertos y cerrados sin guardar: contenido editable idéntico al persistido para las tres categorías.
+- **Simulados, separados de los anteriores:** respuestas interceptadas en Edge para descripción HTML visualmente vacía, marcas vacías, gama inexistente y HTTP500. Sin crear ni alterar registros reales. JSDOM comprueba orden DOM, marcas duplicadas en entrada sin duplicación visual, ausencia de paneles, preservación de celdas/procedencia en memoria y estados vacíos; no equivale a persistencia.
+- **Automáticos:** nueve regresiones dirigidas aprobadas (pruebas de semántica, editorial y presentación de gamas); tipos frontend/backend y pnpm build aprobados; lint dirigido comparado con HEAD en cinco archivos TS/TSX: cero mensajes nuevos. Se conserva la deuda general preexistente. Build genera release/plesk, sin conexión a BD/migraciones/seeds y conserva 156 versiones/integridades. No se repitió instalación limpia ni compatibilidad Plesk.
+- **Revisión independiente:** comparación estática contra checklist, sin hallazgos del cambio. Calibración detectó encabezado incorrecto en copia externa; no certifica render. Las capturas y recorridos anteriores son del autor en Edge aislado, nunca Chrome conectado.
+- Un sondeo previo en la copia aislada agotó 30s esperando el contenedor tras navegación/recarga; la comprobación habitual 4175 completó después los 12 casos y las recargas. Ese límite de espera no mide cuánto tardó el servidor y no acredita mejora de rendimiento ni explica el pico histórico de tres minutos.
+- No se crearon registros/objetos sintéticos persistentes en esta unidad: las únicas escrituras fueron las tres descripciones autorizadas, que se conservan. No hubo limpieza de contenido real, envío de correos, cambio de sesiones globales, reinicio del backend ni cambios de producción.
+
+Preparación fuera del árbol servido, pausa de incorporación anunciada y comprobación puntual de cero escrituras activas visibles; frontend recibió HMR. Evidencias privadas en backup/fase85/c852-correccion, excluidas de Git. Chrome conectado, revisión del propietario, rendimiento extremo, Plesk/HTTPS/Linux, seguridad y restauración aislada definitiva BD+Storage conservan sus límites/pedientes anteriores. Sin C85-3/4, I2 ni E9.
+
+**Revisión manual solicitada:** abrir /products/correas/trapezoidales, /products/correas/sincronas y /products/correas/acanaladas en 4175; comprobar el orden anterior, ausencia de paneles, buscar/limpiar y desplazar tabla en móvil. En /portal/catalogo/categorias/{1|3|4}/gama → Editar gama, revisar Descripción; cancelar si solo se inspecciona. No hace falta reasignar marcas ni volver a cargar datos.
+
 ## C85-2 — Marcas explícitas por categoría y lectura técnica pública
 
 **Implementado en desarrollo local y ensayo remoto; pendiente de revisión del propietario.** Autorización: precisiones adjuntas a esta continuación. C85-1 (90cb11a/b3296e8) se conserva y sigue pendiente de revisión manual; no hay aprobación implícita ni explicación demostrada del pico histórico de tres minutos. Fechas de ejecución: 25/10 local, cierre de verificaciones el26/10 UTC. No C85-3/4, I2 ni E9.

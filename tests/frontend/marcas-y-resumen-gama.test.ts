@@ -21,21 +21,18 @@ const crear = (): GamaPublica => ({
 test('semántica explícita conserva procedencia mixta sin modificar datos', () => {
  const g = crear(), anterior = structuredClone(g), p = presentacionGamaPublica(g)
  assert.deepEqual(p.columnas.map(c => c.id), ['2', '3'])
- assert.equal(p.referencias.length, 2)
- assert.equal(p.referencias[0].procedencias[0].valor, 'Fabricante A')
- assert.equal(p.referencias[1].procedencias[0].valor, 'Fabricante B')
- assert.equal(p.nombreFila(g.filas[0]), 'Nombre 1')
+ assert.equal(p.nombreFila(g.filas[0]), 'Nombre 1'); assert.equal(p.valores.get('1:1'), 'Fabricante A'); assert.equal(p.valores.get('2:1'), 'Fabricante B')
  assert.deepEqual(g, anterior)
 })
 
 test('no oculta por encabezado y conserva códigos técnicos sin rol', () => {
  const g = crear(); g.columnas.forEach(c => { delete c.rolPublico }); g.columnas[0].nombre = 'Marca'; g.filas[0].codigo = '3VX'
  const p = presentacionGamaPublica(g)
- assert.equal(p.columnas.length, 3); assert.equal(p.nombreFila(g.filas[0]), '3VX'); assert.equal(p.referencias.length, 0)
+ assert.equal(p.columnas.length, 3); assert.equal(p.nombreFila(g.filas[0]), '3VX')
 })
 
-test('resumen completo y búsqueda por perfil legible sin perder código ni grupo', () => {
+test('búsqueda por perfil legible sin perder código ni grupo', () => {
  const g = crear(), p = presentacionGamaPublica(g)
- assert.equal(p.elementos.length, 2); assert.deepEqual(p.grupos, ['Familia original']); assert.equal(p.medidas[0].unidad, 'mm')
+ assert.deepEqual(p.columnas.map(c => c.id), ['2', '3'])
  for (const texto of ['Perfil PK', 'interno-2', 'Familia original']) assert(p.textoBusquedaFila(g.filas[1]).includes(texto))
 })

@@ -8,7 +8,7 @@ import type { CategoriaPublica, DetalleProductoPublico, AtributoPublico } from '
 import type { DatosMarcoPublico } from '../api/cliente-marco-publico'
 import { enlaceWhatsApp } from './datos-marco-publico'
 import { rutaCategoria, rutaProducto, valorAtributo } from './datos-catalogo-publico'
-import { CabeceraCatalogo, ImagenCatalogo, MarcasProducto, MarcasCategoria } from './componentes-catalogo'
+import { CabeceraCatalogo, ImagenCatalogo, MarcasProducto } from './componentes-catalogo'
 import { atributosConContenido, hayTextoPublico } from './contenido-publicable'
 import { hayHtmlCms } from './html-cms'
 import { HtmlCms } from './html-cms'
@@ -31,5 +31,5 @@ export function AtributosCategoria({atributos}:{atributos:AtributoPublico[]}) {
 }
 export function CategoriaCatalogo({categoria:c,datos}:{categoria:CategoriaPublica;datos:DatosMarcoPublico}) {
  const tieneTexto=hayTextoPublico(c.uso)||hayHtmlCms(c.descripcion)||atributosConContenido(c.atributos).length>0
- return <><CabeceraCatalogo titulo={c.nombre} descripcion={c.descripcionCorta} imagen={c.imagen}/><section className="catalogo-contenido publico-inicio-contenedor"><Link className="catalogo-volver" to={rutaProducto(c.producto,datos.menus)}>← Volver a {c.producto.nombre}</Link><div className={tieneTexto?'catalogo-detalle-grid':undefined}>{tieneTexto&&<div>{hayTextoPublico(c.uso)&&<span className="catalogo-etiqueta">{c.uso}</span>}{hayHtmlCms(c.descripcion)&&<section className="catalogo-descripcion"><h2>Descripción general</h2><HtmlCms html={c.descripcion}/></section>}{atributosConContenido(c.atributos).length>0&&<><h2>Características generales</h2><AtributosCategoria atributos={c.atributos}/></>}</div>}<div><ImagenCatalogo src={c.imagen} nombre={c.nombre} prioritaria/><ConsultaCatalogo nombre={c.nombre} datos={datos}/><Link className="catalogo-volver" to="/products">Ver todos los productos →</Link></div></div><MarcasCategoria marcas={c.marcas??[]}/></section><section className="catalogo-gama-ancha publico-inicio-contenedor"><GamaCategoriaPublica categoriaId={c.id}/></section></>
+ return <><CabeceraCatalogo titulo={c.nombre} descripcion={c.descripcionCorta} imagen={c.imagen}/><section className="catalogo-contenido publico-inicio-contenedor"><Link className="catalogo-volver" to={rutaProducto(c.producto,datos.menus)}>← Volver a {c.producto.nombre}</Link><div className={tieneTexto?'catalogo-detalle-grid':undefined}>{tieneTexto&&<div>{hayTextoPublico(c.uso)&&<span className="catalogo-etiqueta">{c.uso}</span>}{hayHtmlCms(c.descripcion)&&<section className="catalogo-descripcion"><h2>Descripción general</h2><HtmlCms html={c.descripcion}/></section>}{atributosConContenido(c.atributos).length>0&&<><h2>Características generales</h2><AtributosCategoria atributos={c.atributos}/></>}</div>}<div><ImagenCatalogo src={c.imagen} nombre={c.nombre} prioritaria/><ConsultaCatalogo nombre={c.nombre} datos={datos}/><Link className="catalogo-volver" to="/products">Ver todos los productos →</Link></div></div></section><section className="catalogo-gama-ancha publico-inicio-contenedor"><GamaCategoriaPublica categoriaId={c.id} marcas={c.marcas??[]}/></section></>
 }
