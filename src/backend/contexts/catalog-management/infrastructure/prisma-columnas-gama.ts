@@ -14,7 +14,7 @@ export class PrismaColumnasGama implements RepositorioColumnasGama {
     await referenciaColumna(this.tx, d.atributoId, d.tipoDato)
     await referenciaGrupo(this.tx, 'columna', this.gamaId, d.grupoId)
     const orden = siguienteOrdenGama(await this.listar())
-    const candidato = new ColumnaGama({ ...{ atributoId: d.atributoId, tipoDato: d.tipoDato, grupoId: d.grupoId, etiqueta: d.etiqueta, unidadMedida: d.unidadMedida }, id: 1n, gamaId: this.gamaId, orden, estado: 'activo', fechas: { creadoEn: this.cuando, actualizadoEn: this.cuando, eliminadoEn: null } })
+    const candidato = new ColumnaGama({ ...{ rolPublico:d.rolPublico, atributoId: d.atributoId, tipoDato: d.tipoDato, grupoId: d.grupoId, etiqueta: d.etiqueta, unidadMedida: d.unidadMedida }, id: 1n, gamaId: this.gamaId, orden, estado: 'activo', fechas: { creadoEn: this.cuando, actualizadoEn: this.cuando, eliminadoEn: null } })
     const f = await this.tx.columnaGama.create({ data: { ...datosColumnaGama(candidato), gamaId: this.gamaId, creadoEn: this.cuando, actualizadoEn: this.cuando } })
     return aColumnaGama(f)
   }

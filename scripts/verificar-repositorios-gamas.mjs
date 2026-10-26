@@ -24,6 +24,7 @@ try {
   })
   await memoria.exec(sql)
   await memoria.exec(await readFile(new URL('../prisma/migrations/20261010023000_gamas_categoria_modelo/migration.sql',import.meta.url),'utf8'))
+  await memoria.exec(await readFile(new URL('../prisma/migrations/20261025210000_categoria_marca_presentacion_gamas/migration.sql',import.meta.url),'utf8'))
   servidor=new PGLiteSocketServer({db:memoria,host:'127.0.0.1',port:0,maxConnections:1})
   await servidor.start()
   const direccion=servidor.getServerConn()

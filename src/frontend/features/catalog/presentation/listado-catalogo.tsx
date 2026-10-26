@@ -9,6 +9,7 @@ import type { BaseCatalogo } from '../api/tipos-catalogo'
 import { presentarValor, valorCampo, type ConfiguracionCatalogo } from './configuracion-catalogo'
 import { FormularioCatalogo } from './formulario-catalogo'
 import { ModalMarcasProducto } from './modal-marcas-producto'
+import { ModalMarcasCategoria } from './modal-marcas-categoria'
 import { SelectorCatalogo } from './selector-catalogo'
 type Consulta<T> = { tipo: 'cargando' } | { tipo: 'listo'; filas: T[] } | { tipo: 'error' | 'sin-permiso'; mensaje: string }
 export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: ConfiguracionCatalogo<T> }) {
@@ -16,6 +17,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const navegar = useNavigate()
   const [industriaSoluciones, setIndustriaSoluciones] = useState<T | null>(null)
   const [productoMarcas, setProductoMarcas] = useState<T | null>(null)
+  const [categoriaMarcas, setCategoriaMarcas] = useState<T | null>(null)
   const [pagina, setPagina] = useState(1)
   const [filtro, setFiltro] = useState('')
   const [busqueda, setBusqueda] = useState('')
@@ -61,6 +63,8 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const visibles = filas.filter(fila => (estado === 'todos' || fila.estado === estado) &&
     (!texto || [fila.id, ...config.columnas.map(c => presentarValor(valorCampo(fila, c.clave)))].some(v => v.toLocaleLowerCase('es').includes(texto))))
   const gestionar = capacidades?.recursos[config.recurso]?.gestionar === true
+  const leerMarcasCategoria = capacidades?.recursos.categorias?.leer === true && capacidades?.recursos.marcas?.leer === true && capacidades?.recursos['asignaciones-marca']?.leer === true
+  const gestionarMarcasCategoria = capacidades?.recursos.categorias?.gestionar === true && capacidades?.recursos['asignaciones-marca']?.gestionar === true
   const base = `/portal/catalogo/${config.recurso}`
   async function confirmar() {
     if (!accion || ocupado) return
@@ -111,6 +115,8 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
             <td className="p-3 capitalize">{fila.estado}</td><td className="p-3"><div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => navegar(`${base}/${fila.id}`)} className="rounded border px-2 py-1">Detalle</button>
               {config.recurso === 'categorias' && capacidades?.recursos.categorias.leer && <button type="button" onClick={() => navegar(`/portal/catalogo/categorias/${fila.id}/gama`)} className="rounded border border-red-300 px-2 py-1 font-medium text-red-700">Gama técnica</button>}
+              {config.recurso === 'categorias' && leerMarcasCategoria && <button type="button" disabled={fila.estado === 'eliminado'} aria-label={`Marcas de ${String(valorCampo(fila, 'nombre') ?? fila.id)}`}
+                onClick={() => setCategoriaMarcas(fila)} className="rounded border border-red-300 px-2 py-1 font-medium text-red-700 disabled:opacity-50">Marcas</button>}
               {config.recurso === 'industrias' && <button type="button" disabled={fila.estado !== 'activo'} title={fila.estado === 'activo' ? 'Asignar productos y servicios' : 'Activa la industria para gestionar sus asignaciones'} aria-label={`Asignar productos y servicios a ${String(valorCampo(fila, 'nombre') ?? fila.id)}`} onClick={() => setIndustriaSoluciones(fila)} className="rounded border border-red-300 px-2 py-1 font-medium text-red-700 disabled:opacity-50">Asignar</button>}
               {config.recurso === 'productos' &&
                 <button type="button" disabled={fila.estado !== 'activo'}
@@ -131,7 +137,10 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
     {id && detalle && <ModalPortal titulo={`Detalle · ${config.titulo}`} cerrar={() => navegar(base, { replace: true })}>
       <dl className="grid gap-3 sm:grid-cols-2">{Object.entries(detalle).map(([clave, valor]) => <div key={clave}><dt className="text-xs uppercase text-neutral-500">{clave}</dt>
         <dd className="break-words whitespace-pre-wrap">{['imagen', 'logo'].includes(clave) ? <MiniaturaImagen url={valor} grande /> : presentarValor(valor)}</dd></div>)}</dl>
+      {config.recurso === 'categorias' && leerMarcasCategoria && detalle.estado !== 'eliminado' && <button type="button" onClick={() => { setDetalle(null); setCategoriaMarcas(detalle) }} className="mt-5 rounded border px-3 py-2">Marcas de la categoría</button>}
     </ModalPortal>}
+    {categoriaMarcas && <ModalMarcasCategoria key={categoriaMarcas.id} categoriaId={categoriaMarcas.id} nombre={String(valorCampo(categoriaMarcas, 'nombre') ?? '')}
+      puedeGestionar={gestionarMarcasCategoria} cerrar={() => { setCategoriaMarcas(null); if(id)navegar(base,{replace:true}) }} guardado={() => { setCategoriaMarcas(null); setMensaje('Marcas de la categoría actualizadas.'); actualizar() }} />}
     {industriaSoluciones && <ModalSolucionesIndustria key={industriaSoluciones.id} industriaId={industriaSoluciones.id} empresaId={String(valorCampo(industriaSoluciones, 'empresaId'))} nombre={String(valorCampo(industriaSoluciones, 'nombre'))} puedeGestionar={capacidades?.recursos['asignaciones-industria']?.gestionar === true} cerrar={() => setIndustriaSoluciones(null)}/>}
     {productoMarcas && <ModalMarcasProducto key={productoMarcas.id} puedeGestionar={capacidades?.recursos['asignaciones-marca']?.gestionar === true} permisosComprobados={capacidades !== null} productoId={productoMarcas.id} nombre={String(valorCampo(productoMarcas, 'nombre') ?? '')}
       cerrar={() => setProductoMarcas(null)} guardado={() => { setProductoMarcas(null); setMensaje('Marcas actualizadas.'); actualizar() }} />}

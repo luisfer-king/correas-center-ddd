@@ -1,3 +1,5 @@
+import { GestionarMarcasCategoria } from '../application/use-cases/categorias/gestionar-marcas-categoria.js'
+import { PrismaMarcasCategoria } from './prisma-marcas-categoria.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import { ExigirPermiso } from '../../identity-access-management/application/use-cases/autorizacion/exigir-permiso.js'
 import { PrismaAuditoria } from '../../identity-access-management/infrastructure/prisma-auditoria.js'
@@ -108,6 +110,7 @@ export function componerCatalogo(db: PrismaClient) {
     const asignaciones_atributo = new PrismaAsignacionesAtributo(db)
     const asignaciones_industria = new PrismaAsignacionesIndustria(db)
     return {
+        marcasCategoria: new GestionarMarcasCategoria(new PrismaMarcasCategoria(db), autorizar),
         marcasProducto: new GestionarMarcasProducto(new PrismaMarcasProducto(db), autorizar),
         capacidades: new ObtenerCapacidadesCatalogo(autorizar),
         registrarLectura: new RegistrarLecturaCatalogo(new PrismaAuditoria(db), reloj),

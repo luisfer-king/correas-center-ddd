@@ -2,6 +2,13 @@
 @media(max-width:1279px){.publico .catalogo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.publico .catalogo-lista{grid-template-columns:1fr}}@media(max-width:1023px){.publico .catalogo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.publico .catalogo-lista{grid-template-columns:1fr}.publico .catalogo-detalle-grid{grid-template-columns:1fr}}@media(max-width:639px){.publico .catalogo-grid{grid-template-columns:1fr}.publico .catalogo-lista>.catalogo-tarjeta{grid-template-columns:1fr}.publico .catalogo-imagen{height:220px}.publico .catalogo-cabecera{padding:48px 0}.publico .catalogo-paginacion{gap:8px;font-size:13px}.publico .catalogo-tabs button{padding:12px 8px}.publico .catalogo-buscador{gap:8px}}@media(prefers-reduced-motion:reduce){.publico .catalogo-tarjeta{transition:none;transform:none}}
 
 /* V03: contener únicamente los filtros; las tablas técnicas conservan su scroll. */
+.publico .catalogo-marcas-categoria{min-width:0;margin-top:32px;color:#374151}
+.publico .catalogo-marcas-categoria h2{font-size:24px;font-weight:700;line-height:1.3;color:#111827;margin-bottom:20px}
+.publico .catalogo-marcas-categoria ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),160px));gap:16px;list-style:none;padding:0;margin:0}
+.publico .catalogo-marcas-categoria li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;padding:16px;border:1px solid #e5e7eb;border-radius:12px;background:white;text-align:center}
+.publico .catalogo-marcas-categoria img{display:block;max-width:100%;width:120px;height:64px;object-fit:contain}
+.publico .catalogo-marcas-categoria img[hidden]{display:none}
+.publico .catalogo-marcas-categoria span{font-size:16px;font-weight:650;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
 .publico .catalogo-filtros label{min-width:0;max-width:100%}
 .publico .catalogo-filtros input,.publico .catalogo-filtros select{min-width:0;max-width:100%;width:100%}
 .publico .catalogo-filtro-valor{overflow-wrap:anywhere;font-weight:400}

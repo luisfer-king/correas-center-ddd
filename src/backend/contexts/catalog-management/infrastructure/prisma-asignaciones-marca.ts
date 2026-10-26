@@ -1,3 +1,5 @@
+import { tablaSql } from '../../../sql-operativo.js'
+import { ConflictoMarcasCategoria } from '../domain/marcas-categoria.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import type { DatosNuevaAsignacionMarca, RepositorioAsignacionesMarca } from '../application/ports/repositorio-asignaciones-marca.js'
 import type { AsignacionMarca } from '../domain/asignacion-marca.js'
@@ -24,6 +26,7 @@ export class PrismaAsignacionesMarca implements RepositorioAsignacionesMarca {
   async crear(datos: DatosNuevaAsignacionMarca, actorId: string): Promise<AsignacionMarca> {
     return transaccionCatalogo(this.db, async tx => {
       await permitirCatalogo(tx, actorId, 'asignaciones-marca')
+      await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id=${datos.productoId} FOR UPDATE`
       await referenciaActiva(tx, 'producto', datos.productoId)
       await referenciaActiva(tx, 'marca', datos.marcaId)
       const existente = await tx.productoMarca.findFirst({ where: { productoId: datos.productoId, marcaId: datos.marcaId }, select: { id: true } })
@@ -38,6 +41,8 @@ export class PrismaAsignacionesMarca implements RepositorioAsignacionesMarca {
   async guardar(registro: AsignacionMarca, versionAnterior: Date, actorId: string): Promise<void> {
     await transaccionCatalogo(this.db, async tx => {
       await permitirCatalogo(tx, actorId, 'asignaciones-marca')
+      await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id=${registro.productoId} FOR UPDATE`
+      if(registro.estado!=='activo'&&await tx.categoriaMarca.count({where:{productoId:registro.productoId,marcaId:registro.marcaId,estado:'activo'}}))throw new ConflictoMarcasCategoria('Retira primero la marca de sus categorias dependientes; no se modifico el producto.')
       const anterior = await tx.productoMarca.findUnique({ where: { id: registro.id }, select: { estado: true } })
       if (!anterior || anterior.estado === 'eliminado') throw new Error('Asignación no disponible')
       const cambio = await tx.productoMarca.updateMany({ where: { id: registro.id, actualizadoEn: versionCatalogo(versionAnterior), estado: { not: 'eliminado' } },

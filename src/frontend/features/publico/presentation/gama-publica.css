@@ -30,3 +30,19 @@
 @supports(width:1cqi){.publico .gama-publica .gama-grupo-filas th>.gama-grupo-nombre{max-inline-size:calc(100cqi - 32px)}}
 
 .publico .catalogo-gama-ancha:has(>.gama-sin-contenido){display:none}
+
+/* C85-2: resumen completo, independiente del filtro y de Mostrar más. */
+.publico .gama-introduccion{min-width:0;margin-bottom:24px}
+.publico .gama-resumen{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-top:20px;overflow-wrap:anywhere}
+.publico .gama-resumen>p{margin:0 0 12px}
+.publico .gama-resumen>p:last-child{margin-bottom:0}
+.publico .gama-resumen details,.publico .gama-referencia{font-size:16px}
+.publico .gama-introduccion summary{font-weight:650;min-height:44px}
+.publico .gama-introduccion ul{padding-left:24px;list-style:disc;columns:240px;column-gap:32px}
+.publico .gama-introduccion li{break-inside:avoid;margin:8px 0;overflow-wrap:anywhere}
+.publico .gama-referencia{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:20px}
+.publico .gama-referencia li>span{display:block;color:#4b5563}
+.publico .gama-publica .gama-referencia p{max-width:none}
+.publico .gama-resumen dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.publico .gama-resumen dt{font-weight:650;color:#111827}
+.publico .gama-resumen dd{margin:4px 0 0;line-height:1.6}

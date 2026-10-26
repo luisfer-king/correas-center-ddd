@@ -15,6 +15,12 @@ export function columnasMarcas(n:number){return n<=3||n===5||n%3===0?3:4}
 export function MarcasProducto({marcas}:{marcas:MarcaPublica[]}) {
  return <div className={"catalogo-marcas marcas-"+columnasMarcas(marcas.length)}>{marcas.map(m=><div key={m.id} title={m.nombre}>{imagenPublica(m.logo)?<img src={imagenPublica(m.logo)} alt={m.nombre} width={80} height={45} loading="lazy" decoding="async" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.nextElementSibling?.removeAttribute('hidden')}}/>:null}<span hidden={!!imagenPublica(m.logo)}>{m.nombre}</span></div>)}</div>
 }
+/** Logos y nombres son complementarios; un logo roto no oculta la identidad. */
+export function MarcasCategoria({marcas}:{marcas:Pick<MarcaPublica,'id'|'nombre'|'logo'>[]}) {
+ const unicas=[...new Map(marcas.map(m=>[m.id,m])).values()]
+ if(!unicas.length)return null
+ return <section className="catalogo-marcas-categoria"><h2>Marcas disponibles</h2><ul>{unicas.map(m=><li key={m.id}>{imagenPublica(m.logo)&&<img key={m.logo} src={imagenPublica(m.logo)} alt="" width={120} height={64} loading="lazy" decoding="async" onError={e=>{e.currentTarget.hidden=true}}/>}<span>{m.nombre}</span></li>)}</ul></section>
+}
 export function TarjetaProducto({producto:p,menus}:{producto:ProductoPublico;menus:MenuPublicado[]}) {
  return <Link className="catalogo-tarjeta" to={rutaProducto(p,menus)}><ImagenCatalogo src={p.imagen} nombre={p.nombre}/><div className="catalogo-tarjeta-texto"><h2>{p.nombre}</h2>{p.categorias?.[0]?.uso&&<span className="catalogo-etiqueta">{p.categorias[0].uso}</span>}{!!p.marcas?.length&&<><p>Marcas disponibles</p><MarcasProducto marcas={p.marcas.slice(0,8)}/>{p.marcas.length>8&&<small>+{p.marcas.length-8} marcas</small>}</>}<div className="catalogo-tarjeta-pie">{p.categorias&&<span>{p.categorias.length} categorías</span>}<span>Ver detalles <ArrowRight size={16}/></span></div></div></Link>
 }

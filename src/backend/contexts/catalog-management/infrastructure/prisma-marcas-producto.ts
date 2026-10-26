@@ -1,3 +1,4 @@
+import { ConflictoMarcasCategoria } from '../domain/marcas-categoria.js'
 import { tablaSql } from '../../../sql-operativo.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioMarcasProducto } from '../application/ports/repositorio-marcas-producto.js'
@@ -11,9 +12,11 @@ export class PrismaMarcasProducto implements RepositorioMarcasProducto {
             await referenciaActiva(tx, 'producto', productoId)
             // Validar todo antes de escribir; el lote completo es atómico.
             for (const marcaId of asignar) await referenciaActiva(tx, 'marca', marcaId)
+            if(desasignar.length&&await tx.categoriaMarca.count({where:{productoId,marcaId:{in:[...desasignar]},estado:'activo'}}))throw new ConflictoMarcasCategoria('Retira primero la marca de sus categorias dependientes; no se modifico el producto.')
             const ahora = new Date()
             for (const marcaId of asignar) {
                 const anterior = await tx.productoMarca.findFirst({ where: { productoId, marcaId }, orderBy: { id: 'asc' } })
+                if (anterior?.estado === 'eliminado') throw new Error('Relación eliminada')
                 if (anterior?.estado === 'activo') continue
                 const fila = anterior ? await tx.productoMarca.update({ where: { id: anterior.id }, data: { estado: 'activo', actualizadoEn: ahora } }) :
                     await tx.productoMarca.create({ data: { productoId, marcaId, estado: 'activo', orden: null, creadoEn: ahora, actualizadoEn: ahora } })

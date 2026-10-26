@@ -15,6 +15,16 @@ export function rutasCategorias(app: FastifyInstance, casos: CasosCatalogo, iam:
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · Categorias'], security: [{ cookieAuth: [] }] }
+  app.get<{Params:Id}>(`${base}/:id/marcas`, {schema:{...meta,params,response:{200:respuesta,...errores}}},async(req,reply)=>{
+    const actor=await sesion(req,reply);if(!actor)return reply
+    const resultado=await casos.marcasCategoria.obtener(actor,BigInt(req.params.id));await casos.registrarLectura.ejecutar(actor,'categorias',req.params.id);return resultado
+  })
+  const huella={type:'string',pattern:'^[a-f0-9]{64}$'}
+  const ids={type:'array',items:id,uniqueItems:true,maxItems:1000}
+  app.patch<{Params:Id;Body:{version:string;elegibilidad:string;asignar:string[];desasignar:string[]}}>(`${base}/:id/marcas`,{onRequest:origen,schema:{...meta,params,body:cuerpo({version:huella,elegibilidad:huella,asignar:ids,desasignar:ids}),response:{200:ok,...errores}}},async(req,reply)=>{
+    const actor=await sesion(req,reply);if(!actor)return reply
+    await casos.marcasCategoria.actualizar(actor,BigInt(req.params.id),{...req.body,asignar:req.body.asignar.map(BigInt),desasignar:req.body.desasignar.map(BigInt)});return {ok:true}
+  })
   app.get<{ Querystring: Query }>(base, { schema: { ...meta, querystring: cuerpo({ pagina: pagina.properties.pagina, productoId: id }, []), response: { 200: lista, ...errores } } }, async (req, reply) => {
     const actor = await sesion(req, reply); if (!actor) return reply
     const registros = await casosRecurso.listar.ejecutar(actor, req.query.pagina ?? 1, req.query.productoId === undefined ? undefined : BigInt(req.query.productoId))

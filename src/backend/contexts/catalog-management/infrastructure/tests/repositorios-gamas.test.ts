@@ -16,7 +16,7 @@ import { PrismaUnidadTrabajoGamas } from '../prisma-unidad-trabajo-gamas.js'
 const fecha=new Date('2026-10-10T00:00:00Z')
 const base={id:1n,estado:'activo' as const,creadoEn:fecha,actualizadoEn:fecha,eliminadoEn:null}
 const fGama={...base,categoriaId:1n,productoId:1n,gamaOrigenId:null,titulo:'Gama',descripcion:null,imagen:null}
-const fColumna={...base,gamaId:1n,atributoId:1n,tipoDato:'numero' as const,grupoId:null,etiqueta:null,unidadMedida:null,orden:1}
+const fColumna={...base,rolPublico: 'dato', gamaId:1n,atributoId:1n,tipoDato:'numero' as const,grupoId:null,etiqueta:null,unidadMedida:null,orden:1}
 const fFila={...base,gamaId:1n,grupoId:null,codigo:'a',nombre:'A',descripcion:null,enlaceDetalle:null,orden:1}
 const fValor={filaId:1n,columnaId:1n,gamaId:1n,tipoDato:'numero' as const,valorTexto:null,valorBooleano:null,valorNumero:new Prisma.Decimal('123456789012345678901234567890.123456789'),creadoEn:fecha,actualizadoEn:fecha}
 test('mappers mantienen IDs bigint, fechas y grupos independientes',()=>{
