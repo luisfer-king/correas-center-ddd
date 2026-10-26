@@ -1,3 +1,12 @@
+## Actualización vigente — aprobación del piloto y tarea Cadenas (26/10/2026)
+
+- **C85-3 piloto Categorías: aprobado por el propietario.** Se cierra únicamente el piloto, no todo C85-3. Ningún otro recurso/contexto activa búsqueda global por esta confirmación; próximas adopciones requieren autorización.
+- **C85-4, solo Cadenas producto4: implementado en ensayo, pendiente aprobación visual.** Cinco categorías activas32–36 reciben cinco imágenes distintas generadas y textos descriptivos completados según ampliación expresa del propietario. Tabla de resultado, datos actuales, textos completos y prompts/fuentes están al inicio de FASE5-ENTREGABLE8.5.md, como referencia única; no se crea otro entregable.
+- Imágenes: simplex, simplex inoxidable, dúplex, transportadora con fijación y agrícola tipoS. Esta última no se afirma como CA550 dimensional. Las referencias comerciales/servicios confirmados por propietario se distinguen de estructura técnica respaldada; no medidas, equivalencias, grados o disponibilidad inventados.
+- Cinco referencias anteriores conservadas; ninguna limpieza global ni cambio de producto, marcas, gamas, asociaciones o datos técnicos tabulares. Cargas API y guardado por caso existente con versión esperada/CAS, permisos/auditoría; seis ediciones y lectura final SQL verificadas. Reversión por campo y versión actual con recibos privados, no restauración de snapshots.
+- Galería privada comparativa: backup/fase85/c854-cadenas/galeria.html y hoja-comparacion.png, fuera de Git/paquete junto a originales/recibos. Revisión Edge aislado diferenciada de Chrome conectado y de aprobación del propietario. Detalle público individual no habilitado; tarjetas/descripciones en /products/cadenas y administración32–36.
+- Sin cambios de código funcional: no build ni suites repetidas. E8.5 abierto; no resto C85-4, extensión C85-3, I2/E9, Plesk/producción/correos. Se conservan pendientes de rendimiento extremo, seguridad, recuperación, SEO/hosting y restauración definitiva. Los estados inferiores que dicen piloto pendiente y los conteos antiguos de imágenes son cortes históricos, no inventario actual para sobrescribir datos.
+
 ## Actualización del plan vigente — 26/10/2026, C85-1 y piloto C85-3
 
 | Bloque | Estado vigente | Pendiente / límite |
