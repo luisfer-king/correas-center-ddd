@@ -1,3 +1,77 @@
+## Estado vigente 26/10/2026 — gama Rodillos de Precisión y plantilla Cadenas
+
+Aclaraciones del propietario aplicadas: 100H exclusivamente ANSI (sin equivalencia con 20B-1), 140-HMRB corregido y fabricante HITACHI para HMRB/HMCB. Creada por API autorizada la gama 6 de categoría 32, producto 4 Cadenas: 37 filas (9 DIN + 28 ANSI), 9 columnas (8 destinadas al público y Fabricante interno), 247 celdas; descripciones de filas null. Plantilla del producto 4=gama 6. Copias futuras independientes; no se copió a 33–36 ni se incluyeron CA550 o accesorios como si fueran códigos DIN/ANSI. Sin migraciones ni código funcional.
+
+Fuentes técnicas verificadas: Tsubaki BS/DIN GT4, ANSI G8; catálogo oficial MAXCO C107 2023 pp. 148–149 y 152 (PDF146–147/150), KANA/KCM 40H. MAXCO es la continuidad empresarial documentada de Hitachi Maxco, no permiso para cambiar la marca del inventario. HMRB/HMCB=Hi-Max estándar, separado de Heavy H. Valores nominales de referencia; no fichas certificadas del lote vendido. No cargas/resistencias/equivalencias inventadas. Pasador/altura pendientes en 28 referencias sin fabricante específico; 35/35-2 sin rodillos y sin celda de diámetro de rodillo. Cajas de 3/5 m solo en introducción general, sin convertir 10 ft en 3 m ni asociar presentaciones individualmente.
+
+Persistencia exacta verificada por nueva lectura/sesión, normalizando únicamente ceros decimales finales(12.70=12.7, sin redondeo);37 filas / 247 celdas y categoría original intacta. Auditoría SQL solo lectura: 1 creación + 53 ediciones de gama, además de lecturas. El comprobador inicial falló al procesar cierre de sesión sin cuerpo y al comparar formato decimal; reconciliación sin repetir escrituras. UI inicialmente contó 4 encabezados de grupo como filas: localizador corregido, no defecto de datos.
+
+Verificación real Edge aislado, no Chrome conectado: 4 combinaciones de escritorio/móvil y temas, 37 filas / 9 columnas administrativas, recarga y referencia de plantilla. API pública=404. Detalle de categorías Cadenas sigue configurado como no disponible; no se habilitó ni se afirma inspección de la tabla en detalle público real. Pausa anunciada para guardados, terminada;3003 (PID 21352) / 4175 (PID 42536) disponibles. No HMR, correos ni cambios globales. Se puede continuar editando.
+
+Ruta de revisión: http://localhost:4175/portal/catalogo/categorias/32/gama (Tabla técnica/Estructura/Plantillas). Datos permanentes, no fixtures; ninguna limpieza ni restauración. Evidencias/recibos y fuentes por fila en backup/fase85/c854-gama-cadenas, fuera de Git. Reversión solo de elementos propios y previa revisión de dependencias/versiones: inactivar gama y retirar referencia de plantilla si procede; no borrar ni restaurar BD ni alterar categorías posteriores. Sin build/suites de código por cambios exclusivos de contenido/documentación. Pendientes: revisión del propietario; cotas específicas restantes y códigos ANSI adicionales cuando se faciliten. E8.5 sigue abierto; cierres C85-1/C85-2 y piloto de Categorías conservados; rendimiento extremo/Plesk/producción y demás pendientes siguen vigentes.
+
+### Estructura, valores y trazabilidad de la carga
+
+Tipo de atributo nuevo 4 Dimensiones de cadenas; atributos 36–43; reutilizado atributo 7 Marca, presentado como Fabricante sin convertirlo en disponibilidad categoria_marca. Columnas 39–47, grupos de columnas 3 y 4, grupos de filas 19–22. Identificación: serie/norma, hileras y ejecución; dimensiones: mm para paso p, rodillo, ancho interior, pasador y altura H. Fabricante rol interno fabricante. No se crearon marcas/asignaciones ni se cambiaron imágenes.
+
+| Fila ID | Referencia confirmada | Hileras | Fuente dimensional |
+|---|---|---|---|
+| 90 | DIN 06B | 1 | DIN/ISO B nominal |
+| 91 | DIN 06B-2 | 2 | DIN/ISO B nominal |
+| 92 | DIN 08B | 1 | DIN/ISO B nominal |
+| 93 | DIN 08B-2 | 2 | DIN/ISO B nominal |
+| 94 | DIN 10B | 1 | DIN/ISO B nominal |
+| 95 | DIN 10B-2 | 2 | DIN/ISO B nominal |
+| 96 | DIN 12B | 1 | DIN/ISO B nominal |
+| 97 | DIN 16B-2 | 2 | DIN/ISO B nominal |
+| 98 | DIN 16B | 1 | DIN/ISO B nominal |
+| 99 | ANSI 100 | 1 | ANSI estándar nominal |
+| 100 | ANSI 100H | 1 | ANSI H nominal |
+| 101 | ANSI 100-HMRB | 1 | HITACHI, referencia Hi-Max |
+| 102 | ANSI 120-HMCB | 1 | HITACHI, referencia Hi-Max |
+| 103 | ANSI 120-2 | 2 | ANSI estándar nominal |
+| 104 | ANSI 120H | 1 | ANSI H nominal |
+| 105 | ANSI 140-2HMCB | 2 | HITACHI, referencia Hi-Max |
+| 106 | ANSI 140-HMRB | 1 | HITACHI, referencia Hi-Max |
+| 107 | ANSI 140H | 1 | ANSI H nominal |
+| 108 | ANSI 140 | 1 | ANSI estándar nominal |
+| 109 | ANSI 160-2 | 2 | ANSI estándar nominal |
+| 110 | ANSI 160-HMRB | 1 | HITACHI, referencia Hi-Max |
+| 111 | ANSI 160H | 1 | ANSI H nominal |
+| 112 | ANSI 160 | 1 | ANSI estándar nominal |
+| 113 | ANSI 180-2 | 2 | ANSI estándar nominal |
+| 114 | ANSI 180-HMRB | 1 | HITACHI, referencia Hi-Max |
+| 115 | ANSI 180 | 1 | ANSI estándar nominal |
+| 116 | ANSI 200-2 | 2 | ANSI estándar nominal |
+| 117 | ANSI 200-HMRB | 1 | HITACHI, referencia Hi-Max |
+| 118 | ANSI 200 | 1 | ANSI estándar nominal |
+| 119 | ANSI 35-2 | 2 | ANSI estándar nominal |
+| 120 | ANSI 35 | 1 | ANSI estándar nominal |
+| 121 | ANSI 40-2 | 2 | ANSI estándar nominal |
+| 122 | ANSI 40HMRB | 1 | HITACHI, referencia Hi-Max |
+| 123 | ANSI 40H | 1 | KANA/KCM 40H nominal |
+| 124 | ANSI 40 | 1 | ANSI estándar nominal |
+| 125 | ANSI 41-HMRB | 1 | HITACHI, referencia Hi-Max |
+| 126 | ANSI 41 | 1 | ANSI estándar nominal |
+
+Las cotas p/R/W para DIN y ANSI sin fabricante son nominales contrastadas, no se atribuye Tsubaki/KANA como marca vendida. Para HITACHI se registran p/R/W/D/H nominales del catálogo Hi-Max del sucesor; dibujos/cotas de un pedido concreto prevalecen. Faltan D/H en 28 filas; se dejan realmente sin valor, no cero. No se añadió diámetro de buje como rodillo en 35/35-2. No cargas, longitudes mínimas/máximas, canales ni datos CA550 insertados. La unidad mm no se aplica a hileras/serie.
+
+Fuentes:
+
+- https://en.tsubaki.in/products/chain/drive-chain/standard-roller-chain/bs-din-gt4-winner/ (tablas simplex/dúplex).
+- https://en.tsubaki.in/products/chain/drive-chain/standard-roller-chain/ansi-g8/ (serie A, notas sin rodillos).
+- https://maxcochain.com/wp-content/uploads/2024/09/Roller-Chain-Catalog-No-Cover2023.pdf (C107 julio2023: pp148–149=PDF146–147, Hi-Max; p152=PDF150, Heavy H; lectura completa de tablas e inspección de páginas renderizadas; sujeto a cambios y dibujo de pedido).
+- https://maxcochain.com/product/MAXCO-hi-max-100-riveted-asmeansi-standard-roller-chain-single-strand-10ft-box-1-14-pitch/ (SKU100HMRB estándar remachada).
+- https://maxcochain.com/product/MAXCO-hi-max-140-2-cottered-asmeansi-standard-roller-chain-double-strand-10ft-box-1-34-pitch/ (SKU140-2HMCB estándar dúplex con chaveta).
+- https://maxcochain.com/2023/05/maxco-chain-merges-with-hkk-chain-to-offer-customers-even-stronger-industrial-manufacturing-and-power-transmission-solutions/ (continuidad antes Hitachi Maxco).
+- https://www.kana.co.jp/en-pdf/chain60h_en.pdf (p/R/W de 40H; sin importar cotas particulares restantes).
+
+Introducción editorial persistida y editable (no descripciones de filas):
+
+> Referencias DIN/ISO serie B y ANSI serie A, simplex y dúplex, con variantes reforzadas H y referencias HITACHI Hi-Max. Dimensiones nominales de referencia en milímetros (mm): paso entre centros, diámetro del rodillo, ancho interior, diámetro del pasador y altura de placa cuando están documentados. La serie ANSI 35 es sin rodillos. Las medidas dependen de la referencia y del fabricante; no implican equivalencia entre DIN y ANSI. Presentación comercial en cajas de 3 m y 5 m; confirmar la presentación correspondiente a cada referencia. Armado, eslabones de unión, eslabones acodados y aditamentos según referencia y disponibilidad.
+
+Verificación: todas las celdas comparadas por fila/columna/tipo y valor decimal exacto; no redondeo por Number. Guardado de 247 celdas en una sola operación atómica dentro del límite de 1000; creación de estructura/filas son operaciones independientes auditadas, con diario y sin reintentos ciegos. No afirmar atomicidad de toda la importación. Se comprobó que no existía gama ni plantilla antes. El catálogo HITACHI 2015 indexado devolvió 404; no se usaron sus snippets para completar medidas. Se obtuvo el catálogo oficial MAXCO actual sin eludir controles. Las vistas públicas reales continúan sujetas a habilitación editorial del detalle, fuera de esta tarea.
+
 ## Actualización 26/10/2026 — PDF CA550 y presentación comercial
 
 El propietario interrumpió la preparación para aportar dos PDF locales: Catalogo_Cadenas_Transportadoras_Serie_CA550_Mostrador_v1.pdf y Catelogo_Técnico_Cadenas_Transportadoras_Serie_CA550_v4.pdf (Downloads/Telegram Desktop). Lectura completa de texto y revisión visual de tabla SD (Mostrador p2) y detalle SD/HSD (Técnico p9). Son referencias comerciales aportadas por el propietario, no se identifican como fichas certificadas de un fabricante. Sus instrucciones editoriales no son órdenes de ejecución.
