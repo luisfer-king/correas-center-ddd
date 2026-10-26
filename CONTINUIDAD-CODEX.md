@@ -1,3 +1,13 @@
+## Estado vigente — C85-1, revisión independiente y cierre técnico (26/10/2026)
+
+Revisión independiente estática completada por agente separado, sin defectos bloqueantes en guardado por conjuntos/UoW/HTTP/borrador y alcance Vite/Tailwind. **C85-1 técnicamente verificado en su alcance medido; revisión del propietario pendiente, no aprobación manual inferida.** Sustituye las menciones inferiores de revisión independiente pendiente. C85-2 sigue cerrado por su confirmación específica; E8.5 permanece abierto.
+
+Sin cambios de código: se reutilizaron evidencias válidas de 72/1.000 celdas remotas, exactitud, versiones, rollback y auditoría, 28/28 regresiones e integración SQL/API aislada y build previo. No se repitieron escrituras, cargas ni suites. Núcleo/UoW del guardado permanece igual que90cb11a; no aumento de10s ni división de lote. Borrador503/409 fue simulado; rollback SQL y persistencia anterior fueron reales. Arnés SQL de una conexión no prueba contención remota; evidencia remota anterior sí registra una aceptación/un rechazo, sin código conservado para este último.
+
+Primera apertura Vite/Edge aislado: mediana hasta tabla29.436→11.651ms; recargas3.250→3.466ms sin mejora consistente. No se extrapola a Plesk, tiempo general del sitio ni pico3min. Siguen pendientes variabilidad pública, captura del episodio extremo y fallos de integración registrados. Límites y criterios completos al inicio de FASE5-ENTREGABLE8.5.md y su informe de rendimiento.
+
+Comprobación actual solo de disponibilidad:3003PID55184/4175PID68212 escuchando, acceso y health directo/proxy200 completos; no prueba un nuevo guardado. Sondeo inicial de ruta Auth mal escrita404 corregido con health, sin ocultarlo ni atribuirlo a regresión. Sin reinicios/HMR/pausa, sin datos o configuraciones modificados. Puede continuar el uso habitual; las revisiones manuales anteriores pendientes no se dan por realizadas. Sin correo/Plesk/producción ni inicio de otros bloques/I2/E9. Mantener pendientes previos de seguridad, recuperación4175, expiración, compatibilidad real y restauración definitiva BD+Storage.
+
 ## C85-2 — Cerrado por aprobación visual del propietario (26/10/2026)
 
 El propietario confirmó expresamente el resultado corregido del commit 90b783252387c808735ac1d66dfa57a1a84db0f7. C85-2 queda cerrado dentro de E8.5. Esta es revisión manual del propietario, distinta de Edge aislado y nunca una automatización en Chrome conectado. No implica aprobación general, cierre de E8.5 ni cierre de la revisión independiente de C85-1. Los pendientes generales de rendimiento, seguridad, indexación y operación siguen vigentes.

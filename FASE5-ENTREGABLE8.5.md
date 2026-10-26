@@ -1,3 +1,31 @@
+## C85-1 — Cierre técnico de fiabilidad (26/10/2026)
+
+La revisión independiente pendiente queda completada. **Sin defectos bloqueantes encontrados en el alcance revisado; cierre técnico acotado, pendiente de revisión del propietario.** No se interpreta esta petición como confirmación manual del guardado o de los tiempos. C85-2 conserva su aprobación específica y E8.5 sigue abierto. Este estado prevalece sobre las menciones históricas inferiores de revisión independiente pendiente.
+
+### Dictamen y criterios
+
+| Criterio | Evidencia recuperada y revisión actual | Resultado / límite |
+|---|---|---|
+| Guardado atómico de 72 y hasta 1.000 celdas | Commits 90cb11a y b3296e8 conservados; núcleo de guardado/UoW sin cambios posteriores. Validación de IDs, duplicados, pertenencia y tipos antes de las escrituras por conjuntos | Cumplido en las pruebas registradas; no se aumentó timeout ni se dividió la operación |
+| Permisos, concurrencia y auditoría | Revisor separado comprobó autorización dentro de Serializable, locks producto/gama, versión y snapshots/auditoría en la misma transacción. SQL efímero cubrió fallo de auditoría con rollback exacto | Sin hallazgos bloqueantes. El arnés de una conexión no prueba contención real; se conserva la prueba remota anterior con una aceptación y un rechazo, sin atribuir al rechazo un código que no se conservó |
+| Persistencia y exactitud | Evidencias originales: 72 remotas 3.543–4.018 ms; 1.000 remotas 4.155–5.458 ms; SQL de precisión decimal, false, texto vacío, borrado null y conservación de creadoEn. Edge aislado: 72 celdas guardadas y recargadas | Pruebas reales anteriores, no repetidas ni realizadas en Chrome conectado. PUT de la muestra UI 6.071 ms; confirmación con lecturas posteriores 14.882 ms, sin prometer mejora de esa espera completa |
+| Borrador ante fallos | Revisión del contrato TablaValoresGama/ejecutar y evidencias previas de errores 503/409 interceptados | Simulación de respuesta, distinta del rollback SQL real. No se indujeron fallos en identidades o datos reales |
+| Primera apertura pública hasta tabla completa | Comparación previa equivalente de tres muestras en Edge aislado/Vite con caché propia nueva: mediana 29.436 → 11.651 ms. Causa medida: escaneo de fuentes Tailwind y entradas HTML ajenas | Mejora demostrada solo bajo esas condiciones de desarrollo; no se repite el experimento sin nueva hipótesis |
+| Recargas, navegación y episodios extremos | Recargas 3.250 → 3.466 ms; navegación SPA una muestra; antiguo sondeo 30 s sin correlación definitiva | No hay mejora consistente de recargas ni explicación/eliminación del pico histórico de tres minutos |
+
+Revisión estática independiente por un agente separado sobre `prisma-valores-gama.ts`, `guardar-valores-gama.ts`, UoW/operaciones, contratos/errores HTTP, borrador y Vite/Tailwind, más revisión de evidencias por el agente principal. No es una nueva ejecución SQL ni aprobación visual del propietario. No se recomiendan cambios de código adicionales con la evidencia disponible. Se reutilizaron los registros de 28/28 regresiones, integración SQL/API efímera, mediciones remotas y build/tipos/paquete anteriores; no se presentaron los dobles de sesión o los 75 ms artificiales como pruebas de Auth o latencia remota.
+
+### Disponibilidad y preservación en esta continuación
+
+Solo lecturas de código/evidencias y documentación; cero escrituras de negocio, cargas, migraciones, fixtures nuevos, HMR o reinicios. Servicios identificados: 3003 PID55184 y 4175 PID68212. `/portal/acceso` y `/api/health` directo/proxy devolvieron HTTP200 con cuerpo completo. Un sondeo inicial utilizó por error `/api/iam/configuracion-auth`, ruta inexistente que devolvió404; no es un fallo de Auth ni se contabiliza como comprobación aprobada. Health comprueba disponibilidad/proxy, no un nuevo guardado administrativo. No hubo pausa de edición ni cambios en configuración privada, correo o despacho.
+
+### Revisión pendiente y límites que se conservan
+
+- Propietario: en la gama que esté editando, guardar cambios legítimos propios y comprobar su persistencia al recargar después de recibir confirmación. No recrear fixtures retiradas ni usar BB/3VX u otros datos reales para ensayar errores. Para una prueba sintética asistida, coordinar un registro nuevo antes de escribir.
+- Público: abrir `/products/correas/acanaladas`, comprobar tabla completa, navegar a `/products/correas/sincronas` y volver. Distinguir primera apertura de recarga. Si hay lentitud, anotar hora local/contexto y conservar la captura saneada mediante `node scripts/capturar-carga-gama.mjs`; el comando mide dos lecturas HTTP, no renderizado ni retrospectivamente todo el episodio.
+- Siguen abiertos el pico de tres minutos, la variabilidad pública general y los fallos de integración no API registrados. No son defectos demostrados del guardado masivo ni desaparecen por este dictamen. Chrome conectado no comprobado.
+- Plesk/Linux/HTTPS, SEO de HTML inicial, seguridad/expiración remota, recuperación completa4175 y restauración aislada del respaldo definitivo BD+Storage continúan pendientes antes de producción. No se inicia C85-3, resto de C85-4, I2 o E9.
+
 ## C85-2 — Cerrado por aprobación visual del propietario (26/10/2026)
 
 El propietario confirmó expresamente el resultado corregido del commit 90b783252387c808735ac1d66dfa57a1a84db0f7. C85-2 queda cerrado dentro de E8.5. Esta es revisión manual del propietario, distinta de Edge aislado y nunca una automatización en Chrome conectado. No implica aprobación general, cierre de E8.5 ni cierre de la revisión independiente de C85-1. Los pendientes generales de rendimiento, seguridad, indexación y operación siguen vigentes.

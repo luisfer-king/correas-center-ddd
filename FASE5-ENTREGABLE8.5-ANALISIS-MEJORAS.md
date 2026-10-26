@@ -1,3 +1,11 @@
+## Actualización única de estado — C85-1, 26/10/2026
+
+La revisión independiente de fiabilidad queda completada: sin defectos bloqueantes en el alcance estático del guardado masivo, UoW, contrato HTTP, conservación del borrador y límites de fuentes Vite/Tailwind. **Cierre técnico acotado de C85-1, con revisión del propietario todavía pendiente.** No constituye aprobación manual ni cierre de E8.5. El detalle de criterios/evidencias está al inicio del informe E8.5; no se crea otro plan ni se repiten pruebas ya registradas.
+
+R03/D conserva evidencia real sintética remota de72/1.000celdas, exactitud, rollback y conflicto, sin ampliar10s ni fraccionar atomicidad. Simulaciones503/409 y latencia artificial se mantienen separadas. Primera apertura de desarrollo:29.436→11.651ms de mediana hasta tabla completa; recargas sin mejora consistente. La revisión no acredita eliminación del pico3min ni rendimiento general/Plesk. No se propone otro cambio sin evidencia nueva.
+
+C85-2 permanece cerrado por la aprobación visual específica. C85-3 no iniciado; C85-4 solo tiene la intervención parcial de imágenes previamente autorizada, no el bloque completo. Conservan su estado los otros lotes y requisitos de E9/E10. Las menciones inferiores a revisión independiente C85-1 pendiente son historia sustituida; la revisión humana y los pendientes generales de rendimiento/seguridad/operación siguen abiertos. Esta continuación solo documenta, sin datos, código, build, suites, HMR, reinicios o nuevos bloques.
+
 ## C85-2 — Cerrado por aprobación visual del propietario (26/10/2026)
 
 El propietario confirmó expresamente el resultado corregido del commit 90b783252387c808735ac1d66dfa57a1a84db0f7. C85-2 queda cerrado dentro de E8.5. Esta es revisión manual del propietario, distinta de Edge aislado y nunca una automatización en Chrome conectado. No implica aprobación general, cierre de E8.5 ni cierre de la revisión independiente de C85-1. Los pendientes generales de rendimiento, seguridad, indexación y operación siguen vigentes.
