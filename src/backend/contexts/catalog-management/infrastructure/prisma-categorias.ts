@@ -1,12 +1,31 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaCategorias, ConsultaCategoriasRepositorio } from '../application/ports/consulta-categorias.js'
 import type { DatosNuevaCategoria, RepositorioCategorias } from '../application/ports/repositorio-categorias.js'
 import type { Categoria } from '../domain/categoria.js'
 import { idCatalogo } from '../domain/catalog-values.js'
 import { aCategoria } from './mappers/categoria.js'
 import { auditarCatalogo, paginaCatalogo, permitirCatalogo, referenciaActiva, sinEliminados, transaccionCatalogo, versionCatalogo } from './operaciones-catalogo.js'
 
-export class PrismaCategorias implements RepositorioCategorias {
+export class PrismaCategorias implements RepositorioCategorias, ConsultaCategoriasRepositorio {
   constructor(private readonly db: PrismaClient) {}
+  async consultar(c: ConsultaCategorias, incluirEliminados: boolean) {
+    // Un único snapshot para total, ajuste de página y filas, incluso si hay escrituras concurrentes.
+    const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.CategoriaWhereInput = {
+      ...sinEliminados(incluirEliminados),
+      ...(c.productoId === undefined ? {} : { productoId: c.productoId }),
+      ...(c.estado === 'todos' ? {} : { estado: c.estado }),
+      ...(texto ? { OR: ['nombre','slug','descripcion','descripcionCorta','uso'].map(campo => ({ [campo]: { contains: texto, mode: 'insensitive' } })) } : {}),
+    }
+    return this.db.$transaction(async tx => {
+      const total = await tx.categoria.count({ where })
+      const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+      const filas = await tx.categoria.findMany({ where,
+        orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ [c.orden]: c.direccion }, { id: 'asc' }],
+        skip: (pagina - 1) * 100, take: 100 })
+      return { filas: filas.map(aCategoria), total, pagina, tamanoPagina: 100 }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async buscarPorId(id: bigint, incluirEliminados: boolean): Promise<Categoria | null> {
     const fila = await this.db.categoria.findFirst({ where: { id: idCatalogo(id), ...sinEliminados(incluirEliminados) } })
     return fila ? aCategoria(fila) : null

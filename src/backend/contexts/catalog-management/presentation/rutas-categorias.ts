@@ -5,6 +5,7 @@ import type { CasosCatalogo } from '../infrastructure/componer-catalogo.js'
 import { errores, id, lista, ok, pagina, params, respuesta, cuerpo, orden } from './esquemas-catalogo.js'
 import { crearCategoria, editarCategoria } from './esquema-categoria.js'
 import { dtoCategoria } from './salidas/categoria.js'
+import type { ConsultaCategorias } from '../application/ports/consulta-categorias.js'
 type Id = { id: string }
 type Query = { pagina?: number; productoId: string }
 type Crear = { productoId: string; nombre: string; slug: string; imagen: string | null; descripcion: string | null; descripcionCorta: string | null; uso: string | null; orden: number }
@@ -15,6 +16,21 @@ export function rutasCategorias(app: FastifyInstance, casos: CasosCatalogo, iam:
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · Categorias'], security: [{ cookieAuth: [] }] }
+  app.get<{ Querystring: Omit<ConsultaCategorias, 'productoId'> & { productoId?: string } }>(`${base}/consulta`, {
+    schema: { ...meta, querystring: cuerpo({ pagina: pagina.properties.pagina,
+      busqueda: { type: 'string', maxLength: 120 }, productoId: id,
+      estado: { type: 'string', enum: ['todos','activo','inactivo','eliminado'] },
+      orden: { type: 'string', enum: ['orden','nombre','id'] }, direccion: { type: 'string', enum: ['asc','desc'] },
+    }, []), response: { 200: cuerpo({ filas: lista, total: { type: 'integer' }, pagina: { type: 'integer' }, tamanoPagina: { type: 'integer' } }), ...errores } },
+  }, async (req, reply) => {
+    const actor = await sesion(req, reply); if (!actor) return reply
+    const q = req.query
+    const resultado = await casosRecurso.consultar.ejecutar(actor, { pagina: q.pagina ?? 1,
+      busqueda: q.busqueda ?? '', estado: q.estado ?? 'todos', orden: q.orden ?? 'orden', direccion: q.direccion ?? 'asc',
+      productoId: q.productoId === undefined ? undefined : BigInt(q.productoId) })
+    await casos.registrarLectura.ejecutar(actor, 'categorias')
+    return { ...resultado, filas: resultado.filas.map(dtoCategoria) }
+  })
   app.get<{Params:Id}>(`${base}/:id/marcas`, {schema:{...meta,params,response:{200:respuesta,...errores}}},async(req,reply)=>{
     const actor=await sesion(req,reply);if(!actor)return reply
     const resultado=await casos.marcasCategoria.obtener(actor,BigInt(req.params.id));await casos.registrarLectura.ejecutar(actor,'categorias',req.params.id);return resultado

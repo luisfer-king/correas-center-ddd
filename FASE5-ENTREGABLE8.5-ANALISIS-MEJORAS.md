@@ -1,3 +1,18 @@
+## Actualización del plan vigente — 26/10/2026, C85-1 y piloto C85-3
+
+| Bloque | Estado vigente | Pendiente / límite |
+|---|---|---|
+| C85-1 fiabilidad | Cerrado por confirmación manual del propietario: cambios persistentes tras recargar y recorridos públicos revisados funcionan | Conserva pico3min sin explicar, variabilidad pública, instrumentación y rendimiento Plesk no verificado |
+| C85-2 categoría/marcas/gama | Cerrado por aprobación visual específica anterior | Se conservan datos técnicos y decisiones editoriales vigentes |
+| C85-3 administración | Piloto Categorías implementado/verificado por agente, pendiente aprobación | No extender todavía a otros recursos o contextos; no rediseño/navegación general |
+| C85-4 público/SEO/imágenes | Solo intervención parcial de imágenes anterior, pendiente revisión y fuentes restantes | Resto no iniciado; no reanudar por este piloto |
+
+El piloto resuelve el hallazgo de búsqueda restringida a la página recibida **solo en Categorías**: búsqueda/filtros/orden antes de paginar en backend, total y página coherentes en snapshot, autorización y auditoría existentes. Fuente de búsqueda: nombre, slug, descripción/corta/uso; búsqueda literal insensible a mayúsculas, sin normalizar tildes. Endpoint nuevo conserva contrato de selectores anterior. El frontend opt-in no filtra localmente, controla respuestas tardías y preserva formularios abiertos. No se cambia modelo, relaciones, índices, proveedor ni permisos.
+
+Prueba funcional global con207registros efímeros y PostgreSQL/Prisma real, pruebas de contratos/React con sus dobles identificados, lecturas de ensayo y ocho combinaciones de viewport/tema en Edge aislado. Evidencias, límites, archivos y pasos exactos al inicio de FASE5-ENTREGABLE8.5.md; estado operativo en CONTINUIDAD-CODEX.md. No una nueva mejora de rendimiento ni aprobación del propietario. Sin extender a CRM/CMS/IAM ni iniciar I2/E9. Los apartados inferiores que describen C85-3 como no iniciado o C85-1 pendiente son historia sustituida por este estado.
+
+Adopción posterior posible de `config.consultar`: Productos, Marcas, tipos/atributos, Servicios/Industrias y asignaciones, después de diseñar cada contrato buscable y verificar sus restricciones. Sus selectores, búsquedas locales y paginación no quedan corregidos por esta primera entrega. No se consideran descartados los demás bloques ni requisitos de E9/E10.
+
 ## Actualización única de estado — C85-1, 26/10/2026
 
 La revisión independiente de fiabilidad queda completada: sin defectos bloqueantes en el alcance estático del guardado masivo, UoW, contrato HTTP, conservación del borrador y límites de fuentes Vite/Tailwind. **Cierre técnico acotado de C85-1, con revisión del propietario todavía pendiente.** No constituye aprobación manual ni cierre de E8.5. El detalle de criterios/evidencias está al inicio del informe E8.5; no se crea otro plan ni se repiten pruebas ya registradas.

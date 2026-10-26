@@ -11,7 +11,7 @@ import { FormularioCatalogo } from './formulario-catalogo'
 import { ModalMarcasProducto } from './modal-marcas-producto'
 import { ModalMarcasCategoria } from './modal-marcas-categoria'
 import { SelectorCatalogo } from './selector-catalogo'
-type Consulta<T> = { tipo: 'cargando' } | { tipo: 'listo'; filas: T[] } | { tipo: 'error' | 'sin-permiso'; mensaje: string }
+type Consulta<T> = { tipo: 'cargando' } | { tipo: 'listo'; filas: T[]; total?: number; pagina?: number; tamanoPagina?: number } | { tipo: 'error' | 'sin-permiso'; mensaje: string }
 export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: ConfiguracionCatalogo<T> }) {
   const { id } = useParams<{ id: string }>()
   const navegar = useNavigate()
@@ -22,6 +22,8 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const [filtro, setFiltro] = useState('')
   const [busqueda, setBusqueda] = useState('')
   const [estado, setEstado] = useState('todos')
+  const [ordenListado, setOrdenListado] = useState('orden')
+  const [direccion, setDireccion] = useState<'asc' | 'desc'>('asc')
   const [revision, setRevision] = useState(0)
   const [consulta, setConsulta] = useState<Consulta<T>>({ tipo: 'cargando' })
   const { datos: capacidades, recargar: recargarCapacidades } = useCapacidadesPortal('catalogo')
@@ -35,12 +37,17 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
   const actualizar = () => { setRevision(n => n + 1); recargarCapacidades() }
+  const busquedaServidor = config.consultar ? busqueda : ''
+  const estadoServidor = config.consultar ? estado : ''
   useEffect(() => {
     if (config.filtro?.obligatorio && !filtro) { setConsulta({ tipo: 'listo', filas: [] }); return }
     const controlador = new AbortController()
     setConsulta({ tipo: 'cargando' })
-    void config.listar(pagina, config.filtro && filtro ? { [config.filtro.clave]: filtro } : {}, { signal: controlador.signal })
-      .then(filas => { if (!controlador.signal.aborted) setConsulta({ tipo: 'listo', filas }) })
+    const filtros = config.filtro && filtro ? { [config.filtro.clave]: filtro } : {}
+    const solicitud = config.consultar
+      ? config.consultar({ pagina, busqueda: busquedaServidor.trim(), estado: estadoServidor, orden: ordenListado, direccion, filtros }, { signal: controlador.signal })
+      : config.listar(pagina, filtros, { signal: controlador.signal }).then(filas => ({ filas }))
+    void solicitud.then(resultado => { if (!controlador.signal.aborted) setConsulta({ tipo: 'listo', ...resultado }) })
       .catch((fallo: unknown) => {
         if (!controlador.signal.aborted) setConsulta({
           tipo: fallo instanceof ErrorApi && fallo.estado === 403 ? 'sin-permiso' : 'error',
@@ -48,7 +55,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
         })
       })
     return () => controlador.abort()
-  }, [config, pagina, filtro, revision])
+  }, [config, pagina, filtro, revision, busquedaServidor, estadoServidor, ordenListado, direccion])
   useEffect(() => {
     if (!id) { setDetalle(null); setErrorDetalle(''); return }
     const controlador = new AbortController()
@@ -60,7 +67,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   }, [config, id, revision])
   const filas = consulta.tipo === 'listo' ? consulta.filas : []
   const texto = busqueda.trim().toLocaleLowerCase('es')
-  const visibles = filas.filter(fila => (estado === 'todos' || fila.estado === estado) &&
+  const visibles = config.consultar ? filas : filas.filter(fila => (estado === 'todos' || fila.estado === estado) &&
     (!texto || [fila.id, ...config.columnas.map(c => presentarValor(valorCampo(fila, c.clave)))].some(v => v.toLocaleLowerCase('es').includes(texto))))
   const gestionar = capacidades?.recursos[config.recurso]?.gestionar === true
   const leerMarcasCategoria = capacidades?.recursos.categorias?.leer === true && capacidades?.recursos.marcas?.leer === true && capacidades?.recursos['asignaciones-marca']?.leer === true
@@ -90,22 +97,30 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
     {mensaje && <p role="status" className="mt-4 rounded bg-green-50 p-3 text-green-800">{mensaje}</p>}
     {error && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{error}</p>}
     {errorDetalle && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{errorDetalle}</p>}
-    <div className="mt-6 flex flex-wrap gap-3 rounded-lg border bg-white p-4">
-      {config.filtro && <label className="min-w-64"><span className="mb-1 block text-sm">{config.filtro.etiqueta}</span>
+    <div className="mt-6 flex min-w-0 flex-wrap gap-3 rounded-lg border bg-white p-4">
+      {config.filtro && <label className={config.consultar ? 'min-w-0 w-full sm:w-64' : 'min-w-64'}><span className="mb-1 block text-sm">{config.filtro.etiqueta}</span>
         <SelectorCatalogo referencia={config.filtro.referencia} valor={filtro} actualizar={id => { setFiltro(id); setPagina(1) }} />
       </label>}
-      <label><span className="mb-1 block text-sm">Buscar en esta página</span><input type="search" value={busqueda}
-        onChange={e => setBusqueda(e.target.value)} className="rounded border p-2" /></label>
-      <label><span className="mb-1 block text-sm">Estado</span><select value={estado} onChange={e => setEstado(e.target.value)} className="rounded border bg-white p-2">
+      <label className={config.consultar ? 'min-w-0 w-full sm:w-64' : undefined}><span className="mb-1 block text-sm">{config.consultar ? 'Buscar en todo el listado' : 'Buscar en esta página'}</span><input type="search" value={busqueda} maxLength={config.consultar ? 120 : undefined}
+        onChange={e => { setBusqueda(e.target.value); if (config.consultar) setPagina(1) }} className={`${config.consultar ? 'w-full min-w-0 ' : ''}rounded border p-2`} /></label>
+      <label className="min-w-0"><span className="mb-1 block text-sm">Estado</span><select value={estado} onChange={e => { setEstado(e.target.value); if (config.consultar) setPagina(1) }} className="max-w-full rounded border bg-white p-2">
         <option value="todos">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option>
         {capacidades?.verEliminados && <option value="eliminado">Eliminado</option>}
       </select></label>
+      {config.consultar && <>
+        <label className="min-w-0"><span className="mb-1 block text-sm">Ordenar por</span><select value={ordenListado} onChange={e => { setOrdenListado(e.target.value); setPagina(1) }} className="max-w-full rounded border bg-white p-2">
+          <option value="orden">Orden</option><option value="nombre">Nombre</option><option value="id">ID</option>
+        </select></label>
+        <label className="min-w-0"><span className="mb-1 block text-sm">Dirección</span><select value={direccion} onChange={e => { setDireccion(e.target.value as 'asc' | 'desc'); setPagina(1) }} className="max-w-full rounded border bg-white p-2">
+          <option value="asc">Ascendente</option><option value="desc">Descendente</option>
+        </select></label>
+      </>}
     </div>
     {config.filtro?.obligatorio && !filtro && <p className="mt-5">Selecciona {config.filtro.etiqueta.toLowerCase()} para ver sus asignaciones.</p>}
     {consulta.tipo === 'cargando' && <p role="status" className="mt-5">Cargando…</p>}
     {(consulta.tipo === 'error' || consulta.tipo === 'sin-permiso') && <p role="alert" className="mt-5">{consulta.mensaje}</p>}
     {consulta.tipo === 'listo' && (!config.filtro?.obligatorio || filtro) && <>
-      <p role="status" className="mt-4 text-sm">{visibles.length} de {filas.length} registros en esta página</p>
+      <p role="status" className="mt-4 text-sm">{config.consultar ? `${visibles.length} de ${consulta.total ?? 0} registros encontrados` : `${visibles.length} de ${filas.length} registros en esta página`}</p>
       {visibles.length === 0 ? <p className="mt-5">No hay registros para mostrar.</p> :
         <div className="mt-4 overflow-x-auto rounded-lg border bg-white"><table className="w-full min-w-[750px] text-left text-sm">
           <caption className="sr-only">{config.titulo}</caption><thead className="bg-neutral-100"><tr><th className="p-3">ID</th>
@@ -131,8 +146,8 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
                     className="rounded border border-red-300 px-2 py-1 text-red-700">{valor}</button>)}
               </>}
             </div></td></tr>)}</tbody></table></div>}
-      <div className="mt-5 flex items-center gap-3"><button type="button" disabled={pagina === 1} onClick={() => setPagina(p => p - 1)} className="rounded border px-3 py-2 disabled:opacity-50">Anterior</button>
-        <span>Página {pagina}</span><button type="button" disabled={filas.length < 100 || pagina >= 10000} onClick={() => setPagina(p => p + 1)} className="rounded border px-3 py-2 disabled:opacity-50">Siguiente</button></div>
+      <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" disabled={(consulta.pagina ?? pagina) === 1} onClick={() => setPagina((consulta.pagina ?? pagina) - 1)} className="rounded border px-3 py-2 disabled:opacity-50">Anterior</button>
+        <span>Página {consulta.pagina ?? pagina}{config.consultar && ` de ${Math.max(1, Math.ceil((consulta.total ?? 0) / (consulta.tamanoPagina ?? 100)))}`}</span><button type="button" disabled={config.consultar ? ((consulta.pagina ?? pagina) >= 10000 || (consulta.pagina ?? pagina) * (consulta.tamanoPagina ?? 100) >= (consulta.total ?? 0)) : filas.length < 100 || pagina >= 10000} onClick={() => setPagina((consulta.pagina ?? pagina) + 1)} className="rounded border px-3 py-2 disabled:opacity-50">Siguiente</button></div>
     </>}
     {id && detalle && <ModalPortal titulo={`Detalle · ${config.titulo}`} cerrar={() => navegar(base, { replace: true })}>
       <dl className="grid gap-3 sm:grid-cols-2">{Object.entries(detalle).map(([clave, valor]) => <div key={clave}><dt className="text-xs uppercase text-neutral-500">{clave}</dt>
