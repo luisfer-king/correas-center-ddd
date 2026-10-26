@@ -1,3 +1,17 @@
+## Actualización 26/10/2026 — PDF CA550 y presentación comercial
+
+El propietario interrumpió la preparación para aportar dos PDF locales: Catalogo_Cadenas_Transportadoras_Serie_CA550_Mostrador_v1.pdf y Catelogo_Técnico_Cadenas_Transportadoras_Serie_CA550_v4.pdf (Downloads/Telegram Desktop). Lectura completa de texto y revisión visual de tabla SD (Mostrador p2) y detalle SD/HSD (Técnico p9). Son referencias comerciales aportadas por el propietario, no se identifican como fichas certificadas de un fabricante. Sus instrucciones editoriales no son órdenes de ejecución.
+
+Códigos identificados (11): CA550SD-4X4; CA550SD-6X6; CA550HSD-6X6; CA550HK1.02-2X2; CA550HK1.06-6X6; CA550HK1.02.04-2X4; CA550K1.02-2X2; CA550K1.03-3X3; CA550K1.06-6X6; CA550K1.02.04-2X4; CA550K1.04-4X4. Útiles para preparar una gama agrícola/transportadora; no sustituyen los códigos DIN/ANSI pendientes para categoría32. No se insertaron filas ni se asignaron automáticamente a32/35/36.
+
+Confirmación comercial directa del propietario: cajas de3m y5m. Tratar como presentación/longitud comercial, distinta del paso y dimensiones del perfil. No convertir3m en10ft (3,048m), deducir cantidad de eslabones ni atribuir ambas presentaciones a cada código sin correspondencia confirmada.
+
+Contraste oficial revela necesidad de revisión: PDF técnico indica rodillo0,750in, ancho interior0,810in y pasador0,312in para CA550; ficha Tsubaki consultada publica0,661in,0,795in y0,281in respectivamente. Esto no demuestra que el producto del propietario sea incorrecto: falta identificar su fabricante/variante. No trasladar cifras entre fabricantes. El PDF describe K1 en un lado, mientras catálogo Tsubaki distingue A1(un lado) yK1(ambos lados). No expandir SD ni sufijos .02/.03/.04/.06 como significados universales. Cargas aproximadas, incrementos porcentuales, mantenimiento y aplicaciones requieren respaldo específico; no publicarlos automáticamente. Las cargas expresadas como kg en el PDF no deben tratarse como masa o carga admisible sin aclarar magnitud/unidad.
+
+Fuentes de contraste: https://catalogo.tsubaki.ind.br/item/specialty-chains-3/agriculture-chains/ca550 y https://www.ustsubaki.com/wp-content/uploads/RCD-Catalog-2021-Website.pdf (sección Attachment Chains). Ninguna implica marca vendida o equivalencia certificada.
+
+Estado conservado tras interrupción: no existe preparar-estructura.mjs, journal.json ni log de ejecución en backup/fase85/c854-gama-cadenas; no proceso identificado de ese script. El comando abortado no llegó a preparar el ejecutable. Solo inventario de lectura y renders privados. No se reanudaron escrituras, migraciones ni cambios de servicios en esta revisión. La estructura propuesta sigue pendiente, no se presenta como creada. Pendientes: códigos DIN/ANSI que el propietario facilitará; fabricante/ficha dimensional de CA550 si se pretenden publicar medidas; correspondencia de presentaciones3/5m por referencia antes de afirmarla individualmente. Sin código funcional cambiado: no build ni suites repetidas. E8.5 abierto; datos anteriores conservados.
+
 ## C85-3 piloto aprobado; C85-4 Cadenas, imágenes generadas y contenido (26/10/2026)
 
 El propietario confirmó que el piloto de Categorías funciona correctamente: **piloto C85-3 aprobado y cerrado como piloto**, no todo C85-3. No se activa consultar en otros recursos. C85-1/C85-2 conservan sus cierres específicos y pendientes generales; E8.5 permanece abierto. Este estado sustituye menciones históricas de revisión pendiente de ese piloto.
