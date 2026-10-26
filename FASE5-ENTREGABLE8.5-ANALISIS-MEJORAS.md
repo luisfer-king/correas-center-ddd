@@ -1,3 +1,13 @@
+## C85-2 — Cerrado por aprobación visual del propietario (26/10/2026)
+
+El propietario confirmó expresamente el resultado corregido del commit 90b783252387c808735ac1d66dfa57a1a84db0f7. C85-2 queda cerrado dentro de E8.5. Esta es revisión manual del propietario, distinta de Edge aislado y nunca una automatización en Chrome conectado. No implica aprobación general, cierre de E8.5 ni cierre de la revisión independiente de C85-1. Los pendientes generales de rendimiento, seguridad, indexación y operación siguen vigentes.
+
+## C85-4 / imágenes de categorías — alcance autorizado, parcial
+
+Se autorizó solo la búsqueda/preparación/asociación de fotos de categorías de productos3–6, no C85-4 completo ni C85-3.19activas inventariadas desde BD actual; dos imágenes asignadas con licencia verificada (Retenes18 y O-Rings19),17pendientes con imagen anterior conservada. Matriz única y fuentes/recuperación/evidencias en el informe E8.5, sin duplicar otro plan. Flexibilidad de representación posterior aplicada, sin tratar ausencia de copyright visible como permiso. Nuevas descargas Commons429, no eludidas. La unidad sigue pendiente de revisión visual y de completar fuentes faltantes.
+
+Hallazgos operativos preexistentes anotados, sin ampliar implementación: editar categorías usa versión interna CAS pero no token de cliente; auditoría registra estados y los recibos privados complementan referencias de imágenes. Detalle público individual del producto3 no está habilitado; se comprueba tarjeta pública existente y administración. No se corrigen contratos ni navegación como efecto de asignar fotos. Pendientes técnicos generales/C85-1 independiente continúan; sin build por datos/documentos, sin otros bloques.
+
 ## Decisión vigente C85-2 — Sustitución editorial de la presentación anterior
 
 La instrucción posterior del propietario reemplaza el resumen automático y la Referencia técnica pública, sin borrar sus datos ni administración. Estado: implementado/verificado por el agente, **pendiente de aprobación visual**. Orden: título → descripción BD opcional → marcas asignadas/publicables → búsqueda → resultados/ayuda → tabla. Marcas sin gama quedan tras introducción, sin gama ficticia. Se conservan asociaciones, semántica fabricante/perfil, medidas y fuentes; fabricante continúa oculto como columna pública.

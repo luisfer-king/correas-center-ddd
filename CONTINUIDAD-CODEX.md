@@ -1,3 +1,15 @@
+## C85-2 — Cerrado por aprobación visual del propietario (26/10/2026)
+
+El propietario confirmó expresamente el resultado corregido del commit 90b783252387c808735ac1d66dfa57a1a84db0f7. C85-2 queda cerrado dentro de E8.5. Esta es revisión manual del propietario, distinta de Edge aislado y nunca una automatización en Chrome conectado. No implica aprobación general, cierre de E8.5 ni cierre de la revisión independiente de C85-1. Los pendientes generales de rendimiento, seguridad, indexación y operación siguen vigentes.
+
+## Estado vigente — C85-4 imágenes, intervención acotada y parcial
+
+Autorización exclusiva para imágenes de categorías de productos3/4/5/6. Inventario remoto actual19activas,0inactivas/eliminadas. Los nombres reales son Retenes, Sellos y O-rings; Cadenas; Bandas Transportadoras Pesadas; Bandas Transportadoras Livianas. Solo se asignaron fotos a Retenes18 (Juandev CC BY-SA3.0 con crédito integrado fuera de fotografía) y O-Rings19 (Nagao, dominio público). Dos imágenes nuevas finales;17categorías conservan marcador anterior y quedan pendientes de fuente/permiso/correspondencia, no aprobadas. Ver matriz completa, motivos y fuentes al inicio de FASE5-ENTREGABLE8.5.md. El usuario flexibilizó representación, no se supuso licencia de terceros; Commons respondió429 en nuevas descargas y no se eludió.
+
+Cargas reales por API/Storage y asociación de categoría, sin tocar productos/gamas/marcas. Tres ediciones auditadas (O-Rings tuvo optimización adicional); referencias/objetos originales e intermedio conservados,0borrados. API actual CAS interno, sin versión de cliente y auditoría solo de estados: limitaciones preexistentes documentadas, no nuevo endurecimiento de código. Pausas/relecturas/comparaciones protegen la intervención, sin prometer garantías nuevas.
+
+Edge aislado real: listado/detalle/preview administrativos, recarga, ambos temas en preview, tarjeta pública a320/390/1440/1920. Detalle público individual no habilitado actualmente para este producto: no se cambió menú/ruta; revisar tarjetas en /products/retenes-sellos-y-o-rings. Chrome conectado no verificado. Galería/hoja privada19categorías en backup/fase85/c854-imagenes, fuera de Git. Sin código, build ni suites repetidas; sin correos/Plesk/producción. Propietario puede retomar edición; servicios3003/4175 conservados. Resto de C85-4, C85-3, I2/E9 no iniciados. E8.5 abierto y revisión independiente C85-1 pendiente. Apartados inferiores son historia si contradicen este estado.
+
 ## Estado vigente — C85-2 corregido, pendiente de aprobación visual (25/10 local; 26/10 UTC)
 
 La decisión más reciente sustituye la presentación anterior: título → descripción editorial persistida → marcas explícitas publicables → buscador → contador/ayuda → tabla. Sin resumen automático ni Referencia técnica pública; procedencias y datos técnicos conservados en administración/BD. Sin gama, marcas tras introducción; sin descripción/marcas no hay relleno. Errores siguen explícitos.
