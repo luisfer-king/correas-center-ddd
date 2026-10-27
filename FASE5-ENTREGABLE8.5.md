@@ -1,3 +1,100 @@
+## Estado vigente — cotas nominales de Cadenas (27/10/2026)
+
+Solicitud: investigar diámetro de rodillo, ancho interior, diámetro del pasador y altura de placa H y completar únicamente vacíos. Inventario fresco de las cinco categorías32–36 y sus gamas6/7/9/10/11 mediante API. Añadidas74celdas numéricas de pasador/H respaldadas como referencias nominales de catálogo:36en32,18en33 y20en34. Valores previos conservados exactamente (247/54/68respectivamente); totales actuales283/72/88. Descripciones de filas null, nombres, asociaciones, fuentes anteriores, estados, imágenes, grupos, columnas y restantes campos sin cambios. No se modificaron filas inactivas históricas ni se inventaron cotas de accesorios. Lectura actual antes de cada operación, versión obligatoria y guardado atómico por gama mediante API; recibos previos y comparación exacta posterior, sin reintentos ciegos. Auditoría SQL de solo lectura confirma una edición por cada gama6/7/9. Nueva sesión y consulta pública verificadas para las cinco categorías, sin cambios en35/36 (66celdas cada una).
+
+Fuentes primarias y alcance:
+
+- DIN nominal: https://en.tsubaki.in/products/chain/drive-chain/standard-roller-chain/bs-din-gt4-winner/ (simplex/dúplex; D/H de catálogo). INOX: https://tsubaki.id/products/chain/drive-chain/anti-corrosion-chain/ss-series/bs-ss/ (SS simplex/dúplex). Se respeta diferencia de06B D3.27GT4 vs3.28SS y08B H11.8GT4, SS simplex12.0 frente aSS dúplex11.8; no copiar una familia sobre otra.
+- ANSI estándar: https://en.tsubaki.in/products/chain/drive-chain/standard-roller-chain/ansi-g8/ (D y H, no confundir H con h). ANSI35/35-2 es sin rodillos: diámetro de buje5.08 NO se cargó como diámetro de rodillo; esos dos vacíos son intencionales, no datos faltantes.
+- Serie H100/120/140/160: https://maxcochain.com/wp-content/uploads/2024/09/Roller-Chain-Catalog-No-Cover2023.pdf p152 (PDF150), página renderizada inspeccionada.40H: https://kana.co.jp/pdf/chain60h.pdf p350, PDF oficial descargado/renderizado; D3.97/H11.7. No reutilizar altura de40estándar12.0 ni una varianteHi-Max para40H. HMRB/HMCB ya tenían las cotas: intactas. No se afirma que las marcas de referencia sean las marcas vendidas de cada fila ni se añaden grados de inoxidable, resistencia o equivalencias. La tabla mantiene su alcance nominal; para selección/pedido prevalece el plano del fabricante real.
+
+CA550 pendiente: el propietario confirmó TOP-Q y HITACHI como marcas vendidas. No identifica qué fabricante corresponde a cada fila/configuración ni acredita igualdad de cotas entre ambas. Búsqueda acotada sin ficha primaria específica verificable TOP-Q/HITACHI para las11referencias; catálogo MAXCO consultado no contiene CA550. Catálogo de proveedor BrandonBearing sí enumera ambas referencias HITACHI/TSUBAKI pero no permite atribuir sin ambigüedad cada cota a los aditamentos del inventario: https://brandonbearing.com/wp-content/uploads/2014/07/Cat-Sec-2.pdf . No se usó para rellenar.
+
+Los PDF comerciales suministrados indican para CA550 rodillo19.05 y ancho20.57mm; difieren de la ficha oficialTsubaki (R0.661in,W0.795in,D0.281in,H0.787in) y de Renold(R16.70,W19.81,D7.19,H19.30mm). Fuentes: https://chains.ustsubaki.com/item/specialty-chains-3/agriculture-chains/ca550 y https://www.renold.cn/media/871972/conveyor-china.pdf p44. No se promediaron ni mezclaron fabricantes, unidades o máximos/mínimos. Las88celdas CA550 de35/36 siguen vacías hasta contar con ficha TOP-Q/HITACHI o medidas documentadas y correspondencia por referencia; su falta NO se oculta con CSS. Esta entrega completa la investigación disponible, no todos los campos CA550. Mantener separado CA550H deCA550 y respetar los códigos de aditamento sin reinterpretarlos.
+
+La corrección visual de tabla se prepara separadamente en copia aislada; todavía no se acredita por este cierre de datos. Sin código funcional cambiado en esta unidad, sin build/suites repetidos, migraciones, permisos, correos, limpieza o cambios en otros contextos. Pausa de incorporación visual anunciada, con backend habitual conservado; los datos son permanentes. Evidencias/recuperación privadas: backup/fase85/cadenas-cotas-tablas/antes.json, carga.json, datos-verificados.json, auditoria.json y fuentes. Para revertir, revisar versiones/ediciones posteriores y retirar solo las celdas propias mediante API; nunca restaurar una BD antigua ni borrar registros.
+
+El «Genial me gustó» se registra como impresión favorable de lo observado, no aprobación técnica/visual general ni cierre de E8.5. Los pendientes anteriores de rendimiento extremo, copia de plantilla, Plesk/HTTPS, seguridad y restauración final se conservan. Sin I2/E9, producción, push ni merge.
+
+### Celdas nominales incorporadas
+
+| Categoría | Fila y referencia | Campo | Valor | Fuente |
+|---|---|---|---|---|
+| 32 | 90 · DIN 06B | Diámetro de pasador | 3.27 mm | Tsubaki GT4 |
+| 32 | 90 · DIN 06B | Altura de placa H | 8.20 mm | Tsubaki GT4 |
+| 32 | 92 · DIN 08B | Diámetro de pasador | 4.45 mm | Tsubaki GT4 |
+| 32 | 92 · DIN 08B | Altura de placa H | 11.80 mm | Tsubaki GT4 |
+| 32 | 94 · DIN 10B | Diámetro de pasador | 5.08 mm | Tsubaki GT4 |
+| 32 | 94 · DIN 10B | Altura de placa H | 14.70 mm | Tsubaki GT4 |
+| 32 | 96 · DIN 12B | Diámetro de pasador | 5.72 mm | Tsubaki GT4 |
+| 32 | 96 · DIN 12B | Altura de placa H | 16.10 mm | Tsubaki GT4 |
+| 32 | 98 · DIN 16B | Diámetro de pasador | 8.28 mm | Tsubaki GT4 |
+| 32 | 98 · DIN 16B | Altura de placa H | 21.00 mm | Tsubaki GT4 |
+| 32 | 99 · ANSI 100 | Diámetro de pasador | 9.54 mm | Tsubaki G8 |
+| 32 | 99 · ANSI 100 | Altura de placa H | 30.10 mm | Tsubaki G8 |
+| 32 | 100 · ANSI 100H | Diámetro de pasador | 9.54 mm | MAXCO p152 |
+| 32 | 100 · ANSI 100H | Altura de placa H | 30.17 mm | MAXCO p152 |
+| 32 | 104 · ANSI 120H | Diámetro de pasador | 11.11 mm | MAXCO p152 |
+| 32 | 104 · ANSI 120H | Altura de placa H | 36.20 mm | MAXCO p152 |
+| 32 | 107 · ANSI 140H | Diámetro de pasador | 12.71 mm | MAXCO p152 |
+| 32 | 107 · ANSI 140H | Altura de placa H | 42.23 mm | MAXCO p152 |
+| 32 | 108 · ANSI 140 | Diámetro de pasador | 12.71 mm | Tsubaki G8 |
+| 32 | 108 · ANSI 140 | Altura de placa H | 42.20 mm | Tsubaki G8 |
+| 32 | 111 · ANSI 160H | Diámetro de pasador | 14.29 mm | MAXCO p152 |
+| 32 | 111 · ANSI 160H | Altura de placa H | 48.26 mm | MAXCO p152 |
+| 32 | 112 · ANSI 160 | Diámetro de pasador | 14.29 mm | Tsubaki G8 |
+| 32 | 112 · ANSI 160 | Altura de placa H | 48.20 mm | Tsubaki G8 |
+| 32 | 115 · ANSI 180 | Diámetro de pasador | 17.46 mm | Tsubaki G8 |
+| 32 | 115 · ANSI 180 | Altura de placa H | 54.20 mm | Tsubaki G8 |
+| 32 | 118 · ANSI 200 | Diámetro de pasador | 19.85 mm | Tsubaki G8 |
+| 32 | 118 · ANSI 200 | Altura de placa H | 60.30 mm | Tsubaki G8 |
+| 32 | 120 · ANSI 35 | Diámetro de pasador | 3.59 mm | Tsubaki G8 |
+| 32 | 120 · ANSI 35 | Altura de placa H | 9.00 mm | Tsubaki G8 |
+| 32 | 123 · ANSI 40H | Diámetro de pasador | 3.97 mm | KANA p350 |
+| 32 | 123 · ANSI 40H | Altura de placa H | 11.70 mm | KANA p350 |
+| 32 | 124 · ANSI 40 | Diámetro de pasador | 3.97 mm | Tsubaki G8 |
+| 32 | 124 · ANSI 40 | Altura de placa H | 12.00 mm | Tsubaki G8 |
+| 32 | 126 · ANSI 41 | Diámetro de pasador | 3.59 mm | Tsubaki G8 |
+| 32 | 126 · ANSI 41 | Altura de placa H | 9.80 mm | Tsubaki G8 |
+| 33 | 160 · DIN 06B · INOX | Diámetro de pasador | 3.28 mm | Tsubaki SS |
+| 33 | 160 · DIN 06B · INOX | Altura de placa H | 8.20 mm | Tsubaki SS |
+| 33 | 161 · DIN 06B-2 · INOX | Diámetro de pasador | 3.28 mm | Tsubaki SS |
+| 33 | 161 · DIN 06B-2 · INOX | Altura de placa H | 8.20 mm | Tsubaki SS |
+| 33 | 162 · DIN 08B · INOX | Diámetro de pasador | 4.45 mm | Tsubaki SS |
+| 33 | 162 · DIN 08B · INOX | Altura de placa H | 12.00 mm | Tsubaki SS |
+| 33 | 163 · DIN 08B-2 · INOX | Diámetro de pasador | 4.45 mm | Tsubaki SS |
+| 33 | 163 · DIN 08B-2 · INOX | Altura de placa H | 11.80 mm | Tsubaki SS |
+| 33 | 164 · DIN 10B · INOX | Diámetro de pasador | 5.08 mm | Tsubaki SS |
+| 33 | 164 · DIN 10B · INOX | Altura de placa H | 14.70 mm | Tsubaki SS |
+| 33 | 165 · DIN 10B-2 · INOX | Diámetro de pasador | 5.08 mm | Tsubaki SS |
+| 33 | 165 · DIN 10B-2 · INOX | Altura de placa H | 14.70 mm | Tsubaki SS |
+| 33 | 166 · DIN 12B · INOX | Diámetro de pasador | 5.72 mm | Tsubaki SS |
+| 33 | 166 · DIN 12B · INOX | Altura de placa H | 16.10 mm | Tsubaki SS |
+| 33 | 167 · DIN 16B-2 · INOX | Diámetro de pasador | 8.28 mm | Tsubaki SS |
+| 33 | 167 · DIN 16B-2 · INOX | Altura de placa H | 21.00 mm | Tsubaki SS |
+| 33 | 168 · DIN 16B · INOX | Diámetro de pasador | 8.28 mm | Tsubaki SS |
+| 33 | 168 · DIN 16B · INOX | Altura de placa H | 21.00 mm | Tsubaki SS |
+| 34 | 127 · DIN 06B-2 | Diámetro de pasador | 3.27 mm | Tsubaki GT4 |
+| 34 | 127 · DIN 06B-2 | Altura de placa H | 8.20 mm | Tsubaki GT4 |
+| 34 | 128 · DIN 08B-2 | Diámetro de pasador | 4.45 mm | Tsubaki GT4 |
+| 34 | 128 · DIN 08B-2 | Altura de placa H | 11.80 mm | Tsubaki GT4 |
+| 34 | 129 · DIN 10B-2 | Diámetro de pasador | 5.08 mm | Tsubaki GT4 |
+| 34 | 129 · DIN 10B-2 | Altura de placa H | 14.70 mm | Tsubaki GT4 |
+| 34 | 130 · DIN 16B-2 | Diámetro de pasador | 8.28 mm | Tsubaki GT4 |
+| 34 | 130 · DIN 16B-2 | Altura de placa H | 21.00 mm | Tsubaki GT4 |
+| 34 | 131 · ANSI 120-2 | Diámetro de pasador | 11.11 mm | Tsubaki G8 |
+| 34 | 131 · ANSI 120-2 | Altura de placa H | 36.20 mm | Tsubaki G8 |
+| 34 | 133 · ANSI 160-2 | Diámetro de pasador | 14.29 mm | Tsubaki G8 |
+| 34 | 133 · ANSI 160-2 | Altura de placa H | 48.20 mm | Tsubaki G8 |
+| 34 | 134 · ANSI 180-2 | Diámetro de pasador | 17.46 mm | Tsubaki G8 |
+| 34 | 134 · ANSI 180-2 | Altura de placa H | 54.20 mm | Tsubaki G8 |
+| 34 | 135 · ANSI 200-2 | Diámetro de pasador | 19.85 mm | Tsubaki G8 |
+| 34 | 135 · ANSI 200-2 | Altura de placa H | 60.30 mm | Tsubaki G8 |
+| 34 | 136 · ANSI 35-2 | Diámetro de pasador | 3.59 mm | Tsubaki G8 |
+| 34 | 136 · ANSI 35-2 | Altura de placa H | 9.00 mm | Tsubaki G8 |
+| 34 | 137 · ANSI 40-2 | Diámetro de pasador | 3.97 mm | Tsubaki G8 |
+| 34 | 137 · ANSI 40-2 | Altura de placa H | 12.00 mm | Tsubaki G8 |
+
 ## Estado vigente — INOX confirmado y publicado (27/10/2026)
 
 El propietario confirmó que Acero Inoxidable33 ofrece las mismas referencias DIN indicadas para32. Esto resuelve exclusivamente la lista de INOX:06B,06B-2,08B,08B-2,10B,10B-2,12B,16B-2 y16B; no confirma referencias ANSI/H/HMRB/HMCB ni supone aprobación visual de las demás unidades. Sustituye el pendiente de identificación de referencias de33 del corte anterior.
