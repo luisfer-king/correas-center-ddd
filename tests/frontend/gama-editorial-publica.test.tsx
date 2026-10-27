@@ -18,6 +18,7 @@ test('orden editorial explícito, marcas únicas y tabla íntegra sin resumen ni
  try{await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={gama} marcas={[...marcas,...marcas]}/></MemoryRouter>))
  const seccion=document.querySelector('.gama-publica')!
  assert.deepEqual(Array.from(seccion.children).slice(0,7).map(e=>e.className||e.tagName),['H2','gama-editorial','catalogo-marcas-categoria','gama-buscar','P','gama-orientacion','gama-tabla-scroll'])
+ assert.equal(document.querySelector('caption>.gama-tabla-titulo')?.textContent,gama.titulo+' · Especificaciones técnicas')
  assert.equal(document.querySelectorAll('.catalogo-marcas-categoria li').length,1)
  assert.equal(document.querySelectorAll('.gama-resumen,.gama-referencia').length,0)
  for(const texto of ['elementos publicados en esta gama','Perfiles y elementos','Familias y grupos','Datos, medidas y unidades','Referencia técnica','Origen conservado','Sin grupo'])assert(!document.body.textContent?.includes(texto))
@@ -32,4 +33,48 @@ test('descripción enriquecida vacía y marcas ausentes no crean contenedores de
  assert.equal(document.querySelectorAll('.gama-editorial,.catalogo-marcas-categoria').length,0)
  assert.equal(document.querySelector('.gama-publica')?.children[1].className,'gama-buscar')
  }finally{await act(async()=>root.unmount())}
+})
+
+
+test('controles horizontales reflejan límites, cambios de ancho y limpian el observador',async()=>{
+ const root=createRoot(document.getElementById('root')!)
+ let desconectados=0
+ const observados:Element[]=[]
+ let medir=()=>{}
+ class ObservadorSintetico {
+  constructor(callback:()=>void){medir=callback}
+  observe(elemento:Element){observados.push(elemento)}
+  disconnect(){desconectados++}
+ }
+ Object.defineProperty(globalThis,'ResizeObserver',{value:ObservadorSintetico,configurable:true})
+ try{
+  await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={gama}/></MemoryRouter>))
+  const region=document.querySelector<HTMLDivElement>('.gama-tabla-scroll')!
+  assert.equal(document.querySelectorAll('.gama-tabla-controles').length,0)
+  assert.deepEqual(observados,[region,region.querySelector('table')])
+  let ancho=300
+  Object.defineProperties(region,{clientWidth:{get:()=>ancho},scrollWidth:{get:()=>1000}})
+  region.scrollBy=({left}:ScrollToOptions)=>{
+   region.scrollLeft=Math.max(0,Math.min(1000-ancho,region.scrollLeft+(left??0)))
+   region.dispatchEvent(new window.Event('scroll'))
+  }
+  await act(async()=>medir())
+  const izquierda=()=>document.querySelector<HTMLButtonElement>('[aria-label="Desplazar tabla a la izquierda"]')!
+  const derecha=()=>document.querySelector<HTMLButtonElement>('[aria-label="Desplazar tabla a la derecha"]')!
+  assert.equal(izquierda().disabled,true);assert.equal(derecha().disabled,false)
+  assert.equal(derecha().getAttribute('aria-controls'),region.id)
+  await act(async()=>{derecha().click();derecha().click();derecha().click()})
+  assert.equal(region.scrollLeft,700)
+  assert.equal(izquierda().disabled,false);assert.equal(derecha().disabled,true)
+  await act(async()=>izquierda().click())
+  assert.equal(region.scrollLeft,460);assert.equal(derecha().disabled,false)
+  assert.deepEqual(Array.from(document.querySelectorAll('tbody td')).map(e=>e.textContent),['8','14'])
+  ancho=1000;region.scrollLeft=0
+  await act(async()=>window.dispatchEvent(new window.Event('resize')))
+  assert.equal(document.querySelectorAll('.gama-tabla-controles').length,0)
+ }finally{
+  await act(async()=>root.unmount())
+  assert.equal(desconectados,1)
+  Reflect.deleteProperty(globalThis,'ResizeObserver')
+ }
 })
