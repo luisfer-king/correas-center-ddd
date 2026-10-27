@@ -1,3 +1,30 @@
+## Estado vigente — referencia genérica CA550 autorizada (27/10/2026)
+
+Nueva decisión del propietario: completar las cuatro cotas vacías de35/36 usando datos genéricos de referencia, sin esperar ficha específica de marca. Sustituye el bloqueo anterior de88celdas, pero no constituye una afirmación de igualdad dimensional entre todos los fabricantes ni certificación del inventario TOP-Q/HITACHI. Se investigó y seleccionó un único conjunto coherente del catálogo primario PTI Europa, página2: https://pti.eu/pdf/chains/Agriculture%20Chains/CA.pdf . Descargado y página renderizada inspeccionada; contrastado con SKF Agricultural Roller Chains p36: https://cdn-adepci4.actonsoftware.com/acton/cdna/26359/f-b1d497c1-a966-4fd9-8e06-3071559be595/1/0/Agri%20Chain%20Catalogue.pdf . No promediar ni mezclar las cifras divergentes de fuentes anteriores.
+
+| Serie de referencia | Rodillo d1 máximo | Ancho interior b1 mínimo | Pasador d2 máximo | Altura de placa del cuerpo h2 máxima |
+|---|---|---|---|---|
+|CA550|16.87mm|19.81mm|7.19mm|19.30mm|
+|CA550H|16.74mm|20.00mm|7.14mm|19.10mm|
+
+Aplicación por la Serie/norma YA guardada, no por marca ni deducción de prefijos: en cada gama10filas estaban identificadas CA550 y1(CA550HSD-6X6) CA550H. Se conservan literalmente HK1/K1/SD y patrones; no se reclasificaron filas HK1, asociaciones o códigos por esta petición. H del campo del sitio corresponde aquí a h2 del cuerpo de cadena de la referencia, NO altura del aditamento. No incorporar espesor, cargas, longitudes, dientes u otras medidas fuera de las solicitadas.
+
+Gamas10/11 de categorías35Transportador y36Agrícolas: añadidas44celdas por gama,88total; cada una conserva11filas y pasa66→110valores. Solo vacíos, sin reemplazar ninguna celda anterior, descripción de fila null. Lectura fresca y versión antes de PUT único atómico de44celdas por gama; resultado reconciliado exacto, luego descripción editorial actualizada mediante PATCH/version con campos vigentes, conservando el texto previo salvo la frase de dimensiones no publicadas ya obsoleta. Declara explícitamente referencia genérica, máximos/mínimo y cuerpo de cadena; no atribuye PTI/SKF como marca vendida. Categorías, imágenes, familias, grupos, marcas, plantilla, otras gamas y estados intactos. No migraciones ni cambios de permisos. Dos ediciones auditadas por gama (valores+editorial) confirmadas mediante lectura SQL; no afirmar atomicidad global de ambas categorías o de importación completa.
+
+Nueva sesión API: persistencia exacta de88celdas y todos los valores previos, cuatro campos completos en cada una de22filas y público200. La prueba visual aislada también muestra110celdas públicas por categoría,0guiones de falta de valor,11filas/10columnas. Datos permanentes, no fixtures. Recibos previos, correspondencia, fuentes y evidencias privadas en backup/fase85/ca550-generica/carga.json, datos-verificados.json, auditoria.json y referencia-ca550-p2.png; fuera de Git. Reversión solo sobre celdas propias previa revisión de versiones posteriores y mediante API, sin restaurar BD ni borrar registros reales.
+
+La corrección de escritorio se prepara en copia aislada y se verifica/entrega en unidad de código separada. Solo datos/documentación en este commit, sin build o suites repetidos por la carga. Se conserva el avance previo74cotas de32–34. No aprobación visual general por «Genial», E8.5 abierto; sin otros lotes, I2/E9, correo, Plesk/DNS/producción, push o merge.
+
+### Descripciones editoriales actualizadas
+
+**Categoría 35**
+
+> Referencias CA550 y CA550H con aditamentos SD, K1 y HK1 y patrones identificados en el catálogo comercial. Paso nominal de referencia: 41,4 mm. Los códigos de aditamento y patrones se conservan tal como figuran en el catálogo; la geometría, orientación y separación deben confirmarse por referencia. Dimensiones genéricas de referencia del cuerpo de cadena según la serie indicada: diámetro de rodillo y pasador máximos, ancho interior mínimo y altura de placa máxima, en mm; no incluyen la altura del aditamento ni certifican un lote o fabricante concreto. Confirmar dimensiones y compatibilidad antes del pedido. Armado, aditamentos y eslabones de unión o acodados según compatibilidad y disponibilidad. Presentación comercial en cajas de 3 m y 5 m; confirmar la correspondiente a cada referencia.
+
+**Categoría 36**
+
+> Referencias CA550 y CA550H con aditamentos SD, K1 y HK1 y patrones identificados en el catálogo comercial. Paso nominal de referencia: 41,4 mm. Los códigos de aditamento y patrones se conservan tal como figuran en el catálogo; la geometría, orientación y separación deben confirmarse por referencia. Dimensiones genéricas de referencia del cuerpo de cadena según la serie indicada: diámetro de rodillo y pasador máximos, ancho interior mínimo y altura de placa máxima, en mm; no incluyen la altura del aditamento ni certifican un lote o fabricante concreto. Confirmar dimensiones y compatibilidad antes del pedido. Armado, aditamentos y eslabones de unión o acodados según compatibilidad y disponibilidad. Presentación comercial en cajas de 3 m y 5 m; confirmar la correspondiente a cada referencia.
+
 ## Estado vigente — tablas públicas de Cadenas accesibles completas (27/10/2026)
 
 Corregida la presentación compartida de gamas, especialmente Agrícolas. Diagnóstico real previo:11filas y10columnas técnicas presentes; viewport320/390 con región278/348px y tabla1280px; escritorio1440/1920 con región1214px y tabla1300px. Las últimas columnas estaban fuera de pantalla y el único scrollbar estaba al pie de una tabla larga; encabezados se partían dentro de palabras. Además, caption de tabla ancha quedaba cortado en móvil. Las celdasCA550 vacías son un pendiente de datos separado, no contenido oculto por este defecto visual.
