@@ -1,3 +1,91 @@
+## Estado vigente — gamas adicionales de Cadenas (27/10/2026 UTC; 26/10 Bolivia)
+
+Confirmación del propietario aplicada: Transmisión34 usa las referencias dúplex confirmadas; Transportador35 y Agrícolas36 comparten las11 referencias CA550/aditamentos de los PDF autorizados. Se permite separar el contenido de32. INOX33 solo se describió como «la mayoría» de las referencias anteriores: NO equivale a confirmar todas, sus grados de material ni versiones H/HMRB/HMCB. Estructura preparada inactiva, sin filas supuestas; solicitada la lista o excepciones precisas para publicar. No declarar esta parte terminada.
+
+| Categoría | Gama | Estado y contenido | Columnas administrativas / celdas |
+|---|---|---|---|
+|32 Rodillos de Precisión|6|26 filas activas;37 registros conservados,11 dúplex inactivados|9 /247, sin pérdida|
+|33 Acero Inoxidable|7|Inactiva; estructura de plantilla,0 filas; pendiente confirmar oferta INOX|9 /0|
+|34 Transmisión|9|Activa;11 referencias dúplex confirmadas|9 /68|
+|35 Transportador|10|Activa;11 referencias CA550 con aditamentos|11 /66|
+|36 Agrícolas|11|Activa; mismas11 referencias CA550 autorizadas para esta categoría|11 /66|
+
+Todas las descripciones de filas permanecen null. La plantilla del producto4 continúa siendo gama6; no se sustituyó ni se cambió a herencia automática. Estructura común basada en esa plantilla, con atributos44 Aditamento de cadena y45 Patrón de aditamentos de cadena (texto), añadidos exclusivamente como columnas de35/36. Fabricante conserva rol interno y sigue fuera de la tabla pública. Sin migraciones ni cambios de esquema, permisos, imágenes, categorías, marcas o menús reales. Los datos incorporados son permanentes, no fixtures.
+
+Separación autorizada y reversible: una vez comparadas las68 celdas dúplex del destino, se inactivaron en32 solo filas91,93,95,97,103,105,109,113,116,119,121. No se borraron UUID/IDs, valores, relaciones ni auditoría. Los247 valores originales son idénticos al recibo previo; las26 filas restantes conservadas. La introducción editorial de32 se ajustó para remitir las referencias dúplex a Transmisión, sin cambiar campos de categoría ni descripciones de filas. Cada escritura leyó/comprobó versión vigente; un cambio concurrente habría detenido el procedimiento. No se restauraron datos ni se usaron registros reales para variantes de prueba.
+
+Fuentes: referencias ofrecidas y distribución confirmadas por el propietario; PDF autorizados Catalogo_Cadenas_Transportadoras_Serie_CA550_Mostrador_v1.pdf y Catelogo_Técnico_Cadenas_Transportadoras_Serie_CA550_v4.pdf. Paso nominal CA55041,4 mm contrastado con ficha oficial U.S.Tsubaki (1.630in nominal; https://chains.ustsubaki.com/item/specialty-chains-3/agriculture-chains/ca550). No se trasladaron otras cotas específicas Tsubaki al inventario sin fabricante confirmado ni se interpretaron patrones como una medida universal. El catálogo comercial no sustituye el plano de pedido. Dúplex conserva exactamente las fuentes nominales ya documentadas en gama6 (Tsubaki DIN/ANSI y MAXCO C107 Hi-Max); no implica equivalencia DIN/ANSI. Presentaciones3/5m en introducción general, sin asumir presentación por referencia ni convertir10ft en3m. No cargas/resistencias, grados304/316, pasos alternativos ni dimensiones sin respaldo.
+
+Verificación real: persistencia exacta por fila/columna/tipo/valor, solo normalización de ceros finales decimales; nueva sesión API y recarga de las cinco administraciones. Público32/34/35/36 devuelve200 con26/11/11/11 filas activas;33 devuelve404 por gama inactiva, no error ocultado. Auditoría SQL de solo lectura confirmó eventos de las cuatro gamas creadas y separación de32 (230 eventos del corte, incluidas lecturas; no usar ese total como número de escrituras). Edge aislado, NO Chrome conectado: seis recorridos públicos34/35/36 en320/1440,11 filas cada uno y sin scroll horizontal de página; tabla conserva scroll interno. Capturas de CA550 escritorio y dúplex móvil inspeccionadas directamente. El primer comprobador arrancó durante el reinicio y agotó espera de acceso; el segundo recuperó toda administración pero esperó una tabla diferida sin acercarse a la sección. Código confirma IntersectionObserver350 px: prueba corregida con scroll al bloque y seis resultados reales satisfactorios. Esos vencimientos no acreditan un nuevo fallo de persistencia ni explican/eliminan el pico histórico3 min. No aprobación visual del propietario todavía.
+
+Incidencias conservadas: copia de plantilla a34 devolvió503 al vencer su transacción; consulta posterior404 confirmó rollback y ausencia de gama antes de continuar. No hubo reintento ciego ni aumento de timeout. Para esta carga se construyó la estructura equivalente mediante operaciones independientes de API existentes y auditadas (no se afirma atomicidad de toda la importación). Cada guardado de celdas fue una operación atómica dentro del límite1000. La fiabilidad del comando copiar-plantilla en este recorrido queda pendiente de diagnóstico específico; la construcción manual NO se declara corrección de ese fallo ni reabre las pruebas ya aprobadas de guardados masivos. Hueco de secuencia8 esperado tras rollback, no se rellenó. La primera transformación de aditamento confundía H de HK1 con prefijo de familia: corregidas por API las seis celdas afectadas, preservando HK1.02/HK1.06/HK1.02.04 completos y comprobación final exacta; recibos/auditoría conservan ambas versiones.
+
+Pausa de escritura/incorporación anunciada y terminada. Servicios habituales3003PID42272/4175PID42536, nueva consulta de Menús real comprobada; administración disponible para retomar edición. Sin nuevas escrituras después de la confirmación de fin de pausa. Preparación, código, build y15 pruebas de Menús documentados en la unidad anterior; no se repitió build por esta documentación/carga. Despacho continúa apagado y modo prueba; sin correos, Plesk/DNS/producción, I2/E9, push ni merge. E8.5 abierto, revisión manual de esta unidad pendiente; se conservan los cierres específicos y demás pendientes técnicos/producción.
+
+Recuperación: recibos privados completos backup/fase85/cadenas-resto/carga.json y ajuste-final.json contienen originales, versiones, correspondencia y resultados; inventario.json, auditoria.json, verificacion.json y publico-verificado.json separan datos y navegador. No versionarlos. Ante reversión autorizada, comprobar ediciones posteriores y dependencias, inactivar solo gamas propias y reactivar las11 filas originales si procede mediante versión/API; no borrar filas, atributos compartidos ni restaurar BD. Mantener plantilla6 y ediciones del propietario. No ejecutar los scripts de carga otra vez para «actualizar» inventarios.
+
+Revisión: /portal/catalogo/categorias/34/gama, /35/gama, /36/gama y /33/gama para estructura pendiente; páginas públicas /products/cadenas/transmision, /transportador y /agricolas (mismo prefijo /products/cadenas/). Desplazarse hasta la gama para activar carga diferida y horizontalmente dentro de la tabla; buscar referencia y recargar. INOX no presenta gama pública hasta confirmar referencias.
+
+### Registros y decisiones de la ampliación Cadenas
+
+| Categoría | Fila ID | Referencia |
+|---|---|---|
+|34|127|DIN 06B-2|
+|34|128|DIN 08B-2|
+|34|129|DIN 10B-2|
+|34|130|DIN 16B-2|
+|34|131|ANSI 120-2|
+|34|132|ANSI 140-2HMCB|
+|34|133|ANSI 160-2|
+|34|134|ANSI 180-2|
+|34|135|ANSI 200-2|
+|34|136|ANSI 35-2|
+|34|137|ANSI 40-2|
+|35|138|CA550SD-4X4|
+|35|139|CA550SD-6X6|
+|35|140|CA550HSD-6X6|
+|35|141|CA550HK1.02-2X2|
+|35|142|CA550HK1.06-6X6|
+|35|143|CA550HK1.02.04-2X4|
+|35|144|CA550K1.02-2X2|
+|35|145|CA550K1.03-3X3|
+|35|146|CA550K1.06-6X6|
+|35|147|CA550K1.02.04-2X4|
+|35|148|CA550K1.04-4X4|
+|36|149|CA550SD-4X4|
+|36|150|CA550SD-6X6|
+|36|151|CA550HSD-6X6|
+|36|152|CA550HK1.02-2X2|
+|36|153|CA550HK1.06-6X6|
+|36|154|CA550HK1.02.04-2X4|
+|36|155|CA550K1.02-2X2|
+|36|156|CA550K1.03-3X3|
+|36|157|CA550K1.06-6X6|
+|36|158|CA550K1.02.04-2X4|
+|36|159|CA550K1.04-4X4|
+
+CA550: seis valores por fila (serie,1 hilera,paso41.4 mm,ejecución,aditamento,patrón). Aditamentos SD,HK1.02,HK1.06,HK1.02.04,K1.02,K1.03,K1.06,K1.02.04,K1.04; patrones literales4X4/6X6/2X2/2X4/3X3 según referencia, sin reinterpretación dimensional. CA550HSD conserva identificación CA550H+SD; HK1 no se convierte en K1. Cotas de rodillo, ancho interior, pasador y altura sin confirmar quedan sin valor, no cero. Se reutilizan dimensiones nominales ya documentadas de las11 dúplex sin ampliarlas.
+
+Introducciones editoriales definitivas editables:
+
+**Categoría 34**
+
+> Referencias dúplex DIN/ISO serie B y ANSI serie A, incluida la referencia HITACHI Hi-Max confirmada. Dimensiones nominales de referencia en milímetros (mm): paso, diámetro de rodillo, ancho interior y, cuando están documentados para la referencia, diámetro de pasador y altura de placa. ANSI 35-2 es sin rodillos. Las series no son equivalentes por compartir el paso. Presentación comercial en cajas de 3 m y 5 m; confirmar la presentación de cada referencia. Armado y eslabones de unión o acodados según compatibilidad y disponibilidad.
+
+**Categoría 35**
+
+> Referencias CA550 y CA550H con aditamentos SD, K1 y HK1 y patrones identificados en el catálogo comercial. Paso nominal de referencia: 41,4 mm. Los códigos de aditamento y patrones se conservan tal como figuran en el catálogo; la geometría, orientación y separación deben confirmarse por referencia. No se publican dimensiones de rodillo, pasador o placas sin respaldo específico. Armado, aditamentos y eslabones de unión o acodados según compatibilidad y disponibilidad. Presentación comercial en cajas de 3 m y 5 m; confirmar la correspondiente a cada referencia.
+
+**Categoría 36**
+
+> Referencias CA550 y CA550H con aditamentos SD, K1 y HK1 y patrones identificados en el catálogo comercial. Paso nominal de referencia: 41,4 mm. Los códigos de aditamento y patrones se conservan tal como figuran en el catálogo; la geometría, orientación y separación deben confirmarse por referencia. No se publican dimensiones de rodillo, pasador o placas sin respaldo específico. Armado, aditamentos y eslabones de unión o acodados según compatibilidad y disponibilidad. Presentación comercial en cajas de 3 m y 5 m; confirmar la correspondiente a cada referencia.
+
+**Categoría32**
+
+> Referencias DIN/ISO serie B y ANSI serie A, simplex; las referencias dúplex se presentan en la gama de Transmisión, con variantes reforzadas H y referencias HITACHI Hi-Max. Dimensiones nominales de referencia en milímetros (mm): paso entre centros, diámetro del rodillo, ancho interior, diámetro del pasador y altura de placa cuando están documentados. La serie ANSI 35 es sin rodillos. Las medidas dependen de la referencia y del fabricante; no implican equivalencia entre DIN y ANSI. Presentación comercial en cajas de 3 m y 5 m; confirmar la presentación correspondiente a cada referencia. Armado, eslabones de unión, eslabones acodados y aditamentos según referencia y disponibilidad.
+
+Comprobación final: HTTP200 de backend /api/health, frontend y /api/health por proxy. Instancias auxiliares3004/4176 detenidas tras identificar sus procesos; servicios habituales conservados. Solo cambios documentales en este segundo commit; no nueva compilación ni pruebas repetidas.
+
 ## Estado vigente — Menús con destino y búsqueda global (27/10/2026 UTC; 26/10 Bolivia)
 
 Petición del propietario incorporada dentro de E8.5: el listado muestra Elemento y una columna Destino con nombre, tipo (Producto, Aplicación o Servicio) e ID. La búsqueda incluye elemento/grupo, ID, ruta y nombre del destino; se aplica en servidor junto con estado, empresa y bajas autorizadas antes del conteo y paginación. Orden estable orden+ID; página fuera de rango ajustada al último resultado. No descarga todo el conjunto al navegador ni hace búsquedas por cada fila.
