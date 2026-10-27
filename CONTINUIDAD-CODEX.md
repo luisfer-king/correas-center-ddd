@@ -1,3 +1,13 @@
+## Pendiente puntual 26/10/2026 — habilitar detalle público de Cadenas
+
+Propietario solicita activar menú/detalle público de Cadenas para revisar gama32. Menú real4, empresa1, destino producto4, ruta /products/cadenas/, activo y mostrar=true; cargar_submenu=inactivo. No se ha cambiado todavía.
+
+Lecturas API CMS (general y menú4) rechazadas con400 Solicitud inválida. Diagnóstico por caso ObtenerMenu real con credencial limitada, identidad de sesión validada y permisos existentes: Fechas inconsistentes. Causa comprobada en ítems17–21: creado_en timestamptz=2026-10-13 04:09:09.209773+00; actualizado_en timestamp sin zona=2026-10-13 00:09:09.210. Prisma interpreta este último como UTC, anterior a creación, y el dominio rechaza el agregado. El mapper con pg/fecha local no reproduce el error; no confundirlo con la lectura real Prisma. No es defecto de la tabla nueva ni de sus datos. No se han auditado todos los demás menús.
+
+Se pidió confirmar interpretación histórica como hora de Bolivia y autorizar normalización puntual de actualizado_en en esos cinco ítems (+4h hacia UTC), con recibo privado de originales, comprobación de versiones y auditoría; posteriormente activar cargarSubmenu por EditarMenu conservando resto del agregado. No ejecutar esa normalización sin respuesta. No desactivar validaciones, cambiar tipos/esquemas globales ni editar por SQL el interruptor para esquivar el error.
+
+Evidencia privada: backup/fase85/c854-gama-cadenas/menu-inventario.json, menu-fechas.json y diagnóstico de caso. Ninguna escritura de negocio o configuración realizada en esta continuación. Servicios conservados, sin pausa/HMR/reinicio. La gama6 y plantilla permanecen; estado público deshabilitado sigue vigente hasta resolver. Sin build o suites por documentación/lecturas. E8.5 abierto.
+
 ## Estado vigente 26/10/2026 — gama Rodillos de Precisión y plantilla Cadenas
 
 Aclaraciones del propietario aplicadas: 100H exclusivamente ANSI (sin equivalencia con 20B-1), 140-HMRB corregido y fabricante HITACHI para HMRB/HMCB. Creada por API autorizada la gama 6 de categoría 32, producto 4 Cadenas: 37 filas (9 DIN + 28 ANSI), 9 columnas (8 destinadas al público y Fabricante interno), 247 celdas; descripciones de filas null. Plantilla del producto 4=gama 6. Copias futuras independientes; no se copió a 33–36 ni se incluyeron CA550 o accesorios como si fueran códigos DIN/ANSI. Sin migraciones ni código funcional.
