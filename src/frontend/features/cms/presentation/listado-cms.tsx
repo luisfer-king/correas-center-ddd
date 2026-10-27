@@ -8,7 +8,7 @@ import { FormularioMenu } from './formulario-menu'
 import { FormularioContenidoSeccion } from './formulario-contenido-seccion'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import type { ConsultaCms, RegistroBaseCms, RecursoCms, VersionCms } from '../api/modelos-cms'
+import type { ConsultaCms, PaginaCms, RegistroBaseCms, RecursoCms, VersionCms } from '../api/modelos-cms'
 import type { CampoCms, DatosFormularioCms } from './campos-cms'
 import { leerCampoCms } from './campos-cms'
 import { FormularioCms } from './formulario-cms'
@@ -18,7 +18,7 @@ import { MetadataSeccion } from './metadata-seccion'
 type RegistroVista = RegistroBaseCms & Record<string,unknown>
 export type ConfiguracionVistaCms = {
  recurso: RecursoCms; ruta: string; titulo: string; crear: CampoCms[]; editar: CampoCms[]; filtros: string[];
- api: { listar: (consulta?: ConsultaCms, signal?: AbortSignal) => Promise<RegistroVista[]>; obtener: (id: string | number, signal?: AbortSignal) => Promise<RegistroVista>;
+ api: { consultar?: (consulta: ConsultaCms & { q?: string }, signal?: AbortSignal) => Promise<PaginaCms<RegistroVista>>; listar: (consulta?: ConsultaCms, signal?: AbortSignal) => Promise<RegistroVista[]>; obtener: (id: string | number, signal?: AbortSignal) => Promise<RegistroVista>;
  crear: (datos: DatosFormularioCms) => Promise<RegistroVista>; editar: (id: string | number, version: VersionCms, datos: DatosFormularioCms) => Promise<RegistroVista>;
  accion: (id: string | number, version: VersionCms, accion: string, datos?: object) => Promise<RegistroVista> }
 }
@@ -29,8 +29,10 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
  const capacidades = usarCapacidadesCms(); const permisos = capacidades.recursos[c.recurso]; const config = c.ruta === 'configuracion-sitio'
  const [params,setParams] = useSearchParams(); const [pagina,setPagina] = useState(0); const [estado,setEstado] = useState(''); const [eliminados,setEliminados] = useState(false)
  const [busqueda,setBusqueda] = useState(''); const [filas,setFilas] = useState<RegistroVista[]>([]); const [cargando,setCargando] = useState(true); const [error,setError] = useState(''); const [aviso,setAviso] = useState(''); const [revision,setRevision] = useState(0)
+ const [total,setTotal] = useState(0); const [limite,setLimite] = useState(25)
  const [dialogo,setDialogo] = useState<Dialogo>(); const [ocupado,setOcupado] = useState(false); const bloqueo = useRef(false); const vivo = useRef(true); const peticionDetalle = useRef<AbortController | null>(null)
  useEffect(() => { vivo.current = true; return () => { vivo.current = false; peticionDetalle.current?.abort() } },[])
+ const busquedaGlobal = c.api.consultar ? busqueda : ''
  const filtros = c.filtros.map(k => `${k}=${params.get(k) ?? ''}`).join('&')
  useEffect(() => {
   const abortar = new AbortController(); setError(''); setFilas([]); setCargando(true)
@@ -39,11 +41,20 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
   for (const k of c.filtros) { const valor = params.get(k); if (valor) (consulta as Record<string,unknown>)[k] = valor }
   if (config && estado) consulta.activo = estado === 'sin-definir' ? 'sin-definir' : estado === 'activo'
   if (!config) { if (estado) consulta.estado = estado; if (capacidades.verEliminados && (eliminados || estado === 'eliminado')) consulta.incluirEliminados = true }
-  void c.api.listar(consulta,abortar.signal).then(datos => { if (!abortar.signal.aborted) setFilas(datos) }).catch(e => { if (!abortar.signal.aborted) setError(mensajeError(e)) }).finally(() => { if (!abortar.signal.aborted) setCargando(false) })
-  return () => abortar.abort()
+  const cargar = () => {
+   const solicitud = c.api.consultar ? c.api.consultar({...consulta,q:busquedaGlobal},abortar.signal) : c.api.listar(consulta,abortar.signal)
+   void solicitud.then(datos => {
+    if (abortar.signal.aborted) return
+    if (Array.isArray(datos)) setFilas(datos)
+    else { setFilas(datos.filas); setTotal(datos.total); setLimite(datos.limite); setPagina(Math.floor(datos.desplazamiento/datos.limite)) }
+   }).catch(e => { if (!abortar.signal.aborted) setError(mensajeError(e)) }).finally(() => { if (!abortar.signal.aborted) setCargando(false) })
+  }
+  const espera = c.api.consultar ? window.setTimeout(cargar,250) : undefined
+  if (!c.api.consultar) cargar()
+  return () => { abortar.abort(); window.clearTimeout(espera) }
  // params is represented by filtros; API/configurations are module constants.
  // eslint-disable-next-line react-hooks/exhaustive-deps
- },[c,pagina,estado,eliminados,revision,filtros,permisos.leer,capacidades.verEliminados])
+ },[c,pagina,estado,eliminados,revision,filtros,busquedaGlobal,permisos.leer,capacidades.verEliminados])
  async function abrir(fila: RegistroVista, tipo: 'editar' | 'detalle' | 'metadata' | 'subenlaces' | 'contenidos', accion?: string) {
   if (bloqueo.current) return; bloqueo.current = true; setOcupado(true); setError(''); peticionDetalle.current?.abort(); const abortar = new AbortController(); peticionDetalle.current = abortar
   try { const actual = await c.api.obtener(fila.id,abortar.signal); if (abortar.signal.aborted) return
@@ -69,17 +80,17 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
   } catch(e) { throw new Error(mensajeError(e)) } finally { bloqueo.current = false; if (vivo.current) setOcupado(false) }
  }
  if (!permisos.leer) return <section className="cms-panel"><h1>{c.titulo}</h1><p role="alert">No tienes permiso para consultar este recurso.</p></section>
- const visibles = filas.filter(f => etiqueta(f).toLocaleLowerCase().includes(busqueda.toLocaleLowerCase()) || String(f.id).includes(busqueda))
+ const visibles = c.api.consultar ? filas : filas.filter(f => etiqueta(f).toLocaleLowerCase().includes(busqueda.toLocaleLowerCase()) || String(f.id).includes(busqueda))
  return <section className="cms-panel"><div className="cms-heading"><div><p className="cms-eyebrow">Administración de contenido</p><h1>{c.titulo}</h1><p>Consulta y administra los elementos del sitio.</p></div>{permisos.gestionar && <button className="cms-primary" disabled={ocupado} onClick={() => {setAviso('');setDialogo({tipo:'crear'})}}>Crear nuevo</button>}</div>
- <div className="cms-filters"><label>Buscar en esta página<input type="search" value={busqueda} onChange={e=>setBusqueda(e.target.value)} placeholder="Nombre o ID" /></label><label>{config ? 'Actividad' : 'Estado'}<select value={estado} onChange={e=>{setPagina(0);setEstado(e.target.value)}}><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option>{config ? <option value="sin-definir">Sin definir</option> : capacidades.verEliminados && <option value="eliminado">Eliminado</option>}</select></label>
+ <div className="cms-filters"><label>{c.api.consultar ? 'Buscar menús' : 'Buscar en esta página'}<input type="search" value={busqueda} onChange={e=>{if(c.api.consultar)setPagina(0);setBusqueda(e.target.value)}} placeholder={c.api.consultar ? 'Elemento, destino, ruta o ID' : 'Nombre o ID'} /></label><label>{config ? 'Actividad' : 'Estado'}<select value={estado} onChange={e=>{setPagina(0);setEstado(e.target.value)}}><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option>{config ? <option value="sin-definir">Sin definir</option> : capacidades.verEliminados && <option value="eliminado">Eliminado</option>}</select></label>
  {c.filtros.map(k=><label key={k}>{c.crear.find(f=>f.clave===k)?.etiqueta ?? k}<input value={params.get(k) ?? ''} placeholder={config && k==='empresaId' ? 'ID o global' : ''} onChange={e=>{setPagina(0);const p=new URLSearchParams(params); if(e.target.value)p.set(k,e.target.value);else p.delete(k);setParams(p,{replace:true})}} /></label>)}
  {!config && capacidades.verEliminados && <label className="cms-check"><input type="checkbox" checked={eliminados} onChange={e=>{setPagina(0);setEliminados(e.target.checked);if(!e.target.checked && estado==='eliminado')setEstado('')}} />Incluir eliminados</label>}<button disabled={cargando||ocupado} onClick={()=>setRevision(i=>i+1)}>Actualizar</button></div>
  {error && <p role="alert" className="cms-error">{error}</p>}{aviso && <p role="status" className="cms-success">{aviso}</p>}
- {cargando ? <p role="status" className="cms-empty">Cargando registros…</p> : <><div className="cms-table-wrap"><table><caption className="cms-sr">{c.titulo}, página {pagina+1}</caption><thead><tr><th>Elemento</th><th>{config ? 'Actividad' : 'Estado'}</th>{!config && <th>Orden</th>}<th>Actualizado</th><th>Acciones</th></tr></thead><tbody>{visibles.map(fila=><tr key={fila.id}><td><strong>{etiqueta(fila)}</strong><small>#{fila.id}{fila.empresaId ? ` · Empresa ${String(fila.empresaId)}` : ''}</small></td><td><span className={`cms-badge ${fila.estado ?? (fila.activo ? 'activo' : 'inactivo')}`}>{fila.estado ?? (fila.activo===null?'Sin definir':fila.activo?'Activo':'Inactivo')}</span>{typeof fila.mostrar==='boolean' && <small>{fila.mostrar?'Visible':'Oculto'}</small>}</td>{!config && <td>{fila.orden}</td>}<td>{fila.actualizadoEn ? new Date(fila.actualizadoEn).toLocaleString('es') : 'Sin fecha'}</td><td><div className="cms-row-actions">
+ {cargando ? <p role="status" className="cms-empty">Cargando registros…</p> : <><div className="cms-table-wrap"><table><caption className="cms-sr">{c.titulo}, página {pagina+1}</caption><thead><tr><th>Elemento</th>{c.ruta==='menus' && <th>Destino</th>}<th>{config ? 'Actividad' : 'Estado'}</th>{!config && <th>Orden</th>}<th>Actualizado</th><th>Acciones</th></tr></thead><tbody>{visibles.map(fila=><tr key={fila.id}><td><strong>{etiqueta(fila)}</strong><small>#{fila.id}{fila.empresaId ? ` · Empresa ${String(fila.empresaId)}` : ''}</small></td>{c.ruta==='menus' && <td><strong>{typeof fila.destinoNombre==='string' && fila.destinoNombre ? fila.destinoNombre : 'Destino no disponible'}</strong><small>{({producto:'Producto',industria:'Aplicación',servicio:'Servicio'} as Record<string,string>)[String((fila.destino as {tipo?:string}|undefined)?.tipo)] ?? 'Destino'} · #{String((fila.destino as {id?:string}|undefined)?.id ?? fila.registroId ?? '')}</small></td>}<td><span className={`cms-badge ${fila.estado ?? (fila.activo ? 'activo' : 'inactivo')}`}>{fila.estado ?? (fila.activo===null?'Sin definir':fila.activo?'Activo':'Inactivo')}</span>{typeof fila.mostrar==='boolean' && <small>{fila.mostrar?'Visible':'Oculto'}</small>}</td>{!config && <td>{fila.orden}</td>}<td>{fila.actualizadoEn ? new Date(fila.actualizadoEn).toLocaleString('es') : 'Sin fecha'}</td><td><div className="cms-row-actions">
  <button disabled={ocupado} onClick={()=>void abrir(fila,'detalle')}>Ver</button>
  {fila.estado!=='eliminado' && permisos.gestionar && <><button disabled={ocupado} onClick={()=>void abrir(fila,'editar')}>Editar</button>{config ? <button disabled={ocupado} onClick={()=>void abrir(fila,'detalle','actividad')}>{fila.activo?'Desactivar':'Activar'}</button> : <><button disabled={ocupado} onClick={()=>void abrir(fila,'detalle',fila.estado==='activo'?'inactivar':'activar')}>{fila.estado==='activo'?'Inactivar':'Activar'}</button>{c.ruta !== 'menus' && <button disabled={ocupado} onClick={()=>void abrir(fila,'detalle','reordenar')}>Orden</button>}{typeof fila.mostrar==='boolean' && <button disabled={ocupado} onClick={()=>void abrir(fila,'detalle','visibilidad')}>{fila.mostrar?'Ocultar':'Mostrar'}</button>}{c.ruta==='tipos-seccion' && <button disabled={ocupado} onClick={()=>void abrir(fila,'detalle','claves')}>Claves</button>}<button className="cms-danger" disabled={ocupado} onClick={()=>void abrir(fila,'detalle','eliminar')}>Eliminar</button></>}</>}
  {c.ruta==='menus' && capacidades.recursos.items_menu.leer && <button disabled={ocupado} onClick={()=>void abrir(fila,'subenlaces')}>Subenlaces</button>}{c.ruta==='registros-cms' && capacidades.recursos.contenidos_registro.leer && <button disabled={ocupado} onClick={()=>void abrir(fila,'contenidos')}>Contenidos</button>}{c.ruta==='tipos-seccion' && capacidades.recursos.contenidos_seccion.leer && <Link to={`/portal/cms/contenidos-seccion?tipoSeccionId=${fila.id}`}>Secciones</Link>}{c.ruta==='contenidos-seccion' && capacidades.recursos.metadata_seccion.leer && <button disabled={ocupado} onClick={()=>void abrir(fila,'metadata')}>Metadata</button>}
- </div></td></tr>)}</tbody></table>{!visibles.length && <p className="cms-empty">{error?'No se pudo cargar el listado.':'No hay registros para estos filtros.'}</p>}</div><div className="cms-pagination"><span>Página {pagina+1} · {filas.length} registros</span><button disabled={!pagina||ocupado} onClick={()=>setPagina(p=>p-1)}>Anterior</button><button disabled={filas.length<25||ocupado} onClick={()=>setPagina(p=>p+1)}>Siguiente</button></div></>}
+ </div></td></tr>)}</tbody></table>{!visibles.length && <p className="cms-empty">{error?'No se pudo cargar el listado.':'No hay registros para estos filtros.'}</p>}</div><div className="cms-pagination"><span>Página {pagina+1} · {filas.length} registros{c.api.consultar ? ` de ${total}` : ''}</span><button disabled={!pagina||ocupado||Boolean(c.api.consultar && cargando)} onClick={()=>setPagina(p=>p-1)}>Anterior</button><button disabled={(c.api.consultar ? (pagina+1)*limite>=total || cargando : filas.length<25)||ocupado} onClick={()=>setPagina(p=>p+1)}>Siguiente</button></div></>}
  {dialogo?.tipo==='metadata' && <MetadataSeccion id={String(dialogo.fila.id)} gestionar={capacidades.recursos.metadata_seccion.gestionar && dialogo.fila.estado!=='eliminado'} cerrar={()=>setDialogo(undefined)} actualizado={()=>setRevision(i=>i+1)} />}
  {dialogo?.tipo==='subenlaces' && <SubenlacesMenu padre={{empresaId:String(dialogo.fila.empresaId),tipoRegistro:(dialogo.fila.destino as {tipo:'producto'|'industria'|'servicio'}).tipo,registroId:(dialogo.fila.destino as {id:string}).id}} menuId={String(dialogo.fila.id)} rutaPadre={String(dialogo.fila.ruta)} cargarSubmenu={dialogo.fila.cargarSubmenu == null ? null : String(dialogo.fila.cargarSubmenu)} gestionar={capacidades.recursos.items_menu.gestionar && dialogo.fila.estado==='activo'} verEliminados={capacidades.verEliminados} cerrar={()=>setDialogo(undefined)} />}
  {dialogo?.tipo==='contenidos' && <ContenidosRegistro registroId={String(dialogo.fila.id)} nombrePadre={String(dialogo.fila.nombre)} gestionar={capacidades.recursos.contenidos_registro.gestionar && dialogo.fila.estado==='activo'} verEliminados={capacidades.verEliminados} cerrar={()=>setDialogo(undefined)} />}

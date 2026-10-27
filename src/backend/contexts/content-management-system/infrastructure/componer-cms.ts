@@ -12,6 +12,8 @@ export type OpcionesCms = { fuentesWizard?: FuentesWizardCms; autorizacion?: Aut
 import { PrismaTiposSeccion } from './prisma-tipo-seccion.js'
 import { PrismaContenidosSeccion } from './prisma-contenido-seccion.js'
 import { PrismaMenus } from './prisma-menu.js'
+import { PrismaConsultaMenus } from './prisma-consulta-menus.js'
+import { ConsultarMenus } from '../application/use-cases/menus/consultar-menus.js'
 import { PrismaItemsMenu } from './prisma-menu-item.js'
 import { PrismaElementosFooter } from './prisma-footer-elemento.js'
 import { PrismaConfiguracionesSitio } from './prisma-configuracion-sitio.js'
@@ -135,6 +137,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       reordenar: new ReordenarContenidoSeccion(contenidos_seccion, auth, reloj),
     },
     'menus': {
+      consultar: new ConsultarMenus(new PrismaConsultaMenus(db), auth),
       activar: new ActivarMenu(menus, auth, reloj),
       crear: new CrearMenu(menus, auth, reloj),
       editar: new EditarMenu(menus, auth, reloj),
