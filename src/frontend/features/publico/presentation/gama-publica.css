@@ -40,5 +40,13 @@
 .publico .gama-publica .gama-tabla-controles button:disabled{color:#4b5563;opacity:0.65;cursor:default}
 
 .publico .gama-publica caption>.gama-tabla-titulo{display:block;max-inline-size:calc(100vw - 104px);white-space:normal;overflow-wrap:anywhere}
+@container(min-width:1100px){
+ .publico .gama-publica .gama-tabla-compacta{table-layout:fixed;width:100%}
+ .publico .gama-tabla-compacta .gama-columna-seccion{width:16%}
+ .publico .gama-publica .gama-tabla-compacta th,.publico .gama-publica .gama-tabla-compacta td{min-width:0;max-width:none;padding:12px 8px;overflow-wrap:anywhere}
+ .publico .gama-publica .gama-tabla-compacta thead th{overflow-wrap:normal;word-break:normal}
+ .publico .gama-tabla-compacta thead tr:last-child th,.publico .gama-tabla-compacta td.gama-columna-texto{font-size:14px}
+ .publico .gama-publica .gama-tabla-compacta .gama-grupo-filas th{padding-top:20px;padding-bottom:20px}
+}
 @supports(width:1cqi){.publico .gama-publica caption>.gama-tabla-titulo{max-inline-size:calc(100cqi - 40px)}}
 @media(max-width:639px){@supports(width:1cqi){.publico .gama-publica caption>.gama-tabla-titulo{max-inline-size:calc(100cqi - 32px)}}}

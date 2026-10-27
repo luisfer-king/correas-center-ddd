@@ -13,6 +13,28 @@ const {MemoryRouter}=await import('react-router-dom')
 const {TablaGamaPublica}=await import('../../src/frontend/features/publico/presentation/gama-categoria-publica')
 const gama:GamaPublica={id:'sintetica',categoriaId:'sintetica',productoId:'sintetico',titulo:'Gama sintética',descripcion:'Introducción editorial',imagen:null,gruposColumnas:[],gruposFilas:[{id:'familia',nombre:'Familia técnica',codigo:'familia',orden:0}],columnas:[{id:'marca',grupoId:null,nombre:'Marca',unidadMedida:null,tipoDato:'texto',orden:0,rolPublico:'fabricante'},{id:'paso',grupoId:null,nombre:'Paso',unidadMedida:'mm',tipoDato:'numero',orden:1}],filas:[{id:'fila',grupoId:'familia',nombre:'Perfil sintético',codigo:'S',descripcion:null,enlaceDetalle:null,orden:0},{id:'libre',grupoId:null,nombre:'Sin asociación',codigo:'L',descripcion:null,enlaceDetalle:null,orden:1}],valores:[{filaId:'fila',columnaId:'marca',valor:'Origen conservado'},{filaId:'fila',columnaId:'paso',valor:'8'},{filaId:'libre',columnaId:'paso',valor:'14'}]}
 const marcas=[{id:'m',nombre:'Marca asignada',slug:'m',logo:null,orden:0}]
+
+test('tabla compacta para nueve o diez columnas visibles conserva cabeceras, grupos y valores',async()=>{
+ const root=createRoot(document.getElementById('root')!)
+ try{
+  for(const cantidad of [8,9,10,11]){
+   const columnas:GamaPublica['columnas']=Array.from({length:cantidad},(_,i)=>({id:'dato'+i,grupoId:'medidas',nombre:'Medida '+i,unidadMedida:'mm',tipoDato:i===0?'texto':'numero',orden:i}))
+   const ejemplo:GamaPublica={...gama,columnas,gruposColumnas:[{id:'medidas',nombre:'Medidas técnicas',codigo:'medidas',orden:0}],valores:columnas.map((c,i)=>({filaId:'fila',columnaId:c.id,valor:String(i)}))}
+   await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={ejemplo}/></MemoryRouter>))
+   const tabla=document.querySelector('table')!
+   const compacta=cantidad===9||cantidad===10
+   assert.equal(tabla.classList.contains('gama-tabla-compacta'),compacta)
+   assert.equal(tabla.querySelectorAll('colgroup').length,0)
+   assert.equal(tabla.querySelector('thead th.gama-columna-seccion')?.textContent,'Sección')
+   assert.equal(tabla.firstElementChild?.tagName,'CAPTION')
+   assert.equal(tabla.querySelector('caption')?.textContent,gama.titulo+' · Especificaciones técnicas')
+   assert.equal(tabla.querySelector('th[scope="colgroup"]')?.getAttribute('colspan'),String(cantidad))
+   assert.equal(tabla.querySelector('th[scope="rowgroup"]')?.getAttribute('colspan'),String(cantidad+1))
+   assert.equal(tabla.querySelectorAll('.gama-unidad').length,cantidad)
+   assert.deepEqual(Array.from(tabla.querySelectorAll('tbody tr:has(td)')).map(f=>Array.from(f.querySelectorAll('td')).map(c=>c.textContent)),[columnas.map((_,i)=>String(i)),columnas.map(()=>'—')])
+  }
+ }finally{await act(async()=>root.unmount())}
+})
 test('orden editorial explícito, marcas únicas y tabla íntegra sin resumen ni procedencia pública',async()=>{
  const antes=JSON.stringify(gama),root=createRoot(document.getElementById('root')!)
  try{await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={gama} marcas={[...marcas,...marcas]}/></MemoryRouter>))
