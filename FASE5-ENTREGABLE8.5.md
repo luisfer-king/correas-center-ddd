@@ -1,3 +1,63 @@
+## Rodamientos: series por categoría — 31/10/2026
+
+Ampliación dirigida autorizada por el propietario dentro de E8.5. Producto real 2, Rodamientos, categorías activas 9–17. Inventario previo nuevo: ninguna tenía gama ni marcas asignadas. Las siete marcas activas y elegibles del padre son FAG, INA, NSK, NTN, F&D, FBJ y KFB. El propietario confirmó explícitamente todas para las nueve categorías: prioridad editorial FAG/INA, después NSK/NTN y reserva F&D/FBJ/KFB. No es una herencia automática ni una afirmación de que todo fabricante tenga cada sufijo, equivalencia o existencia inmediata.
+
+### Contenido permanente y fuentes
+
+| Categoría | Gama nueva | Series | Grupos | Tratamiento |
+|---|---:|---:|---:|---|
+| 9 · Rígidos de Bolas | 12 | 18 | 4 | Lista común, sin medidas |
+| 10 · Rodillos Cilíndricos | 13 | 38 | 8 | Lista común, sin medidas |
+| 11 · Agujas | 15 | 33 | 6 | Lista común, sin medidas |
+| 12 · Lineales | — | 0 | 0 | Importación a pedido, sin gama ficticia |
+| 13 · Rodillos Esféricos | — | 0 | 0 | Importación a pedido, sin gama ficticia |
+| 14 · Bolas de Contacto Angular | 16 | 22 | 7 | Lista común, sin medidas |
+| 15 · Axiales | 17 | 42 | 14 | Lista común, sin medidas |
+| 16 · Husillos | 18 | 10 | 4 | Lista común, sin medidas |
+| 17 · Chumaceras | 19 | 141 | 22 | Lista común, sin medidas |
+
+Fuente primaria de transcripción: trece fotografías suministradas por el propietario y diez JPEG del ZIP WhatsApp Unknown 2026-10-31 at 11.02.58.zip; Schaeffler HR1, páginas 304, 701, 704, 816, 958, 1157, 1160–1164 y 1214–1217 cuando resultan legibles. El manifiesto scripts/datos-series-rodamientos-e85.json relaciona cada grupo con imagen-01…imagen-13 o zip-1157…zip-1217; conserva designaciones y normaliza puntos suspensivos a … sin expandir referencias. [Centro oficial de catálogo Schaeffler](https://www.schaeffler.de/de/news_medien/mediathek/downloadcenter-detail-page.jsp?id=246579) como referencia documental, no como confirmación de stock de las otras marcas. Las trece fotografías se conservaron además en copia privada con hashes; fotografías y catálogo no se republican ni se incorporan al paquete.
+
+Los grupos distinguen hileras, obturaciones, insertables, soportes y accesorios; un aro, disco o carcasa no se presenta como equivalente al rodamiento completo. Sin dimensiones, códigos individuales deducidos ni equivalencias entre fabricantes. Se conserva una lista común por categoría, no se multiplica por siete marcas. Todas las nuevas descripciones de fila y enlaces de detalle quedan nulos. Lineales y Rodillos Esféricos conservan sus textos previos y añaden solo el aviso de importación a pedido confirmado; no se les inventan series.
+
+### Aplicación y preservación
+
+Carga por los flujos API existentes con cuenta autorizada, versiones y auditoría del servidor. Nuevo tipo configurable Series de rodamientos y atributo textual Serie de rodamiento; una columna Serie sin unidad y rol público perfil por gama. Son datos de configuración, no cambios de esquema, Prisma, permisos o dependencias. Las gamas se mantienen inactivas durante su construcción; se verifican filas y celdas exactas antes de activar. Cada operación conserva su transacción; el conjunto de la importación no se declara una sola transacción global.
+
+Se conservan recibos previos, hash y diarios reanudables en backup/fase85/rodamientos-series-20261031, fuera de Git. Una operación detenida tras persistir se adoptó por lectura exacta sin repetirla; un conflicto409 y un alta503 se comprobaron como rollback antes de reintentar. La concurrencia de altas del mismo producto se abandonó y se continuó secuencialmente, sin aumentar límites ni alterar bloqueos. Un inicio de sesión concurrente devolvió500 al principio; la continuación secuencial funcionó, sin modificar Auth ni diagnosticar aquí su causa. No atribuir estos incidentes al pico histórico de tres minutos ni certificar rendimiento por esta carga. Se mantiene el pendiente de diagnóstico cuando exista correlación.
+
+Limitación preexistente: PATCH de categoría no acepta versión del cliente. En12/13 se comparó el DTO completo inmediatamente antes de escribir y se actuó durante la pausa anunciada; el backend mantiene su CAS interno, sin prometer una garantía cliente adicional. La comprobación posterior contrasta todos los campos ajenos, no solo el texto. No se implementa una refactorización de concurrencia fuera del alcance.
+
+Las asociaciones categoria_marca se guardan explícitamente mediante version/elegibilidad, sin quitar asignaciones ajenas; siete por categoría. Se conservan nombres, imágenes, estados y datos anteriores de categorías. Las ocho gamas anteriores se conservaron exactamente. La plantilla del producto era nula y quedó apuntando a la nueva gama12 de Rígidos de Bolas, por la regla existente de activar la primera gama con columnas (activar-gama-categoria.ts y PrismaUnidadTrabajoGamas). No se reemplazó una plantilla previa, no se copiaron ni vincularon automáticamente las otras gamas; no se revierte este comportamiento para igualar el inventario anterior. Cualquier diferencia concurrente ajena obliga a revisar, nunca restaurar una instantánea antigua.
+
+### Presentación y pruebas
+
+La vista pública reconoce un catálogo de series únicamente si hay una columna textual visible con rol perfil, sin unidad, todas las celdas coinciden con el nombre de fila y no hay descripciones o enlaces de fila que se perderían. Renderiza listas semánticas agrupadas y adaptables: título, editorial editable, marcas explícitas, buscador, contador y series; 50 iniciales y Mostrar más. Conserva orden global, búsqueda sobre todo el conjunto y filas sin grupo sin encabezado artificial. Si se añaden datos adicionales vuelve a la tabla normal. Correas/Cadenas no cambian de formato ni pierden unidades o columnas.
+
+Archivos: gama-categoria-publica.tsx, resumen-gama-publica.ts, gama-publica.css, tests/frontend/gama-editorial-publica.test.tsx y manifiesto de contenido scripts/datos-series-rodamientos-e85.json. Seis pruebas React/JSDOM aprobadas, con caso de61series, búsqueda de una posterior a50, expansión, vacío y guardas contra ocultar datos/unidades/enlaces; las cuatro regresiones anteriores de tabla/editorial/desplazamiento se conservan. Son pruebas sintéticas sin escrituras remotas. Revisión independiente detectó y se corrigió la guarda de unidad, después revisada de nuevo.
+
+Typecheck y pnpm build aprobados: release/plesk con frontend/backend, 156 versiones/integridades coherentes; build sin BD, migraciones ni secretos. Lint dirigido mantiene solo el diagnóstico preexistente react-refresh/only-export-components en cabecerasGama, reproducido contra HEAD: cero nuevos, no lint global limpio.
+
+Comprobación real API en sesión nueva: 304 filas y 304 celdas textuales exactas, 65 grupos, siete columnas sin unidades y siete publicaciones activas; 63 asociaciones explícitas. Descripciones/enlaces de filas nulos, nombres/imágenes/estados/campos ajenos de categorías conservados. Las ocho gamas anteriores son idénticas al recibo; lectura privada sin sesión devuelve401. Auditoría consultada por API confirma las siete publicaciones y la plantilla automática12 del producto2. Tipo nuevo 5 y atributo 46. No fixtures remotos ni limpieza de datos reales.
+
+Edge aislado real sobre localhost:4175 y backend3003: nueve rutas públicas, veinte comprobaciones de tamaño (1440/390 para todas, más320/1920 en Chumaceras), sin overflow de página ni imágenes rotas. Coincidencia de todas las series después de Mostrar más, búsqueda de una serie situada más allá de50, limpieza, vacío, foco y recarga. Logos únicos y orden FAG/INA/NSK/NTN/F&D/FBJ/KFB verificados. Lineales/Esféricos muestran marcas y texto a pedido, sin buscador o gama inventados. Administración: Rígidos/Chumaceras a1440/390 en ambos temas mediante selector real, apertura/editorial/cierre Escape sin guardar; Lineales sin gama, última serie de Chumaceras visible en su campo después de recargar. Persistencia corresponde a escrituras API reales y nuevas lecturas, no a un guardado UI simulado.
+
+Incidencias de prueba conservadas: un primer sondeo esperaba el buscador tras recarga sin desplazar la sección diferida; corregido el recorrido automatizado y completadas las rutas sin cambiar el código de carga para aprobarlo. Una captura inicialmente rotulada oscuro no activaba el tema del portal: descartada como evidencia de oscuro y reemplazada por comprobación con el selector real. Consola pública registra bloqueo CORS de la integración preexistente Tawk y ERR_FAILED; no se declara consola limpia ni integración verificada, no se desactivó o configuró para ocultarlo. Ninguna excepción de aplicación en los recorridos finales. No se enviaron mensajes ni correos. Evidencias y recibos en backup/fase85/rodamientos-series-20261031, excluidos.
+
+Los sondeos de viewport no son un benchmark de rendimiento ni verificación de Plesk. Admin no se rediseñó y no se probó un guardado UI adicional sobre datos permanentes: solo apertura/cierre y lectura de los datos guardados por API.
+
+El navegador integrado no pudo inicializarse: failed to write kernel assets: El sistema no puede encontrar la ruta especificada (os error3). No se insistió ni eludió. La alternativa autorizada se identifica como Edge aislado, nunca Chrome conectado ni revisión del propietario.
+
+### Recuperación y revisión del propietario
+
+No eliminar estos datos como fixtures. Para corregir contenido, leer versión actual y editar únicamente las filas/celdas o editorial señalados mediante API/administración. Para retirar esta incorporación, revisar dependencias y cambios posteriores, inactivar solo las nuevas gamas y revertir únicamente los añadidos propios de categorías12/13 y asociaciones nuevas si siguen iguales al recibo; no restaurar BD ni borrar objetos compartidos. Tipo/atributo solo podrían retirarse tras demostrar ausencia de consumidores. No se aplicó reversión ni limpieza destructiva.
+
+Rutas públicas: /products/rodamientos/rigidos-de-bolas, /rodillos-cilindricos, /agujas, /lineales, /rodillos-esfericos, /bolas-de-contacto-angular, /axiales, /husillos y /chumaceras (las abreviadas conservan el prefijo /products/rodamientos). Administración: /portal/catalogo/categorias/{9…17}/gama; marcas desde edición de cada categoría. Revisar grupos, sufijos, logos, búsqueda de una serie tardía y Mostrar más de Chumaceras, móvil y escritorio. Lineales/Esféricos deben mostrar importación a pedido y marcas, sin gama ficticia. No guardar variantes de prueba en registros reales.
+
+Unidad pendiente de revisión humana; E8.5 permanece abierto. Se conservan los cierres medidos/aprobados C85-1/C85-2/piloto Categorías y V01/V02/V10; no se amplían a otros recursos. Permanecen rendimiento extremo, Plesk/Linux/HTTPS, SEO/indexación, seguridad/Auth/expiración, recuperación4175 y restauración aislada definitiva de BD+Storage. Sin otros lotes, I2/E9, correos, producción, push o merge.
+
+Disponibilidad final comprobada: backend3003PID33932 y frontend4175PID17360; /api/health directo y por proxy, y /portal/acceso devuelven200. Servicios quedan ejecutándose, sin duplicados ni cierres globales de sesión. Termina la pausa de incorporación y carga: propietario puede retomar edición; revisión visual humana de esta unidad pendiente.
+
 ## Estado vigente — revisión breve y foco de Menús (28/10/2026)
 
 Ejecutada la lista breve autorizada: V03/filtros públicos, secciones vacías, ausencia de encabezado Sin grupo, Menús/destinos y muestra Agrícolas. Matriz única con evidencia nueva, heredada y límites al inicio de FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. No se reabren C85-1/C85-2, piloto Categorías o V01/V02/V10 aprobados; no se registra aprobación humana nueva.

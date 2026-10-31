@@ -50,3 +50,8 @@
 }
 @supports(width:1cqi){.publico .gama-publica caption>.gama-tabla-titulo{max-inline-size:calc(100cqi - 40px)}}
 @media(max-width:639px){@supports(width:1cqi){.publico .gama-publica caption>.gama-tabla-titulo{max-inline-size:calc(100cqi - 32px)}}}
+
+.publico .gama-series{margin:20px 0;display:grid;gap:24px;min-width:0}
+.publico .gama-series-titulo{font-size:18px;font-weight:650;line-height:1.5;color:#111827;margin:0 0 12px;overflow-wrap:anywhere}
+.publico .gama-series-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px 24px;margin:0;padding:0;list-style:none;font-size:16px;line-height:1.5;color:#374151}
+.publico .gama-series-lista>li{min-width:0;overflow-wrap:anywhere}

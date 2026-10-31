@@ -13,7 +13,11 @@ export function presentacionGamaPublica(gama: GamaPublica) {
  const perfilFila = (fila: FilaGamaPublica) => unicos(perfiles.map(c => texto(valores.get(fila.id + ':' + c.id)))).join(' · ')
  const nombreFila = (fila: FilaGamaPublica) => perfiles.length ? (fila.nombre.trim() && fila.nombre.trim() !== fila.codigo ? fila.nombre.trim() : perfilFila(fila) || fila.codigo) : fila.codigo || fila.nombre.trim()
  const textoBusquedaFila = (fila: FilaGamaPublica) => [fila.codigo, fila.nombre, perfilFila(fila), gama.gruposFilas.find(g => g.id === fila.grupoId)?.nombre ?? ''].join(' ')
- return { columnas, valores, nombreFila, textoBusquedaFila }
+ const soloSeries = columnas.length === 1 && columnas[0].tipoDato === 'texto' && columnas[0].rolPublico === 'perfil' && !columnas[0].unidadMedida?.trim() && gama.filas.length > 0 && gama.filas.every(fila => {
+  const valor = valores.get(fila.id + ':' + columnas[0].id)
+  return typeof valor === 'string' && valor.trim().length > 0 && valor.trim() === fila.nombre.trim() && !fila.descripcion?.trim() && !fila.enlaceDetalle?.trim()
+ })
+ return { columnas, valores, nombreFila, textoBusquedaFila, soloSeries }
 }
 
 export function cabecerasVisibles(columnas: ColumnaGamaPublica[], gama: GamaPublica) {

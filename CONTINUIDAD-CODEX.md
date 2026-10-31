@@ -1,3 +1,15 @@
+## Estado vigente — series de Rodamientos (31/10/2026)
+
+Implementada la ampliación dirigida de contenido dentro de E8.5/C85-4, sin iniciar el resto del bloque. Producto2 verificado en BD/API: Rodamientos; nueve categorías9–17 activas. 304 designaciones en siete gamas, 65 grupos y una columna textual por gama, sin medidas ni descripciones de fila. Lineales12 y Rodillos Esféricos13: importación a pedido sin lista fija. Las siete marcas del padre se asignaron explícitamente a cada categoría, por confirmación del propietario: FAG/INA, NSK/NTN, F&D/FBJ/KFB. Sin equivalencias o stock universal por marca. Datos permanentes, no fixtures.
+
+Nueva vista compacta de series agrupadas, búsqueda global dentro de cada gama y50+Mostrar más, sin modificar tablas dimensionales o formularios. Activación nativa de la primera gama creó la plantilla de Rodamientos12, antes inexistente; auditoría confirmada y sin copiar datos a otras categorías. Manifiesto público de designaciones/fuentes: scripts/datos-series-rodamientos-e85.json. Recibos privados verificables en backup/fase85/rodamientos-series-20261031; otras ocho gamas conservadas exactamente. Detalle, tabla de categorías, incidencias, recuperación y pruebas al inicio de FASE5-ENTREGABLE8.5.md.
+
+Verificado por agente: seis regresiones JSDOM; API real con persistencia exacta y auditoría; Edge aislado real en nueve rutas/20 comprobaciones de ancho, búsqueda/expansión/recarga, muestra administrativa en ambos temas y última serie de Chumaceras tras recargar. Tipos/build aprobados,156 versiones/integridades, lint solo diagnóstico anterior de Fast Refresh. No Chrome conectado: CUA falló al inicializar kernel assets (ruta no encontrada, os error3); sin elusión. Consola pública conserva CORS/ERR_FAILED de integración Tawk, pendiente externo, no ocultado. La revisión visual del propietario queda pendiente; no cerrar E8.5.
+
+Preservados los cierres humanos anteriores y todos los pendientes técnicos generales. Despachos Contactos/CRM siguen0; sin correos, Plesk, producción, I2/E9, push o merge. Se excluye todo docs/** de este commit: sus borrados y carpetas nuevas son trabajo ajeno y permanecen intactos.
+
+Disponibilidad final comprobada: backend3003PID33932 y frontend4175PID17360; /api/health directo y por proxy, y /portal/acceso devuelven200. Servicios quedan ejecutándose, sin duplicados ni cierres globales de sesión. Termina la pausa de incorporación y carga: propietario puede retomar edición; revisión visual humana de esta unidad pendiente.
+
 ## Estado vigente — revisión breve y foco de Menús (28/10/2026)
 
 Ejecutada la lista breve autorizada: V03/filtros públicos, secciones vacías, ausencia de encabezado Sin grupo, Menús/destinos y muestra Agrícolas. Matriz única con evidencia nueva, heredada y límites al inicio de FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md. No se reabren C85-1/C85-2, piloto Categorías o V01/V02/V10 aprobados; no se registra aprobación humana nueva.

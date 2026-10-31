@@ -1,3 +1,16 @@
+## Actualización del plan único — Rodamientos (31/10/2026)
+
+Ampliación puntual de contenido autorizada dentro de C85-4: series de Rodamientos9–17 y sus marcas explícitas. Implementado y verificado por agente; pendiente de revisión humana. No autoriza el resto de C85-4 ni extiende C85-3 fuera del piloto aprobado. No hay un nuevo N01–N04 ni se renumera E9/E10.
+
+- Siete gamas nuevas:304 series/65 grupos/304 celdas textuales; dos categorías a pedido sin listas inventadas. Tipo5/atributo46 reutilizan el modelo configurable; sin migración o permisos nuevos.
+- Nueve categorías con FAG, INA, NSK, NTN, F&D, FBJ y KFB asignadas por confirmación expresa, no heredadas automáticamente. Nomenclatura de las fotos de catálogo, sin afirmar equivalencia o stock por marca.
+- Lista pública agrupada solo cuando no se pierde información: columna textual perfil única, sin unidad, valor igual a nombre y sin descripción/enlace por fila. Tablas técnicas y anteriores C85-1/C85-2 preservados.
+- Flujo nativo crea la primera plantilla de Rodamientos al activar gama12; antes no existía. No se sobreescribió una plantilla anterior ni se copiaron otras categorías.
+- API/persistencia/auditoría reales y Edge aislado:9 rutas/20 comprobaciones de ancho, muestra administrativa ambos temas; seis regresiones, tipos/build aprobados. Lint mantiene diagnóstico anterior. Chrome no verificado, revisión humana pendiente.
+- Observaciones conservadas: CORS/ERR_FAILED de Tawk en localhost; ausencia de versión cliente en PATCH de categoría (12/13 escritos durante pausa con DTO comparado y CAS interno existente); un500 de acceso concurrente sin causa diagnosticada en esta unidad y operaciones409/503 reconciliadas antes de continuar. No justificar por ello I2 ni atribuir pico3min.
+
+Detalle vigente y recuperación: sección inicial de FASE5-ENTREGABLE8.5.md; fuentes exactas por grupo en scripts/datos-series-rodamientos-e85.json. Evidencias privadas fuera de Git. Continúan pendientes las demás revisiones visuales, rendimiento público/extremo, SEO/hosting, seguridad/expiración y restauración definitiva BD+Storage. E8.5 abierto; sin nuevos lotes, E9 o despliegue.
+
 ## Estado vigente — lista breve de revisiones y corrección puntual (28/10/2026)
 
 Autorización vigente: revisar los pendientes concretos del reporte anterior y corregir solo defectos demostrados. No se abren todos los lotes C85-3/4 ni V04–V09. Los cierres humanos de C85-1, C85-2, piloto Categorías y V01/V02/V10 se conservan sin repetirlos ni convertir esta revisión del agente en aprobación del propietario. El comentario favorable de Cadenas no constituye aprobación técnica global.

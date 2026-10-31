@@ -11,8 +11,46 @@ Object.defineProperty(globalThis,'navigator',{value:dom.window.navigator,configu
 const {createRoot}=await import('react-dom/client')
 const {MemoryRouter}=await import('react-router-dom')
 const {TablaGamaPublica}=await import('../../src/frontend/features/publico/presentation/gama-categoria-publica')
+const {presentacionGamaPublica}=await import('../../src/frontend/features/publico/presentation/resumen-gama-publica')
 const gama:GamaPublica={id:'sintetica',categoriaId:'sintetica',productoId:'sintetico',titulo:'Gama sintética',descripcion:'Introducción editorial',imagen:null,gruposColumnas:[],gruposFilas:[{id:'familia',nombre:'Familia técnica',codigo:'familia',orden:0}],columnas:[{id:'marca',grupoId:null,nombre:'Marca',unidadMedida:null,tipoDato:'texto',orden:0,rolPublico:'fabricante'},{id:'paso',grupoId:null,nombre:'Paso',unidadMedida:'mm',tipoDato:'numero',orden:1}],filas:[{id:'fila',grupoId:'familia',nombre:'Perfil sintético',codigo:'S',descripcion:null,enlaceDetalle:null,orden:0},{id:'libre',grupoId:null,nombre:'Sin asociación',codigo:'L',descripcion:null,enlaceDetalle:null,orden:1}],valores:[{filaId:'fila',columnaId:'marca',valor:'Origen conservado'},{filaId:'fila',columnaId:'paso',valor:'8'},{filaId:'libre',columnaId:'paso',valor:'14'}]}
 const marcas=[{id:'m',nombre:'Marca asignada',slug:'m',logo:null,orden:0}]
+
+function soloSeries(cantidad=61):GamaPublica{
+ const filas=Array.from({length:cantidad},(_,i)=>({id:'s'+i,grupoId:i===0?null:'familia',codigo:'serie-'+i,nombre:'SERIE-'+String(i).padStart(3,'0'),descripcion:null,enlaceDetalle:null,orden:i}))
+ return{...gama,columnas:[{id:'serie',grupoId:null,nombre:'Serie',unidadMedida:null,tipoDato:'texto',orden:0,rolPublico:'perfil'}],filas,valores:filas.map(f=>({filaId:f.id,columnaId:'serie',valor:f.nombre}))}
+}
+test('solo series exige configuración explícita y no oculta datos incompletos o adicionales',()=>{
+ const s=soloSeries(2);assert(presentacionGamaPublica(s).soloSeries)
+ for(const cambio of[
+  {...s,columnas:s.columnas.map(c=>({...c,unidadMedida:'mm'}))},
+  {...s,columnas:s.columnas.map(c=>({...c,rolPublico:'dato' as const}))},
+  {...s,columnas:s.columnas.map(c=>({...c,tipoDato:'numero' as const}))},
+  {...s,valores:s.valores.slice(1)},
+  {...s,valores:s.valores.map(v=>({...v,valor:'Otra información'}))},
+  {...s,columnas:[...s.columnas,{...s.columnas[0],id:'otro',rolPublico:'dato' as const}]},
+  {...s,filas:s.filas.map(f=>({...f,descripcion:'Información que conservar'}))},
+  {...s,filas:s.filas.map(f=>({...f,enlaceDetalle:'/detalle'}))},
+ ])assert.equal(presentacionGamaPublica(cambio).soloSeries,false)
+})
+test('series sin medidas conservan orden, agrupación, búsqueda global y Mostrar más',async()=>{
+ const s=soloSeries(),antes=JSON.stringify(s),root=createRoot(document.getElementById('root')!)
+ try{
+  await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={s} marcas={marcas}/></MemoryRouter>))
+  assert.equal(document.querySelectorAll('table,.gama-tabla-scroll,.gama-orientacion').length,0)
+  assert.equal(document.querySelectorAll('.gama-series-lista li').length,50)
+  assert.equal(document.querySelector('.gama-series-lista li')?.textContent,'SERIE-001')
+  assert.equal(document.querySelectorAll('.gama-series-titulo').length,1)
+  assert(!document.querySelector('.gama-series')?.textContent?.includes('Sin grupo'))
+  assert.equal(document.querySelector('.gama-buscar')?.firstChild?.textContent,'Buscar serie')
+  const mas=Array.from(document.querySelectorAll('button')).find(x=>x.textContent==='Mostrar más series')!;await act(async()=>mas.click());assert.equal(document.querySelectorAll('.gama-series-lista li').length,61)
+  const input=document.querySelector<HTMLInputElement>('.gama-buscar input')!,setter=Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype,'value')!.set!
+  await act(async()=>{setter.call(input,'SERIE-060');input.dispatchEvent(new dom.window.Event('input',{bubbles:true}));input.dispatchEvent(new dom.window.Event('change',{bubbles:true}))})
+  assert.deepEqual(Array.from(document.querySelectorAll('.gama-series-lista li')).map(x=>x.textContent),['SERIE-060'])
+  await act(async()=>{setter.call(input,'sin-coincidencia');input.dispatchEvent(new dom.window.Event('input',{bubbles:true}))})
+  assert.equal(document.querySelectorAll('.gama-series-lista li').length,0);assert.match(document.body.textContent??'',/No hay series para esta búsqueda/)
+  assert.equal(JSON.stringify(s),antes)
+ }finally{await act(async()=>root.unmount())}
+})
 
 test('tabla compacta para nueve o diez columnas visibles conserva cabeceras, grupos y valores',async()=>{
  const root=createRoot(document.getElementById('root')!)
