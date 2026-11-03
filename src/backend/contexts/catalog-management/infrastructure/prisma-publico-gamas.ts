@@ -10,7 +10,7 @@ export class PrismaPublicoGamas implements ConsultaGamaPublica {
   const g=await this.db.gamaCategoria.findFirst({where:{categoriaId:BigInt(categoriaId),...publicable,categoria:{...publicable,producto:{empresaId,...publicable}}},select:{
    id:true,categoriaId:true,productoId:true,titulo:true,descripcion:true,imagen:true,
    gruposColumnas:{where:publicable,orderBy:ordenPublico,select:{id:true,codigo:true,nombre:true,orden:true}},
-   gruposFilas:{where:publicable,orderBy:ordenPublico,select:{id:true,codigo:true,nombre:true,orden:true}},
+   gruposFilas:{where:publicable,orderBy:ordenPublico,select:{id:true,codigo:true,nombre:true,imagen:true,orden:true}},
    columnas:{where:{...publicable,...grupoVisible,atributo:atributoVisible},orderBy:ordenPublico,select:{id:true,grupoId:true,rolPublico:true,etiqueta:true,unidadMedida:true,tipoDato:true,orden:true,atributo:{select:{nombre:true,descripcion:true,unidadMedida:true}}}},
    filas:{where:{...publicable,...grupoVisible},orderBy:ordenPublico,select:{id:true,grupoId:true,codigo:true,nombre:true,descripcion:true,enlaceDetalle:true,orden:true,valores:{select:{columnaId:true,tipoDato:true,valorTexto:true,valorNumero:true,valorBooleano:true}}}},
   }})

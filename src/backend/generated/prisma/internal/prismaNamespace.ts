@@ -4102,6 +4102,7 @@ export const GrupoFilaGamaScalarFieldEnum = {
   gamaId: 'gamaId',
   codigo: 'codigo',
   nombre: 'nombre',
+  imagen: 'imagen',
   orden: 'orden',
   estado: 'estado',
   eliminadoEn: 'eliminadoEn',

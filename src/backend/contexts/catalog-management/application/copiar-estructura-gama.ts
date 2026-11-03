@@ -20,7 +20,7 @@ export async function copiarEstructuraGama(s:SesionGama,d:OpcionesCopiaGama) {
     gruposColumnas.set(g.id,nuevo.id)
   }
   for (const g of e.gruposFilas.filter(g=>g.estado!=='eliminado')) {
-    const nuevo=await s.gruposFilas.crear({codigo:g.codigo,nombre:g.nombre})
+    const nuevo=await s.gruposFilas.crear({codigo:g.codigo,nombre:g.nombre,imagen:g.imagen})
     if (g.estado==='inactivo') {nuevo.inactivar(s.cuando);await s.gruposFilas.guardar(nuevo)}
     gruposFilas.set(g.id,nuevo.id)
   }

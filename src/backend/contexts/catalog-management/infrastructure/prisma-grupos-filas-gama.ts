@@ -3,7 +3,8 @@ import type { RepositorioGruposFilasGama, DatosNuevaGrupoFilaGama } from '../app
 import { GrupoFilaGama } from '../domain/grupo-fila-gama.js'
 import { aGrupoFilaGama, datosGrupoFilaGama } from './mappers/grupo-fila-gama.js'
 import { siguienteOrdenGama } from '../domain/gama-values.js'
-import { comprobarEntidadGama, validarPermutacion } from './operaciones-gamas.js'
+import { comprobarEntidadGama } from './operaciones-gamas.js'
+import { reordenarFilasEnLote } from './reordenar-filas-en-lote.js'
 /** Adaptador interno ligado a la transacción de PrismaUnidadTrabajoGamas. */
 export class PrismaGruposFilasGama implements RepositorioGruposFilasGama {
   constructor(private readonly tx: TxCatalogo, private readonly gamaId: bigint, private readonly cuando: Date) {}
@@ -13,7 +14,7 @@ export class PrismaGruposFilasGama implements RepositorioGruposFilasGama {
   async crear(d: DatosNuevaGrupoFilaGama): Promise<GrupoFilaGama> {
     
     const orden = siguienteOrdenGama(await this.listar())
-    const candidato = new GrupoFilaGama({ ...{ codigo: d.codigo, nombre: d.nombre }, id: 1n, gamaId: this.gamaId, orden, estado: 'activo', fechas: { creadoEn: this.cuando, actualizadoEn: this.cuando, eliminadoEn: null } })
+    const candidato = new GrupoFilaGama({ ...{ codigo: d.codigo, nombre: d.nombre, imagen:d.imagen??null }, id: 1n, gamaId: this.gamaId, orden, estado: 'activo', fechas: { creadoEn: this.cuando, actualizadoEn: this.cuando, eliminadoEn: null } })
     const f = await this.tx.grupoFilaGama.create({ data: { ...datosGrupoFilaGama(candidato), gamaId: this.gamaId, creadoEn: this.cuando, actualizadoEn: this.cuando } })
     return aGrupoFilaGama(f)
   }
@@ -26,8 +27,6 @@ export class PrismaGruposFilasGama implements RepositorioGruposFilasGama {
   }
   async reordenar(ids: readonly bigint[]): Promise<void> {
     const actuales = await this.listar()
-    const desplazamiento = validarPermutacion(ids, actuales)
-    for (let i = 0; i < ids.length; i++) await this.tx.grupoFilaGama.update({ where: { id: ids[i] }, data: { orden: desplazamiento + i + 1 } })
-    for (let i = 0; i < ids.length; i++) await this.tx.grupoFilaGama.update({ where: { id: ids[i] }, data: { orden: i + 1, actualizadoEn: this.cuando } })
+    await reordenarFilasEnLote(this.tx,'grupos_filas_gama',this.gamaId,ids,actuales,this.cuando)
   }
 }

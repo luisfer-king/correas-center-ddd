@@ -1,5 +1,5 @@
 import type { GrupoFilaGama } from '../../domain/grupo-fila-gama.js'
-export type DatosNuevaGrupoFilaGama = { codigo: string; nombre: string }
+export type DatosNuevaGrupoFilaGama = { codigo: string; nombre: string; imagen?:string|null }
 /** Solo disponible dentro de UnidadTrabajoGamas; todas las operaciones pertenecen a su gama. */
 export interface RepositorioGruposFilasGama {
   listar(incluirEliminados?: boolean): Promise<readonly GrupoFilaGama[]>

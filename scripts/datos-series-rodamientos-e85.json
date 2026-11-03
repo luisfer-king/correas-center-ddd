@@ -108,14 +108,6 @@
           "fuente": "imagen-03"
         },
         {
-          "nombre": "Series LSL y ZSL",
-          "series": [
-            "LSL1923",
-            "ZSL1923"
-          ],
-          "fuente": "imagen-02"
-        },
-        {
           "nombre": "Series SL de una hilera",
           "series": [
             "SL1818",
@@ -145,6 +137,17 @@
             "NN30…-AS-K-M-SP"
           ],
           "fuente": "imagen-02"
+        }
+      ],
+      "retiros": [
+        {
+          "fecha": "2026-11-03",
+          "nombre": "Series LSL y ZSL",
+          "series": [
+            "LSL1923",
+            "ZSL1923"
+          ],
+          "motivo": "Retirada solicitada por propietario mediante API, conservando historial y auditoría."
         }
       ]
     },

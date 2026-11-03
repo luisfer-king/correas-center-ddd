@@ -764,6 +764,7 @@ model GrupoFilaGama {
   gamaId        BigInt        @map("gama_id")
   codigo        String        @db.VarChar(80)
   nombre        String        @db.VarChar(255)
+  imagen        String?       @db.VarChar(2048)
   orden         Int
   estado        Estado        @default(activo)
   eliminadoEn   DateTime?     @map("eliminado_en") @db.Timestamptz(6)

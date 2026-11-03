@@ -85,3 +85,20 @@ test('tabla administrativa delimita cada encabezado de grupo a su tbody y mantie
  assert.equal(JSON.stringify(admin),antes)
  }finally{await act(async()=>root.unmount())}
 })
+
+test('ilustraciones de familia: fallback aislado y nueva URL recupera imagen sin perder series',async()=>{
+ const root=createRoot(document.getElementById('root')!)
+ const series:GamaPublica={...gama,columnas:[{...columnas[0],id:'serie',tipoDato:'texto',rolPublico:'perfil',unidadMedida:null}],gruposFilas:grupos.map(g=>({...g,imagen:'https://ejemplo.test/'+g.id+'.png'})),filas:filas.slice(0,4).map(f=>({...f,descripcion:null,enlaceDetalle:null})),valores:filas.slice(0,4).map(f=>({filaId:f.id,columnaId:'serie',valor:f.nombre}))}
+ try{
+ await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={series}/></MemoryRouter>))
+ assert.equal(document.querySelectorAll('.gama-series-imagen').length,2)
+ assert.equal(document.querySelectorAll('.gama-series li').length,4)
+ const img=document.querySelector('.gama-series-imagen')!;const nombre=img.getAttribute('alt')
+ await act(async()=>img.dispatchEvent(new dom.window.Event('error')))
+ assert.equal(document.querySelectorAll('.gama-series-imagen').length,1)
+ assert.equal(document.querySelector('.gama-series-titulo')?.textContent,nombre)
+ await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={{...series,gruposFilas:series.gruposFilas.map(g=>({...g,imagen:'https://ejemplo.test/nueva-'+g.id+'.png'}))}}/></MemoryRouter>))
+ assert.equal(document.querySelectorAll('.gama-series-imagen').length,2)
+ assert.equal(document.querySelectorAll('.gama-series li').length,4)
+ }finally{await act(async()=>root.unmount())}
+})

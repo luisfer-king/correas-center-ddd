@@ -6,7 +6,7 @@ const grupo=cuerpo({id,gamaId:id,codigo:cadena,nombre:cadena,orden:{type:'intege
 const array=(items:object)=>({type:'array',items})
 export const salidaGama=cuerpo({id,categoriaId:id,productoId:id,gamaOrigenId:{...id,nullable:true},titulo:cadena,descripcion:nullable,imagen:nullable,...fechas,version})
 export const salidaCompleta=cuerpo({...salidaGama.properties,
- gruposColumnas:array(grupo),gruposFilas:array(grupo),
+ gruposColumnas:array(grupo),gruposFilas:array(cuerpo({...grupo.properties,imagen:nullable})),
  columnas:array(cuerpo({id,gamaId:id,atributoId:id,rolPublico:{type:'string',enum:['dato','fabricante','perfil']},tipoDato:{type:'string',enum:['texto','numero','booleano']},grupoId:{...id,nullable:true},etiqueta:nullable,unidadMedida:nullable,orden:{type:'integer'},...fechas})),
  filas:array(cuerpo({id,gamaId:id,codigo:cadena,grupoId:{...id,nullable:true},nombre:cadena,descripcion:nullable,enlaceDetalle:nullable,orden:{type:'integer'},...fechas})),
  valores:array(cuerpo({filaId:id,columnaId:id,gamaId:id,valor:datoTecnico,creadoEn:fecha,actualizadoEn:fecha})),

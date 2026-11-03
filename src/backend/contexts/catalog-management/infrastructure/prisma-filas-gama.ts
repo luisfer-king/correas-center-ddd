@@ -3,7 +3,8 @@ import type { RepositorioFilasGama, DatosNuevaFilaGama } from '../application/po
 import { FilaGama } from '../domain/fila-gama.js'
 import { aFilaGama, datosFilaGama } from './mappers/fila-gama.js'
 import { siguienteOrdenGama } from '../domain/gama-values.js'
-import { comprobarEntidadGama, validarPermutacion, referenciaGrupo } from './operaciones-gamas.js'
+import { comprobarEntidadGama, referenciaGrupo } from './operaciones-gamas.js'
+import { reordenarFilasEnLote } from './reordenar-filas-en-lote.js'
 /** Adaptador interno ligado a la transacción de PrismaUnidadTrabajoGamas. */
 export class PrismaFilasGama implements RepositorioFilasGama {
   constructor(private readonly tx: TxCatalogo, private readonly gamaId: bigint, private readonly cuando: Date) {}
@@ -27,8 +28,6 @@ export class PrismaFilasGama implements RepositorioFilasGama {
   }
   async reordenar(ids: readonly bigint[]): Promise<void> {
     const actuales = await this.listar()
-    const desplazamiento = validarPermutacion(ids, actuales)
-    for (let i = 0; i < ids.length; i++) await this.tx.filaGama.update({ where: { id: ids[i] }, data: { orden: desplazamiento + i + 1 } })
-    for (let i = 0; i < ids.length; i++) await this.tx.filaGama.update({ where: { id: ids[i] }, data: { orden: i + 1, actualizadoEn: this.cuando } })
+    await reordenarFilasEnLote(this.tx,'filas_gama',this.gamaId,ids,actuales,this.cuando)
   }
 }
