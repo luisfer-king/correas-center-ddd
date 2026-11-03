@@ -37,17 +37,39 @@ test('series sin medidas conservan orden, agrupación, búsqueda global y Mostra
  try{
   await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={s} marcas={marcas}/></MemoryRouter>))
   assert.equal(document.querySelectorAll('table,.gama-tabla-scroll,.gama-orientacion').length,0)
-  assert.equal(document.querySelectorAll('.gama-series-lista li').length,50)
+  assert.equal(document.querySelectorAll('.gama-series-lista li').length,61)
   assert.equal(document.querySelector('.gama-series-lista li')?.textContent,'SERIE-001')
   assert.equal(document.querySelectorAll('.gama-series-titulo').length,1)
   assert(!document.querySelector('.gama-series')?.textContent?.includes('Sin grupo'))
   assert.equal(document.querySelector('.gama-buscar')?.firstChild?.textContent,'Buscar serie')
-  const mas=Array.from(document.querySelectorAll('button')).find(x=>x.textContent==='Mostrar más series')!;await act(async()=>mas.click());assert.equal(document.querySelectorAll('.gama-series-lista li').length,61)
+  assert(!Array.from(document.querySelectorAll('button')).some(x=>/Mostrar más/.test(x.textContent??'')))
   const input=document.querySelector<HTMLInputElement>('.gama-buscar input')!,setter=Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype,'value')!.set!
   await act(async()=>{setter.call(input,'SERIE-060');input.dispatchEvent(new dom.window.Event('input',{bubbles:true}));input.dispatchEvent(new dom.window.Event('change',{bubbles:true}))})
   assert.deepEqual(Array.from(document.querySelectorAll('.gama-series-lista li')).map(x=>x.textContent),['SERIE-060'])
   await act(async()=>{setter.call(input,'sin-coincidencia');input.dispatchEvent(new dom.window.Event('input',{bubbles:true}))})
   assert.equal(document.querySelectorAll('.gama-series-lista li').length,0);assert.match(document.body.textContent??'',/No hay series para esta búsqueda/)
+  assert.equal(JSON.stringify(s),antes)
+ }finally{await act(async()=>root.unmount())}
+})
+
+test('familias completas, filtro combinado y búsqueda de series fuera del bloque inicial',async()=>{
+ const base=soloSeries(90),grupos=Array.from({length:10},(_,i)=>({id:'familia'+i,nombre:'Familia '+i,codigo:'familia-'+i,orden:i})),s:GamaPublica={...base,gruposFilas:grupos,filas:base.filas.map((f,i)=>({...f,grupoId:grupos[Math.floor(i/9)].id}))},antes=JSON.stringify(s),root=createRoot(document.getElementById('root')!)
+ const cambiar=async(input:HTMLInputElement,valor:string)=>act(async()=>{Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype,'value')!.set!.call(input,valor);input.dispatchEvent(new dom.window.Event('input',{bubbles:true}))})
+ try{
+  await act(async()=>root.render(<MemoryRouter><TablaGamaPublica gama={s}/></MemoryRouter>))
+  assert.equal(document.querySelectorAll('.gama-series-grupo').length,8)
+  assert.equal(document.querySelectorAll('.gama-series-lista li').length,72)
+  assert(Array.from(document.querySelectorAll('.gama-series-lista')).every(l=>l.children.length===9))
+  const input=document.querySelector<HTMLInputElement>('.gama-buscar input')!,select=document.querySelector('select')!
+  assert(select);assert.equal(select.getAttribute('aria-label'),'Familia');assert.equal(select.options.length,11)
+  await cambiar(input,'SERIE-089');assert.deepEqual(Array.from(document.querySelectorAll('.gama-series-lista li')).map(x=>x.textContent),['SERIE-089'])
+  await act(async()=>{select.value='familia0';select.dispatchEvent(new dom.window.Event('change',{bubbles:true}))})
+  assert.equal(document.querySelectorAll('.gama-series-lista li').length,0)
+  await cambiar(input,'');assert.equal(document.querySelectorAll('.gama-series-lista li').length,9)
+  await act(async()=>{select.value='';select.dispatchEvent(new dom.window.Event('change',{bubbles:true}))})
+  assert.equal(document.querySelectorAll('.gama-series-lista li').length,72)
+  const mas=Array.from(document.querySelectorAll('button')).find(x=>x.textContent==='Mostrar más familias')!;assert(mas)
+  await act(async()=>mas.click());assert.equal(document.querySelectorAll('.gama-series-lista li').length,90)
   assert.equal(JSON.stringify(s),antes)
  }finally{await act(async()=>root.unmount())}
 })

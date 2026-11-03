@@ -1,3 +1,40 @@
+## Presentación de Rodamientos por familias — 03/11/2026
+
+Propietario reportó confusión en la lista plana anterior y aprobó el diseño propuesto. Se implementa la presentación por familia, sin modificar registros: no es aprobación humana del resultado implementado ni cierre de E8.5.
+
+- Escritorio: familia a la izquierda (240px) y códigos agrupados a la derecha, con etiquetas no interactivas que ajustan su ancho al texto. Separadores delimitan cada familia.
+- Móvil: título de familia encima de sus códigos, varias etiquetas por línea cuando caben; nombres largos completos y sin scroll horizontal de página.
+- Selector Familia cuando existen más de seis grupos poblados. Opciones procedentes de la gama, combinado con búsqueda sobre todas sus series. Nombre accesible explícito, foco visible y control nativo de teclado.
+- Ocho familias completas por bloque y Mostrar más familias: no se corta un grupo al llegar a50series. Una familia puede contener más de50 y se muestra completa. Filas sin grupo conservadas sin encabezado artificial; cuentan como bloque al paginar.
+- Contador expresa las series filtradas y, cuando procede, las familias mostradas. Buscar o cambiar familia reinicia la ampliación; borrar criterios restaura el conjunto.
+- Marcas compactas con dos columnas en móvil y logos de40px de alto, únicamente dentro del modo de series. Se conservan nombres, imágenes, orden y referencias.
+
+No se crean nuevos grupos genéricos o reclasificaciones en Chumaceras: los encabezados existentes distinguen insertables, soportes y accesorios. No se cambian categorías, series, dimensiones, fuentes, relaciones, permisos, sesiones, auditoría, formularios administrativos o asociaciones categoria_marca. Lineales/Esféricos siguen a pedido sin inventar gamas. Las tablas dimensionales mantienen su buscador directo, columnas, celdas, límite50 y scroll; las reglas de selección de modo sin pérdida de información siguen vigentes.
+
+### Archivos y comprobaciones
+
+Modificados: src/frontend/features/publico/presentation/gama-categoria-publica.tsx, gama-publica.css y tests/frontend/gama-editorial-publica.test.tsx. Sin dependencias, migraciones o escrituras de negocio. CSS nuevo limitado a series; no modifica controles o tablas administrativas.
+
+Siete pruebas React/JSDOM aprobadas: guardas contra ocultar unidades/enlaces/datos, familia de60series más fila sin grupo visible íntegra, fixture90series/10familias (72iniciales, filtro combinado y ampliación90), búsqueda de serie situada fuera del primer bloque, vacíos, contenido sin mutación y cuatro regresiones de tablas/editorial/scroll. Datos sintéticos solo en memoria; no fixtures remotos. Primer pase detectó wrapper extra en buscador de tablas: retirado, conservando las regresiones originales sin cambiar sus expectativas. Se añadió nombre accesible explícito al selector tras fallo de localización en la comprobación real y prueba correspondiente. Revisión estática independiente final sin observaciones nuevas; no sustituye renderizado.
+
+Edge aislado real sobre localhost:4175 y backend remoto de ensayo: Rígidos de Bolas y Chumaceras primero, a320/390/1440/1920; después Cilíndricos, Agujas, Contacto Angular, Axiales y Husillos a390/1440. Dieciocho combinaciones de viewport en siete rutas. Coincidencia completa de304series después de ampliar familias, búsqueda de serie final no desplegada, selector+texto, vacío, limpieza, foco visible y recarga/restablecimiento del bloque inicial. Cero overflow de página o etiquetas y ningún botón ficticio en los códigos. Capturas de filas completas en escritorio y móvil inspeccionadas. API pública comparada antes/después: siete gamas exactamente iguales, sin cargas de datos repetidas.
+
+Regresión real Agrícolas1440/390:110celdas conservadas, sin modoSeries o selector añadido; tabla de1214px cabe en escritorio y región móvil de348px mantiene scroll de1472px. Son lecturas reales, no respuestas simuladas. No se hicieron guardados UI o pruebas de permisos nuevas: no se tocaron esos recorridos.
+
+Typecheck y pnpm build finales aprobados; release/plesk conserva156versiones/integridades y separación pública/privada, sin conexión a BD para compilar. El build se repitió únicamente para incorporar la corrección final de la etiqueta accesible, comprobada también en el JS emitido. Lint dirigido conserva solo el diagnóstico preexistente react-refresh/only-export-components en cabecerasGama, cero nuevos; no se declara lint global limpio.
+
+Navegador integrado intentado una vez: failed to write kernel assets, ruta no encontrada (os error3). Se usó alternativa autorizada Edge aislado, no Chrome conectado. Consola conserva CORS/ERR_FAILED de Tawk en localhost, sin excepciones de aplicación en la matriz final; integración externa y observación previa del botón flotante no quedan resueltas. Estas lecturas no son un benchmark ni acreditan Plesk o la eliminación del pico3min.
+
+Evidencias privadas: backup/fase85/rodamientos-diseno-20261103/publico-verificado.json, detalles-y-regresion.json y capturas; fuera de Git. Primer arranque de frontend agotó la espera durante inicio frío del backend; se inició únicamente el frontend al estar API disponible, sin duplicados ni aumento de timeouts. Backend33876 y frontend42572 quedan disponibles para revisión: salud directa/proxy y acceso200 comprobados, despachos Contactos/CRM apagados. Termina la pausa; propietario puede retomar edición. No reutilizar los PID históricos31/10 como estado actual.
+
+### Revisión manual pendiente
+
+1. /products/rodamientos/rigidos-de-bolas: comprobar asociación visual familia→series en escritorio y disposición en móvil.
+2. /products/rodamientos/chumaceras: combinar Familia y Buscar serie, limpiar ambos y usar Mostrar más familias hasta consultar todas. Las familias conservan sus códigos completos.
+3. Revisar marcas en móvil y consultar otra gama de Rodamientos. Lineales/Esféricos mantienen su modalidad a pedido.
+
+La reversión, si se necesitara por regresión, sería solo del código de esta presentación, conservando todos los datos actuales. No hay migración o carga que revertir. No se ejecuta reversión ni limpieza de registros. Se preservan cierres previos y pendientes de rendimiento, SEO/hosting, seguridad/expiración y recuperación/restauración BD+Storage. E8.5 abierto; sin otros lotes, I2/E9, correos, Plesk/producción, push o merge.
+
 ## Rodamientos: series por categoría — 31/10/2026
 
 Ampliación dirigida autorizada por el propietario dentro de E8.5. Producto real 2, Rodamientos, categorías activas 9–17. Inventario previo nuevo: ninguna tenía gama ni marcas asignadas. Las siete marcas activas y elegibles del padre son FAG, INA, NSK, NTN, F&D, FBJ y KFB. El propietario confirmó explícitamente todas para las nueve categorías: prioridad editorial FAG/INA, después NSK/NTN y reserva F&D/FBJ/KFB. No es una herencia automática ni una afirmación de que todo fabricante tenga cada sufijo, equivalencia o existencia inmediata.

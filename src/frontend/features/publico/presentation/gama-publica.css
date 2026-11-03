@@ -51,7 +51,23 @@
 @supports(width:1cqi){.publico .gama-publica caption>.gama-tabla-titulo{max-inline-size:calc(100cqi - 40px)}}
 @media(max-width:639px){@supports(width:1cqi){.publico .gama-publica caption>.gama-tabla-titulo{max-inline-size:calc(100cqi - 32px)}}}
 
-.publico .gama-series{margin:20px 0;display:grid;gap:24px;min-width:0}
-.publico .gama-series-titulo{font-size:18px;font-weight:650;line-height:1.5;color:#111827;margin:0 0 12px;overflow-wrap:anywhere}
-.publico .gama-series-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px 24px;margin:0;padding:0;list-style:none;font-size:16px;line-height:1.5;color:#374151}
-.publico .gama-series-lista>li{min-width:0;overflow-wrap:anywhere}
+.publico .gama-series{margin:20px 0;min-width:0;border-top:1px solid #e5e7eb}
+.publico .gama-series-grupo{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid #e5e7eb;min-width:0}
+.publico .gama-series-titulo{font-size:18px;font-weight:650;line-height:1.5;color:#111827;margin:0;overflow-wrap:anywhere}
+.publico .gama-series-lista{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;margin:0;padding:0;min-width:0;list-style:none;font-size:16px;line-height:1.5;color:#374151}
+.publico .gama-series-lista>li{min-width:0;max-width:100%;overflow-wrap:anywhere;padding:4px 8px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb}
+.publico .gama-series-sin-grupo .gama-series-lista{grid-column:2}
+.publico .gama-publica-series .gama-filtros{display:flex;flex-wrap:wrap;gap:0 24px}
+.publico .gama-publica-series .gama-buscar{flex:1 1 240px}
+.publico .gama-publica-series .gama-buscar select{background:white;color:#111827;border:1px solid #d1d5db;border-radius:8px;padding:12px;min-height:44px;font-size:16px;font-weight:400;min-width:0;max-width:100%;width:100%}
+.publico .gama-publica-series .gama-buscar select:focus-visible{outline:2px solid #ea0a2a;outline-offset:2px}
+.publico .gama-publica-series .catalogo-marcas-categoria ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),160px));gap:12px}
+.publico .gama-publica-series .catalogo-marcas-categoria li{padding:12px;gap:8px}
+.publico .gama-publica-series .catalogo-marcas-categoria img{height:40px}
+@media(max-width:639px){
+ .publico .gama-series-grupo{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0}
+ .publico .gama-series-sin-grupo .gama-series-lista{grid-column:auto}
+ .publico .gama-publica-series .catalogo-marcas-categoria ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .publico .gama-publica-series .gama-filtros{margin:24px 0;gap:16px}
+ .publico .gama-publica-series .gama-buscar{margin:0;max-width:none}
+}

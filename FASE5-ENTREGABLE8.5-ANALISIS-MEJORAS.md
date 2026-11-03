@@ -1,3 +1,11 @@
+## Actualización del plan único — legibilidad de series (03/11/2026)
+
+Corrección de presentación solicitada y propuesta aprobada: implementada dentro de la ampliación dirigida de Rodamientos de C85-4, pendiente de revisión humana. No reabre o cierra otros lotes. Sustituye la cuadrícula de códigos demasiado separados por familia→series compactas, con adaptación móvil, filtro de familia y ampliación de grupos completos. Marcas compactadas solo en modoSeries. No nuevas agrupaciones en BD, medidas o equivalencias.
+
+Evidencia nueva: Edge aislado, siete rutas/18tamaños y dos regresiones reales de Agrícolas,304series exactas y API antes/después sin cambios. Siete pruebas JSDOM, tipos/build finales aprobados; lint mantiene diagnóstico anterior. Navegador integrado bloqueado al inicializar; Chrome conectado no verificado. Tawk CORS/ERR_FAILED, posible superposición flotante móvil, rendimiento público/extremo, SEO y operación siguen pendientes; no quedan solucionados por este diseño.
+
+Informe y recuperación vigentes en la sección inicial de FASE5-ENTREGABLE8.5.md. E8.5 abierto; sin avance al resto de C85-4, C85-3, I2/E9 o despliegue. Revisión manual: Rígidos de Bolas y Chumaceras, familia/buscador/ampliación, escritorio/móvil, otra categoría como muestra.
+
 ## Actualización del plan único — Rodamientos (31/10/2026)
 
 Ampliación puntual de contenido autorizada dentro de C85-4: series de Rodamientos9–17 y sus marcas explícitas. Implementado y verificado por agente; pendiente de revisión humana. No autoriza el resto de C85-4 ni extiende C85-3 fuera del piloto aprobado. No hay un nuevo N01–N04 ni se renumera E9/E10.

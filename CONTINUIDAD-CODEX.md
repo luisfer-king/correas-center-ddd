@@ -1,3 +1,13 @@
+## Estado vigente — Rodamientos más claros por familias (03/11/2026)
+
+Implementada la propuesta de presentación aprobada por el propietario: familia/códigos en dos columnas de escritorio y bloques en móvil, etiquetas compactas no interactivas, filtro Familia para más de seis grupos y ampliación de ocho familias completas. Marcas móviles compactas, solo dentro del modoSeries. Se preservan nombres, grupos,304series, fuentes, relaciones y tablas dimensionales; sin escrituras de BD/Storage, migraciones, dependencias o cambios administrativos.
+
+Verificado: siete regresiones JSDOM, tipos, build final (156versiones/integridades; etiqueta accesible final incluida) y lint dirigido solo diagnóstico anterior. Edge aislado real: siete rutas/18combinaciones de tamaño,304series completas, búsqueda/familia/ampliación/recarga, sin desbordes. Agrícolas1440/390 conserva110celdas y scroll móvil. API antes/después idéntica en siete gamas. No Chrome conectado: CUA falló kernel assets/ruta inexistente; Tawk CORS/ERR_FAILED sigue pendiente. Las pruebas sintéticas no se presentan como guardados reales; no se tocaron guardados o permisos.
+
+Servicios estaban detenidos por petición31/10; arrancados únicamente backend3003PID33876 y frontend4175PID42572 para esta revisión. Frontend primer intento venció espera de inicio frío y se inició al quedar API lista. No duplicados o cierres globales. Quedan ejecutándose para revisión; salud directa/proxy y acceso200 comprobados. Pausa terminada, propietario puede editar. Detalle, archivos, evidencias y pasos al inicio de FASE5-ENTREGABLE8.5.md. Nueva presentación pendiente de revisión humana, no aprobación general ni cierre de E8.5.
+
+Se preservan todos los pendientes previos, despachos apagados, sin mensajes/correos, Plesk/producción, I2/E9, push o merge. Archivos ajenos docs/** permanecen excluidos y sin restaurar. No iniciar otro lote por esta aprobación de diseño.
+
 ## Estado vigente — series de Rodamientos (31/10/2026)
 
 Implementada la ampliación dirigida de contenido dentro de E8.5/C85-4, sin iniciar el resto del bloque. Producto2 verificado en BD/API: Rodamientos; nueve categorías9–17 activas. 304 designaciones en siete gamas, 65 grupos y una columna textual por gama, sin medidas ni descripciones de fila. Lineales12 y Rodillos Esféricos13: importación a pedido sin lista fija. Las siete marcas del padre se asignaron explícitamente a cada categoría, por confirmación del propietario: FAG/INA, NSK/NTN, F&D/FBJ/KFB. Sin equivalencias o stock universal por marca. Datos permanentes, no fixtures.
