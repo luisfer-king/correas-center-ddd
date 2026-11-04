@@ -1,3 +1,29 @@
+## Actualización — imágenes 3D de Rodillos Cilíndricos (03/11/2026)
+
+Sustituidas únicamente las siete ilustraciones existentes de categoría10/gama13 por ilustraciones originales generadas con image_gen, siguiendo el estilo NU aprobado por el propietario: corte tridimensional, acero mecanizado, fondo blanco y sombra discreta. No son fotografías del inventario ni planos dimensionales. Las imágenes de otros tipos de Rodamientos y las restantes categorías no se ampliaron en esta unidad.
+
+| Grupo | Familia | Imagen nueva |
+|---|---|---|
+|49|Rodamientos libres|NU y N; rebordes exteriores en NU e interiores en N|
+|50|Rodamientos de apoyo|NJ, una hilera y reborde interior unilateral|
+|51|Fijos con disco lateral|NUP, disco lateral separado|
+|52|Con anillo angular lateral|NJ + HJ, collar angular|
+|54|Series SL de una hilera|Vistas SL18 y SL19, sin jaula|
+|55|Series SL de dos hileras|Vistas SL02, SL1850, SL01 y SL04-PP, sin jaula|
+|56|Serie NN|NN30, dos hileras con jaulas|
+
+La revisión visual del agente descartó una primera vista N que repetía los rebordes de NU; la corrección seleccionada distingue el aro guía. También se retiró de la propuesta SL02 un saliente generado ajeno a su construcción. Son representaciones orientativas de familias; no se incorporan medidas, equivalencias ni referencias comerciales nuevas. Se mantienen las fuentes técnicas documentadas en la unidad anterior y los datos editables.
+
+Carga y asociación por API habitual de administración, con autorización y versión vigente en cada escritura. Nuevos objetos UUID sin upsert; se conservan las siete referencias anteriores y sus objetos. Cada carga se verificó mediante SHA256 después de la normalización real del servidor y antes de asociarla; lectura administrativa y pública confirmó referencia persistente. Comparación completa antes/después: filas, celdas y columnas idénticas;36series/7familias, LSL/ZSL sigue retirado. No cambios de código, esquema, permisos, marcas, descripciones o asociaciones. Sin reinicios/HMR/pausa de edición, ni registros sintéticos necesarios. Sesiones propias cerradas, sin cierres globales. Si hubiera conflicto de versión o cambio de imagen concurrente se detiene la asociación, sin restaurar datos antiguos.
+
+Originales generados, PNG optimizados (lado máximo960px, proporción conservada), prompts, manifiesto SHA, recibos antes/después y galería de comparación quedan privados en backup/fase85/cilindricos-3d-20261103. Galería: galeria-comparacion.html; no se versionan activos persistentes o manifiestos privados. Recuperación selectiva: consultar recibo anterior, leer versión actual y reponer solo imagen de la familia por API; conservar objetos nuevos/anteriores hasta revisar referencias, sin restaurar BD ni limpiar Storage globalmente.
+
+Verificación real Edge aislado: cuatro anchos1440/1920/320/390, siete imágenes decodificadas, proporción y contención correctas,36series, búsqueda NJ, ampliación con Enter y persistencia tras recarga.28previsualizaciones administrativas (7familias × claro/oscuro ×1440/390) con cierre sin guardar y referencias exactas; no se ensayan variantes sobre datos reales. Cero pageerror. Consola conserva4entradas de Tawk/CORS previas y1respuesta401 de la consulta de sesión anterior al acceso; el login posterior y todas las comprobaciones administrativas se completaron. No se declara consola global limpia. Chrome conectado continúa sin acreditar: se reutiliza fallback Edge autorizado tras bloqueo CUA/IAB documentado; no se repitió el intento de conexión.
+
+No se repiten build, tipos o suites de código: únicamente imágenes, referencias persistentes y documentación, sin modificación funcional. Servicios3003PID41904/4175PID42572 conservados; salud directa/proxy y acceso200 al finalizar. El propietario puede seguir editando. Revisión humana de estas siete imágenes pendiente; aprobación anterior de NU acredita el estilo, no aprobación de todas las imágenes nuevas. E8.5 abierto y pendientes técnicos/producción intactos. Sin otros lotes, I2/E9, correos, Plesk, push o merge.
+
+Ruta de revisión: http://localhost:4175/products/rodamientos/rodillos-cilindricos; ampliar cada imagen y comprobar filtro. Administración: http://localhost:4175/portal/catalogo/categorias/10/gama → Estructura → Grupos de filas → Editar. docs/** ajenos conservados y excluidos.
+
 ## Estado vigente — ilustraciones de Rodillos Cilíndricos (03/11/2026)
 
 Piloto solicitado únicamente para categoría10, producto2, gama13. Retirados por API y baja lógica grupo53 «Series LSL y ZSL» y filas210/211 (LSL1923/ZSL1923), después de quitar sus dos celdas por flujo auditado. Historial y recibo anterior conservados; público36series/7familias. Total actual del manifiesto Rodamientos302series/64grupos;304/65 describe el corte histórico anterior, no un error ni permiso para restaurarlo.

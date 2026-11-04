@@ -1,3 +1,7 @@
+## Estado actualizado — imágenes cilíndricas 3D (03/11/2026)
+
+Dentro de la ampliación dirigida de contenido de E8.5/C85-4, sustituidas las siete ilustraciones ya existentes en categoría10 por originales image_gen con estilo aprobado para NU. No se amplía el resto del bloque ni otras categorías. API/Storage reales con versiones y reversión por referencia;36series y datos técnicos conservados. Revisión real Edge aislado en4anchos públicos y28previews administrativos, sin cambios de código ni repetición de build. Las siete imágenes nuevas esperan revisión del propietario; Chrome conectado y pendientes generales permanecen separados. Detalle, fuentes conservadas y recuperación en FASE5-ENTREGABLE8.5.md, actualización03/11 de imágenes3D. No reabrir la implementación del modelo imagen o las bajas LSL/ZSL ya realizadas.
+
 ## Estado vigente — ilustraciones de Rodillos Cilíndricos (03/11/2026)
 
 Piloto solicitado únicamente para categoría10, producto2, gama13. Retirados por API y baja lógica grupo53 «Series LSL y ZSL» y filas210/211 (LSL1923/ZSL1923), después de quitar sus dos celdas por flujo auditado. Historial y recibo anterior conservados; público36series/7familias. Total actual del manifiesto Rodamientos302series/64grupos;304/65 describe el corte histórico anterior, no un error ni permiso para restaurarlo.

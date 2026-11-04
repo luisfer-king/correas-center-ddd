@@ -1,3 +1,11 @@
+## Estado vigente — ilustraciones 3D de Rodillos Cilíndricos (03/11/2026)
+
+Reemplazadas las siete imágenes de categoría10/gama13 por originales image_gen con estilo NU aprobado, incluyendo vistas diferenciadas NU/N y variantes SL. Solo referencias de imágenes, sin código/migraciones/permisos/datos técnicos.36series/7familias preservadas. API real con versiones/auditoría, objetos nuevos sin sobrescribir anteriores, hashes y referencias antes/después privados. Galería local: backup/fase85/cilindricos-3d-20261103/galeria-comparacion.html.
+
+Edge aislado real:1440/1920/320/390,7imágenes, proporción, búsqueda/ampliación/recarga;28previews administrativos en ambos temas/1440/390 sin guardar. No Chrome conectado; bloqueo previo CUA/IAB y Tawk/CORS conservados como pendientes. Cero pageerror;401 de consulta de sesión inicial seguido de login correcto, no se ocultan mensajes. No build/suites repetidos porque no hay cambios de código. Sesión propia cerrada, servicios3003PID41904/4175PID42572 y salud/acceso200; sin reinicios, HMR ni pausa, propietario puede editar.
+
+Esta sustitución queda pendiente de revisión humana; NU aprobado como estilo, no todas las nuevas imágenes. Otras categorías fuera de esta unidad. E8.5 y pendientes generales permanecen abiertos, sin otros bloques/I2/E9/correos/Plesk/producción/push/merge. Detalle y recuperación selectiva en actualización inicial de FASE5-ENTREGABLE8.5.md; originales/recibos privados y docs/** ajenos excluidos.
+
 ## Estado vigente — ilustraciones de Rodillos Cilíndricos (03/11/2026)
 
 Piloto solicitado únicamente para categoría10, producto2, gama13. Retirados por API y baja lógica grupo53 «Series LSL y ZSL» y filas210/211 (LSL1923/ZSL1923), después de quitar sus dos celdas por flujo auditado. Historial y recibo anterior conservados; público36series/7familias. Total actual del manifiesto Rodamientos302series/64grupos;304/65 describe el corte histórico anterior, no un error ni permiso para restaurarlo.
