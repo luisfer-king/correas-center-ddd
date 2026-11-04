@@ -97,17 +97,6 @@
           "fuente": "imagen-03"
         },
         {
-          "nombre": "Con anillo angular lateral",
-          "series": [
-            "NJ2…-E + HJ",
-            "NJ3…-E + HJ",
-            "NJ4 + HJ",
-            "NJ22…-E + HJ",
-            "NJ23…-E + HJ"
-          ],
-          "fuente": "imagen-03"
-        },
-        {
           "nombre": "Series SL de una hilera",
           "series": [
             "SL1818",
@@ -148,6 +137,18 @@
             "ZSL1923"
           ],
           "motivo": "Retirada solicitada por propietario mediante API, conservando historial y auditoría."
+        },
+        {
+          "fecha": "2026-11-04",
+          "nombre": "Con anillo angular lateral",
+          "series": [
+            "NJ2…-E + HJ",
+            "NJ3…-E + HJ",
+            "NJ4 + HJ",
+            "NJ22…-E + HJ",
+            "NJ23…-E + HJ"
+          ],
+          "motivo": "Retirada expresa del propietario de NJ + HJ; baja auditada de grupo y filas, conservando evidencia privada e historial."
         }
       ]
     },
