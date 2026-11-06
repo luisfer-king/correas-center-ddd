@@ -1,3 +1,9 @@
+## Planificación aprobada — C85-4 / H1 (06/11/2026)
+
+Se incorpora únicamente H1, piloto de lectura pública de categorías con marcas y atributos, como unidad del volumen existente **C85-4 — Acabado público y preparación de verificación final**. No se crea otro entregable. Alcance, etapas A–C, dependencias, aceptación y reversión quedan en la [referencia única del plan](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#incorporación-aprobada-al-plan--c85-4--h1-06112026), relacionada con el [informe de viabilidad](VIABILIDAD-ARQUITECTURA-HIBRIDA-SUPABASE.md).
+
+**Planificado, no iniciado; esperar orden expresa para ejecutarlo.** La aprobación no habilita todo C85-4, H2/H3/H4, ampliación de C85-3, I2 o E9/E10. Se preservan arquitectura actual y plan Plesk. La variante directa será de ensayo hasta revisión; se compararán consultas actuales, Node→RPC y Frontend→RPC sin detener Node habitual ni confundir una consulta independiente con toda la página. Solo documentación en esta continuación, sin pruebas/build, consultas remotas, migraciones ni cambios funcionales, datos o servicios. E8.5 y pendientes generales siguen abiertos.
+
 ## Estado vigente — imágenes elegidas por el propietario y retirada NJ + HJ (04/11/2026)
 
 El propietario confirma autorización de imágenes con Schaeffler y SKF y las certificaciones/distribución mencionadas; se registra su declaración, sin pedir ni versionar documentos privados. Posteriormente proporciona siete enlaces exactos y ordena ignorar Browser Use. Esos enlaces sustituyen la selección anterior del agente: NU, N, NJ, NUP, SL, SL0… y NN, sin IA ni nuevas reconstrucciones. También ordena retirar NJ + HJ. No se añade SKF a producto_marca/categoria_marca ni se modifican las marcas disponibles.

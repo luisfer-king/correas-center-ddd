@@ -2,7 +2,7 @@
 
 Fecha de análisis y consulta de fuentes: **6 de noviembre de 2026**. Base de código: `c63477a55c699c1633dfbaa4b53ff908c52b726a`, rama `feature/fase-5`.
 
-**Estado: propuesta para decisión; no aprobada para implementar.** No sustituye el plan de E8.5, no reabre sus aprobaciones ni autoriza I2, E9 o E10. Solo se han realizado inspección local, consultas de documentación pública y edición documental. No se consultaron datos personales ni secretos, no se ejecutaron consultas remotas, migraciones, pruebas funcionales o build, ni se iniciaron/interrumpieron servicios.
+**Estado actualizado 06/11/2026: únicamente H1 aprobado para incorporarse al plan; ejecución pendiente de orden expresa.** Queda ubicado como **C85-4 / H1**, dentro de E8.5. La especificación vigente y sus etapas A–C, límites y revisión están en el [plan consolidado](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#incorporación-aprobada-al-plan--c85-4--h1-06112026). H2/H3/H4 siguen siendo propuestas no autorizadas. Este informe conserva el análisis original; no sustituye el plan operativo, no reabre aprobaciones ni autoriza I2/E9/E10. No se ha implementado el piloto ni modificado código, datos, configuración o servicios por esta aprobación de planificación.
 
 ## 1. Resumen ejecutivo
 

@@ -1,4 +1,12 @@
-## Análisis de viabilidad híbrida Node + Supabase (06/11/2026)
+## Incorporación de H1 al plan — ejecución pendiente (06/11/2026)
+
+El propietario aprueba **solo la planificación de H1**, ubicado como **C85-4 / H1 — Piloto de lectura pública de categorías con marcas y atributos**, dentro del volumen existente C85-4 (Acabado público y preparación de verificación final) de E8.5. [Especificación única vigente](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#incorporación-aprobada-al-plan--c85-4--h1-06112026). No nuevo entregable ni reemplazo del plan actual/Plesk.
+
+Esperar orden expresa para ejecutar esa unidad. Entonces proceder gradualmente A preparación → B implementación aislada → C comparación de consultas actuales, Node→RPC y Frontend→RPC; sin confirmaciones rutinarias dentro de H1. Respaldos/recuperación antes de migraciones aditivas mínimas; configuración efectiva verificada por lectura. Probar independencia de la consulta en entorno separado, sin detener Node habitual; identificar menú/configuración/empresa/footer y otras dependencias de página. Sin fallback silencioso, caché/dependencias injustificadas, escrituras de negocio ni fixtures sobre categorías reales. Preservar publicación CMS, contrato/paginación/orden/errores, permisos, secretos privados, administración, versiones y auditoría. Variante directa solo de ensayo hasta revisión, no ruta predeterminada automática. Reversión al consumidor actual sin restaurar datos.
+
+No autoriza H2/H3/H4, otro alcance C85-4/C85-3, correo, sesiones/IAM, imágenes/gamas, I2, cambios de proveedor/costes, Plesk/producción/E9/E10. Conservar cierres específicos de C85-1/C85-2 y piloto Categorías, pendientes de rendimiento/pico3min y seguridad/recuperación/restauración/hosting. Preparación aislada y avisos de inicio/fin de pausas cuando se ejecute. Esta continuación solo modifica documentos: sin código, consultas de carga/remotas, migraciones, build/pruebas ni cambios de servicios. E8.5 abierto y H1 **planificado, ejecución no iniciada**; cambios ajenos docs/** excluidos.
+
+## Análisis de viabilidad híbrida Node + Supabase (06/11/2026; antecedente)
 
 Solicitud exclusivamente de análisis y documentación. Informe único: [VIABILIDAD-ARQUITECTURA-HIBRIDA-SUPABASE.md](VIABILIDAD-ARQUITECTURA-HIBRIDA-SUPABASE.md). Inventaría casos de uso, rutas, persistencia, middleware y herramientas; matriz A–F por responsabilidad, límites oficiales consultados el06/11/2026, garantías IAM/datos/archivos/correo, alternativas de entrada, costes, pruebas de equivalencia y etapas estimadas.
 
