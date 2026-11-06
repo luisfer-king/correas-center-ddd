@@ -1,3 +1,11 @@
+## H1 conservado como piloto: revisión de protección, no promoción (06/11/2026)
+
+Orden vigente: solo revisión/documentación. [Revisión concreta de permisos, controles, dependencias y cierre de acceso](FASE5-ENTREGABLE8.5.md#revisión-posterior-de-h1-protección-y-decisión-pendiente-06112026). H1 pendiente de revisión manual; no promoción directa ni H2/ampliación. Recomendación: mantener recorrido actual por ahora; Node→RPC es el siguiente candidato condicionado a revisión y cierre del acceso directo, no una implementación autorizada.
+
+Lecturas remotas de metadatos confirman EXECUTE a anon/authenticated/runtime, propietario cc_h1_reader sin login/super/BYPASSRLS/CREATE public, RLS en diez tablas y auxiliar privado. **RPC sigue accesible por internet, sin control propio de frecuencia**; estar fuera del frontend habitual no la deshabilita. Dos avisos SECURITY DEFINER no declarados falsos positivos ni aceptados por el propietario. RLS y joins de empresa/publicación forman conjuntamente la barrera; no abrir tablas ni ampliar permisos.
+
+Documentadas alternativas Node, control SQL, Edge y proxy, con prevención de elusión, límites/coste y pendientes de concurrencia/IP/GET/POST/cancelación. Documentado REVOKE por firma para cierre público y opcional runtime, más verificación de herencia/HTTP; **no ejecutado**. Mantener frontend normal, datos, permisos, servicios y estado de envíos. No nuevas mediciones/build/suites; solo documentación y lecturas, sin afirmar estado actual de disponibilidad mediante nuevas sondas. Las cifras y pruebas de proceso detenido del apartado siguiente son evidencia anterior. No Chrome conectado ni aprobación humana nueva. E8.5 abierto, sin I2/E9/Plesk/producción/push/merge.
+
 ## Resultado C85-4 / H1 — ensayo aislado, espera decisión (06/11/2026)
 
 Ejecutadas preparación, implementación aislada y comparación de H1 tras la orden expresa. [Evidencia y límites completos](FASE5-ENTREGABLE8.5.md#resultado-de-c85-4--h1--piloto-aislado-pendiente-de-decisión-06112026); [estado único del plan](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#incorporación-aprobada-al-plan--c85-4--h1-06112026). **No activar lectura directa como ruta habitual ni ampliar H1/H2/H3/H4 u otros alcances sin decisión del propietario.** E8.5 abierto, H1 pendiente de revisión; no I2/E9.

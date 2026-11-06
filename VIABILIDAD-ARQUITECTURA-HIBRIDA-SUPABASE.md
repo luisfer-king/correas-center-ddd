@@ -1,5 +1,9 @@
 # Viabilidad de arquitectura híbrida — Correas Center
 
+## Revisión posterior del piloto H1 (06/11/2026)
+
+Se conserva el piloto aislado, pendiente de revisión manual y decisión; no se autoriza promoción directa ni H2. [Revisión vigente de permisos, consumo, dependencia de Node y cierre de acceso](FASE5-ENTREGABLE8.5.md#revisión-posterior-de-h1-protección-y-decisión-pendiente-06112026). Recomiendo mantener el recorrido actual por ahora; Node→RPC es el candidato posterior condicionado a cierre del EXECUTE público y criterios de aceptación documentados. La RPC remota sigue ejecutable por anon/authenticated: no confundir ausencia de enlace habitual con inaccesibilidad por internet. No se cambiaron grants ni servicios. Las recomendaciones de etapas inferiores son alternativas, no autorización ni promoción automática.
+
 Fecha de análisis y consulta de fuentes: **6 de noviembre de 2026**. Base de código: `c63477a55c699c1633dfbaa4b53ff908c52b726a`, rama `feature/fase-5`.
 
 **Estado actualizado 06/11/2026: H1 autorizado, implementado y comparado como piloto aislado C85-4 / H1; pendiente de revisión/decisión del propietario.** [Resultados medidos y límites](FASE5-ENTREGABLE8.5.md#resultado-de-c85-4--h1--piloto-aislado-pendiente-de-decisión-06112026) y [plan único](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#incorporación-aprobada-al-plan--c85-4--h1-06112026). La variante directa NO es la ruta habitual. H2/H3/H4 y otros alcances siguen sin autorización. Las recomendaciones/estimaciones inferiores son el análisis previo, no resultados de H1 ni una autorización para ampliar. No se modificaron datos de negocio, sesión, escrituras o plan Plesk. Solo DDL/privilegios mínimos del lector y código de ensayo; se preservan los pendientes y no se inicia I2/E9/E10.

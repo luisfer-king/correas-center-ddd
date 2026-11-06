@@ -1,3 +1,114 @@
+## Revisión posterior de H1: protección y decisión pendiente (06/11/2026)
+
+**Estado vigente:** piloto aislado conservado; revisión manual del propietario pendiente. Esta revisión no promueve el acceso directo, no amplía recursos ni inicia H2. Solo lecturas de código/metadatos del ensayo y documentación; sin cambios de permisos, datos, servicios ni configuración. La evidencia de tiempos anterior se reutiliza sin repetir mediciones.
+
+### Decisión recomendada
+
+**Mantener el recorrido actual por ahora.** Como siguiente candidato, si el propietario decide continuar, recomiendo **Node→RPC**, cerrando antes la ejecución anónima/autenticada de esa RPC y conservando únicamente la entrada Node y su rol limitado. La mediana API previa (698 ms actual frente a344 ms Node→RPC, cinco muestras equivalentes) justifica evaluar esa incorporación; no basta para promoverla: la primera carga del comparador RPC tuvo un valor de7182 ms y no acredita una mejora consistente de la página real. El directo (mediana API209 ms) ofrece independencia de esta consulta, pero carece de control de frecuencia propio y no libera la página habitual de Node.
+
+Criterios para una eventual decisión, **no trabajos iniciados**:
+
+1. Revisar manualmente H1 y aceptar expresamente la superficie/riesgos que se decida conservar.
+2. Para Node→RPC: denegar acceso HTTP directo con clave publicable y JWT normal, verificar ACL/herencia y conservar ejecución SQL solo por runtime; mismo contrato y errores. Reutilizar los resultados válidos de equivalencia y repetir únicamente los casos afectados por el cambio de acceso.
+3. Verificar limitación429/recuperación por ventana, concurrencia y origen de IP confiable; el límite en memoria es por proceso, no una cuota global distribuida. Definir techo agregado y observabilidad según tráfico esperado, sin contratar recursos automáticamente.
+4. Resolver la duda concreta de primera apertura RPC con trazas acotadas antes de afirmar mejora integral; medir página habitual hasta contenido útil y tabla, si se autoriza su integración. Sin repetir ahora benchmarks.
+5. Reversión al adaptador actual sin restaurar datos ni modificar sesiones/escrituras.
+
+**Mejora de API:** menos viajes y menor mediana observada. **Experiencia completa:** aún no demostrada en React habitual. **Independencia operativa:** solo consulta directa del comparador; Node→RPC conserva dependencia total de Node para esa petición. Ni este resultado ni un intermediario solucionan por sí mismos el pico histórico de tres minutos o Plesk.
+
+### Control de solicitudes y consumo: opciones acotadas
+
+| Opción | Eficacia y forma de impedir elusión | Coste y complejidad | Independencia / recomendación |
+|---|---|---|---|
+| Mantener API actual | Conserva controles Node. La RPC desplegada seguirá siendo otra entrada mientras mantenga EXECUTE público; al terminar evaluación debe cerrarse expresamente, no basta quitar el comparador | Sin nueva infraestructura; operación y capacidad Node actuales | Ninguna independencia nueva; opción vigente |
+| Node→RPC por conexión SQL privada | Entrada única con validación/rate limit Node **solo después de revocar PUBLIC, anon y authenticated sobre la RPC** y verificar herencia. Runtime mantiene EXECUTE, sin convertirlo en miembro del propietario. No entregar credencial runtime al navegador | Bajo–medio: adaptador ya ensayado, revisión de límites y despliegue; consume Node+BD. Varias instancias requieren estado compartido o control agregado justificado | Depende de Node. Candidato preferido por menor riesgo y reutilización |
+| Directo con control atómico dentro del único acceso SQL | Contador/token bucket por cliente confiable y presupuesto agregado, comprobado antes del SELECT; todas las rutas/métodos deben pasar por él. Proyección auxiliar privada sin EXECUTE del cliente. Un check separado del SELECT puede eludirse | Medio–alto: estado técnico, contención, limpieza/retención de identificadores, errores429, concurrencia y costes de BD incluso para rechazos; requiere diseño distinto del STABLE actual | Consulta independiente de Node; no recomiendo incorporarlo ahora sin piloto de protección autorizado |
+| Edge como intermediario + contador compartido | Revocar EXECUTE a PUBLIC/anon/authenticated en la RPC; Edge invoca con rol privado limitado por conexión de servidor, con EXECUTE explícito y sin exponer su secreto. Guardar el contador solo en memoria del worker no coordina instancias | Medio–alto: salto adicional, arranques, invocaciones, conexiones y contador BD/servicio. Un rechazo dentro de Edge ya invocó la función. Redis externo añade dependencia y posible coste, no contratado | Independiente de Node, dependiente de Edge+BD+contador; justificar frente a Node→RPC antes de construir |
+| Proxy/CDN/WAF externo | Solo protege si el origen no admite la llamada directa equivalente. Un dominio alternativo, CORS o esconder URL no cierran el dominio Supabase original; debe existir autorización privada en origen y revocación pública de RPC | Alto/por verificar: compatibilidad real del proveedor, configuración, coste y operación; no presupuesto ni contratación en esta revisión | Puede evitar Node; no está demostrado ni recomendado para este piloto |
+
+CORS limita lectura entre orígenes en navegadores, no clientes HTTP. La clave publicable identifica proyecto/acceso público y es copiable; no es un secreto antiabuso ni identidad individual. LIMIT100/offset10000 acotan cada respuesta, no llamadas repetidas, concurrencia o consumo acumulado. Caché puede aliviar carga pero no sustituye límites y requiere invalidación/publicación. Protección genérica de plataforma o límites de Management API/Auth no acreditan una cuota propia para esta RPC.
+
+La alternativa SQL necesita resolver dos detalles antes de recomendarla: (a) H1 es STABLE y PostgREST puede servir lecturas GET en transacción de solo lectura; no puede copiarse un contador con INSERT sin definir VOLATILE/POST y denegar rutas de lectura que eludan el control; (b) un contador escrito en la misma transacción se revierte si luego se lanza una excepción: debe definirse qué se cuenta (intentos/admitidas), cómo persistirlo y cómo responder429 sin una falsa garantía. El ejemplo oficial de db_pre_request no es prueba de protección concurrente: contar y luego insertar sin coordinación permite carreras; su ejemplo omite GET/HEAD. Un hook global también afecta otras APIs y no cubre automáticamente Auth/Storage. Cualquier propuesta deberá limitarse a H1 o justificar ese impacto.
+
+Debe probarse extracción de IP tras proxies confiables, no confiar ciegamente en X-Forwarded-For enviado por cliente; considerar NAT, IPv6 y abuso distribuido. Complementar límite individual con techo agregado, tiempo efectivo de consulta y presupuesto/alertas. Ninguna alternativa garantiza coste cero frente a un ataque: incluso rechazar requiere recursos. No se han fijado nuevas cuotas ni prometido ahorro facturado.
+
+### SQL y permisos vigentes: revisión concreta
+
+Fuentes locales: `pilots/h1/categorias-v1.sql`, `adaptadores.ts`, `servidor.ts`, `verificar-aislado.mjs`, `verificar-remoto.ts`. Lecturas de pg_proc, pg_roles, pg_auth_members, pg_policies, pg_class, ACL de esquemas y privilegios por columna del proyecto **waeagbxknzkygvhpijcq**, realizadas06/11/2026; sin consultar datos personales ni ejecutar mutaciones.
+
+| Aspecto | Comprobado en SQL y metadatos remotos | Justificación y límite |
+|---|---|---|
+| RPC | public.cc_h1_categorias_v1(jsonb), STABLE SECURITY DEFINER; propietario cc_h1_reader | Ejecuta con el propietario, no con privilegios de anon. Evita abrir SELECT directo de tablas internas, pero concentra autoridad en código SQL revisable |
+| Propietario | NOLOGIN, NOSUPERUSER, NOCREATEDB, NOCREATEROLE, NOBYPASSRLS; sin CREATE en public | No es dueño de las diez tablas (postgres sí lo es). SECURITY DEFINER **no omite RLS en este caso**: depende del rol efectivo y de no ser dueño/BYPASS. No extrapolar esta seguridad a otras funciones |
+| Membresía | cc_operativo_runtime no es miembro del lector. Queda postgres con ADMIN OPTION, INHERIT=false y SET=false | La transferencia temporal terminó; el administrador de BD conserva capacidad administrativa. No es una identidad web ni equivale a acceso anon |
+| Privilegios efectivos adicionales | Lectura de catálogo: lector sin roles superiores asignados; sin INSERT/UPDATE/DELETE/TRUNCATE sobre relaciones de public/cc_*, sin otras funciones SECURITY DEFINER ejecutables en esos esquemas y sin otras políticas aplicables a PUBLIC/lector en las diez tablas | No se halló una política permisiva adicional que amplíe esas lecturas por OR. Es una comprobación del estado actual, no garantía ante futuros grants, políticas o funciones |
+| Lecturas | SELECT por columnas en empresas, productos, categorias, marcas, producto_marca, categoria_marca, categoria_atributo, atributos_tecnico, tipo_atributo y menus; únicamente columnas enumeradas en SQL | Lectura de catálogo/publicación, sin IAM ni escritura de negocio. La revisión de columnas no autoriza futuras ampliaciones implícitas |
+| RLS | Diez tablas con RLS habilitado y políticas SELECT h1_lectura para lector | Empresas: id1 activo/no eliminado; productos: empresa1 activo/no eliminado; menús: empresa1, producto, visible/activo/no eliminado, submenú activo. Demás registros activos y, si existe baja lógica, no eliminados |
+| Alcance de empresa | Empresa1 fija; entrada no acepta empresa/actor/SQL/tabla. Categorías unidas a producto de empresa1; menús de esa empresa | Políticas de categorías/asociaciones no contienen por sí solas toda la restricción de empresa: el contrato SQL y sus joins son parte indispensable de la barrera. No conceder login al lector ni acceso directo a estas tablas |
+| Publicación | Producto/categoría activos; detalle y atributos condicionados por menú publicado; marcas explícitas activas y autorizadas por producto_marca | El listado conserva categorías con detalleDisponible=false y atributos vacíos aunque no tengan detalle habilitado, igual que la API actual. “Menú oculto” no significa categoría secreta. Revisar esa regla si se quiere confidencialidad adicional; no cambiarla silenciosamente |
+| Función auxiliar | cc_h1.decimal_v1(numeric), INVOKER, IMMUTABLE STRICT, propietario lector, solo EXECUTE del propietario; esquema privado sin USAGE anon/authenticated | Solo convierte numéricos a texto del DTO; no consulta tablas ni acepta SQL. El lector puede ejecutarla dentro del definer; el público no directamente |
+| search_path | Ambas funciones fijan pg_catalog; tablas y auxiliar con esquema explícito; sin SQL dinámico | No busca funciones de usuario en public. pg_temp puede preceder para relaciones/tipos según PostgreSQL; los accesos de aplicación están cualificados, por lo que no dependen de nombres temporales sin esquema |
+| EXECUTE actual | ACL explícita: lector propietario, anon, authenticated y cc_operativo_runtime. Sin PUBLIC ni service_role explícitos | **RPC accesible desde internet** con acceso público del proyecto. No hace falta sesión Node; authenticated no aporta autorización empresarial adicional, obtiene la misma proyección pública. No guardar claves privilegiadas en navegador |
+| Tiempo | proconfig contiene statement_timeout=5s; authenticator tiene statement_timeout/lock_timeout=8s | Configuración observada, no prueba de cancelación efectiva: SET dentro de función no acredita un límite iniciado antes de la sentencia. Tampoco el rol autenticador representa necesariamente los overrides del rol HTTP ni la conexión SQL runtime. Medir cancelación aislada por camino si se autoriza; no aumentar límites |
+| Superficie restante | anon no tiene USAGE cc_catalogo; helper no público; esquemas y firmas explícitos | Denegación de tabla interna no sustituye revisar todo el JSON devuelto. Campos publicados, imágenes y texto siguen siendo datos públicos bajo contrato existente |
+
+Las advertencias **0028 anon_security_definer_function_executable** y **0029 authenticated_security_definer_function_executable** señalan esta misma función con dos clases de llamador; no son dos funciones defectuosas ni se declaran falsos positivos. El motivo técnico del definer es exponer un DTO estable sin grants de tablas a esos roles; convertirlo simplemente a INVOKER rompería el acceso o exigiría abrir privilegios adicionales. Propietario mínimo, RLS y search_path reducen riesgo, pero queda ejecución pública sin protección de consumo y dependencia del código de publicación/joins. **No acepto ese riesgo por el propietario ni cambio grants para silenciar el asesor.**
+
+### Evidencia existente frente a comprobaciones pendientes
+
+- **Ya realizado:**60assertions sobre PostgreSQL efímero con fixtures sintéticos; equivalencia de cinco consultas por las tres variantes remotas; seis entradas HTTP inválidas y rechazo de esquema privado; roles y ACL revisados; denegaciones/publicación/otra empresa y cambios de fixtures probados en aislado. Independencia de consulta probada en Edge aislado y con API piloto detenida de verdad. No Chrome conectado.
+- **Esta continuación:** inspección de implementación y metadatos remotos de permisos, RLS/propietarios, columnas y auxiliar; fuentes oficiales. No nuevas mediciones, envíos, fixtures, cortes de servicio ni pruebas de carga.
+- **Pendiente:** revisión manual H1; JWT authenticated real por HTTP (la comprobación de rol SQL no lo sustituye); pruebas de no elusión/429/concurrencia y cancelación efectiva del control elegido; verificación de todas las rutas GET/POST/HEAD permitidas; revisión de cambios futuros de ACL/políticas; integración completa React y rendimiento inicial consistente. No se crean registros privados/no publicados en ensayo para repetir negativos: fueron fixtures aislados y revisión del predicado, no una prueba exhaustiva remota de todos los estados.
+- La igualdad del corte64categorías no certifica escenarios futuros ni convierte el conjunto activo del propietario en fixture. Mantener pruebas de DTO/publicación como protección de cambios SQL; sin reabrir guardados ya aprobados.
+
+### Qué sigue necesitando Node
+
+Inspección de `src/frontend/features/publico/api/cliente-marco-publico.ts`, `cliente-catalogo-publico.ts`, `presentation/vista-publica.tsx`, `detalle-catalogo-publico.tsx`, `gama-categoria-publica.tsx` y clientes públicos de CMS/Catálogo/Comercial. Las llamadas son condicionales y pueden tener varias páginas; esta lista no implica que todas ocurran en cada apertura.
+
+| Petición de página/recorrido | Dependencia vigente y efecto de caída Node |
+|---|---|
+| /api/publico/commercial/empresa; /api/publico/cms/configuracion; /api/publico/cms/menus; /api/publico/cms/footer | Marco común, Promise.all. En apertura sin datos en caché, una falla impide obtener el marco: vista-publica muestra “No se pudo cargar el sitio” y Reintentar; ni disponer del DTO directo de categorías reconstruye menú/footer/configuración |
+| /api/publico/cms/secciones | Inicio, además del marco. No forma parte de H1; una falla de esa carga también rechaza el marco de Inicio |
+| /api/publico/catalogo/productos y /api/publico/catalogo/productos/:slug | Listado/detalle de producto y resolución de determinadas rutas/aliases CMS. No sustituidos por H1; no se obtiene ese contenido nuevo con Node caído |
+| /api/publico/catalogo/categorias | **También sigue Node en el frontend habitual**: listado/búsqueda/detalle usan clientes actuales. Solo el comparador puede elegir RPC directa. No se cambió ese consumidor |
+| /api/publico/catalogo/categorias/:id/gama | Tabla técnica, carga diferida. Con marco/detalle ya disponibles, muestra error de gama y Reintentar, no tabla completa; la RPC H1 devuelve categorías/marcas/atributos, no gamas |
+| /api/publico/cms/registros y clientes de contenido; /api/publico/commercial/sucursales; otras consultas de soluciones | Según ruta institucional/solución/sucursal. Permanecen Node y fallan sus estados de contenido si no están ya disponibles. No se añadieron al piloto |
+| POST /api/publico/commercial/contactos y /suscripciones | Acciones del formulario/footer, no lecturas automáticas del piloto. No funcionan sin Node; no se probaron ni enviaron mensajes en esta revisión |
+| Imágenes/recursos | URLs públicas Storage ya pueden descargarse sin Node backend; no recuperan por ello el texto/marco/gama. Referencias heredadas a endpoints locales, si aparecen, siguen dependiendo de Node. Assets estáticos requieren su servidor disponible, aunque puedan alojarse sin runtime Node |
+
+La caché pública de promesas tiene TTL15s tras resolver; puede permitir alguna navegación con contenido previo, no es modo offline ni garantía de continuidad. Si se reconsulta y falla, el marco se descarta por el manejador de error. No prometo que una página previamente abierta desaparezca inmediatamente al detener Node ni que siga funcionando indefinidamente. La independencia real ensayada fue **API piloto3016** frente a comparador estático4186; el proceso local que sirve los assets también usa Node, pero no el backend de negocio. No demuestra autonomía de toda la web, Auth, CMS, escritura o hosting Plesk.
+
+### Cerrar el acceso de evaluación sin borrar el piloto
+
+**Propuesta operativa futura, NO ejecutada ni autorizada por esta continuación.** Parar el comparador, borrar la clave publicable local, CORS o sacar el enlace del frontend no revocan la RPC. No revocar claves de todo el proyecto ni modificar grants de otras funciones.
+
+Tras decisión/coordinación y comprobación de firma/ACL actuales, un administrador autorizado puede deshabilitar llamadas públicas nuevas así:
+
+```sql
+BEGIN;
+REVOKE EXECUTE ON FUNCTION public.cc_h1_categorias_v1(jsonb)
+  FROM PUBLIC, anon, authenticated;
+NOTIFY pgrst, 'reload schema';
+COMMIT;
+```
+
+Esto conserva EXECUTE de cc_operativo_runtime para Node→RPC si se decide conservar ese camino. Para deshabilitar **también** las invocaciones nuevas del runtime del piloto, añadir en esa misma intervención:
+
+```sql
+REVOKE EXECUTE ON FUNCTION public.cc_h1_categorias_v1(jsonb)
+  FROM cc_operativo_runtime;
+```
+
+Ordenar el segundo REVOKE antes del COMMIT del procedimiento si se quiere aplicar todo atómicamente. Propietario y administradores siguen teniendo autoridad de BD; no es una prohibición al administrador. La revocación no cancela una consulta ya admitida/en ejecución: finalizar evaluación coordinadamente y verificar actividad propia, sin cortar operaciones ajenas.
+
+Verificación posterior requerida: consultar ACL y has_function_privilege para anon/authenticated/runtime, inspeccionar posibles herencias/nuevas sobrecargas/wrappers; intentar la RPC mediante HTTP anónimo y JWT normal real, esperando denegación sin datos (código exacto según PostgREST/caché); si runtime se conserva, verificar su SELECT autorizado y que la API habitual anterior sigue igual. No basta inspeccionar ACL explícita si otro grant heredado permite ejecutar. Volver a habilitar anon/authenticated requeriría decisión expresa y revisión del control de consumo; no reejecutar toda la migración como método de apertura. `pilots/h1/revertir.sql` elimina los recursos H1 si se quiere retirar por completo; probado antes solo en aislado, no ejecutado remoto, y no necesario para cerrar EXECUTE.
+
+### Fuentes oficiales y cierre documental
+
+Consulta06/11/2026: [seguridad Data API y ejemplo db_pre_request](https://supabase.com/docs/guides/api/securing-your-api), [funciones y privilegios](https://supabase.com/docs/guides/database/functions), [rate limiting Edge con Redis](https://supabase.com/docs/guides/functions/examples/rate-limiting), [PostgreSQL17 CREATE FUNCTION / definer](https://www.postgresql.org/docs/17/sql-createfunction.html), [search_path y statement_timeout](https://www.postgresql.org/docs/17/runtime-config-client.html), avisos [0028](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable) y [0029](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable). Changelog oficial revisado; su endpoint Markdown no pudo leerse con el lector web (tipo no admitido), se consultó [HTML](https://supabase.com/changelog). No se aplicaron novedades ni cambios funcionales.
+
+Esta propuesta conserva los resultados anteriores y pendientes técnicos generales, pico histórico, primera carga, seguridad, restauración BD+Storage y compatibilidad Plesk. No hay nuevas pruebas funcionales/build por cambio exclusivamente documental. Servicios conservados, sin iniciar ni detener procesos. H1 y E8.5 abiertos: esperar decisión del propietario.
+
 ## Resultado de C85-4 / H1 — piloto aislado, pendiente de decisión (06/11/2026)
 
 Se ejecutan únicamente preparación, implementación aislada y comparación autorizadas de H1. **No se cambia el consumidor habitual, no se cierra E8.5 ni se inicia H2/H3/H4, otro alcance C85-4, I2 o E9.** La lectura directa permanece como variante de ensayo. Código del piloto en `pilots/h1/`; ninguna fuente funcional de `src/`, dependencia, configuración de sesión/correo o dato de negocio fue modificada.
