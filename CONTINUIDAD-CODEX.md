@@ -1,3 +1,13 @@
+## Análisis de viabilidad híbrida Node + Supabase (06/11/2026)
+
+Solicitud exclusivamente de análisis y documentación. Informe único: [VIABILIDAD-ARQUITECTURA-HIBRIDA-SUPABASE.md](VIABILIDAD-ARQUITECTURA-HIBRIDA-SUPABASE.md). Inventaría casos de uso, rutas, persistencia, middleware y herramientas; matriz A–F por responsabilidad, límites oficiales consultados el06/11/2026, garantías IAM/datos/archivos/correo, alternativas de entrada, costes, pruebas de equivalencia y etapas estimadas.
+
+Recomendación pendiente de decisión: mantener Node para sesión HttpOnly, permisos vigentes/superadministrador, escrituras complejas y sharp/argon2. Proponer primero un piloto público de lectura de categorías mediante contrato RPC; después evaluar lecturas directas seleccionadas y programación/reclamación del outbox existente. Auth, Storage y transporte Edge ya delegados no equivalen a haber trasladado todos los casos de uso. No se recomienda acceso privado directo ni cambiar la coordinación de identidades dentro de este alcance.
+
+El informe NO modifica ni sustituye el plan C85 vigente, NO autoriza implementación y NO cierra E8.5. Se conservan las aprobaciones específicas, el alcance medido de C85-1, la instrumentación del pico histórico de tres minutos, los pendientes de rendimiento, seguridad, recuperación4175, restauración definitiva aislada BD+Storage y compatibilidad Linux/Plesk/HTTPS. I2/E9/E10 no iniciados. Esperar selección y autorización expresa antes de trasladar responsabilidades.
+
+Solo inspección local y documentación oficial pública; sin consultas remotas, cambios funcionales/dependencias, datos, esquema, políticas, permisos, secretos o configuración. Sin build/suites, fixtures, correos ni acceso Plesk/producción. No se iniciaron ni reiniciaron servicios; se conserva su estado previo y los borradores del propietario. No se certificaron plan/región/cuotas ni drift remoto: verificar antes de presupuestar o ejecutar un piloto. Cambios ajenos en docs/** conservados y excluidos del commit documental; sin push ni merge.
+
 ## Estado vigente — imágenes elegidas por el propietario y retirada NJ + HJ (04/11/2026)
 
 El propietario confirma autorización de imágenes con Schaeffler y SKF y las certificaciones/distribución mencionadas; se registra su declaración, sin pedir ni versionar documentos privados. Posteriormente proporciona siete enlaces exactos y ordena ignorar Browser Use. Esos enlaces sustituyen la selección anterior del agente: NU, N, NJ, NUP, SL, SL0… y NN, sin IA ni nuevas reconstrucciones. También ordena retirar NJ + HJ. No se añade SKF a producto_marca/categoria_marca ni se modifican las marcas disponibles.
