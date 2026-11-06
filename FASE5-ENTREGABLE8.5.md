@@ -1,4 +1,86 @@
-## Planificación aprobada — C85-4 / H1 (06/11/2026)
+## Resultado de C85-4 / H1 — piloto aislado, pendiente de decisión (06/11/2026)
+
+Se ejecutan únicamente preparación, implementación aislada y comparación autorizadas de H1. **No se cambia el consumidor habitual, no se cierra E8.5 ni se inicia H2/H3/H4, otro alcance C85-4, I2 o E9.** La lectura directa permanece como variante de ensayo. Código del piloto en `pilots/h1/`; ninguna fuente funcional de `src/`, dependencia, configuración de sesión/correo o dato de negocio fue modificada.
+
+### Preparación y contrato comprobado
+
+Lectura actual: `LeerCategorias` → `PrismaPublicoEmpresa` + `PrismaPublicoCategorias` + `PrismaPublicoAccesoDetalle`. Empresa pública configurada1; producto y categoría activos/no eliminados; orden `orden,id`; límite1–100, offset0–10000; filtros `q`, `slug` y `productoSlug`; `hayMas` mediante un registro adicional. Las marcas requieren selección explícita activa en categoria_marca, vínculo activo producto_marca y marca publicable. Los atributos requieren asociación, atributo y tipo activos; la relación Prisma también empareja `tipo_dato`, conservado expresamente en SQL.
+
+Regla CMS conservada: se calcula la página antes del filtro de detalle; sin menú de producto activo/publicado con submenú activo se ocultan atributos y `detalleDisponible=false`; una búsqueda por slug descarta esas categorías, manteniendo el `hayMas` original. No se corrigió ni reinterpretó ese comportamiento dentro del piloto. Empresa no publicable devuelve404; ausencia de coincidencias es una página vacía, no error.
+
+Configuración efectiva leída en el ensayo: PostgreSQL17.11, región `sa-east-1`, proyecto activo y plan de organización Free. RLS habilitada en las diez tablas requeridas, esquemas privados sin USAGE de anon y tablas sin SELECT de authenticated. Se contrastó la denominación real `cc_catalogo.tipo_atributo`; no se asumió el nombre plural. Configuración pgrst de esquemas no disponible por `current_setting`; la superficie pública se comprobó mediante llamadas reales a Data API, sin cambiar los esquemas expuestos del panel.
+
+Respaldo actualizado previo: `backup/supabase/correas-center-supabase-2026-11-06T18-05-34-968Z-392848b0.dump`,1.367.265bytes, hash/índice/lectura completa verificados por el procedimiento existente. Es privado, no versionado; no se restauró sobre ninguna BD. Se conserva la dependencia general de restauración integral aislada del respaldo definitivo BD+Storage. H1 no modifica binarios Storage ni referencias de archivos.
+
+### Implementación y permisos
+
+Migración aditiva remota **`20261106181743_h1_lectura_categorias_v1`**, en el proyecto nuevo exclusivamente. Definición trazable: `pilots/h1/categorias-v1.sql`; reversión: `pilots/h1/revertir.sql`. No migración de tablas de negocio ni cambio de modelos Prisma; se mantiene `prisma7.config.ts`.
+
+La RPC `public.cc_h1_categorias_v1(p jsonb)` devuelve el contrato completo, fija empresa1 y valida campos/paginación/rutas. No acepta actor, empresa arbitraria, SQL, destinatarios ni nombres de tabla. Propietario `cc_h1_reader`, sin login, superusuario, BYPASSRLS, creación ni permisos de escritura. Grants SELECT por columnas y políticas de lectura sobre las diez relaciones necesarias; helper decimal en esquema privado `cc_h1`. Los roles cliente solo reciben EXECUTE de la RPC pública, no USAGE/SELECT de los esquemas/tablas internos. El helper no es ejecutable por anon. No membresía del lector para runtime. Subsiste únicamente la capacidad administrativa de gestión de postgres, con ADMIN true, INHERIT false y SET false, comprobada tras aplicar; no es una identidad web.
+
+La primera aplicación fue rechazada al transferir propiedad al rol nuevo. Se comprobó rollback completo: ni rol, esquema ni función existían antes del reintento. La migración final concede temporalmente al migrador la capacidad necesaria para transferir propiedad y la revoca en la misma transacción; también revoca CREATE sobre public al lector. No se dejaron permisos generales para facilitar el despliegue.
+
+Tres variantes sin fallback: consultas actuales en Node; Node→RPC SQL con el mismo rol runtime; frontend→Data API/RPC con clave publicable. El servidor piloto3016 es independiente, no importa `app.ts`, no crea sesiones ni programa correo. El frontend4186 tiene configuración pública estática propia y sirve las mismas tarjetas/controles en las tres variantes. Es un **comparador común**, no un rediseño ni una copia completa de la página React habitual. Sus artefactos quedan en `backup/fase85/h1-20261106`, fuera de Git y de release/plesk.
+
+### Equivalencia, seguridad y actualización
+
+| Evidencia | Resultado y límite |
+|---|---|
+| PostgreSQL efímero PGlite real |60comprobaciones:135categorías sintéticas más dos de otros alcances, paginación, empate de orden, filtros/slug, marcas no asignadas/inactivas, visibilidad CMS, valores decimales/exponenciales/texto/booleano, estados y empresa. Sin datos/dumps reales |
+| Actualización | Mutaciones solo de fixtures efímeros: nombre, vínculo de marca, menú y estado de producto se reflejan en la siguiente lectura actual/RPC. Sin caché nueva. No se ensayan guardados reales sobre categorías del propietario ni se presenta esto como una prueba nueva de toda administración |
+| Permisos negativos aislados | anon y authenticated ejecutan solo lectura pública; SELECT/UPDATE de tablas y acceso a menús internos rechazados. Entradas adicionales, empresa/actor arbitrarios, nulos, límites y rutas inválidas rechazados |
+| Ensayo remoto, solo lectura |5consultas representativas comparadas por las tres variantes, incluyendo página completa, offset, ausencia, nombre y slug real: igualdad exacta de DTO. Corte observado64categorías/75.993bytes, hash canónico igual. No usar64 como conteo permanente del sitio |
+| API remota negativa |6entradas inválidas400 y acceso al esquema privado por Data API406. Privilegios efectivos remotos: cliente sin acceso IAM/esquema privado, lector sin INSERT/UPDATE/DELETE en todos los contextos. No se usó una sesión personal para probar HTTP authenticated; ese rol se verificó en SQL y en aislado |
+| Manejo de error | Traducción del error Prisma/driver PT404 a error de empresa pública comprobada en PostgreSQL aislado; detalles inesperados no se serializan en la API Node del piloto. Error de red/503 inducido en navegador visible y sin fallback; no se disfraza de ausencia |
+| Asesor Supabase | Dos WARN nuevos por EXECUTE público de SECURITY DEFINER, intencionales por el diseño de API acotada: [anon/0028](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable) y [authenticated/0029](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable). Propietario mínimo, search_path fijo, proyección cerrada y RLS revisados. **No se informa resultado sin advertencias** ni se cambia a postgres/BYPASSRLS para quitarlas |
+
+Las pruebas SQL usan el esquema necesario del repositorio y fixtures efímeros; no son una restauración completa de todos los constraints del proyecto ni certifican cada operación de negocio. La comparación remota utiliza datos públicos vigentes y no produce escrituras de negocio. No se tocaron marcas, gamas, imágenes, usuarios, permisos IAM, auditoría histórica ni secretos de otros consumidores.
+
+### Rendimiento medido y limitaciones
+
+Windows local + BD remota de ensayo. Pool5 igual al configurado en el backend habitual, orden rotatorio y cinco muestras por variante; mismo contrato de64registros/75.993bytes, sin caché añadida. Caracterización previa con pool1 se conserva aparte y se excluye de esta comparación final porque no representaba la configuración habitual.
+
+| Recorrido de API | Mediana ms | Rango ms | Consultas emitidas por Node |
+|---|---:|---:|---:|
+| Node→consultas actuales |698|690–837|10|
+| Node→RPC por SQL |344|129–346|1|
+| HTTP Data API directo (desde herramienta Node, sin API3016) |209|140–341|0en el backend Node; sí hay ejecución en PostgreSQL|
+
+Un EXPLAIN ANALYZE de la RPC remota dio17,306ms de ejecución servidor y0,038ms de planificación (una muestra caliente, no distribución ni caso peor). Las duraciones de eventos Prisma incluyen driver/red y se solapan: su suma **no equivale a tiempo de CPU SQL ni se compara directamente con tiempo de pared**. No se midió por separado cada adquisición de conexión ni cada consulta interna de la función. La reducción de viajes es demostrada; la distribución exacta de todo el tiempo restante no lo es.
+
+Edge aislado real, desarrollo: tres primeras aperturas con contextos nuevos por variante y tres navegaciones posteriores a Rodamientos, intercalando el orden. Contenido útil medido cuando las tarjetas con datos ya están en DOM; completo cuando termina la decodificación observada de imágenes. Estos tiempos parten de la consulta del comparador, después de cargar su configuración; la navegación completa se registra separadamente. No son tiempos de la página React habitual ni de toda su gama técnica.
+
+| Variante | Primera consulta→DOM útil: mediana/rango ms | Primera consulta→imágenes: mediana/rango ms | Navegación posterior→DOM útil: mediana/rango ms |
+|---|---|---|---|
+| Actual |1632 /1075–1934|2618 /2001–3096|731 /724–757|
+| Node→RPC |2228 /361–7182|3088 /1176–8272|378 /269–582|
+| Directo |376 /324–840|1812 /1002–2472|241 /211–426|
+
+Navegación inicial observada hasta resultado completo (incluye carga del documento/JS/configuración y espera de observación): mediana2766ms actual,3233ms Node→RPC y1961ms directo. Recursos observados26por muestra. El outlier RPC de7182ms hasta datos se conserva: **no demuestra una mejora consistente de primera apertura para Node→RPC**, no se atribuye a una causa sin correlación y no se confunde con el pico histórico3min. Sin bucles adicionales para forzar un resultado favorable.
+
+Compilado del mismo comparador, una muestra funcional por variante: consulta→DOM útil/completo actual2836/5323ms, Node→RPC268/2415ms, directo963/1775ms. Navegación posterior886/257/334ms a datos. Recursos25/24/24. Muestra insuficiente para una conclusión estadística; **no comparar estas cifras con Vite para afirmar optimización de código o compatibilidad Plesk**. Se inspeccionaron capturas1440/390 de las tres variantes, sin desborde móvil, datos e imágenes reales. No Chrome conectado; CUA/IAB falló con kernel assets/os error3 y no se eludió.
+
+Una primera pasada de navegador terminó las lecturas pero falló en la aserción de mensaje de red del control negativo. Se corrigió el mensaje del comparador y se repitió una vez con persistencia de evidencia incluso ante fallo. La pasada final registra7controles adicionales por modalidad, cero pageerror, y separa los503/bloqueos simulados de lecturas reales. No hubo pruebas repetitivas sin hipótesis ni cambios al portal para acomodarlas.
+
+### Independencia real, coste y decisión recomendada
+
+1. Bloqueo de red en navegador hacia toda la API3016: lectura directa y Mostrar más funcionan sin peticiones a ese backend; la variante actual falla explícitamente. Es fallo inducido de red, no un proceso detenido.
+2. Prueba adicional **sin interceptación**, con el proceso real de la API H1 detenido: frontend estático compilado4186 carga12categorías y pagina; cero solicitudes a3016 en modo directo. Al seleccionar actual, falla por falta real de API, sin fallback. No se detuvieron3003/4175. La API del piloto se vuelve a iniciar solo para facilitar revisión.
+3. Esto demuestra independencia de la **consulta del piloto**, no de la página completa. `cliente-marco-publico.ts` todavía requiere empresa, configuración, menús, footer y secciones de Inicio; `cliente-catalogo-publico.ts` requiere productos/detalles y la gama usa su API Node. La caché pública habitual TTL15s se conserva sin cambios; el comparador no la utiliza. Tampoco demuestra independencia de la disponibilidad de Supabase o de su CDN.
+4. Plan Free y región verificados por API de gestión, sin contratación/cambio. Lecturas HTTP Data API no son invocaciones Edge; este piloto no añade funciones Edge, colas ni jobs. Traslada composición a CPU/IO de PostgreSQL y aumenta superficie operativa: función/versionado, rol/grants/policies, contratos, doble adaptador de ensayo, pruebas y rollback. No se obtuvo consumo facturado por operación ni coste marginal exacto: no se promete ahorro. Sin nuevas dependencias.
+5. **Brecha antes de promoción:** el límite por IP de Fastify120/min no acompaña al acceso directo Data API. Validación/límite100 y offset10000 no equivalen a control de frecuencia. Resolverlo o aceptar otro criterio requiere una decisión específica antes de promover/ampliar; no se añadió pre_request global, tabla contadora, proveedor o infraestructura para forzar paridad. Las advertencias de definer también deben aceptarse/revisarse con el diseño concreto.
+
+Recomendación: **conservar el piloto como variante de ensayo para revisión**, sin activar por defecto ni ampliar recursos. Hay equivalencia de los casos probados, menor tiempo de API en estas muestras e independencia real de esa lectura; no una mejora integral de primera carga, una certificación de seguridad completa o una justificación para retirar Node. La promoción no cumple todavía todas las garantías operativas por el control de frecuencia y las limitaciones de medición señaladas. El propietario decide conservar o descartar H1 antes de cualquier ampliación. Pico3min, seguridad/expiración, recuperación4175 completa, restauración definitiva BD+Storage y Plesk/HTTPS siguen pendientes.
+
+### Recuperación, verificación y revisión manual
+
+Rollback probado en PostgreSQL aislado: se retiran función/helper/policies/rol H1 y se mantienen intactos los137registros sintéticos. **No se ejecutó rollback remoto**. Seleccionar actual/detener piloto vuelve al comportamiento anterior sin restaurar datos; retirar DDL exige revisar consumidores y aplicar únicamente `revertir.sql`, no restaurar un dump antiguo ni usar DROP sobre esquemas de negocio.
+
+Verificaciones:60comprobaciones PostgreSQL aisladas; comparación/negativos remotos; Edge aislado desarrollo y compilado; prueba con API piloto realmente detenida; tipos de `pilots/h1/tsconfig.json`, lint dirigido y sintaxis de scripts; `pnpm build` aprobado,156versiones/integridades idénticas y auditoría de `release/plesk` sin conexión real. El piloto no se incorpora al paquete habitual ni contiene claves privilegiadas. Los cambios posteriores de manejo de errores están aislados en `pilots/h1`, comprobados por tipos/lint/regresión; no alteran el build de `src/` ya verificado. No se reabren pruebas aprobadas de C85-1 ni guardados del propietario.
+
+Revisar `http://127.0.0.1:4186/`: cambiar entre los tres recorridos, consultar `rodamientos` en Producto, buscar por nombre, limpiar y usar Mostrar más. Deben coincidir categorías/marcas/atributos y distinguir error de vacío. Es comparador público separado, sin login ni guardados. Arranque, límites y comandos en `pilots/h1/README.md`; resultados/capturas/backup y claves publicables de prueba fuera de Git. C85-4/H1 **implementado y comparado en ensayo; pendiente de decisión/revisión humana**, no aprobado por esta entrega.
+
+## Planificación aprobada — C85-4 / H1 (06/11/2026; antecedente, ejecución documentada arriba)
 
 Se incorpora únicamente H1, piloto de lectura pública de categorías con marcas y atributos, como unidad del volumen existente **C85-4 — Acabado público y preparación de verificación final**. No se crea otro entregable. Alcance, etapas A–C, dependencias, aceptación y reversión quedan en la [referencia única del plan](FASE5-ENTREGABLE8.5-ANALISIS-MEJORAS.md#incorporación-aprobada-al-plan--c85-4--h1-06112026), relacionada con el [informe de viabilidad](VIABILIDAD-ARQUITECTURA-HIBRIDA-SUPABASE.md).
 
