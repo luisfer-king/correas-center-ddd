@@ -1,3 +1,34 @@
+## C85-4 · Imágenes de Bandas Pesadas/Livianas (07/11/2026)
+
+Tarea editorial acotada, **parcial y pendiente de aprobación visual**. Inventario leído de la BD actual del ensayo: productos5/6, diez categorías activas no eliminadas, ninguna inactiva; siete con el archivo provisional `b82b33c6-eacf-4601-bed2-389e7b492dfa.png`. Se mantuvieron22 Lisas,23 Nervadas y26 Corrugadas porque ya tenían otra imagen. No se tocaron producto padre, gamas, marcas ni texto.
+
+El propietario prefirió imágenes gratuitas sin créditos obligatorios. La aparición en Google no acredita permiso: se comprobaron las páginas originales y [Pexels License](https://www.pexels.com/license/) (consulta07/11/2026), uso gratuito en web comercial y modificación sin atribución obligatoria. No se generaron imágenes. Las dos asignadas son fotogramas publicados de vídeos reales, ilustrativos de una aplicación; no acreditan material exacto, modelo, dimensiones ni inventario propio.
+
+| Producto | Categoría | Tratamiento / fuente y condiciones | Motivo y verificación |
+|---|---|---|---|
+|5 Bandas Transportadoras Pesadas|24 Verticales|Pendiente; provisional conservada. [Bechergurt BMK](https://commons.wikimedia.org/wiki/File:Bechergurt_BMK.jpg), CC BY3.0, no publicada.|Candidata con cangilones pero exige crédito; falta alternativa pertinente sin crédito o foto autorizada.|
+|5 Bandas Transportadoras Pesadas|25 Bordes|Pendiente; provisional conservada.|No se verificó una foto reutilizable que represente los bordes de esta categoría; no confundir guardas metálicas o nervios con bordes de banda.|
+|6 Bandas Transportadoras Livianas|27 Sintenticas (nombre actual conservado)|Añadida. [K / Pexels19905377](https://www.pexels.com/video/a-woman-in-blue-gloves-is-working-on-a-conveyor-belt-19905377/), Pexels License.|Banda lisa alimentaria clara;960×540, PNG normalizado493914bytes. Storage200/hash exacto, asignación API y relectura reales; demás campos intactos.|
+|6 Bandas Transportadoras Livianas|28 Modulares|Pendiente; provisional conservada. [A.parmigiani](https://commons.wikimedia.org/wiki/File:Convoyeur_%C3%A0_bande_modulaire.png), CC BY-SA3.0, no publicada.|Candidata técnicamente legible sobre blanco, pero exige crédito/condiciones SA. Foto Pexels27623555 muestra una línea de latas sin confirmar suficientemente el tipo de banda: descartada para asignación.|
+|6 Bandas Transportadoras Livianas|29 Politetrafluoroetileno (PTFE)|Pendiente; provisional conservada.|[Polyfluor](https://www.polyfluor.nl/en/products/ptfe-glass-fibre-belts-tapes/conveyor-belts/) es referencia técnica, no permiso de republicación verificado. No sustituir por cinta de fontanería ni malla metálica.|
+|6 Bandas Transportadoras Livianas|30 Homogeneas|Pendiente; provisional conservada.|[Volta](https://www.voltabelting.com/) permite identificar producto, pero no se acreditó reutilización de sus fotografías. No deducir ausencia de refuerzo textil por el color de una banda.|
+|6 Bandas Transportadoras Livianas|31 Caucho Ligeras|Añadida. [Erkan Avanoğlu / Pexels4473187](https://www.pexels.com/video/black-conveyor-belt-4473187/), Pexels License.|Banda negra continua en transporte industrial, fuente etiquetada Rubber;960×540, PNG normalizado873883bytes. Storage200/hash exacto, asignación API y relectura reales; demás campos intactos.|
+
+### Seguridad, persistencia y reversión
+
+Carga por el endpoint existente de imágenes de categorías, que valida/normaliza, crea UUID y usa Storage del ensayo. Asignación por PATCH autorizado de categoría, sin SQL de escritura directo ni ampliación de permisos. Se guardó recibo privado ignorado en `backup/fase85/bandas-imagenes-20261107/`: referencias anteriores/nuevas, antes/después y hashes. Comparación completa antes de guardar, conservación de los cinco campos editables y comprobación posterior; las ocho categorías no intervenidas permanecieron idénticas en el corte. La API conserva su CAS interno; no recibe versión del cliente, por lo que la relectura inmediata reduce pero no elimina una carrera anterior a la lectura interna del caso de uso. No se afirma una garantía adicional ni se cambió ese contrato en esta tarea. Auditoría existente conservada; no atribuirle un recibo de binarios o hashes que no registra.
+
+No se borraron objetos anteriores. Para revertir: leer el registro vigente, comprobar que aún conserva la imagen asignada por esta tarea, restaurar solo su referencia anterior por la edición autorizada preservando los demás valores; detenerse ante cambios concurrentes. No restaurar snapshots ni limpiar Storage globalmente.
+
+### Comprobaciones y límites
+
+Edge aislado, API real del ensayo, sin mocks ni Chrome conectado: tarjetas públicas de27/31 a1440 y390px, imágenes descargadas correctamente, conservación de proporción y recorte de presentación; carga diferida móvil comprobada tras desplazar la tarjeta al área visible. El primer sondeo móvil de31 sin scroll venció; al llevar la tarjeta a la vista cargó, no se documenta como imagen rota. Las rutas directas de categoría no mostraron las imágenes en el primer sondeo; no se habilitó submenú ni se modificó navegación para forzar detalles. La vista pública comprobada es `/products/bandas-transportadoras-livianas`. Administración: `/portal/catalogo/categorias`, buscar nombre, Detalle/Editar sin guardar de ambas categorías; imágenes presentes en los dos detalles y previsualizaciones. Recarga pública posterior vuelve a cargar ambas imágenes. Véase evidencia privada de capturas y resultados; solo se cerraron sesiones propias. Las comprobaciones visuales no sustituyen la aprobación del propietario.
+
+Galería de las dos imágenes asignadas: `backup/fase85/bandas-imagenes-20261107/galeria.png` (privada/no versionada). Fuentes con permiso pendiente no se incorporaron a la web. Para completar24/25/28/29/30 se necesitan fotos propias/autorizadas o alternativas gratuitas adecuadas; no se asignó una imagen aproximada para completar el conteo.
+
+Sin modificaciones funcionales/dependencias: no se repitieron build ni suites. Servicios3003/4175 conservados, sin reinicios/HMR ni cierres de sesiones ajenas, correo en prueba/despacho apagado. E8.5 y la revisión manual siguen abiertos; sin Plesk/producción ni otros bloques.
+
+
 ## Preparación local E9: configuración production restrictiva (07/11/2026)
 
 Autorización específica posterior al cierre esencial: sustituir la prohibición general de producción por validación restrictiva; no habilitar hosting ni corte. Preparación **local** comprobada, E8.5 pendiente de confirmación manual. H1 concluido/no promovido, Node→RPC/H2–H4/I2 fuera de alcance.

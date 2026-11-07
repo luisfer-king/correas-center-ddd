@@ -1,3 +1,9 @@
+## C85-4 · Imágenes de Bandas, avance parcial (07/11/2026)
+
+Inventario actual productos5/6:10categorías activas,0inactivas,7con la imagen provisional indicada. Asignadas por API existente únicamente27Sintenticas y31Caucho Ligeras, con fotos reales Pexels gratuitas de aplicaciones de bandas; no imágenes generadas ni fotografías del inventario. Referencias anteriores/recibos/hashes privados en backup/fase85/bandas-imagenes-20261107, sin borrar objetos. Relectura y otros campos preservados;22/23/26 y las demás categorías intactas en el corte. Pendientes24Verticales,25Bordes,28Modulares,29PTFE,30Homogeneas por correspondencia o permiso insuficientes; no publicar las candidatas CC BY/SA bajo la preferencia actual de evitar créditos obligatorios.
+
+Edge aislado/API real para tarjetas públicas1440/390; administración por listado/Detalle/Editar sin guardar. No atribuirlo a Chrome conectado ni a revisión manual del propietario. Galería privada galeria.png. Ver detalle, fuentes, limitaciones de rutas directas y reversión en el encabezado vigente de FASE5-ENTREGABLE8.5.md. No se alteró código: sin build/suites repetidas, reinicios/HMR ni cambios de navegación. Portal disponible; correo en prueba/despacho apagado. E8.5 sigue abierto y las imágenes pendientes de revisión visual; tarea de imágenes parcialmente completada, no cierre general ni avance de otros bloques.
+
 ## Preparación local production comprobada — E9 local (07/11/2026)
 
 Nueva validación explícita sustituye la prohibición general production: solo Supabase/operativo, proyecto autorizado, origen HTTPS/proxy concretos, roles runtime y Auth separados/limitados, TLS verify-full con CA y despachos0/modo prueba. Producción no completa variables desde archivos .env de desarrollo. Cookies/CSRF/permisos/PKCE/expiración y revocación existentes conservados. No migraciones ni cambios remotos.
