@@ -1,4 +1,23 @@
-## Estado vigente — imágenes elegidas por el propietario y retirada NJ + HJ (04/11/2026)
+## Estado vigente consolidado: cierre técnico esencial C85-3/C85-4 (06/11/2026)
+
+Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, no promovido y acceso público deshabilitado; JWT authenticated HTTP no probado. Node→RPC/H2–H4 aplazados y no son próximos pasos. I2 no autorizado. El frontend satisface al propietario para aplazar cosmética opcional, sin atribuir aprobación de todos los recorridos.
+
+| Bloque / referencias anteriores | Estado vigente |
+|---|---|
+| C85-1 y C85-2 | Cierres específicos conservados. No repetir carga, guardados masivos ni asociaciones. Pico3min y rendimiento del hosting no acreditados |
+| C85-3 / búsquedas por página y patrones relacionados | Implementada consulta global en22recursos adicionales de Catálogo/CRM/CMS y búsqueda/acción de Auditoría antes del cursor. Categorías/Menús previos preservados. Orden estable, total/página coherentes donde el contrato es paginado; Auditoría conserva cursor sin inventar total. Usuarios/Roles sin cambio porque ya cargan conjunto autorizado |
+| C85-3 / V06 y errores de operación | Aislamiento de errores de acción/orden Catálogo y CRM, limpieza por apertura/cierre/éxito y descarte de respuestas anteriores. Carga y formularios mantienen sus errores/borradores propios |
+| C85-4 / V07–V08 esenciales | WhatsApp móvil en flujo sin superposición; /branches etiquetado Sucursales. Regresiones públicas/metadatos dirigidas aprobadas, sin acreditar HTML inicial ni hosting |
+| V01/V02/V10, Gamas y contenido aprobado | Conservados, no reimplementados ni reinterpretados como aprobación general |
+| V04/V05/V09 y cosmética no impeditiva restante | Aplazados por prioridad del propietario: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
+| Selectores con búsqueda local explícita/Cargar más | Conservados; no presentarlos como búsqueda global. Mejora de comodidad aplazada, sin evidencia de asociación imposible |
+| E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |
+
+La correspondencia se hace por comportamiento y bloque consolidado; los N01–N04 históricos conservan su contexto original y no se reutilizan como identificadores de esta tanda. [Implementación, archivos, pruebas y revisión manual](FASE5-ENTREGABLE8.5.md#cierre-técnico-de-pendientes-esenciales-c85-3--c85-4-y-preparación-e9-06112026):25tests SQL efímeros reales; permisos IAM reales con datos sintéticos; tres rutas HTTP con sesión/auditoría dobladas;24combinaciones Edge administrativo más borrador409 y4públicas **con API simulada**, no persistencia remota ni Chrome conectado. Tipos/build aprobados y lint sin hallazgos nuevos frente a HEAD, no lint global limpio. Revisión manual de los recorridos nuevos pendiente, E8.5 abierto.
+
+Ninguna medición nueva permite declarar eliminadas primera carga pública lenta o demora histórica3min. Captura conservada sin bucles de benchmarks. [Preparación E9](PREPARACION-PLESK.md#transición-local-a-e9--estado-vigente-06112026) mantiene frontend+backend en Plesk y Supabase, con pasos/efectos de hosting separados y sin su ejecución. Las secciones siguientes son historial salvo donde se conserve expresamente un pendiente.
+
+## Estado — imágenes elegidas por el propietario y retirada NJ + HJ (04/11/2026; antecedente)
 
 El propietario confirma autorización de imágenes con Schaeffler y SKF y las certificaciones/distribución mencionadas; se registra su declaración, sin pedir ni versionar documentos privados. Posteriormente proporciona siete enlaces exactos y ordena ignorar Browser Use. Esos enlaces sustituyen la selección anterior del agente: NU, N, NJ, NUP, SL, SL0… y NN, sin IA ni nuevas reconstrucciones. También ordena retirar NJ + HJ. No se añade SKF a producto_marca/categoria_marca ni se modifican las marcas disponibles.
 

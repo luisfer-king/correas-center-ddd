@@ -1,6 +1,6 @@
 import { useCapacidadesPortal } from '../../iam/presentation/capacidades-portal'
 import { ModalSolucionesIndustria } from './modal-soluciones-industria'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ErrorApi } from '../../../shared/api/cliente-http'
 import { MiniaturaImagen } from '../../../shared/imagenes/miniatura-imagen'
@@ -30,12 +30,15 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const [detalle, setDetalle] = useState<T | null>(null)
   const [errorDetalle, setErrorDetalle] = useState('')
   const [formulario, setFormulario] = useState<T | 'nuevo' | null>(null)
-  const [accion, setAccion] = useState<{ registro: T; accion: 'activar' | 'inactivar' | 'eliminar' } | null>(null)
-  const [orden, setOrden] = useState<T | null>(null)
+  const [accion, setAccionEstado] = useState<{ registro: T; accion: 'activar' | 'inactivar' | 'eliminar' } | null>(null)
+  const [orden, setOrdenEstado] = useState<T | null>(null)
   const [nuevoOrden, setNuevoOrden] = useState('0')
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
+  const operacion = useRef(0)
+  function setAccion(valor: typeof accion) { operacion.current++; setError(''); setAccionEstado(valor) }
+  function setOrden(valor: T | null) { operacion.current++; setError(''); setOrdenEstado(valor) }
   const actualizar = () => { setRevision(n => n + 1); recargarCapacidades() }
   const busquedaServidor = config.consultar ? busqueda : ''
   const estadoServidor = config.consultar ? estado : ''
@@ -75,16 +78,18 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
   const base = `/portal/catalogo/${config.recurso}`
   async function confirmar() {
     if (!accion || ocupado) return
+    const intento = operacion.current
     setOcupado(true); setError('')
-    try { await config.cambiar(accion.registro.id, accion.accion); setAccion(null); setMensaje('Estado actualizado.'); actualizar() }
-    catch (fallo) { setError(fallo instanceof Error ? fallo.message : 'No se pudo actualizar.') }
+    try { await config.cambiar(accion.registro.id, accion.accion); if (intento !== operacion.current) return; setAccion(null); setMensaje('Estado actualizado.'); actualizar() }
+    catch (fallo) { if (intento === operacion.current) setError(fallo instanceof Error ? fallo.message : 'No se pudo actualizar.') }
     finally { setOcupado(false) }
   }
   async function guardarOrden() {
     if (!orden || !config.reordenar || ocupado) return
+    const intento = operacion.current
     setOcupado(true); setError('')
-    try { await config.reordenar(orden.id, Number(nuevoOrden)); setOrden(null); setMensaje('Orden actualizado.'); actualizar() }
-    catch (fallo) { setError(fallo instanceof Error ? fallo.message : 'No se pudo reordenar.') }
+    try { await config.reordenar(orden.id, Number(nuevoOrden)); if (intento !== operacion.current) return; setOrden(null); setMensaje('Orden actualizado.'); actualizar() }
+    catch (fallo) { if (intento === operacion.current) setError(fallo instanceof Error ? fallo.message : 'No se pudo reordenar.') }
     finally { setOcupado(false) }
   }
   return <main className="w-full px-6 py-10 sm:px-10">
@@ -95,7 +100,6 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
         <button type="button" onClick={actualizar} className="rounded border bg-white px-4 py-2">Actualizar</button></div>
     </div>
     {mensaje && <p role="status" className="mt-4 rounded bg-green-50 p-3 text-green-800">{mensaje}</p>}
-    {error && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{error}</p>}
     {errorDetalle && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{errorDetalle}</p>}
     <div className="mt-6 flex min-w-0 flex-wrap gap-3 rounded-lg border bg-white p-4">
       {config.filtro && <label className={config.consultar ? 'min-w-0 w-full sm:w-64' : 'min-w-64'}><span className="mb-1 block text-sm">{config.filtro.etiqueta}</span>
@@ -109,7 +113,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
       </select></label>
       {config.consultar && <>
         <label className="min-w-0"><span className="mb-1 block text-sm">Ordenar por</span><select value={ordenListado} onChange={e => { setOrdenListado(e.target.value); setPagina(1) }} className="max-w-full rounded border bg-white p-2">
-          <option value="orden">Orden</option><option value="nombre">Nombre</option><option value="id">ID</option>
+          <option value="orden">Orden</option>{config.columnas.some(c => c.clave === 'nombre') && <option value="nombre">Nombre</option>}<option value="id">ID</option>
         </select></label>
         <label className="min-w-0"><span className="mb-1 block text-sm">Dirección</span><select value={direccion} onChange={e => { setDireccion(e.target.value as 'asc' | 'desc'); setPagina(1) }} className="max-w-full rounded border bg-white p-2">
           <option value="asc">Ascendente</option><option value="desc">Descendente</option>

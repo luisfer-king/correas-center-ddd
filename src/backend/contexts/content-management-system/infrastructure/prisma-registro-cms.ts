@@ -1,6 +1,7 @@
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
 import { Orden } from '../../../shared/domain/value-objects.js'
 import { RegistroCMS as EntidadRegistroCMS } from '../domain/registro-cms.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioRegistrosCMS, ConsultaRegistrosCMS, NuevaRegistroCMS, EscrituraRegistroCMS } from '../application/ports/repositorio-registro-cms.js'
 import { mapearRegistroCMS } from './mappers/registro-cms.js'
 import type { RegistroCMS } from '../domain/registro-cms.js'
@@ -24,6 +25,23 @@ function datosRegistroCMS(e: RegistroCMS) {
 export class PrismaRegistrosCMS implements RepositorioRegistrosCMS {
   constructor(private readonly db: PrismaClient) {}
 
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.RegistroCMSWhereInput = {
+      ...filtroEstadoCms(c),
+
+      ...(texto ? { OR: [{ nombre: { contains: texto, mode: 'insensitive' as const } }, { identificador: { contains: texto, mode: 'insensitive' as const } }, { descripcion: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=9223372036854775807n ? [{ id: BigInt(c.q!) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'nombre' : c.orden === 'id' ? 'id' : 'orden'
+    return this.db.$transaction(async tx => {
+      const total = await tx.registroCMS.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.registroCMS.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearRegistroCMS), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(consulta: ConsultaRegistrosCMS): Promise<readonly RegistroCMS[]> {
     const where = { ...filtroEstadoCms(consulta) }
     const filas = await this.db.registroCMS.findMany({ where, ...paginaCms(consulta), orderBy: [{ orden: 'asc' }, { id: 'asc' }] })

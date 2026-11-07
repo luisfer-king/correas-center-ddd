@@ -1,3 +1,4 @@
+import { ConsultarListadoCms } from '../application/use-cases/consultar-listado.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import { PrismaAutorizacion } from '../../identity-access-management/infrastructure/prisma-autorizacion.js'
 import { ExigirPermiso } from '../../identity-access-management/application/use-cases/autorizacion/exigir-permiso.js'
@@ -114,7 +115,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
   return {
     capacidades: new ObtenerCapacidadesCms(auth),
     registrarLectura: new PrismaLecturasCms(db, reloj),
-    'tipos-seccion': {
+    'tipos-seccion': { consultar: new ConsultarListadoCms(tipos_seccion, auth, 'tipos_seccion', [], false),
       activar: new ActivarTipoSeccion(tipos_seccion, auth, reloj),
       cambiarClaves: new CambiarClavesTipoSeccion(tipos_seccion, auth, reloj),
       crear: new CrearTipoSeccion(tipos_seccion, auth, reloj),
@@ -125,7 +126,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       obtener: new ObtenerTipoSeccion(tipos_seccion, auth),
       reordenar: new ReordenarTipoSeccion(tipos_seccion, auth, reloj),
     },
-    'contenidos-seccion': {
+    'contenidos-seccion': { consultar: new ConsultarListadoCms(contenidos_seccion, auth, 'contenidos_seccion', ["empresaId","tipoSeccionId"], false),
       activar: new ActivarContenidoSeccion(contenidos_seccion, auth, reloj),
       crear: new CrearContenidoSeccion(contenidos_seccion, auth, reloj, tipos_seccion),
       editar: new EditarContenidoSeccion(contenidos_seccion, auth, reloj, tipos_seccion),
@@ -148,7 +149,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       obtener: new ObtenerMenu(menus, auth),
       reordenar: new ReordenarMenu(menus, auth, reloj),
     },
-    'items-menu': {
+    'items-menu': { consultar: new ConsultarListadoCms(items_menu, auth, 'items_menu', ["menuId"], false),
       activar: new ActivarMenuItem(items_menu, auth, reloj, menus),
       crear: new CrearMenuItem(items_menu, auth, reloj, menus),
       editar: new EditarMenuItem(items_menu, auth, reloj, menus),
@@ -158,7 +159,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       obtener: new ObtenerMenuItem(items_menu, auth),
       reordenar: new ReordenarMenuItem(items_menu, auth, reloj, menus),
     },
-    'elementos-footer': {
+    'elementos-footer': { consultar: new ConsultarListadoCms(elementos_footer, auth, 'elementos_footer', ["empresaId"], false),
       activar: new ActivarFooterElemento(elementos_footer, auth, reloj),
       crear: new CrearFooterElemento(elementos_footer, auth, reloj),
       editar: new EditarFooterElemento(elementos_footer, auth, reloj),
@@ -169,14 +170,14 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       obtener: new ObtenerFooterElemento(elementos_footer, auth),
       reordenar: new ReordenarFooterElemento(elementos_footer, auth, reloj),
     },
-    'configuracion-sitio': {
+    'configuracion-sitio': { consultar: new ConsultarListadoCms(configuracion_sitio, auth, 'configuracion_sitio', ["empresaId"], true),
       cambiarActividad: new CambiarActividadConfiguracionSitio(configuracion_sitio, auth, reloj),
       crear: new CrearConfiguracionSitio(configuracion_sitio, auth, reloj),
       editar: new EditarConfiguracionSitio(configuracion_sitio, auth, reloj),
       listar: new ListarConfiguracionesSitio(configuracion_sitio, auth),
       obtener: new ObtenerConfiguracionSitio(configuracion_sitio, auth),
     },
-    'pasos-wizard': {
+    'pasos-wizard': { consultar: new ConsultarListadoCms(pasos_wizard, auth, 'pasos_wizard', ["empresaId"], false),
       activar: new ActivarPasoWizard(pasos_wizard, auth, reloj, fuentes),
       crear: new CrearPasoWizard(pasos_wizard, auth, reloj, fuentes),
       editar: new EditarPasoWizard(pasos_wizard, auth, reloj, fuentes),
@@ -186,7 +187,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       obtener: new ObtenerPasoWizard(pasos_wizard, auth),
       reordenar: new ReordenarPasoWizard(pasos_wizard, auth, reloj),
     },
-    'registros-cms': {
+    'registros-cms': { consultar: new ConsultarListadoCms(registros_cms, auth, 'registros_cms', [], false),
       activar: new ActivarRegistroCMS(registros_cms, auth, reloj),
       crear: new CrearRegistroCMS(registros_cms, auth, reloj),
       editar: new EditarRegistroCMS(registros_cms, auth, reloj),
@@ -196,7 +197,7 @@ export function componerCms(db: PrismaClient, opciones: OpcionesCms = {}) {
       obtener: new ObtenerRegistroCMS(registros_cms, auth),
       reordenar: new ReordenarRegistroCMS(registros_cms, auth, reloj),
     },
-    'contenidos-registro': {
+    'contenidos-registro': { consultar: new ConsultarListadoCms(contenidos_registro, auth, 'contenidos_registro', ["empresaId","registroId"], false),
       activar: new ActivarContenidoRegistro(contenidos_registro, auth, reloj),
       crear: new CrearContenidoRegistro(contenidos_registro, auth, reloj),
       editar: new EditarContenidoRegistro(contenidos_registro, auth, reloj),

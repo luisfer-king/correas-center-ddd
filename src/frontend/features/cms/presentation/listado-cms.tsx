@@ -8,7 +8,7 @@ import { FormularioMenu } from './formulario-menu'
 import { FormularioContenidoSeccion } from './formulario-contenido-seccion'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import type { ConsultaCms, PaginaCms, RegistroBaseCms, RecursoCms, VersionCms } from '../api/modelos-cms'
+import type { ConsultaCms, OrdenConsultaCms, PaginaCms, RegistroBaseCms, RecursoCms, VersionCms } from '../api/modelos-cms'
 import type { CampoCms, DatosFormularioCms } from './campos-cms'
 import { leerCampoCms } from './campos-cms'
 import { FormularioCms } from './formulario-cms'
@@ -18,7 +18,7 @@ import { MetadataSeccion } from './metadata-seccion'
 type RegistroVista = RegistroBaseCms & Record<string,unknown>
 export type ConfiguracionVistaCms = {
  recurso: RecursoCms; ruta: string; titulo: string; crear: CampoCms[]; editar: CampoCms[]; filtros: string[];
- api: { consultar?: (consulta: ConsultaCms & { q?: string }, signal?: AbortSignal) => Promise<PaginaCms<RegistroVista>>; listar: (consulta?: ConsultaCms, signal?: AbortSignal) => Promise<RegistroVista[]>; obtener: (id: string | number, signal?: AbortSignal) => Promise<RegistroVista>;
+ api: { consultar?: (consulta: ConsultaCms & OrdenConsultaCms, signal?: AbortSignal) => Promise<PaginaCms<RegistroVista>>; listar: (consulta?: ConsultaCms, signal?: AbortSignal) => Promise<RegistroVista[]>; obtener: (id: string | number, signal?: AbortSignal) => Promise<RegistroVista>;
  crear: (datos: DatosFormularioCms) => Promise<RegistroVista>; editar: (id: string | number, version: VersionCms, datos: DatosFormularioCms) => Promise<RegistroVista>;
  accion: (id: string | number, version: VersionCms, accion: string, datos?: object) => Promise<RegistroVista> }
 }
@@ -32,6 +32,8 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
  const [params,setParams] = useSearchParams(); const [pagina,setPagina] = useState(0); const [estado,setEstado] = useState(''); const [eliminados,setEliminados] = useState(false)
  const [busqueda,setBusqueda] = useState(''); const [filas,setFilas] = useState<RegistroVista[]>([]); const [cargando,setCargando] = useState(true); const [error,setError] = useState(''); const [aviso,setAviso] = useState(''); const [revision,setRevision] = useState(0)
  const [total,setTotal] = useState(0); const [limite,setLimite] = useState(25)
+ const [ordenListado,setOrdenListado] = useState<'orden' | 'id' | 'texto'>(config ? 'id' : 'orden')
+ const [direccion,setDireccion] = useState<'asc' | 'desc'>('asc')
  const [dialogo,setDialogo] = useState<Dialogo>(); const [ocupado,setOcupado] = useState(false); const bloqueo = useRef(false); const vivo = useRef(true); const peticionDetalle = useRef<AbortController | null>(null)
  useEffect(() => { vivo.current = true; return () => { vivo.current = false; peticionDetalle.current?.abort() } },[])
  // Espera al desmontaje del portal y a que el disparador vuelva a estar habilitado.
@@ -58,7 +60,7 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
   if (config && estado) consulta.activo = estado === 'sin-definir' ? 'sin-definir' : estado === 'activo'
   if (!config) { if (estado) consulta.estado = estado; if (capacidades.verEliminados && (eliminados || estado === 'eliminado')) consulta.incluirEliminados = true }
   const cargar = () => {
-   const solicitud = c.api.consultar ? c.api.consultar({...consulta,q:busquedaGlobal},abortar.signal) : c.api.listar(consulta,abortar.signal)
+   const solicitud = c.api.consultar ? c.api.consultar({...consulta,q:busquedaGlobal,...(c.ruta === 'menus' ? {} : { orden: ordenListado, direccion })},abortar.signal) : c.api.listar(consulta,abortar.signal)
    void solicitud.then(datos => {
     if (abortar.signal.aborted) return
     if (Array.isArray(datos)) setFilas(datos)
@@ -70,7 +72,7 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
   return () => { abortar.abort(); window.clearTimeout(espera) }
  // params is represented by filtros; API/configurations are module constants.
  // eslint-disable-next-line react-hooks/exhaustive-deps
- },[c,pagina,estado,eliminados,revision,filtros,busquedaGlobal,permisos.leer,capacidades.verEliminados])
+ },[c,pagina,estado,eliminados,revision,filtros,busquedaGlobal,permisos.leer,capacidades.verEliminados,ordenListado,direccion])
  async function abrir(fila: RegistroVista, tipo: 'editar' | 'detalle' | 'metadata' | 'subenlaces' | 'contenidos', disparador: HTMLButtonElement, accion?: string) {
   if (bloqueo.current) return; retornoFoco.current = { elemento: disparador, ubicacion: ubicacion.key }; bloqueo.current = true; setOcupado(true); setError(''); peticionDetalle.current?.abort(); const abortar = new AbortController(); peticionDetalle.current = abortar
   try { const actual = await c.api.obtener(fila.id,abortar.signal); if (abortar.signal.aborted) return
@@ -98,7 +100,8 @@ export function ListadoCms({ configuracion: c }: { configuracion: ConfiguracionV
  if (!permisos.leer) return <section className="cms-panel"><h1>{c.titulo}</h1><p role="alert">No tienes permiso para consultar este recurso.</p></section>
  const visibles = c.api.consultar ? filas : filas.filter(f => etiqueta(f).toLocaleLowerCase().includes(busqueda.toLocaleLowerCase()) || String(f.id).includes(busqueda))
  return <section className="cms-panel"><div className="cms-heading"><div><p className="cms-eyebrow">Administración de contenido</p><h1>{c.titulo}</h1><p>Consulta y administra los elementos del sitio.</p></div>{permisos.gestionar && <button className="cms-primary" disabled={ocupado} onClick={e => {retornoFoco.current = { elemento: e.currentTarget, ubicacion: ubicacion.key };setAviso('');setDialogo({tipo:'crear'})}}>Crear nuevo</button>}</div>
- <div className="cms-filters"><label>{c.api.consultar ? 'Buscar menús' : 'Buscar en esta página'}<input type="search" value={busqueda} onChange={e=>{if(c.api.consultar)setPagina(0);setBusqueda(e.target.value)}} placeholder={c.api.consultar ? 'Elemento, destino, ruta o ID' : 'Nombre o ID'} /></label><label>{config ? 'Actividad' : 'Estado'}<select value={estado} onChange={e=>{setPagina(0);setEstado(e.target.value)}}><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option>{config ? <option value="sin-definir">Sin definir</option> : capacidades.verEliminados && <option value="eliminado">Eliminado</option>}</select></label>
+ <div className="cms-filters"><label>{c.api.consultar ? 'Buscar en todo el listado' : 'Buscar en esta página'}<input type="search" maxLength={200} value={busqueda} onChange={e=>{if(c.api.consultar)setPagina(0);setBusqueda(e.target.value)}} placeholder={c.ruta === 'menus' ? 'Elemento, destino, ruta o ID' : 'Nombre, texto o ID'} /></label><label>{config ? 'Actividad' : 'Estado'}<select value={estado} onChange={e=>{setPagina(0);setEstado(e.target.value)}}><option value="">Todos</option><option value="activo">Activo</option><option value="inactivo">Inactivo</option>{config ? <option value="sin-definir">Sin definir</option> : capacidades.verEliminados && <option value="eliminado">Eliminado</option>}</select></label>
+ {c.api.consultar && c.ruta !== 'menus' && <><label>Ordenar por<select value={ordenListado} onChange={e=>{setOrdenListado(e.target.value as 'orden' | 'id' | 'texto');setPagina(0)}}>{!config && <option value="orden">Orden</option>}<option value="id">ID</option><option value="texto">Nombre / título / clave</option></select></label><label>Dirección<select value={direccion} onChange={e=>{setDireccion(e.target.value as 'asc' | 'desc');setPagina(0)}}><option value="asc">Ascendente</option><option value="desc">Descendente</option></select></label></>}
  {c.filtros.map(k=><label key={k}>{c.crear.find(f=>f.clave===k)?.etiqueta ?? k}<input value={params.get(k) ?? ''} placeholder={config && k==='empresaId' ? 'ID o global' : ''} onChange={e=>{setPagina(0);const p=new URLSearchParams(params); if(e.target.value)p.set(k,e.target.value);else p.delete(k);setParams(p,{replace:true})}} /></label>)}
  {!config && capacidades.verEliminados && <label className="cms-check"><input type="checkbox" checked={eliminados} onChange={e=>{setPagina(0);setEliminados(e.target.checked);if(!e.target.checked && estado==='eliminado')setEstado('')}} />Incluir eliminados</label>}<button disabled={cargando||ocupado} onClick={()=>setRevision(i=>i+1)}>Actualizar</button></div>
  {error && <p role="alert" className="cms-error">{error}</p>}{aviso && <p role="status" className="cms-success">{aviso}</p>}

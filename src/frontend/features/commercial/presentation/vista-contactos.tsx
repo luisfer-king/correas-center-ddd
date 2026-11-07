@@ -12,6 +12,6 @@ const config: ConfiguracionCrm<ContactoCrm, Accion> = {
   campos: [],
   acciones: [{ valor: 'respondido', etiqueta: 'Marcar respondido', estados: ['nuevo'] },
   { valor: 'archivar', etiqueta: 'Archivar', estados: ['nuevo', 'respondido'] }],
-  listar: contactosApi.listar, obtener: contactosApi.obtener, cambiar: contactosApi.cambiar,
+  listar: contactosApi.listar, consultar: contactosApi.consultar, obtener: contactosApi.obtener, cambiar: contactosApi.cambiar,
 }
 export function VistaContactos() { return <ListadoRecursoCrm config={config} /> }

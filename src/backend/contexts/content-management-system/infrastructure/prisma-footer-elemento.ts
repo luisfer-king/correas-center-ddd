@@ -1,6 +1,7 @@
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
 import { Orden } from '../../../shared/domain/value-objects.js'
 import { FooterElemento as EntidadFooterElemento } from '../domain/footer-elemento.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioElementosFooter, ConsultaElementosFooter, NuevaFooterElemento, EscrituraFooterElemento } from '../application/ports/repositorio-footer-elemento.js'
 import { mapearFooterElemento } from './mappers/footer-elemento.js'
 import type { FooterElemento } from '../domain/footer-elemento.js'
@@ -29,6 +30,23 @@ function datosFooterElemento(e: FooterElemento) {
 export class PrismaElementosFooter implements RepositorioElementosFooter {
   constructor(private readonly db: PrismaClient) {}
 
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.FooterElementoWhereInput = {
+      ...filtroEstadoCms(c),
+      empresaId: c.empresaId ?? undefined,
+      ...(texto ? { OR: [{ titulo: { contains: texto, mode: 'insensitive' as const } }, { tipo: { contains: texto, mode: 'insensitive' as const } }, { url: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=9223372036854775807n ? [{ id: BigInt(c.q!) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'titulo' : c.orden === 'id' ? 'id' : 'orden'
+    return this.db.$transaction(async tx => {
+      const total = await tx.footerElemento.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.footerElemento.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearFooterElemento), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(consulta: ConsultaElementosFooter): Promise<readonly FooterElemento[]> {
     if (consulta.empresaId !== undefined) idCMS(consulta.empresaId)
     const where = { ...filtroEstadoCms(consulta), empresaId: consulta.empresaId }

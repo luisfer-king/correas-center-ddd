@@ -1,5 +1,11 @@
 # E8.5 · Revisión visual general y lotes
 
+## Actualización vigente — esenciales consolidados (06/11/2026)
+
+El propietario permite aplazar cosmética opcional para cerrar los esenciales; no es aprobación manual integral. V01/V02/V10 y aprobaciones específicas se conservan. C85-3 incorpora consultas globales y aislamiento de errores Catálogo/CRM; C85-4 corrige V07 móvil (WhatsApp en flujo sin tapar controles) y V08 (etiqueta Sucursales para /branches). V06 queda atendido en los errores de acción/orden comprobados, no se afirma haber auditado cada formulario. V04/V05/V09 cosméticos quedan aplazados; no se autorizan rediseños por uniformidad.
+
+Edge aislado, no Chrome conectado:24combinaciones de tres listados administrativos, ambos temas y320/390/1440/1920; un caso adicional de error/borrador409; cuatro públicos de footer/WhatsApp. API simulada, sin escrituras reales; búsquedas verificadas aparte con SQL efímero real. Foco y Escape proporcionales, no una auditoría completa de accesibilidad. [Estado único, evidencias y pasos de revisión](FASE5-ENTREGABLE8.5.md#cierre-técnico-de-pendientes-esenciales-c85-3--c85-4-y-preparación-e9-06112026). Nueva revisión manual pendiente; E8.5 abierto. La fecha/base y las observaciones siguientes se conservan como historial, no como cola de implementación automática.
+
 24 de octubre de 2026. Base: `509100dfbe2a9a409db7ab3dc524661d1fb75dff`.
 
 Este documento contiene cobertura, evidencia y especificaciones de los lotes, **no una

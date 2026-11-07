@@ -1,3 +1,4 @@
+import { rutaConsultaListado } from './consulta-listados-http.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosIam } from '../../identity-access-management/infrastructure/componer-iam.js'
 import { exigirOrigen, exigirSesion, type SeguridadIam } from '../../identity-access-management/presentation/seguridad-http.js'
@@ -15,6 +16,7 @@ export function rutasProductos(app: FastifyInstance, casos: CasosCatalogo, iam: 
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · Productos'], security: [{ cookieAuth: [] }] }
+  rutaConsultaListado(app, base, meta, sesion, casosRecurso.consultar, dtoProducto, actor => casos.registrarLectura.ejecutar(actor, 'productos'), 'empresaId', false)
   app.patch<{ Params: Id; Body: { asignar: string[]; desasignar: string[] } }>(`${base}/:id/marcas`, {
     onRequest: origen, schema: {
       params, body: cuerpo({

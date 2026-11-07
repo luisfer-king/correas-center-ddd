@@ -1,4 +1,5 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaListado } from '../application/ports/consulta-listados.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { DatosNuevaAsignacionAtributo, RepositorioAsignacionesAtributo } from '../application/ports/repositorio-asignaciones-atributo.js'
 import { AsignacionAtributo } from '../domain/asignacion-atributo.js'
 
@@ -8,6 +9,24 @@ import { auditarCatalogo, paginaCatalogo, permitirCatalogo, referenciaActiva, si
 
 export class PrismaAsignacionesAtributo implements RepositorioAsignacionesAtributo {
   constructor(private readonly db: PrismaClient) { }
+
+  async consultar(c: ConsultaListado, incluirEliminados: boolean) {
+    const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.CategoriaAtributoWhereInput = {
+      ...sinVinculosEliminados(incluirEliminados),
+      ...(c.filtros.categoriaId === undefined ? {} : { categoriaId: c.filtros.categoriaId }),
+      ...(c.estado === 'todos' ? {} : { estado: c.estado }),
+      ...(texto ? { OR: [{ valorTexto: { contains: texto, mode: 'insensitive' as const } }, { atributoTecnico: { nombre: { contains: texto, mode: 'insensitive' as const } } }, ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ id: BigInt(c.busqueda) }] : [])] } : {}),
+    }
+    return this.db.$transaction(async tx => {
+      const total = await tx.categoriaAtributo.count({ where })
+      const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+      const filas = await tx.categoriaAtributo.findMany({ where,
+        orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ orden: c.direccion }, { id: 'asc' }],
+        skip: (pagina - 1) * 100, take: 100 })
+      return { filas: filas.map(aAsignacionAtributo), total, pagina, tamanoPagina: 100 }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async buscarPorId(id: bigint, incluirEliminados: boolean): Promise<AsignacionAtributo | null> {
     const fila = await this.db.categoriaAtributo.findFirst({ where: { id: idCatalogo(id), ...sinVinculosEliminados(incluirEliminados) } })
     return fila ? aAsignacionAtributo(fila) : null

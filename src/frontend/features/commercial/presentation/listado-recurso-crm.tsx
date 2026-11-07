@@ -1,5 +1,5 @@
 import { useCapacidadesPortal } from '../../iam/presentation/capacidades-portal'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ErrorApi } from '../../../shared/api/cliente-http'
 import { MiniaturaImagen } from '../../../shared/imagenes/miniatura-imagen'
@@ -8,7 +8,7 @@ import type { BaseCrm, RecursoCrm } from '../api/tipos-crm'
 import { mostrarCrm, type ConfiguracionCrm } from './campos-crm'
 import { FormularioRecursoCrm } from './formulario-recurso-crm'
 
-type Consulta<T> = { estado: 'cargando' } | { estado: 'lista'; datos: T[] } | { estado: 'sin-permiso' | 'error' }
+type Consulta<T> = { estado: 'cargando' } | { estado: 'lista'; datos: T[]; total?: number; pagina?: number } | { estado: 'sin-permiso' | 'error' }
 
 export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A extends string>({ config,
   formularioExtra, detalleExtra }: {
@@ -23,13 +23,17 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
   const [revision, setRevision] = useState(0)
   const [busqueda, setBusqueda] = useState('')
   const [estado, setEstado] = useState('todos')
+  const [ordenListado, setOrdenListado] = useState('creadoEn')
+  const [direccion, setDireccion] = useState<'asc' | 'desc'>('desc')
   const [detalle, setDetalle] = useState<T | null>(null)
   const [errorDetalle, setErrorDetalle] = useState('')
   const [formulario, setFormulario] = useState<T | 'nuevo' | null>(null)
-  const [accion, setAccion] = useState<{ registro: T; valor: A; etiqueta: string } | null>(null)
+  const [accion, setAccionEstado] = useState<{ registro: T; valor: A; etiqueta: string } | null>(null)
   const [procesando, setProcesando] = useState(false)
   const [mensaje, setMensaje] = useState('')
   const [error, setError] = useState('')
+  const operacion = useRef(0)
+  function setAccion(valor: typeof accion) { operacion.current++; setError(''); setAccionEstado(valor) }
   const { id } = useParams<{ id: string }>()
   const navegar = useNavigate()
   const actualizar = () => { setRevision((valor) => valor + 1); recargarCapacidades() }
@@ -37,8 +41,11 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
   useEffect(() => {
     const controlador = new AbortController()
     setConsulta({ estado: 'cargando' })
-    void config.listar(pagina, { signal: controlador.signal }).then((datos) => {
-      if (!controlador.signal.aborted) setConsulta({ estado: 'lista', datos })
+    const solicitud = config.consultar
+      ? config.consultar({ pagina, busqueda: busqueda.trim(), estado, orden: ordenListado, direccion }, { signal: controlador.signal })
+      : config.listar(pagina, { signal: controlador.signal }).then(filas => ({ filas }))
+    void solicitud.then((datos) => {
+      if (!controlador.signal.aborted) setConsulta({ estado: 'lista', datos: datos.filas, ...datos })
     }).catch((fallo: unknown) => {
       if (!controlador.signal.aborted) setConsulta({
         estado: fallo instanceof ErrorApi && fallo.estado === 403
@@ -46,7 +53,7 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
       })
     })
     return () => controlador.abort()
-  }, [config, pagina, revision])
+  }, [config, pagina, revision, busqueda, estado, ordenListado, direccion])
   useEffect(() => {
     if (!id) { setDetalle(null); setErrorDetalle(''); return }
     const controlador = new AbortController()
@@ -62,19 +69,21 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
 
   const filas = consulta.estado === 'lista' ? consulta.datos : []
   const texto = busqueda.trim().toLocaleLowerCase('es')
-  const visibles = filas.filter((fila) => (estado === 'todos' || fila.estado === estado) &&
+  const visibles = config.consultar ? filas : filas.filter((fila) => (estado === 'todos' || fila.estado === estado) &&
     (!texto || [fila.id, ...config.columnas.map((columna) =>
       String(fila[columna.clave] ?? ''))].some((valor) => valor.toLocaleLowerCase('es').includes(texto))))
   const gestionar = capacidades?.recursos[recurso]?.gestionar === true
   const cerrarDetalle = () => { setDetalle(null); navegar(`/portal/crm/${recurso}`, { replace: true }) }
   async function confirmar() {
     if (!accion || procesando) return
+    const intento = operacion.current
     setProcesando(true); setError('')
     try {
       await config.cambiar(accion.registro.id, accion.valor)
+      if (intento !== operacion.current) return
       setAccion(null); setMensaje(`Se completó la acción: ${accion.etiqueta.toLocaleLowerCase('es')}.`)
       actualizar()
-    } catch (fallo) { setError(fallo instanceof Error ? fallo.message : 'No se pudo cambiar el estado.') }
+    } catch (fallo) { if (intento === operacion.current) setError(fallo instanceof Error ? fallo.message : 'No se pudo cambiar el estado.') }
     finally { setProcesando(false) }
   }
 
@@ -88,23 +97,28 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
         <button type="button" onClick={actualizar} className="rounded border border-neutral-300 bg-white px-4 py-2">Actualizar</button></div>
     </div>
     {mensaje && <p role="status" className="mt-4 rounded bg-green-50 p-3 text-green-800">{mensaje}</p>}
-    {error && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{error}</p>}
     {errorDetalle && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{errorDetalle}</p>}
     {consulta.estado === 'cargando' && <p role="status" className="mt-6">Cargando…</p>}
     {consulta.estado === 'sin-permiso' && <p role="alert" className="mt-6">No tienes permiso para consultar este recurso.</p>}
     {consulta.estado === 'error' && <p role="alert" className="mt-6">No se pudo cargar el listado. Pulsa «Actualizar».</p>}
-    {consulta.estado === 'lista' && <>
-      <div className="mt-6 flex flex-wrap gap-3 rounded-lg border border-neutral-200 bg-white p-4">
-        <input aria-label="Buscar" type="search" placeholder="Buscar en esta página" value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)} className="min-w-56 rounded border border-neutral-300 p-2" />
-        <select aria-label="Filtrar estado" value={estado} onChange={(e) => setEstado(e.target.value)}
+      <div className="mt-6 flex min-w-0 flex-wrap gap-3 rounded-lg border border-neutral-200 bg-white p-4">
+        <input aria-label="Buscar en todo el listado" type="search" placeholder="Buscar en todo el listado" maxLength={120} value={busqueda}
+          onChange={(e) => { setBusqueda(e.target.value); setPagina(1) }} className="w-full min-w-0 rounded border border-neutral-300 p-2 sm:w-64" />
+        <select aria-label="Filtrar estado" value={estado} onChange={(e) => { setEstado(e.target.value); setPagina(1) }}
           className="rounded border border-neutral-300 bg-white p-2">
           <option value="todos">Todos los estados</option>
-          {[...new Set(filas.map((fila) => fila.estado))].filter((valor) => valor !== 'eliminado' ||
-            capacidades?.verEliminados).map((valor) => <option key={valor} value={valor}>{valor}</option>)}
+          {(recurso === 'contactos' ? ['nuevo','respondido','archivado'] : recurso === 'leads' ? ['nuevo','calificado','descartado'] : recurso === 'suscriptores' ? ['activo','inactivo','desuscrito'] : ['activo','inactivo']).map(valor => <option key={valor} value={valor}>{valor}</option>)}
+          {capacidades?.verEliminados && <option value="eliminado">Eliminados</option>}
+        </select>
+        <select aria-label="Ordenar por" value={ordenListado} onChange={e => { setOrdenListado(e.target.value); setPagina(1) }} className="max-w-full rounded border bg-white p-2">
+          <option value="creadoEn">Fecha de creación</option><option value="id">ID</option>{recurso !== 'leads' && <option value="nombre">Nombre</option>}
+        </select>
+        <select aria-label="Dirección" value={direccion} onChange={e => { setDireccion(e.target.value as 'asc' | 'desc'); setPagina(1) }} className="max-w-full rounded border bg-white p-2">
+          <option value="asc">Ascendente</option><option value="desc">Descendente</option>
         </select>
       </div>
-      <p role="status" className="mt-4 text-sm text-neutral-600">{visibles.length} de {filas.length} registros en esta página</p>
+    {consulta.estado === 'lista' && <>
+      <p role="status" className="mt-4 text-sm text-neutral-600">{visibles.length} de {consulta.total ?? filas.length} registros</p>
       {visibles.length === 0 ? <p className="mt-6">No hay registros para mostrar.</p> :
         <div className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
           <table className="w-full min-w-[760px] text-left text-sm"><caption className="sr-only">{config.titulo}</caption>
@@ -130,10 +144,10 @@ export function ListadoRecursoCrm<T extends BaseCrm & { estado: string }, A exte
           </table>
         </div>}
       <div className="mt-5 flex items-center gap-3">
-        <button type="button" disabled={pagina === 1} onClick={() => setPagina((p) => p - 1)}
+        <button type="button" disabled={(consulta.pagina ?? pagina) === 1} onClick={() => setPagina((consulta.pagina ?? pagina) - 1)}
           className="rounded border px-3 py-2 disabled:opacity-50">Anterior</button>
-        <span>Página {pagina}</span>
-        <button type="button" disabled={filas.length < 100 || pagina >= 10000} onClick={() => setPagina((p) => p + 1)}
+        <span>Página {consulta.pagina ?? pagina}</span>
+        <button type="button" disabled={consulta.total !== undefined ? (consulta.pagina ?? pagina) * 100 >= consulta.total : filas.length < 100 || pagina >= 10000} onClick={() => setPagina((consulta.pagina ?? pagina) + 1)}
           className="rounded border px-3 py-2 disabled:opacity-50">Siguiente</button>
       </div>
     </>}

@@ -1,5 +1,5 @@
 import { solicitarApi } from '../../../shared/api/cliente-http'
-import type { ConsultaCms, RegistroBaseCms, VersionCms } from './modelos-cms'
+import type { ConsultaCms, OrdenConsultaCms, PaginaCms, RegistroBaseCms, VersionCms } from './modelos-cms'
 export function idRutaCms(id: string | number, configuracion = false): string {
  if (typeof id === 'number' && !Number.isSafeInteger(id)) throw new Error('Identificador numérico impreciso; usa un string')
  const texto = String(id)
@@ -17,6 +17,11 @@ export function clienteRecursoCms<T extends RegistroBaseCms, C, E>(recurso: stri
  const ruta = (id: string | number) => `${base}/${idRutaCms(id, configuracion)}`
  const cuerpoVersion = (version: VersionCms, datos: object) => ({ ...datos, version: validarVersionCms(version, configuracion) })
  return {
+  consultar: (consulta: ConsultaCms & OrdenConsultaCms = {}, signal?: AbortSignal) => {
+   const query = new URLSearchParams()
+   for (const [k,v] of Object.entries(consulta)) if (v !== undefined) query.set(k,String(v))
+   return solicitarApi<PaginaCms<T>>(`${base}/consulta?${query}`, { signal })
+  },
   listar: (consulta: ConsultaCms = {}, signal?: AbortSignal) => {
    const query = new URLSearchParams()
    for (const [k,v] of Object.entries(consulta)) if (v !== undefined) query.set(k,String(v))

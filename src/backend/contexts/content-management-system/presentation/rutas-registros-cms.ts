@@ -1,3 +1,4 @@
+import { rutaConsultaCms } from './consulta-listados-http.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosCms } from '../infrastructure/componer-cms.js'
 import * as S from './esquemas-cms.js'
@@ -12,6 +13,7 @@ export function rutasRegistrosCMS(app: FastifyInstance, casos: CasosCms): void {
   const base = '/api/portal/cms/registros-cms'
   const recurso = casos['registros-cms']
   const comun = { tags: ['CMS · RegistrosCMS'], security: [{ cookieAuth: [] }] }
+  rutaConsultaCms(app, base, casos, 'registros_cms', recurso.consultar, salidaRegistroCMS, [], false)
   app.get(base, { schema: { ...comun, summary: 'Listar RegistrosCMS', querystring: S.querySchemaCms([], false), response: { 200: { type: 'array', items: salidaRegistroCMSSchema }, ...S.erroresSchemaCms } } }, async req => {
     const ctx = contextoHttpCms(req)
     return leerHttpCms(casos, req, 'registros_cms', async () => (await recurso.listar.ejecutar(ctx.actorId, consultaHttpCms<Consulta>(req.query, []))).map(salidaRegistroCMS))

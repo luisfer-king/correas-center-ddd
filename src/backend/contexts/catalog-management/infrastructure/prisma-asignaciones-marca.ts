@@ -1,6 +1,7 @@
+import type { ConsultaListado } from '../application/ports/consulta-listados.js'
 import { tablaSql } from '../../../sql-operativo.js'
 import { ConflictoMarcasCategoria } from '../domain/marcas-categoria.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { DatosNuevaAsignacionMarca, RepositorioAsignacionesMarca } from '../application/ports/repositorio-asignaciones-marca.js'
 import type { AsignacionMarca } from '../domain/asignacion-marca.js'
 
@@ -10,6 +11,24 @@ import { auditarCatalogo, paginaCatalogo, permitirCatalogo, referenciaActiva, si
 
 export class PrismaAsignacionesMarca implements RepositorioAsignacionesMarca {
   constructor(private readonly db: PrismaClient) {}
+
+  async consultar(c: ConsultaListado, incluirEliminados: boolean) {
+    const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.ProductoMarcaWhereInput = {
+      ...sinVinculosEliminados(incluirEliminados),
+      ...(c.filtros.productoId === undefined ? {} : { productoId: c.filtros.productoId }),
+      ...(c.estado === 'todos' ? {} : { estado: c.estado }),
+      ...(texto ? { OR: [{ marca: { nombre: { contains: texto, mode: 'insensitive' as const } } }, ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ id: BigInt(c.busqueda) }] : [])] } : {}),
+    }
+    return this.db.$transaction(async tx => {
+      const total = await tx.productoMarca.count({ where })
+      const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+      const filas = await tx.productoMarca.findMany({ where,
+        orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ orden: c.direccion }, { id: 'asc' }],
+        skip: (pagina - 1) * 100, take: 100 })
+      return { filas: filas.map(aAsignacionMarca), total, pagina, tamanoPagina: 100 }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async buscarPorId(id: bigint, incluirEliminados: boolean): Promise<AsignacionMarca | null> {
     const fila = await this.db.productoMarca.findFirst({ where: { id: idCatalogo(id), ...sinVinculosEliminados(incluirEliminados) } })
     return fila ? aAsignacionMarca(fila) : null

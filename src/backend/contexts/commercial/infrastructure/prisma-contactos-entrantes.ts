@@ -1,4 +1,5 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaListadoCrm } from '../application/ports/consulta-listados.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { DatosNuevoContactoEntrante, RepositorioContactosEntrantes } from '../application/ports/repositorio-contactos-entrantes.js'
 import { idCRM } from '../domain/commercial-values.js'
 import type { ContactoEntrante } from '../domain/contacto-entrante.js'
@@ -10,6 +11,23 @@ import {
 
 export class PrismaContactosEntrantes implements RepositorioContactosEntrantes {
     constructor(private readonly db: PrismaClient) { }
+
+    async consultar(c: ConsultaListadoCrm, incluirEliminados: boolean) {
+        const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+        const where: Prisma.ContactoEntranteWhereInput = {
+            ...sinEliminados(incluirEliminados),
+            ...(c.estado === 'eliminado' ? { eliminadoEn: { not: null } } : c.estado === 'todos' ? {} : { estado: c.estado as Prisma.ContactoEntranteWhereInput['estado'] }),
+            ...(texto ? { OR: [{ nombre: { contains: texto, mode: 'insensitive' as const } }, { empresaDeclarada: { contains: texto, mode: 'insensitive' as const } }, { telefono: { contains: texto, mode: 'insensitive' as const } }, { email: { contains: texto, mode: 'insensitive' as const } }, { mensaje: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ id: BigInt(c.busqueda) }] : [])] } : {}),
+        }
+        return this.db.$transaction(async tx => {
+            const total = await tx.contactoEntrante.count({ where })
+            const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+            const filas = await tx.contactoEntrante.findMany({ where,
+                orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ [c.orden]: c.direccion }, { id: 'asc' }],
+                skip: (pagina - 1) * 100, take: 100 })
+            return { filas: filas.map(aContactoEntrante), total, pagina, tamanoPagina: 100 }
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+    }
 
     async buscarPorId(id: bigint, incluirEliminados: boolean): Promise<ContactoEntrante | null> {
         const fila = await this.db.contactoEntrante.findFirst({

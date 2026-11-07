@@ -62,7 +62,7 @@ export function ListadoAuditoria() {
         const controlador = new AbortController()
         setConsulta({ tipo: 'cargando' })
         void iamApi.listarAuditoria(TAMANO_PAGINA + 1, cursores[pagina],
-            { signal: controlador.signal, ...rango })
+            { signal: controlador.signal, ...rango, q: busqueda.trim(), accion: accion === 'todas' ? undefined : accion })
             .then((datos) => {
                 if (controlador.signal.aborted) return
                 const eventos = datos.slice(0, TAMANO_PAGINA)
@@ -76,7 +76,7 @@ export function ListadoAuditoria() {
                     ? { tipo: 'sin-permiso' } : { tipo: 'error' })
             })
         return () => controlador.abort()
-    }, [pagina, revision])
+    }, [pagina, revision, busqueda, accion, rango, cursores])
 
     function actualizar() {
         setDetalle(null)
@@ -124,13 +124,7 @@ export function ListadoAuditoria() {
         setCursores((anteriores) => [...anteriores.slice(0, pagina + 1), cursor])
         setPagina((n) => n + 1)
     }
-    const texto = busqueda.trim().toLocaleLowerCase('es')
-    const visibles = consulta.tipo === 'lista' ? consulta.eventos.filter((evento) =>
-        (accion === 'todas' || evento.accion === accion) &&
-        (!texto || [evento.id ?? '', evento.tablaAfectada, evento.registroId ?? '', evento.usuarioId ?? '',
-        evento.metadata && typeof evento.metadata === 'object' && 'operacion' in evento.metadata
-            ? String(evento.metadata.operacion) : ''].some((v) => v.toLocaleLowerCase('es').includes(texto))),
-    ) : []
+    const visibles = consulta.tipo === 'lista' ? consulta.eventos : []
 
     return <main className="w-full px-6 py-10 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -167,13 +161,13 @@ export function ListadoAuditoria() {
             </form>
             <p className="mt-2 text-sm text-neutral-600">El rango se aplica a todas las páginas antes de paginar. La fecha final incluye el día completo en tu zona horaria.</p>
             <div className="mt-5 flex flex-wrap gap-4 rounded-lg border border-neutral-200 bg-white p-5">
-                <label className="min-w-52 flex-1 text-sm font-medium">Buscar en esta página
-                    <input type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)}
+                <label className="min-w-0 flex-1 text-sm font-medium">Buscar en toda la auditoría
+                    <input type="search" maxLength={200} value={busqueda} onChange={(e) => { setBusqueda(e.target.value); setPagina(0); setCursores([undefined]) }}
                         placeholder="Actor, tabla, registro u operación"
                         className="mt-2 block w-full rounded-md border border-neutral-300 px-3 py-2" />
                 </label>
-                <label className="text-sm font-medium">Acción en esta página
-                    <select value={accion} onChange={(e) => setAccion(e.target.value)}
+                <label className="text-sm font-medium">Acción
+                    <select value={accion} onChange={(e) => { setAccion(e.target.value); setPagina(0); setCursores([undefined]) }}
                         className="mt-2 block rounded-md border border-neutral-300 bg-white px-3 py-2">
                         <option value="todas">Todas</option><option value="Lectura">Lectura</option>
                         <option value="Creación">Creación</option><option value="Edición">Edición</option>

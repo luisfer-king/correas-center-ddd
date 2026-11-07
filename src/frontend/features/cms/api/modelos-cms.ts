@@ -1,6 +1,7 @@
 export type IdCms = string
 export type VersionCms = string | null
 export type PaginaCms<T> = { filas: T[]; total: number; limite: number; desplazamiento: number }
+export type OrdenConsultaCms = { q?: string; orden?: 'orden' | 'id' | 'texto'; direccion?: 'asc' | 'desc' }
 export type DestinoCms = { tipo: 'producto' | 'industria' | 'servicio'; id: IdCms }
 export type CamposCms = { titulo: string | null; subtitulo: string | null; descripcion: string | null; icono: string | null }
 export type RecursoCms = 'tipos_seccion' | 'contenidos_seccion' | 'metadata_seccion' | 'menus' | 'items_menu' | 'elementos_footer' | 'configuracion_sitio' | 'pasos_wizard' | 'registros_cms' | 'contenidos_registro'

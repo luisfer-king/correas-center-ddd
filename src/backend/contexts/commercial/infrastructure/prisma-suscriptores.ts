@@ -1,4 +1,5 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaListadoCrm } from '../application/ports/consulta-listados.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { Email } from '../../../shared/domain/value-objects.js'
 import type { DatosNuevoSuscriptor, RepositorioSuscriptores } from '../application/ports/repositorio-suscriptores.js'
 import { idCRM } from '../domain/commercial-values.js'
@@ -11,6 +12,23 @@ import {
 
 export class PrismaSuscriptores implements RepositorioSuscriptores {
     constructor(private readonly db: PrismaClient) { }
+
+    async consultar(c: ConsultaListadoCrm, incluirEliminados: boolean) {
+        const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+        const where: Prisma.SuscriptorWhereInput = {
+            ...sinEliminados(incluirEliminados),
+            ...(c.estado === 'eliminado' ? { eliminadoEn: { not: null } } : c.estado === 'todos' ? {} : { estado: c.estado as Prisma.SuscriptorWhereInput['estado'] }),
+            ...(texto ? { OR: [{ nombre: { contains: texto, mode: 'insensitive' as const } }, { email: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ id: BigInt(c.busqueda) }] : [])] } : {}),
+        }
+        return this.db.$transaction(async tx => {
+            const total = await tx.suscriptor.count({ where })
+            const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+            const filas = await tx.suscriptor.findMany({ where,
+                orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ [c.orden]: c.direccion }, { id: 'asc' }],
+                skip: (pagina - 1) * 100, take: 100 })
+            return { filas: filas.map(aSuscriptor), total, pagina, tamanoPagina: 100 }
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+    }
 
     async buscarPorId(id: bigint, incluirEliminados: boolean): Promise<Suscriptor | null> {
         const fila = await this.db.suscriptor.findFirst({

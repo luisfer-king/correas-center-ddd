@@ -12,7 +12,7 @@ export function registrarErroresCrm(app: FastifyInstance) {
     if (/^(Empresa|Sucursal|Contacto|Suscriptor|Lead) no disponible$/.test(mensaje)) {
       return reply.code(404).send({ error: mensaje })
     }
-    if (['Email inválido','UUID inválido','UUID de Lead inválido','ID bigint positivo requerido',
+    if (['Solicitud inválida','Email inválido','UUID inválido','UUID de Lead inválido','ID bigint positivo requerido',
       'Coordenada decimal inválida','Coordenada fuera de rango','Orden inválido',
       'Fecha inválida','Página inválida'].includes(mensaje) ||
       /(obligatorio|demasiado largo)$/.test(mensaje)) return reply.code(400).send({ error: 'Solicitud inválida' })
