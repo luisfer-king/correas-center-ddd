@@ -1,3 +1,11 @@
+## Estado vigente — integración real y E9 local (07/11/2026)
+
+No cambia el plan ni se abren lotes. Los esenciales C85-3/C85-4 se revisaron representativamente con API real: Productos, Empresas, Registros CMS, Auditoría y público móvil; E8.5 aún requiere confirmación manual. Se conserva evidencia SQL aislada para segunda página porque los conjuntos actuales no alcanzan el tamaño de página. La empresa sintética21 creada durante la comprobación se verificó y retiró por baja auditada tras comprobar14FK sin dependencias; la interpretación inicial del arnés fue corregida expresamente, no se igualaron conteos históricos ni se modificaron datos reales.
+
+Adaptación local production implementada y comprobada con validación restrictiva, TLS/roles reales, instalación independiente Windows y backend compilado; ya no es vigente la prohibición general production citada en los antecedentes06/11. No se amplían SDK/arquitectura/permisos ni se habilitan envíos. [Evidencias y límites](FASE5-ENTREGABLE8.5.md#preparación-local-e9-configuración-production-restrictiva-07112026); [procedimiento local/hosting/corte](PREPARACION-PLESK.md#transición-local-a-e9--estado-vigente-07112026).
+
+Pendientes: revisión manual agrupada, compatibilidad Linux/Node/nativos/arranque en espacio Plesk aislado, HTTPS/proxy/cookies y recuperación/expiración remota. Restauración aislada definitiva BD+Storage antes de E10 no bloquea E9 local. Pico3min no explicado y HTML inicial/SEO de hosting no acreditados. Cosmética opcional aplazada; H1 concluido/no promovido, Node→RPC/H2–H4/I2 no son próximos pasos. Los detalles previos conservan su fecha y alcance históricos.
+
 ## Estado vigente consolidado: cierre técnico esencial C85-3/C85-4 (06/11/2026)
 
 Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, no promovido y acceso público deshabilitado; JWT authenticated HTTP no probado. Node→RPC/H2–H4 aplazados y no son próximos pasos. I2 no autorizado. El frontend satisface al propietario para aplazar cosmética opcional, sin atribuir aprobación de todos los recorridos.
@@ -15,7 +23,7 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 
 La correspondencia se hace por comportamiento y bloque consolidado; los N01–N04 históricos conservan su contexto original y no se reutilizan como identificadores de esta tanda. [Implementación, archivos, pruebas y revisión manual](FASE5-ENTREGABLE8.5.md#cierre-técnico-de-pendientes-esenciales-c85-3--c85-4-y-preparación-e9-06112026):25tests SQL efímeros reales; permisos IAM reales con datos sintéticos; tres rutas HTTP con sesión/auditoría dobladas;24combinaciones Edge administrativo más borrador409 y4públicas **con API simulada**, no persistencia remota ni Chrome conectado. Tipos/build aprobados y lint sin hallazgos nuevos frente a HEAD, no lint global limpio. Revisión manual de los recorridos nuevos pendiente, E8.5 abierto.
 
-Ninguna medición nueva permite declarar eliminadas primera carga pública lenta o demora histórica3min. Captura conservada sin bucles de benchmarks. [Preparación E9](PREPARACION-PLESK.md#transición-local-a-e9--estado-vigente-06112026) mantiene frontend+backend en Plesk y Supabase, con pasos/efectos de hosting separados y sin su ejecución. Las secciones siguientes son historial salvo donde se conserve expresamente un pendiente.
+Ninguna medición nueva permite declarar eliminadas primera carga pública lenta o demora histórica3min. Captura conservada sin bucles de benchmarks. [Preparación E9](PREPARACION-PLESK.md#transición-local-a-e9--estado-vigente-07112026) mantiene frontend+backend en Plesk y Supabase, con pasos/efectos de hosting separados y sin su ejecución. Las secciones siguientes son historial salvo donde se conserve expresamente un pendiente.
 
 ## Estado — imágenes elegidas por el propietario y retirada NJ + HJ (04/11/2026; antecedente)
 

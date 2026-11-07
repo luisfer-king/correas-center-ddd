@@ -2,16 +2,16 @@
 
 Estado: preparación local completada y verificada en Windows. Compatibilidad Plesk/Linux NO comprobada.
 
-## Transición local a E9 — estado vigente 06/11/2026
+## Transición local a E9 — estado vigente 07/11/2026
 
 Se conserva frontend + backend Node en Plesk y PostgreSQL/Auth/Storage/Edge de Supabase. H1 terminó evaluado y no promovido, con ejecución pública revocada; no forma parte de la salida habitual. Node→RPC y H2–H4 aplazados, sin propuesta de activarlos como próximo paso. Esta actualización prepara instrucciones; no ejecuta E9 en hosting ni autoriza el corte E10.
 
 ### Comprobaciones y preparación local
 
 1. Revisar `feature/fase-5`, conservar trabajo del propietario y usar `pnpm build` como único comando de preparación. La salida vigente es `release/plesk`, con public/server separados; no subir dist ni todo el proyecto a httpdocs. Build offline: tipos, generación de clientes, frontend/backend, locks y exclusiones; sin migrar, seed ni conectar a una BD real.
-2. Conservar el manifiesto runtime y lock npm derivado de pnpm. No copiar node_modules Windows; el hosting debe ejecutar npm ci con su Node seleccionado. Pruebas Windows anteriores no acreditan Linux ni Passenger; no repetir la instalación limpia local ya aprobada si no cambian sus dependencias/contrato (esta tanda no los cambia).
+2. Conservar el manifiesto runtime y lock npm derivado de pnpm. No copiar node_modules Windows; el hosting debe ejecutar npm ci con su Node seleccionado. Pruebas Windows anteriores no acreditan Linux ni Passenger; las dependencias no cambian. Se repitió una instalación independiente únicamente para comprobar el nuevo arranque production sin archivos ni node_modules accidentales del proyecto; no repetirla de nuevo sin una causa concreta.
 3. Preparar inventario/recibo de la release, copia de fuentes y procedimientos de recuperación. BD y Storage requieren copias independientes y manifiesto privado de referencias; la restauración definitiva aislada sigue pendiente, sin restaurar sobre el ensayo activo.
-4. Antes de un arranque operativo production se necesita diseño y autorización específica para adaptar la configuración Auth/BD remota: **bloqueos actuales** en `src/backend/contexts/identity-access-management/infrastructure/configuracion-auth.ts` y `src/backend/conexion-operativa.ts`. No desactivar guardas ni usar NODE_ENV=development en el dominio como atajo. Conservar sesiones HttpOnly/expiración/revocación, PKCE, permisos y TLS verificado; validar configuración privada y roles runtime limitados antes de implementar esa habilitación. No se modifica autenticación en esta continuación.
+4. Adaptación local autorizada el07/11: producción permite exclusivamente Auth Supabase y destino operativo del proyecto nuevo, mediante validación explícita previa al puerto/BD en configuracion-produccion.ts. No carga .env ni .env.auth.local en producción. Mantiene cookies HttpOnly/Secure/SameSite Strict/__Host-, CSRF por Origin y X-Portal-Request, PKCE,15min, revocación y permisos actuales. Los resultados locales y sus límites se registran en FASE5-ENTREGABLE8.5.md; no acreditan Plesk. No activar el dominio todavía.
 5. Configuración de correo continúa en prueba y despacho apagado; ni desplegar la release ni activar Node autoriza envíos comerciales o Auth SMTP. Credenciales runtime, migración y respaldo separadas, ninguna en public.
 
 ### Pasos que necesitan hosting y autorización previa a ejecutarlos
@@ -23,11 +23,30 @@ Se conserva frontend + backend Node en Plesk y PostgreSQL/Auth/Storage/Edge de S
 | Respaldar estado actual del sitio | Fuera de la raíz pública: archivos, .htaccess, configuración Node/proxy/raíces/HTTPS y recibo de versiones. Sin descargar ni sustituir archivos en esta continuación. Restaurar archivos/configuración solo ante reversión coordinada; no restaurar datos antiguos sobre datos posteriores |
 | Subir contenido de release/plesk e instalar | Administrador de archivos y npm ci --omit=dev --no-audit --no-fund dentro de la raíz privada. Afecta solo la carpeta nueva; confirmar binarios nativos sharp/argon2 compatibles con SO/CPU/Node y scripts de instalación, sin contratar recursos |
 | Arrancar compat.cjs aislado | Verificar realmente .cjs/CommonJS→ESM, puerto/socket y proxy que soporte el hosting. No sustituir el dominio actual para diagnosticarlo; acordar mecanismo aislado con el proveedor/propietario. Comprobar HTTPS y salida TLS a Supabase con credencial limitada, sin migraciones |
-| Preparar arranque operativo app.cjs | Solo tras resolver las guardas Auth/BD anteriores, verificar seguridad/configuración y superar compatibilidad. Mostrar ajustes exactos y efecto antes de activar Node, cambiar raíces o proxy. El nombre app.js que aparece en el panel no obliga a alterar el paquete sin prueba |
+| Preparar arranque operativo app.cjs | Con configuración restrictiva validada localmente; aún exige verificar seguridad/configuración y superar compatibilidad real del hosting. Mostrar ajustes exactos y efecto antes de activar Node, cambiar raíces o proxy. El nombre app.js que aparece en el panel no obliga a alterar el paquete sin prueba |
 | Validar rutas y publicación | /api al backend; estáticos en public; fallback SPA solo fuera de /api. Verificar 404 reales de API, HTTPS/cadena/redirección y privados inaccesibles. HTML inicial/OG/robots/canonical y rutas retiradas deben comprobarse por HTTP real; DOM con JavaScript no lo sustituye. SSR/prerender no autorizado |
 | Ventana de publicación y reversión | Cambio de raíz/proxy/arranque del dominio puede interrumpir el sitio: requiere autorización y ventana concretas. Presentar archivos/configuración a modificar, comprobación de escrituras y plan de vuelta al sitio respaldado. No ejecutar el corte en E8.5; E10 conserva el corte productivo |
 
-Bloqueos reales: acceso/espacio aislado Plesk no verificados, compatibilidad de runtime/Linux/arranque y TLS/HTTPS pendiente, configuración operativa production deliberadamente bloqueada y restauración aislada definitiva BD+Storage pendiente. Recuperación completa4175, expiración remota y revisión integral de seguridad conservan su estado documentado. El pico histórico de tres minutos no se ha explicado; mantener instrumentación, sin bloquear toda preparación ni declararlo resuelto.
+Bloqueos reales: acceso/espacio aislado Plesk no verificados, compatibilidad de runtime/Linux/arranque y TLS/HTTPS pendiente, configuración privada/proxy del hosting aún no verificados y restauración aislada definitiva BD+Storage pendiente antes de E10 (no bloquea las comprobaciones locales actuales). Recuperación completa4175, expiración remota y revisión integral de seguridad conservan su estado documentado. El pico histórico de tres minutos no se ha explicado; mantener instrumentación, sin bloquear toda preparación ni declararlo resuelto.
+
+## Configuración restrictiva de producción y prueba en hosting
+
+Variables privadas del proceso, nunca en public ni versionadas:
+
+- NODE_ENV=production, IAM_AUTH_PROVIDER=supabase, IAM_DATABASE_TARGET=operativo.
+- PORTAL_ORIGIN: origen HTTPS exacto acordado para la prueba; dominio final previsto correascenter.com. No URL con ruta, credenciales, localhost o IP. TRUSTED_PROXY_CIDRS: solo IP/red explícita del proxy real; no asumir que127.0.0.1 aplica en este hosting. El proceso escucha loopback. Cabeceras de HTTPS de emisores ajenos no bastan; no abrir puerto Node directamente a Internet.
+- DATABASE_URL del rol cc_operativo_runtime y OPERATIVO_CA_FILE; SUPABASE_AUTH_DATABASE_URL independiente del rol cc_auth_backend y SUPABASE_AUTH_CA_FILE (o sslrootcert en URL Auth). Directo5432 o pooler Session5432 del proyecto autorizado, /postgres, sslmode=verify-full y CA X509 legible fuera de public. No parámetros para sobrescribir host/usuario/TLS ni rol de migración/respaldo. Pools existentes5+3, sin ampliar conexiones.
+- SUPABASE_URL del proyecto autorizado y SUPABASE_SECRET_KEY privada de servidor; nunca publicable en su lugar. Se conserva el acceso administrativo existente del adaptador Auth en servidor, no se traslada al navegador ni se amplían grants. Al arrancar: runtime sin privilegios ni membresías administrativas; Auth con rol limitado, sin SELECT directo sobre auth.users/sessions y con las dos funciones privadas existentes. Ninguna migración requerida.
+- PUBLIC_EMPRESA_ID real. CONTACT_MAIL_MODE=prueba, CONTACT_MAIL_DISPATCH_ENABLED=0 y CRM_MAIL_DISPATCH_ENABLED=0 obligatorios en esta preparación. Este modo local no modifica el Secret remoto de Edge; despacho apagado evita invocarlo. Activación de correos productivos es otra decisión, no cambiar estos valores para superar el arranque.
+- Configuración Storage/avatares y directorios persistentes permanece como está documentada; binarios/archivos privados fuera de release/public. Nunca instalar credenciales de respaldo o migración en el proceso web.
+
+Faltan únicamente datos de hosting no acreditados: SO/arquitectura, versión de Node del proceso y de npm/comandos (no son necesariamente la misma), arranque real/Passenger y puerto/socket, proxy de confianza, rutas privadas/públicas permitidas, mecanismo aislado de prueba y acceso disponible para npm/comandos/SSH. Ya conocemos el panel Node, npm, versiones ofrecidas y dominio final; no hace falta volver a preguntar esos datos históricos salvo cambio. No asumir creado ni utilizar pruebas.correascenter.com.
+
+Procedimiento a autorizar después:1) identificar un espacio aislado sin sustituir httpdocs;2) respaldar archivos/.htaccess/configuración fuera de public;3) subir release/plesk a carpeta privada propia e instalar npm ci;4) arrancar compat.cjs allí, comprobar nativos/TLS y mecanismo de escucha;5) configurar app.cjs y las variables anteriores solo en ese espacio;6) verificar HTTPS/proxy, /api, estáticos/fallback, cookies y privados inaccesibles. Efectos: crear archivos/proceso en espacio nuevo y rutas del diagnóstico; no cambiar dominio actual, DNS ni raíz productiva. Si el hosting solo permite sustituir el sitio principal para probar, detenerse y acordar una ventana/alternativa antes de ejecutar.
+
+HTTPS/cookies/recuperación se validan realmente en hosting: Secure/HttpOnly/Strict, expiración/revocación y retorno PKCE al mismo navegador. Actualmente está confirmada la URL localhost4175 de recuperación; para otro origen HTTPS habrá que autorizar y configurar su Redirect URL exacta en Auth, sin sustituir Site URL ni entradas existentes. No se hizo ese cambio remoto. Verificación HTTP local con cabeceras de proxy o pruebas con dobles no equivalen a certificado HTTPS real, Passenger ni recuperación completa.
+
+Antes de E10: respaldo definitivo consistente de PostgreSQL **y Storage**, manifiesto privado de referencias, restauración aislada y reconciliación, revisión integral de seguridad y ventana/reversión autorizadas. Estos requisitos no impiden avanzar ahora con validación local E9. No declarar solucionado el pico histórico3min ni SEO/OG/404 de hosting por ver el DOM local.
 
 ## Compilación
 
@@ -80,7 +99,7 @@ fuera de public y del release. Conservar originales/copias: el build no incorpor
 ## Límites
 
 Build no cambia puertos locales ni inicia servicios. Node sigue siendo necesario.
-El ensayo E4.5 permite Auth y BD operativa remotos en desarrollo y fue cerrado en ese alcance; conserva el rechazo de production indicado arriba.
+El ensayo E4.5 fue cerrado en desarrollo. Desde07/11 la configuración production requiere validaciones restrictivas locales; no existe ya prohibición general ni autorización para publicar.
 La antigua restricción de este documento anterior a E4.5 no describe el estado vigente del ensayo. No autoriza aplicar migraciones operativas durante build o despliegue.
 Compatibilidad Plesk/HTTPS real queda bloqueada hasta identificar espacio y acceso.
 E9 hará validación integral final; E10 exige respaldo definitivo, restauración aislada y
