@@ -1,3 +1,9 @@
+## Integración real final E8.5 (07/11/2026)
+
+Servicios habituales iniciados de forma única en3003/4175, despacho de contacto/CRM en0. Edge aislado con API real, no Chrome conectado ni mocks: Productos16/Empresas3/Registros CMS6, búsqueda+estado/orden/total/ausencia y página fuera de rango; por tamaño actual no hay segunda página, evidencia SQL previa conservada. Auditoría encuentra un evento anterior al primer cursor;401 sin sesión. Productos400 real conserva borrador y reapertura limpia; Empresas validación cliente conserva borrador y reapertura limpia. Totales sin cambios, sin registros/archivos sintéticos persistidos, correos ni alteraciones de datos. Solo sesiones propias de prueba cerradas. Público /contact y /branches a320/390 con etiqueta Sucursales y WhatsApp sin superposición. [Detalle, límites y revisión manual](FASE5-ENTREGABLE8.5.md#verificación-final-esencial-con-api-real-07112026).
+
+No nuevo defecto bloqueante; E8.5 no tiene aprobación manual general. Preparación segura de producción autorizada ahora y en curso; el apartado06/11 sobre prohibición total production es antecedente, a sustituir por validaciones explícitas verificadas. No E9 en hosting ni corte, sin reabrir H1/Node→RPC/H2–H4/I2. La pausa/retirada de servicios de la noche anterior se conserva como historial, no describe su disponibilidad actual.
+
 ## Estado vigente: esenciales C85-3/C85-4 comprobados y transición local E9 (06/11/2026)
 
 El propietario da por concluida H1 con sus límites: piloto no promovido, acceso público deshabilitado y JWT authenticated HTTP no probado. **Node→RPC y H2–H4 aplazados, no proponerlos como siguiente paso**. I2 sigue sin autorización. Los apartados históricos siguientes no reabren estas decisiones.
