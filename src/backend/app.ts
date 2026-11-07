@@ -31,8 +31,10 @@ import { proxiesConfiables, solicitudParaLog } from './seguridad-despliegue.js';
 import { registrarLecturasPorSolicitud } from './shared/infrastructure/lecturas-por-solicitud.js';
 import { registrarInicioPortal } from './composition/inicio-portal.js';
 import { registrarDiagnosticoHttp } from './diagnostico-http.js';
+import { rechazarConfiguracion, validarProduccion } from './configuracion-produccion.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
+  if (!pruebas) validarProduccion(process.env);
   const app = Fastify({ logger: { serializers: { req: solicitudParaLog }, redact: ['req.headers.cookie', 'req.headers.authorization',
     'req.body.imagenBase64', 'req.body.avatarBase64', 'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] },
     trustProxy: proxiesConfiables(process.env.TRUSTED_PROXY_CIDRS),
@@ -58,9 +60,21 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     throw new Error('Entregable 3 requiere base de aplicación local en desarrollo');
   }
   if(db && process.env.IAM_DATABASE_TARGET==='operativo') {
+    try {
     const roles=await db.$queryRaw<{rolname:string;rolsuper:boolean;rolbypassrls:boolean;rolcreatedb:boolean;rolcreaterole:boolean}[]>`SELECT rolname,rolsuper,rolbypassrls,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user`
     const role=roles[0]
     if(!role || role.rolname!=='cc_operativo_runtime' || role.rolsuper || role.rolbypassrls || role.rolcreatedb || role.rolcreaterole){await db.$disconnect();throw new Error('El backend operativo requiere su rol runtime limitado')}
+    if (process.env.NODE_ENV === 'production') {
+      const [comprobacion] = await db.$queryRaw<{seguro:boolean}[]>`SELECT NOT EXISTS (
+        SELECT 1 FROM pg_roles r WHERE (r.rolsuper OR r.rolbypassrls OR r.rolcreatedb OR r.rolcreaterole OR r.rolreplication)
+        AND pg_has_role(current_user,r.oid,'MEMBER')) AS seguro`
+      if (comprobacion?.seguro !== true) { await db.$disconnect(); throw new Error('Runtime no admite pertenencia a roles administrativos') }
+    }
+    } catch (error) {
+      await db.$disconnect();
+      if (process.env.NODE_ENV === 'production') rechazarConfiguracion('No se pudo verificar DATABASE_URL, OPERATIVO_CA_FILE y el rol runtime limitado');
+      throw error;
+    }
   }
   if(db && process.env.IAM_DATABASE_TARGET==='operativo' && (process.env.CONTACT_MAIL_DISPATCH_ENABLED==='1'||process.env.CRM_MAIL_DISPATCH_ENABLED==='1')){
     let tarea:Promise<void>|undefined
@@ -72,6 +86,10 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     app.addHook('onClose',async()=>{detenido=true;if(temporizador)clearInterval(temporizador);await tarea})
   }
   const auth = authConfig ? new SupabaseIdentidades(authConfig, origen) : undefined;
+  if (auth && process.env.NODE_ENV === 'production') {
+    try { await auth.verificarRolProduccion(); }
+    catch { await auth.dispose(); await db?.$disconnect(); rechazarConfiguracion('No se pudo verificar el rol limitado de Auth con TLS; revisa conexión, CA y grants privados existentes'); }
+  }
   if (auth) app.addHook('onClose', async () => { await auth.dispose(); });
   const casos = pruebas?.casos ?? componerIam(db!, process.env.IAM_JWT_SECRET_B64 ?? '',
     process.env.IAM_JWT_ISSUER ?? '', process.env.IAM_JWT_AUDIENCE ?? '', auth);

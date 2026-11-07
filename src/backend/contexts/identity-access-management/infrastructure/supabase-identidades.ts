@@ -18,6 +18,21 @@ export class SupabaseIdentidades implements ProveedorIdentidades {
         this.pool.on('error', () => { /* No imprimir errores con datos de conexión. */ })
     }
     async dispose() { await this.pool.end() }
+    async verificarRolProduccion() {
+        const { rows } = await this.pool.query<{ seguro: boolean }>(`SELECT
+            current_user='cc_auth_backend'
+            AND NOT (rolsuper OR rolbypassrls OR rolcreatedb OR rolcreaterole OR rolreplication)
+            AND NOT EXISTS (SELECT 1 FROM pg_roles r WHERE (r.rolsuper OR r.rolbypassrls OR r.rolcreatedb OR r.rolcreaterole OR r.rolreplication)
+                AND pg_has_role(current_user,r.oid,'MEMBER'))
+            -- Por OID: resolver auth.tabla por nombre exigiría USAGE que este rol no debe tener.
+            AND (SELECT count(*)=2 AND NOT bool_or(has_table_privilege(current_user,c.oid,'SELECT'))
+                FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+                WHERE n.nspname='auth' AND c.relname IN ('users','sessions'))
+            AND has_function_privilege(current_user,'cc_iam.sesion_vigente(uuid,uuid)','EXECUTE')
+            AND has_function_privilege(current_user,'cc_iam.hash_coincide(uuid,text)','EXECUTE') AS seguro
+            FROM pg_roles WHERE rolname=current_user`)
+        if (rows[0]?.seguro !== true) throw new Error('Auth requiere su rol backend limitado y funciones privadas existentes')
+    }
     private cliente(storage?: Map<string, string>) {
         return createClient(this.config.url, this.config.key, { auth: {
             persistSession: Boolean(storage), autoRefreshToken: false, detectSessionInUrl: false,
