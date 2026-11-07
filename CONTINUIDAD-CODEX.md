@@ -1,4 +1,12 @@
-## H1 conservado como piloto: revisión de protección, no promoción (06/11/2026)
+## Estado H1: piloto evaluado, no promovido y con acceso público deshabilitado (06/11/2026)
+
+Decisión expresa del propietario: mantener recorrido habitual; no Node→RPC, H2 aplazado/sin autorización, H3/H4 fuera del alcance. [Cierre y verificaciones](FASE5-ENTREGABLE8.5.md#cierre-de-acceso-público-h1--piloto-evaluado-y-no-promovido-06112026). Migración nueva aplicada `20261107012002_h1_cerrar_acceso_publico`, archivo en pilots/h1/supabase/migrations; no reescribir creación20261106181743. Revocado únicamente EXECUTE de public.cc_h1_categorias_v1(jsonb) a PUBLIC/anon/authenticated; runtime conserva su grant sin promoverlo. Propietario, cuerpo, políticas, datos y membresía original conservados. Capacidad administrativa temporal retirada en la misma transacción. Primer intento fallido con rollback íntegro, documentado.
+
+Anon/authenticated: privilegio efectivo=false, sin ruta de herencia; invocaciones SQL rechazadas. HTTP anónimo POST/GET401/42501. HEAD sin conteo200 sin cuerpo; HEAD exact401: no afirmar todos los métodos401 ni deducir autorización del200. JWT authenticated real HTTP no ejecutado, sin login/tokens ajenos. Consulta habitual y RPC runtime verificadas200 por API piloto3016, una categoría cada una; no verificación nueva de React habitual3003/4175 (ya detenidos, conservados). Comparador directo inoperante intencionalmente, sin fallback ni reapertura para revisión visual.
+
+H1 no tiene aprobación manual de interfaz; la decisión es conservar evidencia y cerrar exposición, no certificar esa revisión. No repetir los scripts remotos históricos de tres variantes como si siguiera habilitado. Código/evidencias conservados; Node→RPC candidato aplazado y no autorizado. Ningún servicio iniciado/reiniciado/detenido, sin build/benchmarks/suites ajenas, datos, sesiones, correos, Plesk/producción/push/merge. E8.5 abierto; no otros bloques/I2/E9. Los apartados siguientes conservan cortes históricos; su afirmación de RPC pública queda sustituida por este estado.
+
+## H1 conservado como piloto: revisión de protección, no promoción (06/11/2026; antecedente)
 
 Orden vigente: solo revisión/documentación. [Revisión concreta de permisos, controles, dependencias y cierre de acceso](FASE5-ENTREGABLE8.5.md#revisión-posterior-de-h1-protección-y-decisión-pendiente-06112026). H1 pendiente de revisión manual; no promoción directa ni H2/ampliación. Recomendación: mantener recorrido actual por ahora; Node→RPC es el siguiente candidato condicionado a revisión y cierre del acceso directo, no una implementación autorizada.
 

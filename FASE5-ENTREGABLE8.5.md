@@ -1,4 +1,48 @@
+## Cierre de acceso público H1 — piloto evaluado y no promovido (06/11/2026)
+
+**Estado vigente autorizado: “piloto evaluado, no promovido y con acceso público deshabilitado”.** Se mantiene la consulta habitual. Node→RPC es candidato aplazado, sin autorización de incorporación; H2 aplazado y no autorizado, H3/H4 fuera del alcance. E8.5 abierto. No se registra aprobación manual de la interfaz H1: no fue confirmada; no reactivar el directo para completar esa revisión.
+
+### Intervención y migración reproducible
+
+- Proyecto exclusivo: ensayo `waeagbxknzkygvhpijcq`. Firma única previa comprobada: `public.cc_h1_categorias_v1(jsonb)`, propietario `cc_h1_reader`. Sin dependencias entrantes registradas en pg_depend, sin otras sobrecargas ni referencias a la RPC en cuerpos de funciones de aplicación public/cc_*. Inspección de consumidores: referencias únicamente en el piloto, no en src/. Esta búsqueda de texto complementa el catálogo; no asegura ausencia de llamadas construidas dinámicamente por clientes externos.
+- Migración nueva aplicada **`20261107012002_h1_cerrar_acceso_publico`**. Archivo: `pilots/h1/supabase/migrations/20261107012002_h1_cerrar_acceso_publico.sql`. Fecha UTC07/11, todavía06/11 en Bolivia. Generado inicialmente con CLI migration new, contenido aplicado por MCP apply_migration y nombre de archivo alineado con la versión autoritativa del historial remoto. No se reescribe la migración de creación `20261106181743` ni su SQL.
+- Cambio persistente: revocar **solo EXECUTE** de esa firma a PUBLIC, anon y authenticated; notificar recarga de esquema PostgREST. Se conserva el grant previo del runtime y del propietario, sin ampliaciones. No se eliminan funciones, roles, tablas, políticas, imágenes ni datos.
+- Primer intento revertido por la aserción final: el REVOKE del administrador no retiraba grants cuyo otorgante era el propietario NOLOGIN. ACL y ausencia de entrada en historial confirmaron rollback íntegro. Se corrigió la misma migración todavía no aplicada; no se registra el intento fallido como migración ejecutada.
+- Aplicación final: membresía temporal del migrador postgres, otorgada por sí mismo con INHERIT=false/SET=true, SET LOCAL ROLE lector, REVOKE por el propietario, RESET ROLE y retirada de esa membresía propia antes del commit. La membresía administrativa preexistente otorgada por supabase_admin queda idéntica (ADMIN=true, INHERIT=false, SET=false). Ninguna membresía del runtime o de clientes modificada. La transacción no deja esa capacidad temporal disponible.
+- Preconditions abortan si faltan firma/propietario/runtime o si la identidad/membresía temporal del migrador es inesperada; postconditions abortan si anon/authenticated conservan EXECUTE o runtime lo pierde. No GRANT automático de reapertura. La migración supone el rol migrador postgres del ensayo; en otro destino requiere revisar el rol administrativo, no copiarla sin comprobar.
+
+### Verificaciones acotadas reales
+
+| Comprobación | Resultado y alcance |
+|---|---|
+| ACL y privilegios efectivos tras aplicar | ACL únicamente propietario lector y cc_operativo_runtime. has_function_privilege: anon=false, authenticated=false, runtime=true. PUBLIC sin EXECUTE. Ninguno de los roles que conservan ejecución es alcanzable por membresía desde anon/authenticated |
+| Rutas equivalentes / auxiliar | Una sola firma, sin wrappers de aplicación encontrados por dependencia/cuerpo; auxiliar cc_h1.decimal_v1 sin EXECUTE y esquema cc_h1 sin USAGE para anon/authenticated. Sin grants nuevos de acceso directo a tablas |
+| Ejecución SQL bajo roles | DO de verificación con SET LOCAL ROLE anon y authenticated: ambas llamadas rechazadas con insufficient_privilege; se restauró postgres. Sin cambios permanentes ni creación de función de prueba. **No es una petición JWT** |
+| HTTP anónimo real, clave publicable del ensayo | POST y GET de la RPC con limite1: **401, SQLSTATE42501**, sin DTO de categorías. No clave privilegiada en cliente, no fallback |
+| HEAD | Sin conteo:200 con cuerpo0bytes; count=exact:401 con cuerpo0bytes, count=none:200 con cuerpo0bytes. No se declara denegación HTTP uniforme de todos los métodos. El estado200 de HEAD sin datos no acredita ejecución autorizada; ACL/llamadas SQL negativas y HEAD con conteo sí la rechazan. No se trazó internamente el plan HEAD; no inferir acceso a datos por ese estado |
+| JWT authenticated real por HTTP | **No ejecutado**: no se inició login ni se extrajeron tokens de sesiones existentes. El rechazo SQL del rol y su privilegio efectivo están comprobados; no se presentan como prueba HTTP autenticada |
+| Consulta habitual conservada | HTTP real `http://127.0.0.1:3016/lectura/actual?limite=1`:200, una categoría. Ejecuta el caso de uso habitual LeerCategorias y sus repositorios contra el ensayo, no un mock. No se ha comprobado de nuevo la página React habitual ni su ruta3003: servicios3003/4175 estaban detenidos y no se arrancaron |
+| Runtime limitado conservado | HTTP real `/lectura/rpc?limite=1` en3016:200, una categoría mediante conexión SQL del runtime. Solo comprobación de permiso conservado, **no adopción de Node→RPC** |
+| Integridad del recurso | Propietario y cuerpo de función sin cambios (mismo hash MD5 de prosrc antes/después, usado solo como comparación de definición). Membresía administrativa original idéntica. No consultas de escritura de negocio, cambios de sesiones, correo o administración |
+| Servicios / pruebas excluidas |3016/4186 ya estaban activos;3003/4175 detenidos antes. Ningún proceso detenido, iniciado o reiniciado. Sin benchmarks, build, suites ajenas, fixtures ni envíos. El único código nuevo es SQL de ACL con comprobaciones |
+
+La primera comprobación HTTP se detuvo porque esperaba401 también en HEAD sin conteo. Se investigó únicamente esa diferencia, con HEAD count=exact/none; no se reabrió el acceso ni se modificó la función para que la prueba pasara. Evidencia saneada en `backup/fase85/h1-cierre-publico/verificacion-http.json`; contiene resultados y no claves, JWT, cookies o datos de categorías. No versionar evidencias privadas.
+
+La ejecución como otorgante/propietario y la modificación temporal de opciones de membresía se contrastaron con PostgreSQL17 [REVOKE](https://www.postgresql.org/docs/17/sql-revoke.html) y [GRANT](https://www.postgresql.org/docs/17/sql-grant.html), consulta06/11/2026. El procedimiento genérico del análisis anterior requiere autoridad efectiva del propietario; la migración nueva documenta el mecanismo concreto y restaura las opciones administrativas al terminar.
+
+### Resultado intencional y recuperación
+
+El comparador directo deja de recuperar datos por decisión expresa y muestra el error existente; no es una regresión, no hay fallback ni reactivación. El endpoint puede seguir respondiendo por internet (incluida información de protocolo); **lo deshabilitado es el acceso público a ejecutar esta RPC y recuperar su DTO**, no toda la Data API, el esquema public o el proyecto. Las advertencias históricas de ejecución pública describen el corte anterior; sus grants han sido retirados, no se modificaron otras políticas para silenciarlas ni se acepta riesgo general.
+
+Mantener código, resultados y documentación histórica. No ejecutar de nuevo `verificar-remoto.ts`/`verificar-browser.mjs` esperando igualdad de tres variantes en el ensayo cerrado: fueron verificaciones del acceso público habilitado, conservadas como evidencia histórica; fallar el directo ahora es esperado. La prueba SQL efímera de creación conserva su alcance histórico, no configura el ensayo actual. Ningún archivo de prueba se modifica para reabrir automáticamente.
+
+Reabrir requeriría autorización nueva, revisión del control de consumo y una migración adicional de grants por el propietario efectivo; no reejecutar la migración original ni restaurar una BD. Se conserva `revertir.sql` como retirada completa opcional, **no ejecutada ni requerida**. El recorrido habitual no depende de esta RPC: no necesita reversión de datos ni cambios para continuar.
+
+Pendientes generales de E8.5, pico histórico de tres minutos, rendimiento integral y Plesk, seguridad, recuperación y restauración definitiva BD+Storage conservados. Las secciones de revisión y resultados inferiores son antecedentes con acceso público habilitado, sustituidos **solo en el estado de acceso/decisión** por este cierre.
+
 ## Revisión posterior de H1: protección y decisión pendiente (06/11/2026)
+
+**Antecedente conservado:** describe el estado previo a la revocación autorizada; para acceso y decisión vigentes manda el cierre al inicio de este informe.
 
 **Estado vigente:** piloto aislado conservado; revisión manual del propietario pendiente. Esta revisión no promueve el acceso directo, no amplía recursos ni inicia H2. Solo lecturas de código/metadatos del ensayo y documentación; sin cambios de permisos, datos, servicios ni configuración. La evidencia de tiempos anterior se reutiliza sin repetir mediciones.
 
