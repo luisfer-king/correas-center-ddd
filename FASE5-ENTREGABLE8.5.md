@@ -1,3 +1,23 @@
+## C85-4 · Sustitución visual de Verticales y Bordes (07/11/2026)
+
+Corrección solicitada por el propietario: la presentación anterior de24Verticales y25Bordes parecía artificial. Las imágenes de f108a24 provenían de URLs de catálogo; no se generaron con IA en aquella tarea. Se sustituyeron por **fotografías publicadas con contexto de taller e instalación**, con inspección del original y la página de procedencia; no se emplearon generación, relleno, reconstrucción ni eliminación del fondo.
+
+| Categoría | Fotografía de sustitución | Fuente y tratamiento |
+|---|---|---|
+|24 Verticales, producto5|Bandas con cangilones blancos montados, tornillería y entorno de taller visibles.|[ZERTEH · Banda con cangilones](https://zerteh.ru/Lenta_norii_s_kovshami). Recorte de márgenes laterales del archivo y reducción proporcional a668×560; PNG903644bytes normalizado en Storage.|
+|25 Bordes, producto5|Banda con bordes corrugados y travesaños instalada en una planta, con estructura, escaleras y maquinaria visibles.|[Bi-State Rubber · SIDEWALL NA Belt Installation](https://bistaterubber.com/sidewallna-belt-installation/), imagen1628029156100 publicada bajo2021/08. Encuadre de la banda sin deformar a662×560; PNG895432bytes en Storage.|
+
+Las fuentes presentan estas tomas como fotografías de sus productos/instalación; no se afirma verificación forense del origen de archivos de terceros ni fotografía de inventario propio. Sigue pendiente el permiso de republicación comercial antes de producción, como en el estado anterior; no se presume una licencia abierta. La selección anterior queda reemplazada, no aprobada por el propietario.
+
+Aplicación real por API habitual y Storage del ensayo, guardando referencia anterior antes de cada escritura. Se exigió que cada categoría todavía tuviese la imagen de f108a24 para evitar sobrescribir una sustitución posterior del propietario; relectura íntegra inmediatamente antes del PATCH y demás campos conservados. Comprobados hash de salida/descarga200 y persistencia por GET. Ocho categorías restantes idénticas en el corte; sin cambios en nombres, descripciones, gamas, marcas, productos padres ni permisos. No se borraron objetos. La limitación de versión del cliente/CAS interno documentada previamente permanece.
+
+**Pruebas reales:** Edge aislado con API operativa, tarjetas públicas1440/390px, carga completa de ambas imágenes y recarga; Detalle y Editar de ambos registros con previsualización, Cancelar sin guardar y relectura persistente. Capturas de escritorio/móvil inspeccionadas: encuadre reconocible, proporción conservada, sin imágenes rotas. No son pruebas en Chrome conectado ni aprobación manual. Sin fixtures ni envíos.
+
+Evidencia y reversión privadas ignoradas: `backup/fase85/bandas-fotos-reales-20261107/` (`recibos.json`, antes/después, originales, hashes, capturas y `galeria.png`). Para revertir: comprobar la referencia vigente y restaurar solo la imagen anterior mediante el flujo autorizado, preservando los demás valores actuales; no restaurar BD ni limpiar archivos compartidos.
+
+Revisión: `/products/bandas-transportadoras-pesadas`; administración `/portal/catalogo/categorias`, buscar Verticales/Bordes, Detalle/Editar. No se cambió código ni se repitieron build/suites; sin HMR o reinicios, servicios habituales conservados, correo en prueba/despacho apagado. E8.5 y la aprobación visual de estas sustituciones siguen pendientes.
+
+
 ## C85-4 · Cinco imágenes restantes asignadas (07/11/2026)
 
 **Estado vigente:** completada la asignación solicitada en el ensayo, pendiente de revisión visual del propietario. Consulta de BD actual antes/después, sin inventarios históricos: productos5 Bandas Transportadoras Pesadas y6 Bandas Transportadoras Livianas, cinco categorías activas cada uno. Al inicio persistían cinco referencias al archivo `b82b33c6-eacf-4601-bed2-389e7b492dfa.png`; al terminar quedan **cero en ambos productos**. Esta continuación sustituye el estado parcial del commit332e691; no repite ni cambia las imágenes27/31 de ese commit y conserva22/23/26.

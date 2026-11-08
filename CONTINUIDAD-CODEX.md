@@ -1,3 +1,9 @@
+## C85-4 · Verticales/Bordes sustituidas por fotografías con contexto real (07/11/2026)
+
+Por observación visual del propietario se sustituyeron exclusivamente24Verticales y25Bordes: foto ZERTEH de bandas con cangilones en taller y foto Bi-State Rubber de banda con bordes instalada en planta (fuente2021/08). Las anteriores eran imágenes obtenidas de catálogo, no generadas por el agente; esta selección conserva entorno industrial y no utiliza generación/relleno. Permiso de republicación comercial pendiente antes de producción, sin declararlas de dominio público. Las otras ocho categorías y todos los campos ajenos a imagen conservados en el corte.
+
+API/Storage reales, hash verificado, relectura previa y posterior y referencia anterior guardada, sin borrar objetos. Edge aislado/API real: público1440/390 con recarga, Detalle/Editar y preview de ambos registros sin guardar. No Chrome conectado ni aprobación manual atribuida al propietario. Recibos y galería privados en backup/fase85/bandas-fotos-reales-20261107; detalles/fuentes en el encabezado de FASE5-ENTREGABLE8.5.md. Revisar /products/bandas-transportadoras-pesadas. Sin código/build repetido/reinicios/HMR/correos; servicios habituales conservados. E8.5 sigue abierto.
+
 ## C85-4 · Asignación de imágenes de Bandas completada en ensayo (07/11/2026)
 
 Estado actual sustituye el avance parcial332e691: asignadas24Verticales/25Bordes (producto5),28Modulares/29PTFE/30Homogeneas (producto6) por API habitual y Storage del ensayo. Consulta final:0referencias al provisionalb82b33c6-eacf-4601-bed2-389e7b492dfa.png en ambos productos,5categorías activas por producto. Conservadas22/23/26 y27/31; sin tocar nombres, descripciones, marcas, gamas, datos técnicos ni archivos anteriores. Recibos de reversión/hashes y galería privados ignorados en backup/fase85/bandas-imagenes-completar-20261107.
