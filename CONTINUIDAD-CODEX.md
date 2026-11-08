@@ -1,3 +1,13 @@
+## C85-4 · Industrias con categorías y servicios asignados (08/11/2026)
+
+Por solicitud expresa, aplicadas 224 asociaciones nuevas en las 9 industrias activas; 3 previas de Alimenticia intactas. Total 227: 175 vínculos a categorías (58 distintas/15 familias) y 52 a servicios, con selección específica por aplicación. Se reutiliza industria_asignacion: los productos se representan por categorías elegidas, no por asignación automática de todos sus hijos. No se cambiaron productos, categorías, servicios, imágenes, gamas, marcas, permisos, reglas, código ni configuración.
+
+Alta y persistencia reales por API habitual, sin SQL de escritura. Auditoría 224/224, 0 duplicados y 0 referencias inválidas/de otra empresa. API pública de 9 industrias y 6 servicios recíprocos verificada; 401 sin sesión en GET/POST. Edge aislado: 9 páginas 1440, muestras 390 Alimenticia/Minera/Transporte, 3 modales de administración sin guardar. Selector del arnés corregido para incluir contador; no una mejora de tiempo/API ni benchmarks. No Chrome conectado ni aprobación manual atribuida al propietario.
+
+Sesión propia de la utilidad venció a 15 min: alta pendiente confirmada por relectura y continuación sin duplicar los 7 sectores completos, sin ampliar expiración ni cerrar sesiones ajenas. Recibos/reversión privados en backup/fase85/industrias-soluciones-20261107; mapa aplicado y límites en el encabezado de FASE5-ENTREGABLE8.5.md. Reversión solo mediante inactivación de los nuevos IDs sin edición posterior, preservando 3 previos y auditoría; no restaurar snapshots. Son datos permanentes solicitados, no fixtures.
+
+Revisar /applications y /portal/catalogo/industrias → Actualizar → Asignar. Sin HMR/reinicios/correos ni build de código innecesario; servicios habituales conservados, correo en prueba/despacho apagado. E8.5 sigue abierto y las asignaciones pendientes de revisión editorial/visual; pendientes técnicos de rendimiento, hosting y producción intactos.
+
 ## C85-4 · URLs expresas del propietario aplicadas (07/11/2026)
 
 Actualizadas solo24Verticales,29PTFE y30Homogeneas usando exactamente los archivos de las tres URLs facilitadas. Descarga, inspección, normalización PNG sin ampliar resolución, subida por API/Storage del ensayo, hash y persistencia reales. Referencias anteriores guardadas; siete categorías restantes y demás campos intactos en el corte.25Bordes conserva su imagen aprobada. No inferir autoría, derechos o carácter fotográfico por la miniatura Google479×640 de24; pendiente de derechos previo a producción conservado. No se cambiaron textos, datos técnicos, permisos, gamas ni productos padres.

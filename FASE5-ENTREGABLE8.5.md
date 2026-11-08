@@ -1,3 +1,62 @@
+## C85-4 · Productos y servicios por industria (08/11/2026)
+
+Solicitud expresa del propietario: asignar los productos y servicios pertinentes a cada industria del ensayo. **Aplicado y comprobado técnicamente; pendiente de su revisión editorial/visual.** Inventario actual, no histórico: 9 industrias activas, 15 productos activos, 64 categorías activas y 6 servicios; empresa 1. El modelo existente vincula industria con **categoría de producto o servicio**, no con todo un producto de forma implícita. Se reutilizó industria_asignacion y los casos de uso/API existentes; sin cambios de esquema, permisos, código, interfaces o reglas de negocio.
+
+**Resultado:**224 relaciones nuevas y 3 anteriores conservadas =227 asignaciones activas (175 vínculos a categorías y 52 a servicios). Son58 categorías distintas de 15 familias, distribuidas según aplicación; no 175 categorías distintas ni herencia automática del catálogo entero. Las3 relaciones originales de Alimenticia con servicios 1/2/4 conservaron ID, estado, orden y fechas. Las relaciones inactivas/eliminadas no se reactivan automáticamente; en el corte previo solo existían esas3 activas.
+
+### Selección aplicada
+
+|Industria|Familias de producto representadas|Categorías (ID)|Servicios (ID)|Vínculos categoría+servicio|
+|---|---|---|---|---|
+|1 · Industria Alimenticia|Bandas Transportadoras Livianas; Cadenas; Rodamientos; Correas; Poleas; Retenes, Sellos y O-rings; Mangueras; Niples, Conexiones y Conectores; Cilindros; Abrazaderas|27, 28, 30, 29, 33, 35, 9, 17, 1, 3, 37, 38, 18, 19, 21, 7, 47, 48, 62|1, 2, 4, 3, 5, 6|19+6|
+|2 · Agroindustrial|Cardanes; Cadenas; Correas; Poleas; Rodamientos; Retenes, Sellos y O-rings; Mangueras; Cilindros; Cajas de Comandos; Bandas Transportadoras Pesadas; Cangilones|56, 36, 1, 37, 9, 17, 18, 20, 5, 2, 50, 57, 58, 22, 23, 24, 51, 52, 54, 55|5, 6, 2, 3, 1, 4|20+6|
+|3 · Industria Minera|Bandas Transportadoras Pesadas; Rodamientos; Cadenas; Piñones; Correas; Poleas; Retenes, Sellos y O-rings; Mangueras; Niples, Conexiones y Conectores; Cilindros; Cajas de Comandos; Cangilones|22, 23, 24, 25, 10, 13, 17, 34, 35, 40, 1, 37, 18, 20, 5, 2, 43, 50, 59, 51, 53|6, 2, 3, 1, 4, 5|21+6|
+|4 · Industria Metalúrgica|Rodamientos; Correas; Poleas; Cadenas; Piñones; Bandas Transportadoras Pesadas; Retenes, Sellos y O-rings; Mangueras; Niples, Conexiones y Conectores; Cilindros|10, 13, 15, 16, 14, 1, 3, 37, 38, 34, 41, 22, 25, 18, 20, 5, 43, 49, 7, 48|3, 1, 2, 4, 6, 5|20+6|
+|5 · Petróleo y Gas|Mangueras; Niples, Conexiones y Conectores; Retenes, Sellos y O-rings; Rodamientos; Correas; Poleas; Cilindros; Abrazaderas|8, 2, 5, 43, 46, 18, 19, 20, 9, 10, 14, 1, 37, 49, 50, 61|2, 1, 4, 3, 5|16+5|
+|6 · Manufactura|Correas; Poleas; Rodamientos; Cadenas; Piñones; Bandas Transportadoras Livianas; Retenes, Sellos y O-rings; Mangueras; Niples, Conexiones y Conectores; Cilindros; Abrazaderas|1, 3, 37, 38, 9, 12, 16, 17, 32, 35, 41, 27, 28, 31, 18, 20, 21, 5, 7, 47, 48, 49, 63|5, 1, 2, 3, 4, 6|23+6|
+|7 · Construcción|Mangueras; Niples, Conexiones y Conectores; Retenes, Sellos y O-rings; Cilindros; Cajas de Comandos; Rodamientos; Correas; Poleas; Bandas Transportadoras Pesadas; Cadenas; Abrazaderas|5, 2, 8, 43, 18, 20, 50, 57, 58, 60, 9, 10, 17, 1, 37, 22, 23, 35, 61, 63|2, 3, 1, 4, 6, 5|20+6|
+|8 · Transporte|Correas; Rodamientos; Retenes, Sellos y O-rings; Mangueras; Niples, Conexiones y Conectores; Cilindros; Cajas de Comandos; Abrazaderas|4, 1, 9, 11, 18, 19, 5, 8, 2, 43, 45, 46, 50, 57, 63|2, 3, 1, 4, 5|15+5|
+|9 · Logística|Bandas Transportadoras Livianas; Cadenas; Rodamientos; Correas; Poleas; Piñones; Mangueras; Retenes, Sellos y O-rings; Niples, Conexiones y Conectores; Cilindros; Cajas de Comandos|27, 28, 31, 35, 32, 9, 17, 1, 3, 37, 38, 41, 7, 21, 47, 48, 18, 5, 20, 50, 60|6, 5, 1, 2, 3, 4|21+6|
+
+Servicios: 1 = Fabricacion de Sellos SKF; 2 = Prensado de Mangueras; 3 = Reparacion de Cilindros; 4 = Fabricacion de O-rings; 5 = Asesoria Tecnica Industrial; 6 = Empalmes y Montaje de Bandas.
+
+
+El orden de IDs de cada selección recoge la prioridad editorial; los nuevos vínculos se añadieron tras el orden vigente sin reordenar los anteriores. Todas las relaciones usan destinos activos y de la misma empresa. Se mantuvieron nombres y textos existentes, incluidas sus grafías.
+
+- **Industria Alimenticia:** Procesado/envasado, transmisión y transporte interno, cadena INOX y automatización neumática; no implica certificación de contacto alimentario.
+- **Agroindustrial:** Maquinaria agrícola, accionamiento de aperos, elevación de granos y graneles, hidráulica y mantenimiento.
+- **Industria Minera:** Transporte de graneles, cargas elevadas y accionamientos/hidráulica de equipos; sin prometer resistencia térmica o certificaciones concretas.
+- **Industria Metalúrgica:** Máquinas herramienta, prensas, accionamientos y transporte de materiales; grados térmicos y aplicaciones concretas se seleccionan aparte.
+- **Petróleo y Gas:** Transferencia de fluidos/combustible, bombas, sellado y equipos hidráulicos auxiliares. No equivale a ATEX, compatibilidad química o presión certificada.
+- **Manufactura:** Automatización, máquinas herramienta, transporte interno y transmisión de potencia; se seleccionan categorías, no todo el catálogo.
+- **Construcción:** Equipos hidráulicos, maquinaria de obra y transporte de agregados, con suministro y mantenimiento.
+- **Transporte:** Accionamiento y mantenimiento de vehículos/equipos de carga, fluidos y sistemas hidráulicos. No se asigna empalme de bandas transportadoras solo por usar correas.
+- **Logística:** Movimiento y clasificación de paquetes, transportadores, automatización neumática y equipos hidráulicos de manipulación.
+
+Son asociaciones generales para orientar la consulta comercial, basadas en las descripciones/usos actuales de las categorías y los servicios; no una garantía de compatibilidad de cada referencia ni una certificación de aptitud alimentaria, presión, temperatura, ATEX u otra condición. No se añadieron esas afirmaciones al sitio. Empalmes/Montaje de Bandas no se asignó a Transporte ni Petróleo y Gas: no se dedujo una aplicación de transporte de materiales solo por existir correas o equipos auxiliares. No se crearon productos, categorías o servicios para completar selecciones.
+
+### Aplicación y conservación
+
+- POST real por /api/portal/catalogo/asignaciones-industria con sesión propia autorizada, origen/CSRF, gestión de Catálogo y controles del servidor. Referencias activas, empresa, duplicados, transacción Serializable y auditoría existentes. Atomicidad por asociación; no se presenta el conjunto editorial de 9 industrias como una única transacción global ni se cambió el comportamiento de guardados de gamas.
+- Antes de cada alta se releyeron los vínculos; los existentes se conservaron. Cada 201 se guardó en recibo privado y se confirmó por GET. No se escribieron industria, producto, categoría, servicio, imagen, marca, gama, permisos ni configuración. Comparación antes/después: esos cuatro recursos completos y las relaciones anteriores permanecieron iguales en el corte. No se restauraron snapshots ni se ejecutó SQL de escritura.
+- La primera sesión privada de la utilidad llegó al límite vigente de 15 minutos. Una alta 201 quedó pendiente de relectura: con nueva sesión propia se confirmó el mismo registro y se omitieron los 7 sectores completos. No se repitieron sus POST ni se ampliaron expiración/permisos o cerraron sesiones ajenas. No se afirma revocación remota de la sesión vencida. Los cierres de las sesiones de comprobación devolvieron 204.
+- Recibos privados ignorados en backup/fase85/industrias-soluciones-20261107/: plan, antes.json, cortes antes-aplicar, despues.json, recibos.json, auditoria-resumen.json, verificacion.json y capturas. Sin contraseñas, tokens o cookies en estos recibos; no se versionan datos ni utilidades privadas.
+- Reversión futura: identificar únicamente los nuevos IDs del recibo, comprobar que referencia/estado/versión siguen correspondiendo a esta intervención y **inactivar** esas asociaciones por la API habitual, conservando auditoría. No tocar las 3 previas, no eliminar productos/servicios y detenerse ante una edición posterior del propietario. No restaurar BD ni borrar historial. Son datos permanentes autorizados, no fixtures que deban limpiarse al terminar.
+
+### Evidencia real y límites
+
+- 224 altas presentes y 224 eventos de Creación correspondientes, 224 IDs distintos auditados; 0 pares duplicados y 0 referencias inválidas/inactivas/de otra empresa, mediante consulta SQL **solo lectura** del ensayo. Se conserva el formato existente de auditoría; no se inventa una captura adicional de IP, user-agent o detalles que el evento no registra.
+- API real: 9 detalles públicos con categorías, servicios y orden coincidentes con sus asociaciones, sin duplicados; 6 detalles de servicios con relación inversa correcta (servicios 1–5: 9 industrias cada uno; servicio 6: 7). Consulta/alta administrativa sin sesión: 401. No se ejecutó una matriz completa de otros roles ni se cambiaron permisos para esta tarea.
+- Edge aislado con API real, sin mocks ni Chrome conectado: 9 vistas públicas de industria a 1440 px y 3 muestras compartidas a 390 px (Alimenticia, Minera, Transporte); cantidades, textos, href internos y ausencia de desborde horizontal. Modales Asignar de Alimenticia/Minera/Transporte: 25/27/20 filas persistidas, apertura/lectura y Cerrar sin guardar. Capturas inspeccionadas, sin contactos/correos ni acciones comerciales. El resto móvil comparte componente pero no se registra como inspeccionado individualmente.
+- El primer arnés buscó el encabezado exacto sin su contador y agotó 60 s aunque la API ya había pasado; se corrigió solo el selector del arnés. Se reutilizaron las 9 lecturas públicas, 6 recíprocas y 401 válidas; no se interpreta esa espera de selector como tiempo del servidor ni se repitieron escrituras. No son benchmarks ni prueba de que desaparecieron las demoras públicas o el pico histórico de 3 minutos.
+
+### Revisión del propietario
+
+Público: /applications → elegir industria; aparecen Productos recomendados y Servicios disponibles. Ejemplos: /applications/industria-alimenticia, /applications/agroindustrial, /applications/industria-minera, /applications/petroleo-y-gas, /applications/transporte y /applications/logistica. Administración: /portal/catalogo/industrias → Actualizar → **Asignar** en cada industria; se pueden revisar/gestionar sus categorías y servicios mediante los controles existentes. Una vista que ya estaba abierta puede necesitar actualizar su consulta o recargar la página pública; no se provocó HMR sobre borradores.
+
+Solo asociaciones y documentación: no build/suites de código repetidos, dependencias, migraciones, reinicios ni cambios de configuración. Servicios habituales 3003/4175 conservados, correo en prueba/despacho apagado. No Plesk, producción, H1/Node→RPC/H2–H4/I2 ni nuevos bloques. E8.5 continúa abierto; no se atribuye aprobación manual de estas asignaciones al propietario.
+
+
 ## C85-4 · Imágenes exactas aportadas por el propietario (07/11/2026)
 
 Instrucción posterior sustituye las selecciones anteriores únicamente de24Verticales,29Politetrafluoroetileno y30Homogeneas. Se descargaron **los tres archivos de las URLs expresamente indicadas**, inspeccionaron y subieron por la API habitual a Storage del ensayo. No se buscaron sustitutos, generaron imágenes, cambiaron fondos ni ampliaron los originales. Se conserva25Bordes, cuya aprobación visual ya consta; esta instrucción de asignación no se registra como aprobación visual del resultado final de las tres sustituciones.
