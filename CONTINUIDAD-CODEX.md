@@ -1,3 +1,9 @@
+## C85-4 · Foto montada de Verticales; aprobación específica de Bordes (07/11/2026)
+
+El propietario aprueba visualmente únicamente la foto de25Bordes de1ef3f71: se conserva, sin atribuir esa revisión a Chrome automatizado ni cerrar el bloque. Por su nueva instrucción se cambió solo24Verticales a fotografía del transportador completo ensamblado en bastidor azul, banda de caucho negra/tramo vertical y retorno inferior visibles en taller; fuente PK Machinery/Made-in-China contrastada con la página del fabricante. No se afirma que opere ni que sea inventario propio. La imagen anterior y los demás datos/otras nueve categorías conservados. Permiso de republicación comercial sigue pendiente antes de producción.
+
+API/Storage reales, hash, relectura previa y posterior, persistencia y fuente documentados en el encabezado de FASE5-ENTREGABLE8.5.md; recibos privados en backup/fase85/vertical-montada-20261107. Edge aislado1440/390 con recarga, Detalle/Editar y preview de24; comprobada también carga de la foto aprobada de25. No Chrome conectado ni aprobación manual de la nueva foto24. Sin código/build repetido/HMR/reinicios/correos, servicios habituales conservados. Revisar /products/bandas-transportadoras-pesadas. E8.5 sigue abierto.
+
 ## C85-4 · Verticales/Bordes sustituidas por fotografías con contexto real (07/11/2026)
 
 Por observación visual del propietario se sustituyeron exclusivamente24Verticales y25Bordes: foto ZERTEH de bandas con cangilones en taller y foto Bi-State Rubber de banda con bordes instalada en planta (fuente2021/08). Las anteriores eran imágenes obtenidas de catálogo, no generadas por el agente; esta selección conserva entorno industrial y no utiliza generación/relleno. Permiso de republicación comercial pendiente antes de producción, sin declararlas de dominio público. Las otras ocho categorías y todos los campos ajenos a imagen conservados en el corte.
