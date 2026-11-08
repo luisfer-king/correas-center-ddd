@@ -1,3 +1,9 @@
+## C85-4 · URLs expresas del propietario aplicadas (07/11/2026)
+
+Actualizadas solo24Verticales,29PTFE y30Homogeneas usando exactamente los archivos de las tres URLs facilitadas. Descarga, inspección, normalización PNG sin ampliar resolución, subida por API/Storage del ensayo, hash y persistencia reales. Referencias anteriores guardadas; siete categorías restantes y demás campos intactos en el corte.25Bordes conserva su imagen aprobada. No inferir autoría, derechos o carácter fotográfico por la miniatura Google479×640 de24; pendiente de derechos previo a producción conservado. No se cambiaron textos, datos técnicos, permisos, gamas ni productos padres.
+
+Edge aislado/API real: público1440/390 con recarga, Detalle/Editar y preview de24/29/30, Cancelar sin guardar y nueva lectura. Sin Chrome conectado ni aprobación visual final atribuida al propietario por haber dado las URLs. Fuentes, dimensiones, evidencia y reversión en el encabezado de FASE5-ENTREGABLE8.5.md; recibos y galería privados ignorados en backup/fase85/bandas-seleccion-propietario-20261107. Servicios habituales conservados; sin código/build repetido/HMR/reinicios/correos. E8.5 sigue abierto.
+
 ## C85-4 · Foto montada de Verticales; aprobación específica de Bordes (07/11/2026)
 
 El propietario aprueba visualmente únicamente la foto de25Bordes de1ef3f71: se conserva, sin atribuir esa revisión a Chrome automatizado ni cerrar el bloque. Por su nueva instrucción se cambió solo24Verticales a fotografía del transportador completo ensamblado en bastidor azul, banda de caucho negra/tramo vertical y retorno inferior visibles en taller; fuente PK Machinery/Made-in-China contrastada con la página del fabricante. No se afirma que opere ni que sea inventario propio. La imagen anterior y los demás datos/otras nueve categorías conservados. Permiso de republicación comercial sigue pendiente antes de producción.

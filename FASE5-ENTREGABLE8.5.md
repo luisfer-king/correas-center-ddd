@@ -1,3 +1,24 @@
+## C85-4 · Imágenes exactas aportadas por el propietario (07/11/2026)
+
+Instrucción posterior sustituye las selecciones anteriores únicamente de24Verticales,29Politetrafluoroetileno y30Homogeneas. Se descargaron **los tres archivos de las URLs expresamente indicadas**, inspeccionaron y subieron por la API habitual a Storage del ensayo. No se buscaron sustitutos, generaron imágenes, cambiaron fondos ni ampliaron los originales. Se conserva25Bordes, cuya aprobación visual ya consta; esta instrucción de asignación no se registra como aprobación visual del resultado final de las tres sustituciones.
+
+| Categoría | URL exacta indicada | Original / resultado normalizado |
+|---|---|---|
+|24 Verticales (producto5)|[Imagen facilitada, caché de Google](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmek9IGw6JmzDZGcFPtR7iyZelGtrlTE2al-ZJ9DXCOQ&s=10)|JPEG479×640; PNG331621bytes en Storage.|
+|29 Politetrafluoroetileno (PTFE), producto6|[High-Strength PTFE Open Mesh Conveyor Belt](https://image.made-in-china.com/202f0j00EbTgfikWIpry/High-Strength-PTFE-Open-Mesh-Conveyor-Belt.webp)|WebP550×550; PNG348679bytes en Storage.|
+|30 Homogeneas (producto6)|[Molinaro · P-2.2-min.jpeg](https://molinaro.com.ec/wp-content/uploads/2019/05/P-2.2-min.jpeg)|JPEG720×960; PNG1323888bytes en Storage.|
+
+Las dimensiones originales se conservaron, con normalización PNG existente, sin interpolación para inventar resolución. En particular24 es una miniatura479×640 aportada por el propietario: no se afirma disponer de su fotografía original de mayor resolución, autoría u origen verificados; el buscador no acredita derechos ni origen fotográfico. Se mantiene pendiente el permiso de republicación comercial previo a producción de estas imágenes de terceros. No se utilizaron estas referencias visuales para inferir ni modificar medidas, materiales, gamas, disponibilidad, marcas o descripciones.
+
+**Escrituras reales y conservación:** antes de subir/asociar se leyó cada categoría activa y se exigió que aún tuviera la referencia de la intervención anterior; tras la carga, nueva relectura íntegra antes del PATCH. Se actualizaron solo imagen y fecha correspondiente por el flujo existente, preservando los demás campos, permisos, validaciones y auditoría. Descarga200 y SHA256 idéntico a la salida del normalizador comprobados antes de asociar. GET posterior confirma persistencia. Las otras siete categorías de productos5/6 permanecieron idénticas en el corte;25Bordes no se modificó. UUID nuevos, sin sobrescribir o eliminar ningún objeto anterior. Se conserva la limitación del CAS interno/versionado de cliente documentada previamente, sin afirmar una garantía adicional.
+
+Recibos y referencias anteriores privados ignorados en `backup/fase85/bandas-seleccion-propietario-20261107/`: originales, `seleccion.json`, antes/después, `recibos.json`, hashes y capturas. Reversión: comprobar la referencia vigente y restaurar únicamente la imagen anterior de cada categoría por edición autorizada, conservando demás valores actuales y deteniéndose ante cambios concurrentes; no restaurar snapshots ni limpiar Storage. `galeria.png` permite revisar las tres selecciones juntas.
+
+**Verificación real:** Edge aislado/API real, no Chrome conectado ni mocks; páginas de productos5/6 a1440/390px, carga diferida hasta cada imagen visible, recarga y nueva comprobación de las tres. Detalle/Editar de24/29/30 con imagen/preview cargada, Cancelar sin guardar y relectura persistente de sus URLs. No se crearon fixtures ni se enviaron correos. Rutas: `/products/bandas-transportadoras-pesadas`, `/products/bandas-transportadoras-livianas`, `/portal/catalogo/categorias` → buscar cada nombre. No se alteraron submenús ni rutas de detalle.
+
+Solo imágenes/registros/documentación: sin código, build/suites repetidas, HMR o reinicios. Servicios habituales3003/4175 conservados, correo en prueba/despacho apagado. E8.5 continúa abierto y estas tres sustituciones quedan pendientes de revisión visual del propietario.
+
+
 ## C85-4 · Verticales: transportador ensamblado; Bordes aprobada (07/11/2026)
 
 **Confirmación del propietario:** aprobada visualmente la fotografía de Bordes (categoría25) incorporada en1ef3f71. Esta aprobación se refiere a esa imagen, no a pruebas automatizadas de Chrome ni al cierre general de C85-4/E8.5. Se conserva íntegra su referencia y registro.
