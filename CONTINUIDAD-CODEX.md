@@ -1,4 +1,12 @@
-## C85-4 · Imágenes de Bandas, avance parcial (07/11/2026)
+## C85-4 · Asignación de imágenes de Bandas completada en ensayo (07/11/2026)
+
+Estado actual sustituye el avance parcial332e691: asignadas24Verticales/25Bordes (producto5),28Modulares/29PTFE/30Homogeneas (producto6) por API habitual y Storage del ensayo. Consulta final:0referencias al provisionalb82b33c6-eacf-4601-bed2-389e7b492dfa.png en ambos productos,5categorías activas por producto. Conservadas22/23/26 y27/31; sin tocar nombres, descripciones, marcas, gamas, datos técnicos ni archivos anteriores. Recibos de reversión/hashes y galería privados ignorados en backup/fase85/bandas-imagenes-completar-20261107.
+
+Edge aislado/API real: cinco imágenes verificadas en tarjetas públicas a1440/390, tras scroll/carga diferida y recarga; cinco Detalles/Editar administrativos con preview, Cancelar sin guardar y relectura persistente. No Chrome conectado ni aprobación manual atribuida al propietario. Fuentes verificadas: Snake River Supply/Maxi-Lift, Continental Belting, Chiorino, Polyfluor y Puteken. Imágenes ilustrativas de catálogos, no generadas ni inventario propio. No se compraron licencias; tampoco se acreditó permiso abierto/particular de republicación comercial para estas cinco: pendiente editorial de derechos antes de publicación, sin declararlas libres por aparecer en Google. Ver fuente, condiciones, evidencia y límites en el encabezado vigente de FASE5-ENTREGABLE8.5.md.
+
+Sin código, build/suites repetidas, reinicios/HMR ni cierres de sesiones ajenas. Servicios3003/4175 disponibles, correo en prueba/despacho apagado. E8.5 continúa abierto; imágenes pendientes de revisión visual. Los apartados siguientes de imágenes pendientes son antecedentes, no el estado de asignación actual.
+
+## Antecedente C85-4 · Imágenes de Bandas, avance parcial332e691 (07/11/2026)
 
 Inventario actual productos5/6:10categorías activas,0inactivas,7con la imagen provisional indicada. Asignadas por API existente únicamente27Sintenticas y31Caucho Ligeras, con fotos reales Pexels gratuitas de aplicaciones de bandas; no imágenes generadas ni fotografías del inventario. Referencias anteriores/recibos/hashes privados en backup/fase85/bandas-imagenes-20261107, sin borrar objetos. Relectura y otros campos preservados;22/23/26 y las demás categorías intactas en el corte. Pendientes24Verticales,25Bordes,28Modulares,29PTFE,30Homogeneas por correspondencia o permiso insuficientes; no publicar las candidatas CC BY/SA bajo la preferencia actual de evitar créditos obligatorios.
 
