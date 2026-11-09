@@ -1,3 +1,22 @@
+## C85-4 · Agrícolas de Cardanes y categorías de Abrazaderas (09/11/2026)
+
+Inventario actual confirmado por lectura de BD: producto13Cardanes con56Agrícolas, y producto15Abrazaderas con61Galvanizadas/62Inoxidables/63Tornillo/64Alambre; cinco activas con imagen provisionalb82b33c6-eacf-4601-bed2-389e7b492dfa.png. Revisados nombres, descripciones e imagen padre antes de elegir. Sustituida solo la referencia de imagen de esas cinco categorías, sin tocar contenido editorial, productos padres, marcas, gamas, estados o datos técnicos.
+
+| Categoría | Selección y motivo | Procedencia | Tratamiento |
+|---|---|---|---|
+| 56 · Agrícolas | Cardán agrícola y componentes de transmisión: imagen que ya utiliza Cardanes, según autorización expresa | Imagen actual de producto13, objeto catalogo/productos/648e9377-a13e-4c52-a96d-c37db143fece.png | Reutilizada misma URL de Storage, sin duplicar ni borrar objeto compartido |
+| 61 · Galvanizadas | Abrazadera de banda zincada para manguera, material respaldado por la ficha de origen | [Resortecnica · SAE1010 zincada](https://www.resortecnica.com.ar/abrazaderas-cierre-rapido.php), foto productos-abrazaderas-cierre.jpg | PNG480×288, 59.910bytes |
+| 62 · Inoxidables | Abrazadera de banda reforzada y perno, ficha identifica construcción inoxidable304 | [Resortecnica · Inoxidable](https://www.resortecnica.com.ar/abrazaderas-presion.php), foto productos-abrazaderas-presi.jpg | PNG480×288, 62.131bytes |
+| 63 · Tornillo | Tornillo y tuerca claramente visibles, sin recurrir a sargentos de carpintería | [Resortecnica · Tornillo y tuerca](https://www.resortecnica.com.ar/abrazaderas-inox.php), foto productos-abrazaderas-torni.jpg | PNG480×288, 63.529bytes |
+| 64 · Alambre | Doble alambre y cierre roscado conforme a la descripción actual | [Resortecnica · Alambre galvanizado](https://www.resortecnica.com.ar/abrazaderas-alambre-galva.php), foto productos-abrazaderas-alamb.jpg | PNG480×288, 86.137bytes |
+
+Búsqueda web de fotografías y contraste de páginas/HTML del fabricante el09/11/2026. Las categorías de material y mecanismo pueden solaparse: se escogen ejemplos ilustrativos distintos, no se inventa una clasificación excluyente ni se deducen medidas/materiales del color. Fotografías de catálogo descargadas, sin generación IA ni edición de la construcción; normalización segura sin ampliar/deformar. No se atribuyen al inventario ni se agregan especificaciones comerciales del fabricante al catálogo propio. Permiso particular o licencia abierta de republicación de las nuevas fotos no acreditado: pendiente previo a producción conservado; no declararlas libres por aparecer en buscadores.
+
+Carga de cuatro imágenes nuevas mediante API habitual/Storage del ensayo y reutilización de una referencia existente; comprobado hash del archivo servido. Relectura de padre13 antes de reutilizar su imagen y DTO de cada categoría antes/después del guardado, sin sobreescribir un cambio detectado. El CAS existente se conserva, sin prometer eliminar la ventana previa a la lectura del servidor. Las demás categorías del corte y todos los campos excepto imagen/actualizadoEn intactos. Referencias anteriores, selección, recibos/hashes, originales, galería y evidencia privados ignorados en backup/fase85/cardanes-abrazaderas-20261109. No SQL de escritura, limpieza ni borrado de objetos. Reversión por API solo de imagen si sigue siendo la aplicada por esta operación; nunca borrar el objeto compartido de Cardanes ni restaurar snapshots.
+
+Edge aislado con API real, no Chrome conectado: cinco tarjetas públicas en /products/cardanes y /products/abrazaderas a1440/390, carga/encuadre y recarga; cinco detalles administrativos y Editar/previsualización, Cancelar sin guardar y relectura persistente. Solo sesión propia cerrada; sin fixtures/correos/reinicios/configuración ni cambios funcionales. Sin build o suites repetidas al no cambiar código. Pendiente de revisión visual del propietario, E8.5 abierto; sin Plesk/producción/push/merge ni otros lotes.
+
+
 ## C85-4 · Ajuste de las tres imágenes de conexiones según referencias del propietario (09/11/2026)
 
 Sustituye la selección visual anterior de37f1c47 únicamente para44Cobre/47Racores/45Rápidas del producto7. Se descargaron y utilizaron los tres archivos exactos proporcionados: las referencias de Racores/Rápidas ya muestran los tipos deseados, sin necesidad de buscar aproximaciones ni generar imágenes. Nombres, descripciones, datos técnicos, estados y demás campos conservados;43Hidráulicos/46Adaptadores intactas.
