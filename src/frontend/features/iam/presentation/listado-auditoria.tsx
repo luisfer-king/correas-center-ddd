@@ -126,7 +126,7 @@ export function ListadoAuditoria() {
     }
     const visibles = consulta.tipo === 'lista' ? consulta.eventos : []
 
-    return <main className="w-full px-6 py-10 sm:px-10">
+    return <main className="min-w-0 w-full px-6 py-10 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="text-sm font-semibold uppercase tracking-widest text-red-700">Identidad y acceso</p>
                 <h1 className="mt-2 text-3xl font-semibold">Auditoría</h1>
@@ -186,7 +186,10 @@ export function ListadoAuditoria() {
             <p className="mt-2 text-xs text-neutral-600">Ambos archivos incluyen solo las filas visibles de esta página. El nombre indica las fechas aplicadas y la acción; sin rango usa la fecha de hoy y sin acción usa «general».</p>
             {visibles.length === 0 ? <p className="mt-6 rounded-lg border border-neutral-200 bg-white p-6">
                 {consulta.eventos.length === 0 ? 'No hay eventos registrados en esta página.' : 'No hay eventos que coincidan con estos filtros en esta página.'}
-            </p> : <div className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+            </p> : <div>
+                <p id="ayuda-tabla-auditoria" className="mt-4 text-sm text-neutral-600 sm:hidden">Desplaza la tabla horizontalmente para consultar todas las columnas.</p>
+                <div role="region" aria-label="Tabla de auditoría" aria-describedby="ayuda-tabla-auditoria" tabIndex={0}
+                    className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
                 <table className="w-full min-w-[820px] border-collapse text-left text-sm">
                     <caption className="sr-only">Eventos de auditoría IAM, del más reciente al más antiguo</caption>
                     <thead className="bg-neutral-50"><tr>
@@ -197,15 +200,16 @@ export function ListadoAuditoria() {
                     <tbody>{visibles.map((evento, i) => <tr key={evento.id ?? `${pagina}-${i}`} className="border-t border-neutral-200">
                         <td className="whitespace-nowrap px-5 py-4">{fecha(evento.creadoEn)}</td>
                         <td className="px-5 py-4">{evento.accion}</td>
-                        <td className="px-5 py-4"><span className="font-medium">{evento.tablaAfectada}</span>
-                            <span className="block break-all text-xs text-neutral-600">{evento.registroId ?? 'Sin registro'}</span></td>
-                        <td className="break-all px-5 py-4 text-xs">{evento.usuarioId ?? 'Sistema'}</td>
+                        <td className="min-w-48 max-w-sm px-5 py-4"><span className="[overflow-wrap:anywhere] font-medium">{evento.tablaAfectada}</span>
+                            <span className="block [overflow-wrap:anywhere] text-xs text-neutral-600">{evento.registroId ?? 'Sin registro'}</span></td>
+                        <td className="min-w-48 max-w-sm [overflow-wrap:anywhere] px-5 py-4 text-xs">{evento.usuarioId ?? 'Sistema'}</td>
                         <td className="px-5 py-4"><button type="button" onClick={() => setDetalle(evento)}
-                            className="font-semibold text-red-700 underline">Ver evento</button></td>
+                            className="min-h-11 px-2 font-semibold text-red-700 underline">Ver evento</button></td>
                     </tr>)}</tbody>
                 </table>
+                </div>
             </div>}
-            <div className="mt-5 flex items-center justify-between gap-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <button type="button" disabled={pagina === 0} onClick={() => { setDetalle(null); setPagina((n) => n - 1) }}
                     className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-50">Anterior</button>
                 <button type="button" disabled={!consulta.siguiente} onClick={siguiente}

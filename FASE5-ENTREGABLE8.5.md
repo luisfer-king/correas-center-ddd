@@ -1,4 +1,29 @@
-## V05 · Piloto de tablas administrativas: Estructura de Gamas (09/11/2026)
+## V05 · Extensión a las familias administrativas (09/11/2026)
+
+Autorización posterior: extender V05 y ejecutar V09, sin abrir otros lotes. V05 implementado y comprobado por el agente; pendiente de revisión del propietario. El piloto Estructura de Gamas y V04 se conservan, sin reimplementarlos. V09 tiene cierre y evidencia separados.
+
+| Familia / archivo de presentación | Consumidores y cambios acotados |
+|---|---|
+| Catálogo · listado-catalogo.tsx |10vistas consumidoras. Nombres/slugs/datos completos con ajuste de línea, tamaños mínimos por contenido y acciones, región nombrada/enfocable y ayuda móvil. Miniaturas, Marcas, Asignar y Gama técnica conservados |
+| CRM · listado-recurso-crm.tsx |5vistas. IDs/nombres sin elipsis, acciones accesibles y paginación adaptable. Mensaje/dirección/descripción de más180caracteres tienen resumen explícito «Ver completo» y texto íntegro expandible con teclado; no se modifica el valor almacenado |
+| CMS · listado-cms.tsx y cms.css |7vistas. Encabezados semánticos, fila identificada, scroll/foco y acciones13px frente a11px previos. Menús conserva Destino y configuración Actividad sin Orden. CSS nuevo limitado a cms-listado-tabla: SubenlacesMenu y ContenidosRegistro no se alteran |
+| IAM · listado-usuarios.tsx, listado-roles.tsx y listado-auditoria.tsx |Región accesible, orientación móvil, cadenas largas legibles y objetivos de acción/paginación utilizables. Avatares, roles del sistema, restricciones y exportaciones conservados |
+
+Checklist común previo: columnas y contenido íntegros; orden/total/consulta y paginación actuales; todas las acciones según sus permisos/estados; nombres largos legibles; scroll regional sin desborde de página; foco/teclado y temas; errores/formularios/borradores sin cambio; versiones/auditoría intactas. No se crean tarjetas, menús de acciones, nuevas reglas, dependencias ni endpoints. Solo se cambian marcado/clases/CSS de presentación; handlers, hooks de consulta y guardado siguen iguales. Inspección de consumidores y revisión de código independiente sin hallazgos pendientes; no sustituye las pruebas renderizadas.
+
+**Render con API real en Edge aislado, no Chrome conectado:**32combinaciones de Categorías/Empresas/Menús/Usuarios a320/390/1440/1920 en ambos temas. Regiones enfocables, acciones alcanzables mediante scroll/foco, columnas completas y cero celdas con elipsis; Detalle/Escape comprobados en la muestra390. Variantes adicionales a320: Roles, Auditoría, configuración CMS y Registros. Muestra final en4175:16combinaciones390/1440, ambos temas, y las cuatro variantes. Sin desborde horizontal de página ni excepciones JavaScript observadas; no auditoría WCAG integral ni comprobación Chrome conectado.
+
+**Escritura real propia en4175:**categoría70, empresa22 y registro CMS8, identificados QA V05EXT. Creados por API, editados/guardados desde las tablas a390, reconsultados y encontrados tras recarga/búsqueda; nombres extensos completos y estado activo conservado durante la prueba. Primer arnés llegó a crear registro CMS7, pero no lo editó porque buscó «Nombre» en lugar de «Nombre *»: se corrigió únicamente el selector y se repitió CMS, sin repetir los guardados ya aprobados de Catálogo/CRM. No se cambió la aplicación para adaptar el arnés.
+
+Limpieza por API con relectura e identificación del prefijo propio:70/22/7/8 eliminados lógicamente. Consulta posterior de solo lectura confirmó esos estados,0dependencias de categoría/empresa/registros y auditoría conservada: creación/edición/eliminación de70/22/8, creación/eliminación de7. No se borraron cuentas, imágenes, asociaciones reales, archivos ni auditoría. IAM se comprobó en lectura/apertura/cierre y regresiones con dobles; no se crearon ni modificaron identidades reales ni se atribuye una nueva prueba remota de sus guardados.
+
+**Pruebas y límites:**23tests dirigidos aprobados (13de consultas/CRM/foco CMS/menú/fallback y10de exportación/gama pública); los tests con dobles no se confunden con los guardados reales anteriores. Texto largo de Contactos expandido/cerrado con teclado mediante respuesta sintética interceptada, sin guardar contacto ni generar correo. Tipos y pnpm build del conjunto V05/V09 aprobados,156versiones/integridades conservadas, release/plesk auditado. Lint dirigido:14errores preexistentes,14después y0mensajes nuevos en comparación por archivo/regla/mensaje; el test nuevo está limpio. No lint global limpio ni corrección de deuda fuera de alcance.
+
+Preparación y32casos en worktree aislado; incorporación precedida por aviso de pausa, comprobación de archivos destino sin cambios concurrentes y cero transacciones runtime activas. Servicios3003/4175 no reiniciados, health directo/proxy200; auxiliar4176 retirado tras las comprobaciones y solo sesiones propias cerradas. Pausa finalizada y edición disponible. Evidencias/recibos/capturas privados ignorados en backup/fase85/v05-extension-v09-20261109. No snapshots, migraciones, correos, cambios de permisos, H1/I2/E9, Plesk ni producción.
+
+Revisión manual: /portal/catalogo/categorias y /portal/catalogo/productos; /portal/crm/empresas; /portal/cms/menus y /portal/cms/registros-cms; /portal/usuarios, /portal/roles y /portal/auditoria. Revisar nombres, acciones y scroll en teléfono/escritorio, temas y apertura/cierre sin guardar sobre registros reales. V05 extendido queda pendiente de aprobación, E8.5 abierto; selectores locales/Cargar más, SEO opcional y pendientes generales no se abren.
+
+## V05 · Piloto de tablas administrativas: Estructura de Gamas (09/11/2026; conservado)
 
 Implementado y comprobado por el agente, pendiente de revisión manual. Único archivo funcional de esta unidad: src/frontend/features/catalog/presentation/gamas/estructura-gama.tsx. Su único consumidor es AdministracionGama; afecta a las cuatro tablas de Grupos de columnas, Columnas, Grupos de filas y Filas/variantes, no a Tabla técnica ni a otros listados de Catálogo/CRM/CMS/IAM.
 

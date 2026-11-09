@@ -125,7 +125,7 @@ export function ListadoUsuarios() {
         (!texto || [usuario.nombreCompleto, usuario.email ?? '', usuario.id].some((v) => v.toLocaleLowerCase('es').includes(texto))),
     ) : []
 
-    return <main className="w-full px-6 py-10 sm:px-10">
+    return <main className="min-w-0 w-full px-6 py-10 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="text-sm font-semibold uppercase tracking-widest text-red-700">Identidad y acceso</p>
                 <h1 className="mt-2 text-3xl font-semibold">Usuarios</h1>
@@ -160,7 +160,10 @@ export function ListadoUsuarios() {
             </div>
             <p role="status" className="mt-4 text-sm text-neutral-600">{visibles.length} de {consulta.usuarios.length} usuarios</p>
             {visibles.length === 0 ? <p className="mt-6 rounded-lg border border-neutral-200 bg-white p-6">No hay usuarios que coincidan con los filtros.</p> :
-                <div className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+                <div>
+                    <p id="ayuda-tabla-usuarios" className="mt-4 text-sm text-neutral-600 sm:hidden">Desplaza la tabla horizontalmente para consultar todas las columnas.</p>
+                    <div role="region" aria-label="Tabla de usuarios" aria-describedby="ayuda-tabla-usuarios" tabIndex={0}
+                        className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
                     <table className="w-full min-w-[740px] border-collapse text-left text-sm">
                         <caption className="sr-only">Perfiles de usuarios</caption>
                         <thead className="bg-neutral-50"><tr>
@@ -169,14 +172,14 @@ export function ListadoUsuarios() {
                             <th scope="col" className="px-5 py-4">Acciones</th>
                         </tr></thead>
                         <tbody>{visibles.map((usuario) => <tr key={usuario.id} className="border-t border-neutral-200">
-                            <th scope="row" className="px-5 py-4 font-semibold"><div className="flex items-center gap-3">
+                            <th scope="row" className="px-5 py-4 font-semibold"><div className="min-w-48 max-w-sm flex items-center gap-3">
                                 <AvatarUsuario id={usuario.id} nombreCompleto={usuario.nombreCompleto} avatarUrl={usuario.avatarUrl} tamano="pequeno" />
-                                <span>{usuario.nombreCompleto}</span>
+                                <span className="min-w-0 [overflow-wrap:anywhere]">{usuario.nombreCompleto}</span>
                             </div></th>
-                            <td className="break-all px-5 py-4">{usuario.email ?? 'Sin correo'}</td>
+                            <td className="max-w-sm [overflow-wrap:anywhere] px-5 py-4">{usuario.email ?? 'Sin correo'}</td>
                             <td className="px-5 py-4">{usuario.estado}</td>
                             <td className="px-5 py-4">{usuario.roles.filter((r) => r.estado === 'activo').length}</td>
-                            <td className="px-5 py-4"><div className="flex flex-wrap gap-x-4 gap-y-2">
+                            <td className="px-5 py-4"><div className="min-w-48 flex flex-wrap gap-x-4 gap-y-2 [&>button]:min-h-11 [&>button]:px-2">
                                 <button type="button" onClick={() => navegar(`/portal/usuarios/${usuario.id}`)}
                                     className="font-semibold text-red-700 underline">Ver detalle y roles</button>
                                 {capacidades?.editarUsuario && usuario.estado !== 'eliminado' && <button type="button"
@@ -193,6 +196,7 @@ export function ListadoUsuarios() {
                             </div></td>
                         </tr>)}</tbody>
                     </table>
+                    </div>
                 </div>}
         </>}
         {id && detalle?.id === id && <ModalRolesUsuario key={id} usuario={detalle} capacidades={capacidades}

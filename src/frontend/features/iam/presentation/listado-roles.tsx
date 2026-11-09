@@ -80,7 +80,7 @@ export function ListadoRoles() {
         setRevision((n) => n + 1); recargarCapacidades()
     }
 
-    return <main className="w-full px-6 py-10 sm:px-10">
+    return <main className="min-w-0 w-full px-6 py-10 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="text-sm font-semibold uppercase tracking-widest text-red-700">Identidad y acceso</p>
                 <h1 className="mt-2 text-3xl font-semibold">Roles</h1>
@@ -114,7 +114,10 @@ export function ListadoRoles() {
             </div>
             <p role="status" className="mt-4 text-sm text-neutral-600">{visibles.length} de {consulta.roles.length} roles</p>
             {visibles.length === 0 ? <p className="mt-6 rounded-lg border border-neutral-200 bg-white p-6">No hay roles que coincidan con los filtros.</p> :
-                <div className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+                <div>
+                    <p id="ayuda-tabla-roles" className="mt-4 text-sm text-neutral-600 sm:hidden">Desplaza la tabla horizontalmente para consultar todas las columnas.</p>
+                    <div role="region" aria-label="Tabla de roles" aria-describedby="ayuda-tabla-roles" tabIndex={0}
+                        className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
                     <table className="w-full min-w-[760px] border-collapse text-left text-sm">
                         <caption className="sr-only">Roles registrados</caption>
                         <thead className="bg-neutral-50"><tr>
@@ -123,13 +126,13 @@ export function ListadoRoles() {
                             <th scope="col" className="px-5 py-4">Acciones</th>
                         </tr></thead>
                         <tbody>{visibles.map((rol) => <tr key={rol.id} className="border-t border-neutral-200">
-                            <th scope="row" className="px-5 py-4 font-semibold">{rol.nombre}{rol.esSistema && <span className="ml-2 text-xs font-normal text-neutral-600">Sistema</span>}</th>
-                            <td className="px-5 py-4 font-mono text-xs">{rol.slug}</td>
+                            <th scope="row" className="min-w-48 max-w-sm [overflow-wrap:anywhere] px-5 py-4 font-semibold">{rol.nombre}{rol.esSistema && <span className="ml-2 text-xs font-normal text-neutral-600">Sistema</span>}</th>
+                            <td className="max-w-sm [overflow-wrap:anywhere] px-5 py-4 font-mono text-xs">{rol.slug}</td>
                             <td className="px-5 py-4"><EstadoRolEtiqueta estado={rol.estado} /></td>
                             <td className="px-5 py-4"><span className="mr-2">{rol.permisos.filter((p) => p.estado === 'activo').length}</span>
                                 <button type="button" disabled={!capacidades} onClick={() => setModal({ tipo: 'permisos', rol })} aria-label={`Ver y gestionar permisos de ${rol.nombre}`}
-                                    title="Ver y gestionar permisos" className="rounded-md border border-neutral-300 px-2 py-1 text-lg">⚙</button></td>
-                            <td className="px-5 py-4"><div className="flex flex-wrap items-center gap-3">
+                                    title="Ver y gestionar permisos" className="min-h-11 min-w-11 rounded-md border border-neutral-300 px-2 py-1 text-lg">⚙</button></td>
+                            <td className="px-5 py-4"><div className="min-w-48 flex flex-wrap items-center gap-3 [&>button]:min-h-11 [&>button]:px-2">
                                 <button type="button" onClick={() => navegar(`/portal/roles/${rol.id}`)} className="font-semibold text-red-700 underline">Ver detalle</button>
                                 {capacidades?.editarRol && !rol.esSistema && rol.estado !== 'eliminado' &&
                                     <button type="button" onClick={() => setModal({ tipo: 'editar', rol })} className="font-semibold text-red-700 underline">Editar</button>}
@@ -142,6 +145,7 @@ export function ListadoRoles() {
                             </div></td>
                         </tr>)}</tbody>
                     </table>
+                    </div>
                 </div>}
         </>}
         {modal?.tipo === 'detalle' && <ModalDetalleRol rol={modal.rol} cerrar={cerrarModal} />}

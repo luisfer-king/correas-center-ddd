@@ -92,7 +92,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
     catch (fallo) { if (intento === operacion.current) setError(fallo instanceof Error ? fallo.message : 'No se pudo reordenar.') }
     finally { setOcupado(false) }
   }
-  return <main className="w-full px-6 py-10 sm:px-10">
+  return <main className="min-w-0 w-full px-6 py-10 sm:px-10">
     <p className="text-sm font-semibold uppercase tracking-widest text-red-700">Catálogo</p>
     <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
       <div><h1 className="text-3xl font-semibold">{config.titulo}</h1><p className="mt-2 text-neutral-600">{config.descripcion}</p></div>
@@ -126,12 +126,14 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
     {consulta.tipo === 'listo' && (!config.filtro?.obligatorio || filtro) && <>
       <p role="status" className="mt-4 text-sm">{config.consultar ? `${visibles.length} de ${consulta.total ?? 0} registros encontrados` : `${visibles.length} de ${filas.length} registros en esta página`}</p>
       {visibles.length === 0 ? <p className="mt-5">No hay registros para mostrar.</p> :
-        <div className="mt-4 overflow-x-auto rounded-lg border bg-white"><table className="w-full min-w-[750px] text-left text-sm">
-          <caption className="sr-only">{config.titulo}</caption><thead className="bg-neutral-100"><tr><th className="p-3">ID</th>
-            {config.columnas.map(c => <th scope="col" key={c.clave} className="p-3">{c.etiqueta}</th>)}<th className="p-3">Estado</th><th className="p-3">Acciones</th></tr></thead>
-          <tbody>{visibles.map(fila => <tr key={fila.id} className="border-t"><th scope="row" className="p-3 font-normal">{fila.id}</th>
-            {config.columnas.map(c => <td key={c.clave} className="max-w-72 truncate p-3" title={presentarValor(valorCampo(fila, c.clave))}>{['imagen', 'logo'].includes(c.clave) ? <MiniaturaImagen url={valorCampo(fila, c.clave)} nombre={String(valorCampo(fila, 'nombre') ?? 'Imagen')} /> : presentarValor(valorCampo(fila, c.clave))}</td>)}
-            <td className="p-3 capitalize">{fila.estado}</td><td className="p-3"><div className="flex flex-wrap gap-2">
+        <div className="mt-4 min-w-0">
+          <p className="mb-2 text-sm text-neutral-600 dark:text-neutral-300 lg:hidden">Desplaza la tabla horizontalmente para ver todas las columnas y acciones.</p>
+          <div role="region" aria-label={`${config.titulo}: tabla desplazable`} tabIndex={0} className="max-w-full overflow-x-auto rounded-lg border bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 dark:focus-visible:outline-red-400"><table className="w-full min-w-[750px] text-left text-sm">
+          <caption className="sr-only">{config.titulo}: registros, estado y acciones</caption><thead className="bg-neutral-100"><tr><th scope="col" className="p-3">ID</th>
+            {config.columnas.map(c => <th scope="col" key={c.clave} className="p-3">{c.etiqueta}</th>)}<th scope="col" className="p-3">Estado</th><th scope="col" className="p-3">Acciones</th></tr></thead>
+          <tbody>{visibles.map(fila => <tr key={fila.id} className="border-t align-top"><th scope="row" className="whitespace-nowrap p-3 font-normal tabular-nums">{fila.id}</th>
+            {config.columnas.map(c => <td key={c.clave} className={`whitespace-normal p-3 [overflow-wrap:anywhere] ${['imagen', 'logo'].includes(c.clave) ? 'min-w-24' : c.clave === 'nombre' ? 'min-w-64' : 'min-w-40'}`} title={presentarValor(valorCampo(fila, c.clave))}>{['imagen', 'logo'].includes(c.clave) ? <MiniaturaImagen url={valorCampo(fila, c.clave)} nombre={String(valorCampo(fila, 'nombre') ?? 'Imagen')} /> : presentarValor(valorCampo(fila, c.clave))}</td>)}
+            <td className="whitespace-nowrap p-3 capitalize">{fila.estado}</td><td className={`p-3 ${gestionar && fila.estado !== 'eliminado' ? 'min-w-72' : config.recurso === 'categorias' || config.recurso === 'productos' || config.recurso === 'industrias' ? 'min-w-48' : 'min-w-24'}`}><div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => navegar(`${base}/${fila.id}`)} className="rounded border px-2 py-1">Detalle</button>
               {config.recurso === 'categorias' && capacidades?.recursos.categorias.leer && <button type="button" onClick={() => navegar(`/portal/catalogo/categorias/${fila.id}/gama`)} className="rounded border border-red-300 px-2 py-1 font-medium text-red-700">Gama técnica</button>}
               {config.recurso === 'categorias' && leerMarcasCategoria && <button type="button" disabled={fila.estado === 'eliminado'} aria-label={`Marcas de ${String(valorCampo(fila, 'nombre') ?? fila.id)}`}
@@ -149,7 +151,7 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
                   <button key={valor} type="button" onClick={() => setAccion({ registro: fila, accion: valor as 'activar' | 'inactivar' | 'eliminar' })}
                     className="rounded border border-red-300 px-2 py-1 text-red-700">{valor}</button>)}
               </>}
-            </div></td></tr>)}</tbody></table></div>}
+            </div></td></tr>)}</tbody></table></div></div>}
       <div className="mt-5 flex flex-wrap items-center gap-3"><button type="button" disabled={(consulta.pagina ?? pagina) === 1} onClick={() => setPagina((consulta.pagina ?? pagina) - 1)} className="rounded border px-3 py-2 disabled:opacity-50">Anterior</button>
         <span>Página {consulta.pagina ?? pagina}{config.consultar && ` de ${Math.max(1, Math.ceil((consulta.total ?? 0) / (consulta.tamanoPagina ?? 100)))}`}</span><button type="button" disabled={config.consultar ? ((consulta.pagina ?? pagina) >= 10000 || (consulta.pagina ?? pagina) * (consulta.tamanoPagina ?? 100) >= (consulta.total ?? 0)) : filas.length < 100 || pagina >= 10000} onClick={() => setPagina((consulta.pagina ?? pagina) + 1)} className="rounded border px-3 py-2 disabled:opacity-50">Siguiente</button></div>
     </>}

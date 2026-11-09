@@ -1,4 +1,14 @@
-## Estado vigente · V04 y piloto V05 implementados (09/11/2026)
+## Estado vigente · V05 extendido a familias administrativas (09/11/2026)
+
+Autorizados extensión V05 y V09, no otros opcionales. V05 implementado/comprobado en listados compartidos Catálogo10consumidores, CRM5, CMS7 y Usuarios/Roles/Auditoría. Datos/nombres/acciones íntegros, scroll/foco/ayuda móvil; CMSacciones13px y CSS propio sin alterar diálogos anidados. Contactos permite expandir textos extensos sin modificar datos. Consultas, permisos, sesiones, versiones, guardados, errores y avatares preservados; V04/piloto Estructura intactos.
+
+Edge aislado/API real:32combinaciones por familias/anchos/temas,4variantes adicionales y muestra habitual4175de16combinaciones+variantes. Persistencia real tras editar por UI y recargar categoría70/empresa22/CMS8; primer intento CMS7 solo creado, error de selector «Nombre *» del arnés corregido y repetido únicamente CMS. Los cuatro propios con prefijo QA V05EXT recibieron baja lógica;0dependencias y auditoría comprobadas, sin alterar datos reales/identidades/imágenes. Texto largo CRM probado con respuesta simulada; no correo ni contacto creado.
+
+23tests dirigidos/tipos/build aprobados,156locks conservados. Lint14errores preexistentes antes/después,0nuevos, no declarar lint limpio. Revisión de código independiente sin hallazgos. Detalle/límites/archivos y rutas en E8.5; evidencia privada ignorada en backup/fase85/v05-extension-v09-20261109. Aviso de pausa, cero transacciones runtime activas, copia solo de archivos sin cambios ajenos; sin reiniciar3003/4175, health200, auxiliar4176 retirado, sesiones propias cerradas. Edición disponible.
+
+V05 extendido pendiente de revisión manual, E8.5 abierto. V09 se cierra técnicamente en unidad separada; selectores/SEO opcional y pendientes técnicos generales se conservan, sin H1/Node→RPC/H2–H4/I2/E9 o hosting. Las entradas anteriores de V05 solo piloto/aplazado son antecedentes superados por esta autorización e implementación, sin invalidar sus evidencias.
+
+## Estado · V04 y piloto V05 implementados (09/11/2026; antecedente)
 
 V05 comprobado solo en Estructura de Gamas (cuatro tablas, un componente), sin extensión a otros listados ni a Tabla técnica. Cabeceras/celdas/nombres largos legibles, scroll regional con foco/ayuda móvil, ancho máximo de escritorio y acciones existentes preservadas. Ningún handler, permiso, validación, versión o dato real modificado por presentación.
 

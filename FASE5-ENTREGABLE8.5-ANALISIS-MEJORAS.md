@@ -1,4 +1,10 @@
-## Estado vigente — V04 y piloto V05 (09/11/2026)
+## Estado vigente — extensión V05 y V09 autorizado (09/11/2026)
+
+V05 extendido y comprobado por el agente:10vistas consumidoras Catálogo,5CRM,7CMS y tres listados IAM. Presentación de nombres/acciones/scroll/foco, sin cambios de consulta/guardado/permisos.32casos renderizados por familias/anchos/temas con API real, variantes y muestra final en4175; edición/recarga real de fixtures70/22/8, retiradas junto a CMS7 por baja lógica y auditoría conservada,0dependencias. Texto largo CRM mediante doble de respuesta, sin contacto real.23tests dirigidos/tipos/build aprobados; lint conserva14errores previos y0nuevos. Detalle completo en E8.5, sin aprobación manual atribuida.
+
+V09 autorizado en unidad separada, sin otros opcionales. V04/piloto de Estructura y cierres previos conservados, no repetidos. E8.5 abierto; selectores/SEO opcional, rendimiento no explicado y dependencias reales de hosting siguen como estaban.
+
+## Estado — V04 y piloto V05 (09/11/2026; antecedente)
 
 Autorizados V04 y únicamente un piloto V05, conservando los demás aplazamientos. V04 implementado/verificado por el agente, pendiente del propietario: menú móvil compacto con sección actual, teclado/foco y navegación única, sin cambios en Auth/capacidades/avatares/Outlet.395→85px de cabecera móvil, escritorio77px conservado; no es medición de velocidad. Ocho combinaciones Edge aislado/API real y muestra habitual390/1440 en ambos temas;3regresiones nuevas y18existentes, tipos/lint/build aprobados. Evidencia, límites y rutas en FASE5-ENTREGABLE8.5.md.
 
@@ -30,8 +36,9 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | C85-4 / V07–V08 esenciales | WhatsApp móvil en flujo sin superposición; /branches etiquetado Sucursales. Regresiones públicas/metadatos dirigidas aprobadas, sin acreditar HTML inicial ni hosting |
 | V01/V02/V10, Gamas y contenido aprobado | Conservados, no reimplementados ni reinterpretados como aprobación general |
 | V04 / navegación móvil | Autorizado e implementado09/11; agente comprobó, propietario pendiente |
-| V05 / tablas administrativas | Piloto Estructura de Gamas implementado y comprobado09/11; propietario pendiente, otros consumidores aplazados |
-| V09 y cosmética no impeditiva restante | Aplazados: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
+| V05 / tablas administrativas | Piloto y extensión a Catálogo/CRM/CMS/IAM implementados y comprobados09/11; propietario pendiente |
+| V09 / presentación pública | Autorizado09/11, unidad separada de V05; no rediseño general |
+| Cosmética no impeditiva restante | Aplazada: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
 | Selectores con búsqueda local explícita/Cargar más | Conservados; no presentarlos como búsqueda global. Mejora de comodidad aplazada, sin evidencia de asociación imposible |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |
 
