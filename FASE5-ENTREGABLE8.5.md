@@ -1,3 +1,28 @@
+## C85-4 · Imágenes de Cilindros y Cangilones (09/11/2026)
+
+Consulta actual de BD confirmó ocho categorías activas con el provisional b82b33c6-eacf-4601-bed2-389e7b492dfa.png:48–50 de producto11Cilindros y51–55 de producto12Cangilones. Se revisaron nombres/descripciones y se sustituyó exclusivamente su imagen mediante API habitual; productos padres, contenido editorial, estados, gamas, marcas, relaciones y otros campos intactos.
+
+| Categoría | Selección y correspondencia | Fuente contrastada | PNG preparado |
+|---|---|---|---|
+| 48 · Neumáticos | Cilindro neumático AirTAC con puertos y vástago visibles, ejemplo ilustrativo sin afirmar referencia disponible | [Snway · AirTAC SE](https://www.snway.cn/group/25302/), archivo d58606ce156066a74bb7cfd320e1221f.png de su CDN | 500×500, 60.645bytes |
+| 49 · HTR (Tirantes) | Foto HTR de cilindro con tirantes externos, no render amarillo inicialmente considerado | [Hercules · HTR-4024](https://herculesus.com/product.php?pd=Y&pid=12281&productcode=HTR-4024), HTR-TIE-ROD-CYLINDERS-ALL-1-600X600.jpg | 600×600, 142.889bytes |
+| 50 · HCW (Patentado) | Foto de la serie HCW con cuerpo soldado y horquillas, identificada por la fuente | [Hercules · HCW-3020](https://herculesus.com/product.php?pd=Y&pid=12427&productcode=HCW-3020), HCW-CLEVIS-WELDED-CYLINDERS-ALL-1-600X600.jpg | 600×600, 116.032bytes |
+| 51 · HD Stax (Heavy Duty) | Cangilón HD-STAX con geometría y nombre de familia visibles | [Maxi-Lift · HD-Stax](https://maxilift.com/en/products/agricultural-buckets/hd-stax), products/hd-stax.png | 540×294, 82.630bytes |
+| 52 · Nylon | Cangilón de la sección Nylon de la ficha, no material inferido por color | [Maxi-Lift · HD-Stax, materiales](https://maxilift.com/en/products/agricultural-buckets/hd-stax), image25(6).png | 180×98, 19.638bytes |
+| 53 · Poliuretano | Cangilón de la sección Urethane, diferenciado del Nylon por su fuente | [Maxi-Lift · HD-Stax, materiales](https://maxilift.com/en/products/agricultural-buckets/hd-stax), image25(7).png | 180×98, 23.879bytes |
+| 54 · Pernos | Conjunto de pernos de elevador con sus cabezas de fijación y embalaje, no tornillería genérica | [Maxi-Lift · Elevator Hardware](https://maxilift.com/en/en-us/belts-bolts/elevator-hardware), image48-1.png | 362×258, 94.682bytes |
+| 55 · Grapas de Empalme Mecánico | Conjunto Maxi-Splice AB/CI para unión de banda, sin confundirlo con pernos de cangilón | [Maxi-Lift · Maxi-Splice](https://maxilift.com/belts-bolts/maxi-splice), maxi-splice-ab-ci-belt-splices.png | 329×188, 107.025bytes |
+
+Búsqueda y páginas/HTML contrastados09/11/2026; imágenes originales de catálogos descargadas e inspeccionadas, ninguna generada por el agente. Se descartó la representación HTR de Eagle en favor de la foto de Hercules.52/53son fotos pequeñas del fabricante: no ampliadas artificialmente ni con IA; nitidez limitada por resolución original, pendiente de valoración visual. No se añaden por ello dimensiones, presión, certificaciones, disponibilidad por marca o afirmación de patente para50. Fotografías ilustrativas, no inventario propio. Permiso específico/licencia abierta de republicación comercial no acreditados: pendiente antes de producción conservado.
+
+Normalización PNG segura sin deformar, ocho objetos nuevos, hash servido contrastado con normalización, relecturas previas/posteriores y comparación de demás campos. Se conserva CAS del servidor; no se promete eliminar la ventana anterior a su lectura. Sin SQL de escritura ni limpieza/borrados. Referencias antiguas/DTO/recibos/hashes/selección, originales, galeria-final.png y evidencia privados ignorados en backup/fase85/cilindros-cangilones-20261109. Revertir solo imagen por API si sigue siendo la aplicada y no hay edición posterior; no restaurar snapshots.
+
+Edge aislado/API real, no Chrome conectado: ocho tarjetas públicas en /products/cilindros y /products/cangilones a1440/390, carga/encuadre/recarga; ocho detalles y Editar/previsualización administrativos, Cancelar sin guardar y relectura persistente. Solo sesión propia cerrada, sin fixtures/correos/reinicios/configuración ni código funcional; sin build/suites repetidas. Pendiente de aprobación visual del propietario, E8.5 abierto. Sin otros lotes, Plesk/producción/push/merge.
+
+
+Consulta global de cierre:0categorías activas,0otras no eliminadas y0eliminadas conservan la referencia provisional indicada al corte de esta operación. Esto no acredita calidad, permisos de uso o ausencia de otras imágenes rotas del catálogo; aprobación visual pendiente.
+
+
 ## C85-4 · Imágenes de las categorías de Poleas y Piñones (09/11/2026)
 
 Solicitud aplicada exclusivamente a las seis categorías activas de productos8Poleas y9Piñones, todas con provisionalb82b33c6-eacf-4601-bed2-389e7b492dfa.png al releer. Se investigaron tipos y fuentes antes de asignar; no se repiten ni alteran otras imágenes/datos.
