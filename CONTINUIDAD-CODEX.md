@@ -1,4 +1,12 @@
-## Estado vigente · revisión esencial y dos descripciones corregidas (09/11/2026)
+## Estado vigente · V04 implementado; piloto V05 autorizado (09/11/2026)
+
+El propietario autoriza V04 y solo el piloto de V05, no el resto de mejoras opcionales. V04 incorporado desde copia aislada: menú compacto por debajo de1280px, sección actual y navegación única; conserva avatares, temas, capacidades, sesiones y Outlet. Escape/submenú/foco y cambio de ancho comprobados; cierre por ruta/identidad conserva borradores y no reabre al navegar Atrás. Cabecera395→85px en320/390,77px de escritorio conservados; no confundir con rendimiento de red.
+
+Edge aislado/API real, no Chrome conectado: ocho combinaciones320/390/1440/1920 y temas; muestra final en4175 a390/1440 ambos temas, historial/contenido útil y borrador cliente tras revalidación.3regresiones nuevas y18existentes con dobles aprobadas; lint/tipos y pnpm build aprobado,156locks idénticos. Revisión independiente de código completa; dos detalles de Escape/resize corregidos antes de incorporar. Aviso de pausa, cero transacciones runtime activas y ningún reinicio ni cierre de sesiones ajenas. Evidencia privada en backup/fase85/v04-v05-20261109.
+
+V04 pendiente de revisión manual; V05 se comprueba como unidad aparte en Estructura de Gamas, sin extenderlo al resto de tablas. V09, selectores y SEO opcional continúan aplazados. Se conservan cierres previos y pendientes de rendimiento/hosting/seguridad/restauración; no reabrir H1/Node→RPC/H2–H4/I2 ni ejecutar hosting. E8.5 sigue abierto.
+
+## Estado vigente · revisión esencial y dos descripciones corregidas (09/11/2026; antecedente)
 
 El propietario confirma que la calidad de las sustituciones de imágenes le parece adecuada. Se registra esa conformidad visual específica, sin atribuir aprobación general de E8.5 ni certificación técnica de cada producto. Por su instrucción, no se continúa investigando procedencias/permisos en esta unidad; se conservan las fuentes registradas, sin afirmar licencias verificadas. Las advertencias y revisiones pendientes citadas en los apartados de imágenes siguientes describen el estado histórico anterior a esta decisión.
 

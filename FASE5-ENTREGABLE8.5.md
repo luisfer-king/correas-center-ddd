@@ -1,4 +1,20 @@
-## Revisión esencial y corrección editorial de Poleas/Piñones (09/11/2026)
+## V04 · Navegación móvil compacta del portal (09/11/2026)
+
+Autorización específica posterior al aplazamiento cosmético: implementar V04 y un único piloto V05. V04 implementado y comprobado por el agente, pendiente de revisión manual del propietario. V05 se verifica separadamente; no se autoriza por ello extender tablas a CRM/CMS/IAM ni iniciar V09, selectores, H1/Node→RPC/H2–H4/I2 o E9 en hosting.
+
+**Archivo:** src/frontend/features/iam/presentation/marco-portal.tsx. Se reutiliza NavegacionAgrupada (un consumidor, este marco), la navegación central filtrada por capacidades, AvatarUsuario y los tokens/controles existentes. El alcance transversal es el marco de IAM/Catálogo/CRM/CMS, no sus formularios. No hay DESIGN.md raíz. Preparación en worktree aislado antes de tocar el árbol activo; no se reescriben rutas, permisos ni mecanismos de sesión.
+
+Checklist de la unidad: cabecera y sección actual legibles; menú disclosure con aria-expanded/controls; una sola navegación; todos los accesos autorizados y controles de cuenta presentes; Escape del submenú antes del cierre general; foco recuperable al cerrar/cambiar tamaño; cierre por ruta/identidad sin reapertura al volver Atrás; Outlet y borradores sin desmontar al alternar menú/revalidar; temas y avatar conservados; ninguna nueva petición por abrir/cerrar el menú. En escritorio desde1280px la navegación permanece visible. Se usan los colores y escala Tailwind ya presentes; sin dependencias ni estilos globales nuevos.
+
+Edge aislado con API real, no Chrome conectado: a320/390/1440/1920 y ambos temas, sin desborde de página, enlaces y apertura/cierre mediante teclado. Cabecera móvil medida395→85px, escritorio77→77px. Es reducción de desplazamiento visual, no mejora acreditada de latencia. En4175 se repitió únicamente una muestra final390/1440 en ambos temas. Navegación e historial esperan contenido útil, no solo cambio de URL; Atrás/Adelante no reabre el menú. Borrador cliente de Categorías conservado ante revalidación de sesión y cierre sin guardar. No equivale a un nuevo guardado remoto de ese borrador.
+
+Revisión de código independiente encontró y permitió corregir dos detalles: Escape desde el propio botón Menú y pérdida del origen del foco al ocultar un control durante cambio de breakpoint. Ahora el ancestro común respeta el Escape ya consumido por el submenú; se conserva el último control del menú únicamente como respaldo cuando el navegador devuelve el foco a body, sin desplazar otro campo activo. Revisión final sin hallazgos pendientes. Calibración independiente en worktree temporal detectó un encabezado deliberadamente invisible; solo valida esa clase de desviación de código, no sustituye render/contraste. Copia de calibración retirada.
+
+Tres nuevas regresiones JSDOM en tests/frontend/portal-menu-movil.test.ts: Escape/borrador, precedencia del submenú/permisos visibles y cambio de ruta/historial. Aprobadas3/3. Suite dirigida existente portal-compartido/gamas-formularios/gamas-pagina-errores18/18; usa dobles expresamente y no prueba persistencia remota. Primera invocación de tsx sin tsconfig.app.json falló por JSX clásico; repetición con TSX_TSCONFIG_PATH=tsconfig.app.json aprobada, sin modificar código para adaptar el arnés. Lint dirigido y tipos aprobados. pnpm build final en el proyecto habitual aprobado,156versiones/integridades conservadas y paquete release/plesk auditado. El intento previo desde worktree con node_modules enlazado fue rechazado por la protección de pnpm; no se borró ni reinstaló node_modules. No compatibilidad Plesk acreditada.
+
+Incorporación precedida por aviso de pausa y consulta de control con cero transacciones runtime activas; sin reiniciar backend/frontend ni cerrar sesiones ajenas. Evidencia privada ignorada en backup/fase85/v04-v05-20261109 (antes/aislado/habitual, capturas y arneses). Los POST de lectura de avatares se distinguen de escrituras comerciales; no se modifica ni se sube ningún avatar. Para revisión: /portal en teléfono → Menú → cada contexto, Escape dos niveles, tema, Mi perfil; escritorio conserva accesos. E8.5 abierto y V04 pendiente de aprobación manual.
+
+## Revisión esencial y corrección editorial de Poleas/Piñones (09/11/2026; antecedente)
 
 ### Decisión y alcance
 

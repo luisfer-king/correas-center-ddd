@@ -1,6 +1,12 @@
 # E8.5 · Revisión visual general y lotes
 
-## Actualización vigente — esenciales consolidados (06/11/2026)
+## Actualización vigente — V04 y piloto V05 autorizados (09/11/2026)
+
+V04 implementado y comprobado por el agente: navegación móvil compacta y sección actual, teclado/Escape/foco, temas y avatar conservados. Menú único, sin cambios de sesiones/permisos ni desmontaje de formularios. Cabecera395→85px móvil y77px escritorio conservados. Edge aislado/API real, no Chrome conectado; detalle, pruebas/límites y revisión manual en FASE5-ENTREGABLE8.5.md. V04 queda pendiente de aprobación del propietario.
+
+V05 autorizado únicamente como piloto de Estructura de Gamas, en comprobación separada; ninguna extensión automática a otros listados. V09 y demás comodidad/cosmética opcional aplazados. Las frases siguientes de V04/V05 aplazados o sin autorización son antecedentes sustituidos por esta decisión; no cambian los cierres previos ni abren otros alcances. Estado único en el informe de análisis, E8.5 abierto.
+
+## Antecedente — esenciales consolidados (06/11/2026)
 
 El propietario permite aplazar cosmética opcional para cerrar los esenciales; no es aprobación manual integral. V01/V02/V10 y aprobaciones específicas se conservan. C85-3 incorpora consultas globales y aislamiento de errores Catálogo/CRM; C85-4 corrige V07 móvil (WhatsApp en flujo sin tapar controles) y V08 (etiqueta Sucursales para /branches). V06 queda atendido en los errores de acción/orden comprobados, no se afirma haber auditado cada formulario. V04/V05/V09 cosméticos quedan aplazados; no se autorizan rediseños por uniformidad.
 

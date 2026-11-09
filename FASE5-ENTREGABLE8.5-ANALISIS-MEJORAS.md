@@ -1,4 +1,10 @@
-## Estado vigente — corrección editorial y revisión esencial (09/11/2026)
+## Estado vigente — V04 y piloto V05 (09/11/2026)
+
+Autorizados V04 y únicamente un piloto V05, conservando los demás aplazamientos. V04 implementado/verificado por el agente, pendiente del propietario: menú móvil compacto con sección actual, teclado/foco y navegación única, sin cambios en Auth/capacidades/avatares/Outlet.395→85px de cabecera móvil, escritorio77px conservado; no es medición de velocidad. Ocho combinaciones Edge aislado/API real y muestra habitual390/1440 en ambos temas;3regresiones nuevas y18existentes, tipos/lint/build aprobados. Evidencia, límites y rutas en FASE5-ENTREGABLE8.5.md.
+
+V05 se verifica separadamente en Estructura de Gamas (cuatro tablas del mismo componente), sin extensión automática a ListadoCatalogo/CRM/CMS/IAM. V09, selectores locales/Cargar más y SEO opcional aplazados. E8.5 abierto, sin atribuir aprobación manual ni compatibilidad Plesk ni solución del pico3min.
+
+## Estado vigente — corrección editorial y revisión esencial (09/11/2026; antecedente)
 
 Corregidas por API y auditadas las descripciones de39MI-Lock y40Taladro cónico: montaje polea/buje/fijación y piñón de cadena con alojamiento cónico, respectivamente. Imágenes y demás campos conservados. Textos definitivos, fuentes, recuperación y evidencia en FASE5-ENTREGABLE8.5.md. El propietario aprueba específicamente la calidad de las sustituciones de imágenes; no se atribuye aprobación general. Revisión de procedencias/permisos diferida por su instrucción, sin certificar licencias no comprobadas.
 
@@ -23,7 +29,9 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | C85-3 / V06 y errores de operación | Aislamiento de errores de acción/orden Catálogo y CRM, limpieza por apertura/cierre/éxito y descarte de respuestas anteriores. Carga y formularios mantienen sus errores/borradores propios |
 | C85-4 / V07–V08 esenciales | WhatsApp móvil en flujo sin superposición; /branches etiquetado Sucursales. Regresiones públicas/metadatos dirigidas aprobadas, sin acreditar HTML inicial ni hosting |
 | V01/V02/V10, Gamas y contenido aprobado | Conservados, no reimplementados ni reinterpretados como aprobación general |
-| V04/V05/V09 y cosmética no impeditiva restante | Aplazados por prioridad del propietario: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
+| V04 / navegación móvil | Autorizado e implementado09/11; agente comprobó, propietario pendiente |
+| V05 / tablas administrativas | Autorizado solo piloto Estructura de Gamas, verificación separada; otros consumidores aplazados |
+| V09 y cosmética no impeditiva restante | Aplazados: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
 | Selectores con búsqueda local explícita/Cargar más | Conservados; no presentarlos como búsqueda global. Mejora de comodidad aplazada, sin evidencia de asociación imposible |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |
 
