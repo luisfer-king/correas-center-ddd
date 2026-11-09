@@ -1,3 +1,18 @@
+## C85-4 · Ajuste de las tres imágenes de conexiones según referencias del propietario (09/11/2026)
+
+Sustituye la selección visual anterior de37f1c47 únicamente para44Cobre/47Racores/45Rápidas del producto7. Se descargaron y utilizaron los tres archivos exactos proporcionados: las referencias de Racores/Rápidas ya muestran los tipos deseados, sin necesidad de buscar aproximaciones ni generar imágenes. Nombres, descripciones, datos técnicos, estados y demás campos conservados;43Hidráulicos/46Adaptadores intactas.
+
+| Categoría | Fuente elegida | Representación | PNG preparado |
+|---|---|---|---|
+| 44 · Cobre | [Made-in-China](https://image.made-in-china.com/202f0j00MQTqWCKFSZod/BSPT-NPT-1-2-3-4-1-Inch-Water-Copper-Threaded-Pipe-Nipple-Brass-Fitting-Connector-Double-Male-NPT-Pipe-Nipple.webp) | Niples roscados de doble macho. El nombre del archivo menciona Brass: no se certifica cobre puro ni se altera el material editorial por esta imagen expresamente elegida. | 550×550, 237.116 bytes |
+| 47 · Racores | [Referencia Janatics/IndiaMART](https://5.imimg.com/data5/FT/OY/MY-2044578/janatics-one-touch-fittings-250x250.jpg) | Conjunto de racores neumáticos de inserción, anillos azules; distingue este tipo del acople de manguito anterior. | 250×161, 67.511 bytes |
+| 45 · Rápidas | [Velfair](https://www.velfair.com/ext/r/1200x1200-3776/enchufe-rapido-acero-hidraulico-cantabria.jpg) | Acople hidráulico macho y hembra separados, bloqueo por manguito. | 1200×1200, 396.865 bytes |
+
+Inspección de originales, normalización sin ampliar/deformar, upload/API habitual, hash de Storage y persistencia verificados. Relectura previa/posterior preserva los datos actuales y el CAS existente; no se afirma eliminar la ventana previa a la lectura del servidor. Referencias anteriores/DTO/recibos/hashes, originales y galería privados ignorados en backup/fase85/conectores-ajuste-20261109. No se borró ningún objeto, sin SQL de escritura ni hotlinks. Reversión solo de imagen por API tras revisar cambios posteriores. La selección no acredita derechos de republicación comercial; pendiente previo a producción conservado. No se deducen medidas, presión, roscas o marca disponible a partir del aspecto.
+
+Edge aislado/API real, no Chrome conectado: tres imágenes públicas1440/390 con recarga; detalle y Editar/previsualización administrativos, Cancelar y relectura persistente. Sin fixtures, correos, cambios funcionales ni reinicios; solo sesión propia cerrada. No build/suites repetidas al no cambiar código. Pendiente de revisión visual del propietario en /products/niples-conexiones-y-conectores; E8.5 abierto. Sin push/merge ni Plesk/producción.
+
+
 ## C85-4 · Cobre, Rápidas y Racores con imágenes diferenciadas (09/11/2026)
 
 Consulta actual de nombre/descripción/uso y producto padre confirma las tres categorías activas restantes de 7 · Niples, Conexiones y Conectores: 44 · Cobre, 45 · Rápidas y 47 · Racores. Reemplazada solo su referencia provisional b82b33c6-eacf-4601-bed2-389e7b492dfa.png, sin modificar el contenido editorial. Se distinguen según sus descripciones: cobre para tubería y unión soldada, acoples desmontables para fluidos y conectores de aire comprimido. Son imágenes ilustrativas de familias, no acreditan inventario, marca distribuida, medidas, presión ni compatibilidad concreta.
