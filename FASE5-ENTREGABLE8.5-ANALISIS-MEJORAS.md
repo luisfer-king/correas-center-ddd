@@ -2,7 +2,7 @@
 
 Autorizados V04 y únicamente un piloto V05, conservando los demás aplazamientos. V04 implementado/verificado por el agente, pendiente del propietario: menú móvil compacto con sección actual, teclado/foco y navegación única, sin cambios en Auth/capacidades/avatares/Outlet.395→85px de cabecera móvil, escritorio77px conservado; no es medición de velocidad. Ocho combinaciones Edge aislado/API real y muestra habitual390/1440 en ambos temas;3regresiones nuevas y18existentes, tipos/lint/build aprobados. Evidencia, límites y rutas en FASE5-ENTREGABLE8.5.md.
 
-V05 se verifica separadamente en Estructura de Gamas (cuatro tablas del mismo componente), sin extensión automática a ListadoCatalogo/CRM/CMS/IAM. V09, selectores locales/Cargar más y SEO opcional aplazados. E8.5 abierto, sin atribuir aprobación manual ni compatibilidad Plesk ni solución del pico3min.
+V05 piloto implementado y comprobado en Estructura de Gamas (cuatro tablas del mismo componente): columnas/acciones/datos conservados, nombres largos y scroll contenido/foco, sin modificar handlers. Ocho combinaciones Edge aislado y muestra real4175, más creación/edición/asignación/estado/recarga de fila sintética por interfaz/API reales; fixtures68/69 y gamas20/21 retiradas por baja lógica, dependencias revisadas y auditoría conservada. Tipos/lint/build y21tests dirigidos aprobados. No extensión automática a ListadoCatalogo/CRM/CMS/IAM. V04 y piloto V05 pendientes del propietario; V09, selectores locales/Cargar más y SEO opcional aplazados. E8.5 abierto, sin atribuir aprobación manual ni compatibilidad Plesk ni solución del pico3min.
 
 ## Estado vigente — corrección editorial y revisión esencial (09/11/2026; antecedente)
 
@@ -30,7 +30,7 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | C85-4 / V07–V08 esenciales | WhatsApp móvil en flujo sin superposición; /branches etiquetado Sucursales. Regresiones públicas/metadatos dirigidas aprobadas, sin acreditar HTML inicial ni hosting |
 | V01/V02/V10, Gamas y contenido aprobado | Conservados, no reimplementados ni reinterpretados como aprobación general |
 | V04 / navegación móvil | Autorizado e implementado09/11; agente comprobó, propietario pendiente |
-| V05 / tablas administrativas | Autorizado solo piloto Estructura de Gamas, verificación separada; otros consumidores aplazados |
+| V05 / tablas administrativas | Piloto Estructura de Gamas implementado y comprobado09/11; propietario pendiente, otros consumidores aplazados |
 | V09 y cosmética no impeditiva restante | Aplazados: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
 | Selectores con búsqueda local explícita/Cargar más | Conservados; no presentarlos como búsqueda global. Mejora de comodidad aplazada, sin evidencia de asociación imposible |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |

@@ -1,4 +1,12 @@
-## Estado vigente · V04 implementado; piloto V05 autorizado (09/11/2026)
+## Estado vigente · V04 y piloto V05 implementados (09/11/2026)
+
+V05 comprobado solo en Estructura de Gamas (cuatro tablas, un componente), sin extensión a otros listados ni a Tabla técnica. Cabeceras/celdas/nombres largos legibles, scroll regional con foco/ayuda móvil, ancho máximo de escritorio y acciones existentes preservadas. Ningún handler, permiso, validación, versión o dato real modificado por presentación.
+
+Edge aislado/API real: ocho combinaciones320/390/1440/1920 y ambos temas, muestra final4175 a390/1440 ambos temas. Guardado remoto real a320px con fixture categoría69/gama21: creación de fila473/asignación, edición/recarga, inactivación/reactivación; Orden abierto/cerrado sin cambiar posición. Primer arnés falló antes de guardar fila por selector accesible, retiró fixture68/gama20; segundo completó recorrido. Ambas estructuras propias retiradas por baja lógica, auditoría comprobada y conservada;0enlaces externos comprobados de marcas/atributos/plantillas/copias, sin borrar imágenes/atributos compartidos ni datos del propietario. Detalle y límites en FASE5-ENTREGABLE8.5.md; recibos privados ignorados.
+
+Build/tipos/lint y21regresiones dirigidas del conjunto aprobados; no repetir por esta documentación. Pausa finalizada:3003/4175 disponibles y health200, sin reiniciar;4176auxiliar retirado y sesiones propias cerradas. Edición habitual disponible. V04/pilotoV05 pendientes de revisión del propietario, E8.5 abierto. V05 extendido/V09/selectores/SEO opcional continúan aplazados; no H1/Node→RPC/H2–H4/I2 ni hosting/E9. Se conservan todos los pendientes generales anteriores.
+
+## V04 · Incorporación y comprobaciones (09/11/2026; detalle)
 
 El propietario autoriza V04 y solo el piloto de V05, no el resto de mejoras opcionales. V04 incorporado desde copia aislada: menú compacto por debajo de1280px, sección actual y navegación única; conserva avatares, temas, capacidades, sesiones y Outlet. Escape/submenú/foco y cambio de ancho comprobados; cierre por ruta/identidad conserva borradores y no reabre al navegar Atrás. Cabecera395→85px en320/390,77px de escritorio conservados; no confundir con rendimiento de red.
 

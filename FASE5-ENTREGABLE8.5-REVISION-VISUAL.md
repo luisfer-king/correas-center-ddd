@@ -4,7 +4,7 @@
 
 V04 implementado y comprobado por el agente: navegación móvil compacta y sección actual, teclado/Escape/foco, temas y avatar conservados. Menú único, sin cambios de sesiones/permisos ni desmontaje de formularios. Cabecera395→85px móvil y77px escritorio conservados. Edge aislado/API real, no Chrome conectado; detalle, pruebas/límites y revisión manual en FASE5-ENTREGABLE8.5.md. V04 queda pendiente de aprobación del propietario.
 
-V05 autorizado únicamente como piloto de Estructura de Gamas, en comprobación separada; ninguna extensión automática a otros listados. V09 y demás comodidad/cosmética opcional aplazados. Las frases siguientes de V04/V05 aplazados o sin autorización son antecedentes sustituidos por esta decisión; no cambian los cierres previos ni abren otros alcances. Estado único en el informe de análisis, E8.5 abierto.
+V05 piloto Estructura de Gamas implementado/comprobado: cuatro tablas, nombres largos, scroll regional/foco, encabezados y acciones íntegras. Edge aislado/API real ambos temas y cuatro anchos; creación/edición/asignación/estados/recarga reales en fixture propia, retirada con auditoría. Sin extensión automática a otros listados. V04 y piloto V05 pendientes de revisión manual; V09 y demás comodidad/cosmética opcional aplazados. Las frases siguientes de V04/V05 aplazados o sin autorización son antecedentes sustituidos por esta decisión; no cambian los cierres previos ni abren otros alcances. Estado único en el informe de análisis, E8.5 abierto.
 
 ## Antecedente — esenciales consolidados (06/11/2026)
 
