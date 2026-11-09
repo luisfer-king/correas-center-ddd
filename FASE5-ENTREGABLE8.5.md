@@ -1,3 +1,19 @@
+## C85-4 · Imágenes de Adaptadores e Hidráulicos (09/11/2026)
+
+Producto padre confirmado en BD: 7 · Niples, Conexiones y Conectores. Sustituida únicamente la referencia provisional b82b33c6-eacf-4601-bed2-389e7b492dfa.png en las categorías activas 46 · Adaptadores y 43 · Hidráulicos, por las imágenes exactas elegidas por el propietario:
+
+| Categoría | Fuente | Archivo preparado |
+|---|---|---|
+| 46 · Adaptadores | [Sonda Hose img-25](https://www.sondahose.com/assets/images/img-25-696x522.jpeg) | PNG 696×522, 562.815 bytes |
+| 43 · Hidráulicos | [Sonda Hose zsa-1](https://www.sondahose.com/assets/images/zsa-1-696x522.jpeg) | PNG 696×521, 653.917 bytes |
+
+Descarga Node rechazó la cadena TLS incluso con almacén de sistema. curl.exe de Windows descargó ambos HTTPS con validación activa, sin -k ni desactivar TLS. Inspección de las dos imágenes, normalización segura sin ampliar/deformar, upload por API existente a Storage y SHA-256 contrastado con normalización esperada. Relectura inmediata antes del PATCH y después: otros campos conservados salvo actualizadoEn. Cobre44, Rápidas45 y Racores47 sin cambios; producto padre, gamas, asociaciones, permisos y datos técnicos intactos. No SQL de escritura, borrado de archivos ni limpieza global. Referencias antiguas/DTO/recibos/hashes/fuentes y galería privados en backup/fase85/conectores-imagenes-20261109; conservar para reversión por API únicamente si no hay edición posterior. Se conserva el control de versión interno, sin afirmar que la comprobación cliente elimina toda ventana concurrente.
+
+Edge aislado con API real (no Chrome conectado): ambas imágenes en la página del producto a 1440 y 390 px, cargadas, encuadre y persistencia tras recargar; detalles administrativos y Editar/previsualización de ambas, Cancelar sin guardar y relectura final. Solo sesión propia cerrada, sin correos ni cambios de configuración/servicios. Derechos de republicación comercial no acreditados por disponer de URL o elegirla: pendiente previo a producción conservado. No código funcional modificado: sin build ni suites repetidas.
+
+Pendiente de revisión visual del propietario; E8.5 sigue abierto. Revisar /products/niples-conexiones-y-conectores y /portal/catalogo/categorias (IDs43/46). Sin push/merge ni Plesk/producción.
+
+
 ## C85-4 · Imágenes elegidas para Cajas de Comandos (09/11/2026)
 
 Por solicitud expresa se sustituyó exclusivamente la imagen de las cuatro categorías activas del producto 14, Cajas de Comandos, todas antes con b82b33c6-eacf-4601-bed2-389e7b492dfa.png. Se respetó el orden y los enlaces exactos del propietario:
