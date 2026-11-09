@@ -1,3 +1,23 @@
+## C85-4 · Imágenes elegidas para Cajas de Comandos (09/11/2026)
+
+Por solicitud expresa se sustituyó exclusivamente la imagen de las cuatro categorías activas del producto 14, Cajas de Comandos, todas antes con b82b33c6-eacf-4601-bed2-389e7b492dfa.png. Se respetó el orden y los enlaces exactos del propietario:
+
+| Categoría | Fuente elegida | Original → preparado | Resultado |
+|---|---|---|---|
+| 57 · 1 Palanca | [Miniatura facilitada](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGvtAsG8uchtUIVuy38l059UUHKGSUJF2AxQG2F5bVaD-JVUfiUB9r0vpL&s=10) | 554×554 → PNG, 70.735 bytes | Asignada |
+| 58 · 2 Palancas | [RepserChile](https://cdnx.jumpseller.com/repserchile/image/38406880/Caja_Comando_2_Palancas_-_45_lt.min_Centro_Cerrado_1.jpg?1691700570) | 2451×2604 → 1506×1600 PNG, 811.229 bytes | Asignada |
+| 59 · 3 Palancas | [Comercial Maqcenter](https://cdnx.jumpseller.com/comercial-maqcenter-spa/image/75581944/resize/540/600?1775594354) | 540×600 → PNG, 96.065 bytes | Asignada |
+| 60 · 4 Palancas | [RepserChile](https://cdnx.jumpseller.com/repserchile/image/38408534/resize/250/250?1691703830) | 250×250 → PNG, 37.476 bytes | Asignada |
+
+Imágenes inspeccionadas antes de escribir: una, dos, tres y cuatro palancas respectivamente; no se derivan caudales, presión ni especificaciones del aspecto. Rotación/normalización segura, proporción conservada y sin ampliación ni generación. Las marcas de agua visibles de RepserChile se conservan, no se retocan. La elección expresa no acredita una licencia de republicación comercial: pendiente de derechos antes de producción conservado; Google no identifica por sí solo al autor original.
+
+Altas de archivos y cambios de referencia mediante las API existentes de imágenes/categorías, con sesión propia y permisos/CSRF/auditoría habituales. SHA-256 del objeto descargado del Storage coincide con la normalización esperada; relectura inmediatamente previa impide continuar si el DTO cambió respecto al corte (conserva el CAS interno existente; no se afirma eliminar la ventana anterior a la lectura del servidor). Relectura posterior confirma persistencia y todos los demás campos iguales salvo actualizadoEn. Sin cambios al producto padre, gamas, marcas, nombres, descripciones, estados, esquemas o configuración. No SQL de escritura, objetos borrados ni limpieza global.
+
+Edge aislado con API real, no Chrome conectado: cuatro tarjetas públicas de /products/cajas-de-comandos a 1440 y 390 px, imágenes cargadas y encuadre comprobados, recarga en ambos tamaños; cuatro detalles administrativos y cuatro formularios Editar con imagen/previsualización, Cancelar y nueva lectura persistente. Sin guardados UI adicionales ni correos. Referencias anteriores, recibos, hashes, originales, galería y evidencia privadas ignoradas en backup/fase85/cajas-imagenes-20261109. Reversión: releer cada categoría y usar el flujo de edición para restaurar únicamente su imagen anterior si sigue siendo la asignada por esta operación, sin sobrescribir cambios posteriores ni borrar archivos. Solo registros/imágenes/documentación: no se repite build ni suites de código.
+
+Pendiente de revisión visual del propietario. Revisar /products/cajas-de-comandos y /portal/catalogo/categorias (57–60). Servicios habituales conservados, E8.5 abierto, sin Plesk/producción/push/merge ni avance de otros lotes.
+
+
 ## C85-4 · Imágenes de productos asociados en industrias (09/11/2026)
 
 Implementada la presentación de imágenes en las tarjetas «Productos recomendados» de /applications/:slug. La relación existente apunta a categorías: se utiliza su imagen y, cuando no hay referencia asignada, la del producto padre. Reutiliza ImagenCatalogo, con proporción conservada (object-fit: contain), carga diferida, texto alternativo y símbolo neutral ante error. La clave por referencia reinicia el estado de fallo si cambia la URL. No se modifican asociaciones, datos, imágenes almacenadas, enlaces, contratos ni consultas; ninguna petición adicional de datos por tarjeta. Las referencias a imágenes provisionales del catálogo se conservan como tales, sin inventar fotografías nuevas. Los servicios y demás consumidores del componente no se modifican.
