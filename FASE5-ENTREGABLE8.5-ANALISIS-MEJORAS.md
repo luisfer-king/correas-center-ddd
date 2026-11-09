@@ -1,4 +1,8 @@
-## Estado vigente — extensión V05 y V09 autorizado (09/11/2026)
+## Estado vigente — V05 extendido y V09 implementados (09/11/2026)
+
+V09 implementado/comprobado: cabecera compacta solo /products y fallback de ImagenCatalogo con caja estable/estado por URL; imágenes y contenido real sin modificaciones. Reducción de desplazamiento88px móvil/104px escritorio hasta la primera tarjeta, no de tiempo de carga. Filtros/URL/vistas y Gamas reales conservados; errores de imagen simulados explícitamente, no fallo de Storage. V05 y V09 pendientes del propietario; pruebas/límites y revisión manual en FASE5-ENTREGABLE8.5.md. Servicios habituales disponibles, pausa finalizada y evidencia privada ignorada. No cambian pendientes de rendimiento/hosting/seguridad/restauración ni se abren selectores, SEO opcional u otros bloques.
+
+## V05 · Extensión y comprobaciones (09/11/2026; detalle)
 
 V05 extendido y comprobado por el agente:10vistas consumidoras Catálogo,5CRM,7CMS y tres listados IAM. Presentación de nombres/acciones/scroll/foco, sin cambios de consulta/guardado/permisos.32casos renderizados por familias/anchos/temas con API real, variantes y muestra final en4175; edición/recarga real de fixtures70/22/8, retiradas junto a CMS7 por baja lógica y auditoría conservada,0dependencias. Texto largo CRM mediante doble de respuesta, sin contacto real.23tests dirigidos/tipos/build aprobados; lint conserva14errores previos y0nuevos. Detalle completo en E8.5, sin aprobación manual atribuida.
 
@@ -37,7 +41,7 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | V01/V02/V10, Gamas y contenido aprobado | Conservados, no reimplementados ni reinterpretados como aprobación general |
 | V04 / navegación móvil | Autorizado e implementado09/11; agente comprobó, propietario pendiente |
 | V05 / tablas administrativas | Piloto y extensión a Catálogo/CRM/CMS/IAM implementados y comprobados09/11; propietario pendiente |
-| V09 / presentación pública | Autorizado09/11, unidad separada de V05; no rediseño general |
+| V09 / presentación pública | Implementado y comprobado09/11 en Catálogo, propietario pendiente; sin rediseño general ni imágenes nuevas |
 | Cosmética no impeditiva restante | Aplazada: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
 | Selectores con búsqueda local explícita/Cargar más | Conservados; no presentarlos como búsqueda global. Mejora de comodidad aplazada, sin evidencia de asociación imposible |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |

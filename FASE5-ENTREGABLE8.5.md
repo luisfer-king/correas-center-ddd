@@ -1,3 +1,28 @@
+## V09 · Presentación pública del Catálogo (09/11/2026)
+
+Implementado y comprobado por el agente, pendiente de revisión manual. Archivos: componentes-catalogo.tsx, listado-productos-publico.tsx, catalogo-publico.css y regresiones catalogo-imagen-fallback.test.tsx. Variante compacta de CabeceraCatalogo activada únicamente en /products; se reduce padding/margen de esa cabecera y padding superior del listado, sin ocultar título, descripción, filtros, marcas, búsqueda, controles o resultados. Las cabeceras de detalles mantienen su variante anterior. No se rehacen Inicio, Sucursales, Nosotros ni otras familias.
+
+Checklist previo: acercar el primer resultado sin ocultar controles; contención V03 y URL/filtros/orden/vistas intactos; imágenes completas con object-fit:contain; caja estable ante error; alternativa visible y nombre accesible; un fallo anterior no bloquea otra URL; sin reintentos automáticos ni nuevas peticiones; Gamas y contenido editorial sin cambios. Se conserva la colección de imágenes aprobada: ninguna descarga, generación, sustitución ni escritura de Storage/BD como parte de V09.
+
+| /products, ancho | Inicio de primera tarjeta antes → después (px desde inicio de página) | Menos desplazamiento |
+|---|---|---|
+|320|977,78→889,78|88px|
+|390|912,39→824,39|88px|
+|1440|695,09→591,09|104px|
+|1920|695,09→591,09|104px|
+
+Mediciones con contenido real renderizado y condiciones equivalentes, no solo shell. Miden posición de la tarjeta, no tiempo de carga ni visibilidad de todos sus datos sin scroll. Filtros conservan434px en móvil/172,5px escritorio; caja de imagen220/240px y proporción sin recorte. Muestra final en4175 a390/1440 reproduce la reducción. No se presenta esto como optimización de API/BD ni solución de primera carga/pico histórico3min.
+
+ImagenCatalogo ahora muestra icono y texto «Imagen no disponible» cuando falta/falla la referencia, con nombre accesible. Registra la URL fallida, no un fallo global permanente: una URL diferente puede cargar en el mismo componente, sin bucles de reintento. Consumidores: listado/búsqueda/detalles de Catálogo y categorías asociadas a industrias; ambos módulos importan catalogo-publico.css. Otras imágenes de soluciones conservan su componente propio.
+
+**Real y simulado separados:**productos reales, filtros/marca/orden/vista/limpieza e historial a320/1440 en la copia aislada; cuatro anchos sin desborde, muestra final real390/1440. Fallo de imagen provocado mediante interceptación/abort en Edge: cuadrícula390 y lista1440 conservan dimensiones, muestran alternativa y efectúan una única solicitud fallida; al retirar la interceptación y recargar vuelve la imagen real. No se provocó un fallo en Storage. Dos tests JSDOM cubren referencia nula y fallo/URL nueva sin reintento; datos sintéticos, no persistencia remota.
+
+Gama pública de Trapezoidales comprobada realmente:24filas renderizadas (incluidos grupos)/9encabezados, sin compactación de cabecera ni desborde de página; tabla y scroll propios intactos. El primer intento del arnés esperó la tabla sin activar el recurso diferido: al esperar la categoría, localizar el placeholder y desplazarlo al área observable se cargó la tabla. Esa espera de60s del arnés no es una medición SQL ni evidencia de que reapareció/eliminó el pico histórico. No se cambió la carga diferida ni se aumentaron timeouts.
+
+Revisión de código independiente sin hallazgos, calibración en copia temporal detectó un h1 deliberadamente oculto; copia retirada. Pruebas/validaciones del conjunto descritas en V05:23tests, tipos/build aprobados,156locks y exclusiones conservados. Lint14errores previos sin nuevos, no limpio. Sin repetir build por documentación. Capturas y recibos privados en backup/fase85/v05-extension-v09-20261109; no Chrome conectado ni aprobación manual atribuida.
+
+Revisión manual: /products en teléfono/escritorio, probar filtros y ambas vistas; /products/correas/trapezoidales para comprobar que Gamas conserva presentación/datos. Backend3003/frontend4175 disponibles, pausa finalizada. V05 extendido y V09 pendientes del propietario, E8.5 abierto. SEO estructurado/selectores y pendientes técnicos de rendimiento, seguridad, respaldo/restauración y Plesk permanecen; sin nuevos bloques, SSR, hosting, producción ni correos.
+
 ## V05 · Extensión a las familias administrativas (09/11/2026)
 
 Autorización posterior: extender V05 y ejecutar V09, sin abrir otros lotes. V05 implementado y comprobado por el agente; pendiente de revisión del propietario. El piloto Estructura de Gamas y V04 se conservan, sin reimplementarlos. V09 tiene cierre y evidencia separados.

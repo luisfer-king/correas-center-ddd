@@ -2,6 +2,8 @@
 
 ## Actualización vigente — extensión V05 y V09 (09/11/2026)
 
+V09 implementado y comprobado por el agente: cabecera/listado compactos solo en /products, primera tarjeta88px más arriba en móvil y104px en escritorio, filtros íntegros. Fallback accesible/visible y estable, nueva URL no bloqueada por fallo anterior. Imágenes, Gamas y demás cabeceras conservadas. Casos reales y simulados separados en informe E8.5; no mejora de latencia/hosting acreditada. V05 extendido y V09 pendientes de revisión del propietario; los estados de aplazamiento siguientes son antecedentes.
+
 V05 extendido a los listados compartidos Catálogo/CRM/CMS y tres IAM, manteniendo tablas/datos/acciones/permisos y lógica existentes.32combinaciones Edge aislado/API real, variantes y muestra habitual; edición/recarga real de fixtures de Catálogo/Empresas/Registros CMS, retiradas por baja lógica y auditoría conservada. No Chrome conectado ni aprobación manual del propietario. V09 autorizado y documentado en unidad separada; no se abren selectores/SEO opcional ni otros lotes. V04/piloto y demás evidencias conservadas. Las especificaciones/historial siguientes no son pendientes automáticos: prevalece la tabla de estados del análisis. Ver evidencias y revisión manual en FASE5-ENTREGABLE8.5.md; E8.5 abierto.
 
 ## Actualización vigente — V04 y piloto V05 autorizados (09/11/2026)

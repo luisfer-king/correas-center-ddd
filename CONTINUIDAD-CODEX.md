@@ -1,4 +1,12 @@
-## Estado vigente · V05 extendido a familias administrativas (09/11/2026)
+## Estado vigente · V05 extendido y V09 implementados (09/11/2026)
+
+V09 completado dentro del Catálogo: /products usa cabecera/listado compactos sin ocultar filtros/contenido. Primera tarjeta88px más arriba a320/390 y104px a1440/1920; no mejora de latencia acreditada. ImagenCatalogo conserva cajas/proporción y añade fallback visible; fallo vinculado a URL para permitir referencias nuevas, sin retry automático. Imágenes reales y contenido de BD intactos; Gamas/Sucursales/Nosotros/cabeceras de detalle no rediseñados.
+
+Edge aislado/API real, no Chrome conectado: cuatro anchos y muestra final4175, filtros/URL/historial y gama real tras activar carga diferida. Errores de imagen simulados por abort de red en cuadrícula/lista con caja estable y recuperación tras recarga;2tests de fallback dentro de23tests dirigidos. No fallos reales inducidos en Storage ni nuevas imágenes. Revisión independiente, tipos/build/exclusiones aprobados; lint14previos y0nuevos. Detalles/evidencias en informe E8.5 y backup privado ignorado. La espera inicial del arnés sin activar IntersectionObserver no se interpreta como duración SQL ni pico3min.
+
+V05 extendido y V09 pendientes de revisión manual; E8.5 abierto. Servicios3003/4175 disponibles, sin reinicios, auxiliar4176 retirado y pausa finalizada. Trabajo ajeno conservado fuera de commits; sin push/merge, correos, Plesk/producción o apertura de otros opcionales/H1/Node→RPC/H2–H4/I2/E9. Los estados anteriores de V09 aplazado/en preparación quedan como historial, sin reabrir otros lotes.
+
+## V05 · Extensión comprobada (09/11/2026; detalle)
 
 Autorizados extensión V05 y V09, no otros opcionales. V05 implementado/comprobado en listados compartidos Catálogo10consumidores, CRM5, CMS7 y Usuarios/Roles/Auditoría. Datos/nombres/acciones íntegros, scroll/foco/ayuda móvil; CMSacciones13px y CSS propio sin alterar diálogos anidados. Contactos permite expandir textos extensos sin modificar datos. Consultas, permisos, sesiones, versiones, guardados, errores y avatares preservados; V04/piloto Estructura intactos.
 
