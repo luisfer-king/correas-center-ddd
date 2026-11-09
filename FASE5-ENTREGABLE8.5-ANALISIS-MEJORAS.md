@@ -1,4 +1,10 @@
-## Estado vigente — integración real y E9 local (07/11/2026)
+## Estado vigente — corrección editorial y revisión esencial (09/11/2026)
+
+Corregidas por API y auditadas las descripciones de39MI-Lock y40Taladro cónico: montaje polea/buje/fijación y piñón de cadena con alojamiento cónico, respectivamente. Imágenes y demás campos conservados. Textos definitivos, fuentes, recuperación y evidencia en FASE5-ENTREGABLE8.5.md. El propietario aprueba específicamente la calidad de las sustituciones de imágenes; no se atribuye aprobación general. Revisión de procedencias/permisos diferida por su instrucción, sin certificar licencias no comprobadas.
+
+Muestra real adicional de Productos/Empresas/Registros CMS/Auditoría y público móvil sin defecto bloqueante reproducido. Filtros públicos con API real a320/390/1440 y borrador/validación cliente de Categorías a390oscuro/1440claro comprobados en Edge aislado; no Chrome conectado. Conjuntos pequeños sin segunda página real: no se recrean datos para igualar evidencias anteriores. Sin cambios funcionales ni nuevas suites/build. E8.5 abierto, conservados pendientes manuales, pico3min y límites de rendimiento/hosting; no se abren otros bloques ni se retoma H1/Node→RPC/H2–H4/I2.
+
+## Estado vigente — integración real y E9 local (07/11/2026; antecedente)
 
 No cambia el plan ni se abren lotes. Los esenciales C85-3/C85-4 se revisaron representativamente con API real: Productos, Empresas, Registros CMS, Auditoría y público móvil; E8.5 aún requiere confirmación manual. Se conserva evidencia SQL aislada para segunda página porque los conjuntos actuales no alcanzan el tamaño de página. La empresa sintética21 creada durante la comprobación se verificó y retiró por baja auditada tras comprobar14FK sin dependencias; la interpretación inicial del arnés fue corregida expresamente, no se igualaron conteos históricos ni se modificaron datos reales.
 

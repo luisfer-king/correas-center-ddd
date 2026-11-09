@@ -1,4 +1,49 @@
-## C85-4 · Imágenes de Cilindros y Cangilones (09/11/2026)
+## Revisión esencial y corrección editorial de Poleas/Piñones (09/11/2026)
+
+### Decisión y alcance
+
+El propietario confirma la calidad visual de las sustituciones de imágenes recientes. Esta confirmación no equivale a aprobación de todos los recorridos de E8.5 ni de especificaciones técnicas. Indica no continuar la revisión de procedencias/permisos en esta tarea: se conservan fuentes y trazabilidad, sin declarar acreditadas licencias no verificadas. Los pendientes visuales/licencias de las entradas de imágenes anteriores quedan como antecedentes de su fecha, sujetos a esta decisión vigente.
+
+Se corrigen únicamente las dos descripciones señaladas, sin sustituir imágenes ni modificar gamas, marcas, relaciones, nombres, estados u otros campos. No se añaden prestaciones, cotas, stock o equivalencias comerciales.
+
+### Textos definitivos persistidos
+
+**39 · MI-Lock, producto8 · Poleas**
+
+> Las poleas MI-Lock transmiten movimiento mediante correas en V y se montan sobre el eje con su buje MI-Lock y los elementos de fijación correspondientes. La selección del conjunto debe ajustarse a la polea y al diámetro del eje, siguiendo las indicaciones de montaje del fabricante.
+
+Sustituye la afirmación anterior de que el montaje elimina tornillos y ranuras. La documentación de [Finer · Mi-Lock/Biloc](https://www.finerpt.com/pulleys/mi-lockbilocpulleysbushes.aspx) y el conjunto de montaje de la fuente TransDrive ya registrada justifican describir polea/buje/fijación sin extrapolar garantías. Consulta09/11/2026; el nuevo intento web de TransDrive agotó espera, por lo que se reutilizó su HTML/imagen conservados, sin atribuir éxito a esa nueva solicitud.
+
+**40 · Taladro cónico, producto9 · Piñones**
+
+> Los piñones de taladro cónico son ruedas dentadas para transmisión por cadena. Su alojamiento central está preparado para un casquillo cónico compatible, que permite fijarlos al eje y facilita el montaje y desmontaje.
+
+Corrige la confusión con engranajes cónicos entre ejes. [Borg · Sprockets](https://www.borgtrans.co.uk/products/sprockets.html), consultado09/11/2026, distingue piñones Taper Bore para casquillo de las variantes Pilot Bore y Double Simplex. No se infiere una referencia disponible a partir de la fotografía.
+
+### Persistencia y auditoría reales
+
+Guardado por PATCH de la API habitual, con sesión propia autorizada, lectura actual y comprobación de que la descripción anterior seguía siendo la observada antes de escribir. Relectura exacta posterior y comparación de todos los campos restantes, salvo actualizadoEn. Horas UTC de actualización:39a19:27:01.306Z y40a19:27:08.156Z del09/11/2026. Consulta de auditoría confirmó un evento Edición por categoría. Se mantiene CAS interno existente; la relectura cliente no elimina toda ventana anterior a la lectura del servidor.
+
+Recibos anteriores/posteriores y evidencias privados ignorados en backup/fase85/revision-esencial-20261109. Recuperación: leer el estado actual, comprobar que aún corresponde a esta operación y restaurar exclusivamente la descripción anterior por API con auditoría; detenerse ante edición posterior. No restaurar snapshots, reemplazar imágenes ni borrar objetos.
+
+### Revisión esencial acotada
+
+| Recorrido | Comprobación real y resultado | Límite |
+|---|---|---|
+| Productos, Empresas y Registros CMS | API real: búsqueda combinada con estado/orden, total coherente, resultado vacío y ajuste de página fuera de rango; sin fallos en la muestra | Totales actuales16/4/6, inferiores a página100/100/25; segunda página no disponible, evidencia SQL aislada anterior conservada |
+| Auditoría / permisos | Localizado evento anterior al primer cursor; consulta anónima de Productos rechazada401 | No sustituye revisión exhaustiva de todos los permisos |
+| /products | Edge aislado con API real a320/390/1440: marca, orden, vista, URL, atrás/adelante, limpieza y ausencia de desborde horizontal | No Chrome conectado ni benchmark |
+| /contact y /branches | Edge aislado con API real a320/390: enlace Sucursales hacia /branches y WhatsApp en flujo sin superposición | Muestra de recorridos, no todas las páginas |
+| Crear Categoría | A390oscuro/1440claro: nombre obligatorio, Guardar deshabilitado sin requisitos, borrador preservado, Escape/cierre y reapertura sin datos/error heredados; cero HTTP de escritura | Validación cliente real, no prueba nueva de fallo SQL, persistencia ni recuperación409 |
+| Descripciones39/40 | Editor administrativo muestra texto definitivo; tarjetas públicas de /products/poleas y /products/pinones muestran el mismo texto al expandir detalles y después de recargar | Comprobado en Edge aislado con API real; valoración editorial manual del propietario pendiente |
+
+No se encontró otro defecto funcional bloqueante en esta muestra; no se cambia código para hacer pasar el arnés. Este inicialmente esperaba selectores/campos no presentes en Productos y buscaba un ID como texto: se ajustó a los controles y campos buscables reales, reutilizando los casos ya aprobados. Esos timeouts del arnés no acreditan un fallo de aplicación ni una demora del servidor.
+
+Solo se cambiaron los dos textos autorizados y se cerraron las sesiones propias. Sin fixtures, correos, reinicios, configuración, permisos, esquemas ni limpieza. No se ejecutan build/suites al no cambiar código. Servicios habituales conservados. E8.5 sigue abierto para revisión manual general; no se declara resuelto el pico histórico de3min, rendimiento público global o compatibilidad Plesk. Se conserva preparación local de E9, sin ejecutarlo en hosting.
+
+Comprobación final de disponibilidad: backend3003 y frontend4175 escuchando, health directo y por proxy HTTP200. Para revisión manual: abrir /products/poleas → MI-Lock y /products/pinones → Taladro cónico, expandir detalles y recargar; en /portal/catalogo/categorias buscar por nombre y abrir Editar para contrastar la descripción, sin necesidad de guardarla de nuevo. Evidencias privadas resultado-real.json y comprobaciones-dirigidas.json; no se versionan datos privados de las lecturas.
+
+## C85-4 · Imágenes de Cilindros y Cangilones (09/11/2026; antecedente)
 
 Consulta actual de BD confirmó ocho categorías activas con el provisional b82b33c6-eacf-4601-bed2-389e7b492dfa.png:48–50 de producto11Cilindros y51–55 de producto12Cangilones. Se revisaron nombres/descripciones y se sustituyó exclusivamente su imagen mediante API habitual; productos padres, contenido editorial, estados, gamas, marcas, relaciones y otros campos intactos.
 
