@@ -1,3 +1,20 @@
+## C85-4 · Cobre, Rápidas y Racores con imágenes diferenciadas (09/11/2026)
+
+Consulta actual de nombre/descripción/uso y producto padre confirma las tres categorías activas restantes de 7 · Niples, Conexiones y Conectores: 44 · Cobre, 45 · Rápidas y 47 · Racores. Reemplazada solo su referencia provisional b82b33c6-eacf-4601-bed2-389e7b492dfa.png, sin modificar el contenido editorial. Se distinguen según sus descripciones: cobre para tubería y unión soldada, acoples desmontables para fluidos y conectores de aire comprimido. Son imágenes ilustrativas de familias, no acreditan inventario, marca distribuida, medidas, presión ni compatibilidad concreta.
+
+| Categoría | Imagen y criterio | Página de procedencia contrastada | Preparado |
+|---|---|---|---|
+| 44 · Cobre | Unión recta de cobre sin tope, coherente con conexión/extensión de tubería; no accesorio de latón por su color | [CopperFit · Copper Pressure Fitting, página2](https://copperfit.com/product-category/cfi-products/copper-brass-fitting/copper-pressure-fitting/page/2/), foto [2015l](https://copperfit.com/wp-content/uploads/2018/01/2015l-280x280.jpg) | PNG 280×280, 52.836 bytes |
+| 45 · Rápidas | Acople rápido hidráulico hembra, manguito y bloqueo visibles; no se afirma que la imagen contenga ambas mitades | [EH Hydraulic · ISO7241-A](https://www.ehhydraulics.com/products2149775/ISO-7241-A-Quick-Couplers.htm), foto [8337137](https://icdn.tradew.com/file/202503/1576441/jpg/8337137.jpg?x-oss-process=image/resize,m_pad,l_500/quality,Q_90) | PNG 500×500, 163.206 bytes |
+| 47 · Racores | Acople neumático de aire comprimido, diferenciado visualmente del hidráulico | [EH Hydraulic · Pneumatic Quick Couplers](https://www.ehhydraulics.com/products2146182/Pneumatic-Quick-Couplers.htm), foto [8340989](https://icdn.tradew.com/file/202503/1576441/jpg/8340989.jpg?x-oss-process=image/resize,m_pad,l_500/quality,Q_90) | PNG 500×500, 74.254 bytes |
+
+Fuentes consultadas el09/11/2026: página de categoría y HTML contrastados, no solo miniaturas del buscador. Foto de cobre conserva el identificador CFI visible, sin borrarlo ni ampliarla artificialmente. Sin generación de imágenes; archivos normalizados al PNG del flujo existente y alojados en Storage del ensayo, sin hotlink. No se acreditó licencia abierta o permiso particular de republicación comercial para estas fuentes: pendiente de derechos antes de producción conservado; no declararlas libres por aparecer en internet.
+
+Carga y actualización reales por API habitual, con permisos/CSRF/auditoría, hash de Storage verificado y relecturas previa/posterior. Conservados todos los campos salvo imagen/actualizadoEn y el resto de categorías, incluidas43Hidráulicos/46Adaptadores recién actualizadas. Concurrencia: se compara el DTO antes del PATCH y se conserva CAS del servidor, sin afirmar que se elimina toda ventana anterior a su lectura. Referencias originales, recibos, hashes, selección y galería privados ignorados en backup/fase85/conectores-restantes-20261109. No SQL de escritura ni borrado de objetos. Revertir solo imagen por flujo habitual tras releer y descartar cambios posteriores; no restaurar snapshots.
+
+Edge aislado y API real, no Chrome conectado: imágenes públicas de las tres categorías a1440/390 con carga, encuadre y recarga; detalles y Editar/previsualización administrativos, Cancelar sin guardar y relectura persistente. Sin fixtures ni correos, solo sesión propia cerrada. No cambios de código: sin build ni suites repetidas. Servicios habituales conservados. Las cinco categorías del producto7 ya tienen imágenes distintas del provisional; revisión visual del propietario pendiente, E8.5 abierto. Ruta /products/niples-conexiones-y-conectores; administración /portal/catalogo/categorias, IDs44/45/47. Sin otros lotes, Plesk, producción, push o merge.
+
+
 ## C85-4 · Imágenes de Adaptadores e Hidráulicos (09/11/2026)
 
 Producto padre confirmado en BD: 7 · Niples, Conexiones y Conectores. Sustituida únicamente la referencia provisional b82b33c6-eacf-4601-bed2-389e7b492dfa.png en las categorías activas 46 · Adaptadores y 43 · Hidráulicos, por las imágenes exactas elegidas por el propietario:
