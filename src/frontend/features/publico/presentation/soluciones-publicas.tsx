@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import type { IndustriaPublica, ServicioPublico, DetalleIndustriaPublica, DetalleServicioPublico } from '../../../../shared/publico/catalogo'
 import type { DatosMarcoPublico } from '../api/cliente-marco-publico'
 import { industriasPublicas, serviciosPublicos, industriaPublica, servicioPublico } from '../api/cliente-soluciones-publicas'
-import { SinResultado } from './componentes-catalogo'
+import { ImagenCatalogo, SinResultado } from './componentes-catalogo'
 import { BreadcrumbsPublico } from './breadcrumbs-publico'
 import { hayHtmlCms } from './html-cms'
 import { HtmlCms } from './html-cms'
@@ -48,7 +48,7 @@ export function SolucionesPublicas({ruta,datos}:{ruta:string;datos:DatosMarcoPub
    </>:'industria'in contenido?<>
     {contenido.industria.categorias.length>0&&<section className="soluciones-seccion publico-inicio-contenedor">
      <TituloSoluciones tipo="categoria" titulo="Productos recomendados" descripcion="Categorías de productos para esta industria" cantidad={contenido.industria.categorias.length}/>
-     <div className="soluciones-grid">{contenido.industria.categorias.map(c=><Link key={c.id} to={'/products/'+encodeURIComponent(c.producto.slug)} className="catalogo-tarjeta soluciones-tarjeta soluciones-categoria"><div className="soluciones-tarjeta-contenido"><span className="soluciones-producto">{c.producto.nombre}</span><h3>{c.nombre}</h3>{hayHtmlCms(c.descripcionCorta)&&<div className="soluciones-resumen"><HtmlCms html={c.descripcionCorta}/></div>}<span className="soluciones-enlace">Ver producto <ArrowRight size={18}/></span></div></Link>)}</div>
+     <div className="soluciones-grid">{contenido.industria.categorias.map(c=><Link key={c.id} to={'/products/'+encodeURIComponent(c.producto.slug)} className="catalogo-tarjeta soluciones-tarjeta soluciones-categoria"><ImagenCatalogo key={c.imagen||c.producto.imagen} src={c.imagen||c.producto.imagen} nombre={c.nombre}/><div className="soluciones-tarjeta-contenido"><span className="soluciones-producto">{c.producto.nombre}</span><h3>{c.nombre}</h3>{hayHtmlCms(c.descripcionCorta)&&<div className="soluciones-resumen"><HtmlCms html={c.descripcionCorta}/></div>}<span className="soluciones-enlace">Ver producto <ArrowRight size={18}/></span></div></Link>)}</div>
      </section>}
     {contenido.industria.servicios.length>0&&<section className="soluciones-servicios"><div className="publico-inicio-contenedor soluciones-seccion">
      <TituloSoluciones tipo="servicio" titulo="Servicios disponibles" descripcion="Soporte técnico para tu operación" cantidad={contenido.industria.servicios.length}/>
