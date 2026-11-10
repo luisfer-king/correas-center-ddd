@@ -1,4 +1,52 @@
-## Validación técnica de seguridad, SEO y recuperación · 10/11/2026
+## Cierre de la revisión esencial representativa · 10/11/2026
+
+El propietario autoriza continuar el pendiente técnico de revisión esencial. Se reutilizan las evidencias de 06–09/11 y la validación técnica de 10/11; no se reinicia E8.5 ni se reabren aprobaciones. **Terminada la revisión técnica de los recorridos representativos siguientes, sin nuevo defecto bloqueante reproducido.** E8.5 no recibe aprobación manual ni cierre integral por esta comprobación. Se mantienen los pendientes específicos fuera de la muestra; no se afirma que toda operación del proyecto esté verificada.
+
+### Verificado ahora con la integración real
+
+Entorno habitual `http://localhost:4175`, backend operativo 3003 y ensayo remoto autorizado; Edge aislado con Playwright ya instalado. Runtime/skill del Browser integrado no disponible en esta sesión; se usa el fallback previamente permitido sin intentar de nuevo la extensión bloqueada ni presentarlo como Chrome conectado. Cuenta administrativa autorizada mediante configuración privada; contexto de navegador propio, cierre exclusivo de sus sesiones. Ningún interceptor HTTP ni fixture de negocio nuevo.
+
+| Recorrido | Resultado real y alcance | Evidencia conservada / límite |
+|---|---|---|
+| `/portal/catalogo/productos` | Búsqueda por ID sobre el conjunto autorizado, estado y orden coherentes, total, ausencia de resultados, selección y limpieza desde UI. Muestra final 1440 claro con 18 filas | El conjunto consultado incluye estados permitidos al administrador; no equivale a 18 productos activos. No se fabrica otra página ni se modifica un producto real |
+| `/portal/crm/empresas` | Mismo patrón con reglas CRM; filtro y orden reales, total y vacío. Muestra 390 oscuro con 7 filas y scroll de tabla contenido | No se repite guardado/logo ya aprobado de V01 ni se ocultan registros históricos |
+| `/portal/cms/registros-cms` | Búsqueda por ID, estado y orden de su contrato `q`/desplazamiento; total coherente y vacío. Muestra final 1440 claro con 6 filas | No se fuerza contrato idéntico al Catálogo; no edición/publicación real nueva |
+| Crear Producto incompleto | Rechazo 400 con borrador conservado; Cancelar y abrir otro deja formulario nuevo sin datos/error heredado. Consulta posterior del nombre sintético devuelve total 0 | Rechazo real, no un guardado exitoso ni prueba nueva de persistencia. No hubo fixture creado que retirar. Guardados válidos conservan evidencias anteriores |
+| Auditoría | Evento anterior al cursor encontrado desde búsqueda inicial | Lectura real; no se altera la auditoría ni se añade un total global costoso |
+| Frontera sin sesión | Consulta de Productos devuelve 401 | No se cambian roles para simular 403; conservar pruebas previas de permisos y revocación |
+| `/contact`, `/branches` | 320 y 390: enlace Sucursales correcto, WhatsApp en flujo, sin desborde horizontal. Sin enviar formularios ni suscripciones | Footer con cuatro sucursales después de activar su carga diferida; contenido principal de Sucursales y footer comprobados juntos |
+
+La segunda página no existe en los tres conjuntos actuales (límites 100/100/25); búsqueda fuera de página, paginación, ajuste y respuestas tardías conservan la evidencia SQL/React anterior. No se presenta esa prueba aislada como realizada con una segunda página remota inexistente. La muestra móvil/tema no equivale a repetir todas las combinaciones de consumidores compartidos, ya comprobadas en sus unidades.
+
+### Calidad de la evidencia y preservación
+
+- Identidad de página, contenido útil, ausencia de overlay y acciones/filtros comprobados. Cero excepciones JS de aplicación. Cinco entradas de consola: 400 esperado del formulario y cuatro CORS/ERR_FAILED de la integración externa Tawk en localhost. No se ocultan ni se declara esa integración operativa.
+- Capturas iniciales después de una recarga aún mostraban «Cargando»: se conservan como parciales y se sustituyen como evidencia final por capturas esperando filas/acciones. En el footer, el primer sondeo desplazaba el inicio de un footer largo, sin alcanzar el bloque observado; venció 45 s. El segundo apuntó al encabezado Nuestras Sucursales y obtuvo cuatro filas en ambas rutas. No son 45 s demostrados del servidor ni un nuevo episodio del pico histórico.
+- Evidencia privada temporal fuera del repositorio: `C:/Users/Usuario/AppData/Local/Temp/cc-e85-esencial-a0207224e72941a7a23d8095a7bdfdd8`, con `resultado.json`, `contenido-final.json`, `footer.json`, capturas finales y arneses. Ninguna contraseña, cookie, token o URL firmada se incorpora a Git/informes. Las capturas administrativas no se publican como galería abierta porque muestran registros reales.
+- No se cambiaron código funcional, datos, imágenes, estados, asociaciones, versiones, permisos ni configuración privada. Se generó únicamente el borrador sintético, rechazado; no se necesita limpieza de datos de negocio. Se conserva la auditoría normal de acceso/lectura y las sesiones del propietario. No hubo correos ni cambios de hosting.
+- Sin build, instalación o suites repetidas: este trabajo solo actualiza documentación. La revisión se centró en la integración actual y captura final, sin repetir 22 recursos ni benchmarks. No se midió un antes/después de rendimiento.
+
+### Qué falta para cerrar E8.5 y publicar
+
+| Estado | Trabajo |
+|---|---|
+| Revisión técnica representativa terminada | Muestra actual anterior y evidencias previas de escrituras. No aparecen nuevos defectos que justifiquen cambios de aplicación en esta continuación |
+| Aprobaciones específicas conservadas | C85-1 medido, C85-2, piloto Categorías de C85-3, V01/V02/V10 y demás aprobaciones expresas previas, sin ampliarlas |
+| Pendiente del propietario | Confirmación manual agrupada de extensiones C85-3/C85-4, V03/V04/V05/V09 y selectores/SEO implementados que no tengan aprobación expresa. Esta comprobación del agente no la reemplaza |
+| Pendiente funcional específico | Vencimiento 503/P2028 al copiar plantilla a categoría sin gama: antecedente real, código de copia revisado, pero no se ejecuta sobre datos del propietario ni se declara corregido por el guardado masivo de C85-1. Conservar diagnóstico/corrección aislados como siguiente trabajo funcional concreto, sin volver a cargar las gamas reales |
+| Pendientes técnicos de publicación | Avisos de dependencias runtime, Auth/expiración/recuperación según límites vigentes, HTML inicial/404/sitemap y decisión de indexación, Linux/Node/nativas/Plesk/HTTPS/proxy y privados. El ensayo de restauración local ya aprobado no sustituye el corte definitivo actualizado ni recuperación de servicios gestionados |
+| Conservado sin promesa de resolución | Pico histórico de tres minutos, rendimiento del hosting e integraciones externas. H1 no promovido y Node→RPC/H2–H4/I2 aplazados; no se proponen como siguiente paso |
+
+**Lista breve para revisión manual:**
+
+1. Productos, Empresas y Registros CMS: buscar un registro propio conocido, combinar estado/orden y limpiar; abrir/cancelar un formulario. Si editas datos reales, esos cambios son tuyos y se conservan; no es necesario crear fixtures.
+2. Auditoría: buscar un evento antiguo y combinar fechas/acción, sin modificar registros.
+3. En teléfono: Menú del portal y una tabla; luego `/contact` y `/branches`, bajar al footer y comprobar Sucursales/WhatsApp sin superposición. No enviar contactos, correos o suscripciones para esta revisión.
+4. Confirmar específicamente lo revisado; no hace falta repetir avatares, logos CRM o guardados de C85-1 ya aprobados si no observas una regresión.
+
+Servicios 3003/4175 disponibles y conservados en ejecución, sin pausa, HMR o reinicios. El propietario puede continuar editando. Correo permanece sin activar; E8.5 abierto y sin autorización de publicación/corte.
+
+## Antecedente · Validación técnica de seguridad, SEO y recuperación · 10/11/2026
 
 Alcance autorizado en esta continuación: comprobaciones locales y lecturas del ensayo `waeagbxknzkygvhpijcq`, sin publicar, cambiar datos/reglas/roles/políticas ni reabrir pilotos aplazados. No se atribuye aprobación manual adicional ni se cierra E8.5. La aplicación habitual y sus dependencias permanecen sin cambios; solo herramientas operativas, documentación y actualización de una expectativa de test obsoleta.
 

@@ -1,4 +1,14 @@
-## Estado vigente — Selectores, SEO y ajustes menores (09/11/2026)
+## Estado vigente — revisión esencial representativa (10/11/2026)
+
+Revisión técnica de la muestra esencial terminada con Edge aislado y API real del portal habitual, sin cambios funcionales ni nuevos defectos bloqueantes reproducidos. Productos/Empresas/Registros CMS: búsqueda, estado/orden, total/vacío; formulario incompleto con rechazo real y borrador conservado, apertura posterior limpia; auditoría de evento anterior y consulta anónima401. Público Contacto/Sucursales a320/390 sin desborde ni superposición, footer con cuatro sucursales después de activar carga diferida. Evidencia/limitaciones y lista manual agrupada en el apartado inicial de FASE5-ENTREGABLE8.5.md. No se repiten pruebas de guardado ni se crea una segunda página artificial.
+
+Las aprobaciones expresas anteriores se conservan. V03/V04/V05/V09, extensiones de consultas/selectores y SEO sin confirmación humana específica siguen pendientes del propietario: no se convierten en aprobados por esta revisión. La lista histórica de propuestas/lotes siguiente mantiene sus identificadores; no nace otro plan.
+
+E8.5 continúa abierto. Pendiente funcional concreto: copiar plantilla, con antecedente503/P2028 y sin diagnóstico/corrección remota nueva; no confundirlo con C85-1 aprobado. Seguridad tiene avisos runtime pendientes(2high/4moderate/1low), y Auth/recuperación/expiración conservan sus límites. SEO de publicación/HTMLinicial/404/sitemap y compatibilidad realPlesk/HTTPS siguen en PREPARACION-PLESK.md. Restauración local SQL+172archivos aprobada el10/11, corte definitivo/custodia externa/servicios gestionados todavía pendientes. Pico3min no eliminado. No reabrir H1/Node→RPC/H2–H4/I2 ni publicar.
+
+Servicios habituales en ejecución; no HMR/reinicio/pausa ni datos reales modificados. Revisión final parcial de carga no se presenta como pantalla final: las capturas válidas esperan contenido; timeout del arnés de footer no se atribuye al servidor. Tawk/CORS local conocido sigue visible. Solo documentos, sin repetir build/suites.
+
+## Antecedente — Selectores, SEO y ajustes menores (09/11/2026)
 
 Extensión de selectores implementada/comprobada en2741477, pendiente manual. S05ahora implementado dentro de la SPA: Organization/BreadcrumbList/Place desde datos públicos existentes, sin nuevas consultas/datos comerciales inventados. Un único JSON-LD actualizado y retirado en privado/error/ausencia; noindex conservado. Comprobado DOM/API real, no HTML inicial ni Google/previsualizadores/hosting. Sigue pendiente la verificación de esos límites en validación de publicación. Fuentes oficiales, matriz y ocho pruebas en E8.5; no SSR/prerender ni indexación activados.
 

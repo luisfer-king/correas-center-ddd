@@ -1,4 +1,18 @@
-## Estado vigente · Validación técnica local (10/11/2026)
+## Estado vigente · Revisión esencial de E8.5 (10/11/2026)
+
+Revisión representativa terminada sobre el portal habitual 4175 y backend 3003 con API real, en Edge aislado, sin Chrome conectado ni interceptores. Se conserva la evidencia anterior de escrituras, concurrencia y permisos: no repetirla ni atribuir aprobación humana nueva. No aparecieron defectos bloqueantes nuevos en la muestra. **Cierre técnico de esta revisión de lectura/interacción**, no cierre integral de E8.5 ni habilitación de producción; la copia de plantillas y los requisitos de seguridad/despliegue siguientes siguen abiertos.
+
+Comprobado ahora: Productos, Empresas y Registros CMS — búsqueda global por ID, combinación con estado/orden, total y ausencia; interacción de filtros y orden reales. Muestra final con contenido cargado: Productos 1440/claro, Empresas 390/oscuro y CMS 1440/claro, sin desborde de página. Totales 18/7/6 del conjunto autorizado consultado, incluidos registros históricos según estado/rol; no se interpretan como inventario activo ni se igualan a conteos anteriores. No existe segunda página real en estos conjuntos; se conserva la prueba SQL efímera anterior para ese caso.
+
+Productos: Guardar incompleto produjo 400, mantuvo el borrador; Cancelar y abrir otro formulario no heredó datos/errores. Consulta posterior confirmó cero registros con el nombre sintético del borrador: no hubo creación válida ni fixture que limpiar. Auditoría encontró un evento anterior al cursor desde búsqueda inicial; acceso anónimo a Productos 401. Solo se crearon y cerraron las sesiones propias de validación, sin cerrar las del propietario. Ningún dato, imagen, asociación o permiso real modificado.
+
+Público `/contact` y `/branches` a 320/390: Sucursales enlaza a `/branches`, WhatsApp en flujo y sin desborde. Footer muestra cuatro sucursales al llegar a su sección. La primera captura no había activado la carga diferida; el arnés se ajustó a desplazar el encabezado específico y esperar contenido, sin modificar la aplicación. También se descartaron capturas administrativas tras recarga que todavía mostraban carga; las finales esperan filas y acciones. Cero excepciones JS de aplicación; consola conserva el 400 esperado y cuatro entradas CORS/ERR_FAILED de Tawk en localhost. No se declara consola global limpia ni chat verificado.
+
+Evidencia privada fuera del repositorio: `C:/Users/Usuario/AppData/Local/Temp/cc-e85-esencial-a0207224e72941a7a23d8095a7bdfdd8` (resultado, complemento de contenido y footer, capturas). No mocks nuevos ni guardados válidos nuevos; no build/suites repetidos porque solo cambian documentos. Servicios habituales comprobados y conservados en ejecución, sin HMR, reinicio ni pausa de edición; despachos privados siguen 0. El propietario puede seguir trabajando.
+
+Pendientes que NO se cierran: copia de plantilla con antecedente 503/P2028 (no reproducida ni corregida aquí; no equivale al guardado masivo aprobado); 7 paquetes runtime con avisos, incluidos 2 high; protección de contraseñas filtradas; recuperación completa/expiración remota y JWT HTTP según límites previos; HTML inicial/SEO/404/sitemap y Linux/Plesk/HTTPS/proxy; corte definitivo/restauración y custodia externa antes de E10; pico histórico de tres minutos. H1 cerrado/no promovido, Node→RPC/H2–H4/I2 no se reabren. Revisión manual agrupada pendiente en el informe; no nuevos lotes ni acceso a hosting/producción/correos.
+
+## Antecedente · Validación técnica local (10/11/2026)
 
 Autorizados seguridad integral, SEO técnico de despliegue y restauración aislada BD/Storage. Se realizaron lecturas del ensayo nuevo y una restauración en un cluster PostgreSQL LOCAL nuevo, sin modificar el ensayo, datos reales, políticas, secretos o hosting. No reabre H1/Node→RPC/H2–H4/I2, ni autoriza publicar. E8.5 y revisiones manuales conservan su estado.
 

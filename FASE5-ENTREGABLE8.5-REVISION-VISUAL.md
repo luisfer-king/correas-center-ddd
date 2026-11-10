@@ -1,5 +1,11 @@
 # E8.5 · Revisión visual general y lotes
 
+## Revisión esencial representativa · 10/11/2026
+
+Muestra actual verificada en Edge aislado con API real4175: Productos1440/claro, Empresas390/oscuro, RegistrosCMS1440/claro y Contacto/Sucursales320/390. Contenido útil y controles presentes, sin overlay/desborde de página; filtros/orden/borrador y consultas reales, no mocks nuevos. Footer carga cuatro sucursales al alcanzar su bloque; conservar distinción entre captura inicial de carga y final. No es Chrome conectado ni aprobación manual. La matriz y los límites están en el inicio de FASE5-ENTREGABLE8.5.md; lista vigente única en el análisis.
+
+No hubo cambios visuales/funcionales, HMR, reinicios o escrituras de negocio. Las aprobaciones previas se conservan; lotes sin confirmación explícita continúan pendientes del propietario. E8.5 no se cierra por esta comprobación y siguen abiertos copia de plantilla/P2028, seguridad/dependencias, rendimiento histórico y requisitos de publicación. Servicios habituales disponibles para continuar editando.
+
 ## Actualización · SEO estructurado y ajustes menores (09/11/2026)
 
 SEO incorporado sin rediseño: datos estructurados de empresa/migas/sucursales desde contenido real, solo después deJS ycon noindex conservado. No prueba de Google/HTML inicial/hosting. Ajuste de logos públicos conserva dimensiones/nombre y permite recuperar URL nueva tras fallo; fallo deimagen simulado enReact, noStorage modificado.8pruebas y7rutas Edgeaislado/APIreal enisolado+habitual, sinChromeconectado. Desborde real deCrearLead corregido enunidad deSelectores. Ambas unidades pendientes delpropietario, E8.5 abierto; evidencias ylímites eninforme principal, estado único enanálisis. Pausa finalizada y3003/4175 disponibles.
