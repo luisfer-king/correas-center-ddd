@@ -1,5 +1,9 @@
 # E8.5 · Revisión visual general y lotes
 
+## Actualización · Selectores: piloto global (09/11/2026)
+
+Productos en Categorías (filtro y creación) implementado/comprobado, pendiente del propietario. No es extensión del selector genérico ni un rediseño. Consulta nombre/slug en backend, paginación/total, selección persistente fuera de resultados, estados separados y reintento; sin descargar todas las páginas. Edge aislado/API real en320/390/1440/1920 y ambos temas, foco/Tab y contención; muestra final4175 en390/1440. Creación y recarga reales de fixture71, retirada por baja lógica propia y auditoría conservada. Pruebas de respuestas tardías/errores/403 con dobles; búsqueda fuera de página comprobada en PostgreSQL efímero. No Chrome conectado ni aprobación manual atribuida. Detalle en E8.5; lista vigente de estados en análisis. Restantes selectores continúan aplazados; E8.5 abierto.
+
 ## Actualización vigente — extensión V05 y V09 (09/11/2026)
 
 V09 implementado y comprobado por el agente: cabecera/listado compactos solo en /products, primera tarjeta88px más arriba en móvil y104px en escritorio, filtros íntegros. Fallback accesible/visible y estable, nueva URL no bloqueada por fallo anterior. Imágenes, Gamas y demás cabeceras conservadas. Casos reales y simulados separados en informe E8.5; no mejora de latencia/hosting acreditada. V05 extendido y V09 pendientes de revisión del propietario; los estados de aplazamiento siguientes son antecedentes.

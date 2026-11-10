@@ -1,4 +1,14 @@
-## Estado vigente · V05 extendido y V09 implementados (09/11/2026)
+## Estado vigente · Selectores: piloto global (09/11/2026)
+
+Implementado únicamente Productos en filtro de Categorías y en Crear categoría. Reutiliza productosApi.consultar/obtener: búsqueda nombre/slug global antes de paginar, activos/nombre asc, total y páginas; debounce275ms, abort/descarte tardío, selección conservada fuera de página/búsqueda y carga/vacío/error/reintento separados. Sin caché persistente entre identidades ni consultas por opción; 401/403 retiran metadatos. No altera permisos, esquema, guardados, slug, imágenes o relaciones. SelectorCatalogo y demás referencias siguen locales/Cargar más, sin extensión automática.
+
+Preparado en worktree aislado cc-e85-selector-piloto; pausa anunciada, cero transacciones runtime activas al control previo, copia acotada y HMR sin reiniciar3003/4175. Edge aislado/API real: ocho combinaciones320/390/1440/1920 y ambos temas; cuatro muestras finales4175. Creación UI/recarga real de categoría sintética71/padre15; baja lógica propia tras comprobar0gamas/marcas/atributos y auditoría Creación/Eliminación conservada. Sin archivos ni usuarios reales modificados. Sesiones propias cerradas, auxiliar4176 retirado, servicios habituales disponibles y pausa finalizada. No Chrome conectado ni aprobación manual.
+
+SQL efímero con120productos:118activos, primera100/segunda18, producto105 encontrado por nombre/slug fuera de primera. Fastify/Prisma reales en esa BD; sesión/permisos/auditoría del arnés son dobles, no prueba RLS/JWT. Ocho regresiones dirigidas (cuatro nuevas), tipos y build aprobados;156locks idénticos y release/plesk verificado sin BD/secretos. Selector/test lint limpio; consumidores mantienen4errores previos,0nuevos. Revisión independiente detectó error al volver a búsqueda fallida, corregido y cubierto por regresión. Evidencia privada ignorada: backup/fase85/selector-piloto-20261109; detalles en E8.5.
+
+Piloto pendiente de revisión manual; E8.5 abierto. V04/V05/V09 no reciben aprobación por esta autorización. Restantes selectores, SEO opcional, rendimiento público/pico3min, Linux/Plesk/HTTPS/proxy/cookies/recuperación, seguridad y restauración aislada BD+Storage antes deE10 siguen pendientes. Sin H1/Node→RPC/H2–H4/I2/E9, push/merge/hosting/producción.
+
+## Antecedente · V05 extendido y V09 implementados (09/11/2026)
 
 V09 completado dentro del Catálogo: /products usa cabecera/listado compactos sin ocultar filtros/contenido. Primera tarjeta88px más arriba a320/390 y104px a1440/1920; no mejora de latencia acreditada. ImagenCatalogo conserva cajas/proporción y añade fallback visible; fallo vinculado a URL para permitir referencias nuevas, sin retry automático. Imágenes reales y contenido de BD intactos; Gamas/Sucursales/Nosotros/cabeceras de detalle no rediseñados.
 

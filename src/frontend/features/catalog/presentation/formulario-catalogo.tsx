@@ -9,6 +9,7 @@ import { productosApi } from '../api/productos'
 import type { BaseCatalogo } from '../api/tipos-catalogo'
 import { cuerpoFormulario, valorCampo, type ConfiguracionCatalogo } from './configuracion-catalogo'
 import { SelectorCatalogo } from './selector-catalogo'
+import { SelectorProductosGlobal } from './selector-productos-global'
 export function FormularioCatalogo<T extends BaseCatalogo>({ config, registro, cerrar, guardado }: {
   config: ConfiguracionCatalogo<T>; registro: T | null; cerrar: () => void; guardado: () => void
 }) {
@@ -77,7 +78,8 @@ export function FormularioCatalogo<T extends BaseCatalogo>({ config, registro, c
         if(c.tipo==='valor-tecnico')return <div key={c.clave} className="sm:col-span-2"><span>{c.etiqueta}</span>{tipoValor?<CampoValorTecnico tipo={tipoValor} valor={(valor??null) as ValorTecnico|null} cambiar={actualizar} nombre={c.etiqueta} bloqueado={ocupado}/>:<p>{errorAtributo||'Selecciona un atributo para cargar el tipo de valor.'}</p>}</div>
         return <label key={c.clave} className={c.tipo === 'textarea' ? 'sm:col-span-2' : ''}>
           <span className="mb-1 block text-sm font-medium">{c.etiqueta}</span>
-          {c.referencia === 'destinos' && !referencia ? <p className="rounded border p-2 text-sm text-neutral-500">Selecciona primero el tipo de destino.</p> : referencia ? <SelectorCatalogo referencia={referencia} valor={String(valor ?? '')} actualizar={actualizar}
+          {c.referencia === 'destinos' && !referencia ? <p className="rounded border p-2 text-sm text-neutral-500">Selecciona primero el tipo de destino.</p> : referencia ? config.recurso === 'categorias' && !registro && c.clave === 'productoId' ?
+            <SelectorProductosGlobal valor={String(valor ?? '')} actualizar={actualizar} obligatorio={c.obligatorio} bloqueado={ocupado} /> : <SelectorCatalogo referencia={referencia} valor={String(valor ?? '')} actualizar={actualizar}
             obligatorio={c.obligatorio} bloqueado={ocupado} /> : c.tipo === 'checkbox' ?
             <input type="checkbox" checked={Boolean(valor)} onChange={e => actualizar(e.target.checked)} disabled={ocupado} /> :
             c.opciones ? <select required={c.obligatorio} value={String(valor ?? '')} onChange={e => actualizar(e.target.value)}

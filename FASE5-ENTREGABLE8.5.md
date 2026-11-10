@@ -1,3 +1,39 @@
+## Selectores · Piloto de búsqueda global de Productos en Categorías (09/11/2026)
+
+Implementado y comprobado por el agente; pendiente de revisión manual. Alcance elegido: filtro Producto de `/portal/catalogo/categorias` y campo Producto de Crear categoría. Es una referencia compartida representativa con consulta global ya disponible; no necesita nuevo contrato, esquema, migración, privilegios o dependencias. No habilita automáticamente otros selectores ni cambia el producto padre de categorías existentes (campo soloCrear).
+
+### Comportamiento y preservación
+
+- Nuevo `src/frontend/features/catalog/presentation/selector-productos-global.tsx`; integraciones condicionales en `listado-catalogo.tsx` y `formulario-catalogo.tsx`; cuatro regresiones nuevas en `tests/frontend/selector-productos-global.test.tsx`.
+- Reutiliza GET `/api/portal/catalogo/productos/consulta`: nombre/slug, máximo120caracteres, debounce275ms, estado activo, nombre asc y desempate estable del backend,100por página/total. Consulta filtra y ordena antes de paginar en transacción existente. No acumula todas las páginas ni presenta búsqueda local como global.
+- Anterior/Siguiente, página1 al cambiar búsqueda, total del servidor y selección explícita por ID. Buscar/limpiar texto o cambiar página no borra asociación. Opción seleccionada y nombre legible se conservan fuera del resultado; se deduplican opciones. Resolver inicialmente un ID ausente usa obtener, no una consulta por opción; selección desde resultado evita esa lectura en el selector. El formulario conserva su lectura previa del slug del padre, necesaria para el contrato de creación.
+- AbortController y bandera vigente descartan respuestas/errores tardíos incluso con dobles que ignoran abort. Intentos identificados por criterio/página/revisión; un error pasado no reaparece al volver a la búsqueda. Revisión independiente detectó esa regresión durante preparación, corregida y cubierta por test.
+- Carga, ausencia de resultados y error se distinguen; reintento explícito.401/403 retiran metadatos, detienen consulta y conservan el ID/borrador sin inventar permisos. Inactivo/no disponible se informa sin cambiar silenciosamente el ID. Sin caché global/persistente entre usuarios ni autoridad de permisos nueva. Validación de elegibilidad al guardar y auditoría existentes intactas.
+- Select nativo, nombres accesibles, maxLength, required/disabled, foco y min-width0; selección completa visible también en texto que envuelve. No modifica imágenes, avatares, validaciones, estados, marcas, gamas, guardado ni control de errores del formulario. SelectorCatalogo y resto de referencias permanecen locales/Cargar más; no se afirma que ya sean globales.
+
+### Comprobaciones y límites
+
+| Ámbito | Evidencia / resultado |
+|---|---|
+| React real con API sustituida | Cuatro regresiones: paginación/búsqueda/selección y respuesta tardía; resolución individual/403 sin fuga de nombre; cambio de ID/inactivo sin cambio automático; A falla→B→A sin error heredado. Sin acreditar con ello persistencia ni permisos remotos |
+| Regresión de consumidores/cliente | Ocho tests dirigidos en total: cuatro nuevos más consulta global/borrador y tres del cliente/contrato existentes. Todos aprobados. No suites ajenas repetidas |
+| PostgreSQL efímero, Prisma y ruta Fastify reales |120productos propios,118activos:100primera/18segunda, producto105 fuera de primera encontrado por nombre y slug. Página fuera de rango ajustada, estado antes de paginar y comodines literales.401/403 y auditoría de ese arnés usan dobles explícitos;400por contrato real. No es RLS/JWT ni restauración de la BD remota |
+| Edge aislado + API operativa real | Ocho combinaciones320/390/1440/1920×claro/oscuro: búsqueda, selección conservada tras consulta sin resultados, limpieza, foco/Tab/select, contención de página y modal, borrador del nombre intacto, cerrar con Cancelar. Muestra final4175 de cuatro combinaciones390/1440×temas, aprobada. No Chrome conectado |
+| Escritura remota real mediante UI habitual | Categoría71, prefijo QA SELECTOR GLOBAL, producto15: búsqueda/selección en Crear, POST201, nombre/padre/slug exactos, recarga y consulta real. No ensayos sobre categorías reales. Tras comprobar0gamas/marcas/atributos, baja lógica propia por API y SQL confirmada; auditoría Creación1/Eliminación1 conservada. Sin imágenes/objetos subidos ni correos |
+| Tipos / lint / paquete | Tipos y pnpm build aprobados; release/plesk verificado sin instalación ni conexión a BD,156versiones/integridades conservadas. Nuevo selector/test lint0; consumidores mantienen2+2errores previos react-hooks/set-state-in-effect,0nuevos comparando HEAD, sin afirmar lint general limpio |
+
+Los productos activos actuales no llenan dos páginas: el caso fuera de primera se acredita en SQL efímero y UI con dobles, no se inventa una segunda página en Supabase ni se añaden120productos al ensayo compartido. Los errores de proveedor/403/latencia de estas regresiones son simulados, no fallos reales inducidos en el servicio remoto. Los arneses iniciales ajustaron «Crear nuevo» a la etiqueta real «Crear registro» y cerraron el select nativo antes de cerrar modal con Cancelar; no se presentan esos timeouts del arnés como latencia SQL ni pico histórico.
+
+Preparación aislada en worktree `cc-e85-selector-piloto`; pausa anunciada/control previo0transacciones runtime activas; incorporación de cuatro archivos conocidos sin trabajo ajeno. Sin reinicio3003/4175, HMR acotado. Comprobación final `/api/health`200 directo3003 y por4175, portal200; servicios habituales conservan sus procesos. Auxiliar4176 propio retirado, sesiones propias cerradas; pausa finalizada, edición disponible. Evidencias/scripts/capturas privados ignorados en `backup/fase85/selector-piloto-20261109`, no se versionan credenciales ni datos privados.
+
+### Revisión del propietario y reversión
+
+1. Ir a `http://localhost:4175/portal/catalogo/categorias`: buscar un producto por nombre/slug en el filtro Producto, seleccionarlo, cambiar búsqueda y comprobar que la selección sigue visible. Limpiar texto no equivale a quitar el producto; elegir Seleccionar… sí limpia el filtro.
+2. Abrir Crear registro: escribir nombre borrador, buscar/seleccionar Producto, comprobar que el nombre no cambia y cerrar con Cancelar. Para un guardado propio, completar Orden según la posición deseada; no reutilizar fixtures retiradas.
+3. Revisar móvil/escritorio y ambos temas, estados y teclado. El ensayo actual tiene una sola página de productos; Siguiente deshabilitado es correcto. Otros selectores continúan con el comportamiento anterior.
+
+Reversión de código si se decide descartar el piloto: volver las dos integraciones a SelectorCatalogo y retirar nuevo componente/test mediante commit acotado. No restaurar BD ni revertir datos del propietario; no hay migración que deshacer. Pendiente aprobación manual del piloto; E8.5 continúa abierto. V04/V05/V09 mantienen sus revisiones independientes. Se conservan pendientes de rendimiento público/pico3min, hosting/Linux/HTTPS y seguridad/restauración; no H1/Node→RPC/H2–H4/I2/E9 ni nuevos lotes.
+
 ## V09 · Presentación pública del Catálogo (09/11/2026)
 
 Implementado y comprobado por el agente, pendiente de revisión manual. Archivos: componentes-catalogo.tsx, listado-productos-publico.tsx, catalogo-publico.css y regresiones catalogo-imagen-fallback.test.tsx. Variante compacta de CabeceraCatalogo activada únicamente en /products; se reduce padding/margen de esa cabecera y padding superior del listado, sin ocultar título, descripción, filtros, marcas, búsqueda, controles o resultados. Las cabeceras de detalles mantienen su variante anterior. No se rehacen Inicio, Sucursales, Nosotros ni otras familias.

@@ -11,6 +11,7 @@ import { FormularioCatalogo } from './formulario-catalogo'
 import { ModalMarcasProducto } from './modal-marcas-producto'
 import { ModalMarcasCategoria } from './modal-marcas-categoria'
 import { SelectorCatalogo } from './selector-catalogo'
+import { SelectorProductosGlobal } from './selector-productos-global'
 type Consulta<T> = { tipo: 'cargando' } | { tipo: 'listo'; filas: T[]; total?: number; pagina?: number; tamanoPagina?: number } | { tipo: 'error' | 'sin-permiso'; mensaje: string }
 export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: ConfiguracionCatalogo<T> }) {
   const { id } = useParams<{ id: string }>()
@@ -103,7 +104,9 @@ export function ListadoCatalogo<T extends BaseCatalogo>({ config }: { config: Co
     {errorDetalle && <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">{errorDetalle}</p>}
     <div className="mt-6 flex min-w-0 flex-wrap gap-3 rounded-lg border bg-white p-4">
       {config.filtro && <label className={config.consultar ? 'min-w-0 w-full sm:w-64' : 'min-w-64'}><span className="mb-1 block text-sm">{config.filtro.etiqueta}</span>
-        <SelectorCatalogo referencia={config.filtro.referencia} valor={filtro} actualizar={id => { setFiltro(id); setPagina(1) }} />
+        {config.recurso === 'categorias' && config.filtro.clave === 'productoId' ?
+          <SelectorProductosGlobal valor={filtro} actualizar={id => { setFiltro(id); setPagina(1) }} /> :
+          <SelectorCatalogo referencia={config.filtro.referencia} valor={filtro} actualizar={id => { setFiltro(id); setPagina(1) }} />}
       </label>}
       <label className={config.consultar ? 'min-w-0 w-full sm:w-64' : undefined}><span className="mb-1 block text-sm">{config.consultar ? 'Buscar en todo el listado' : 'Buscar en esta página'}</span><input type="search" value={busqueda} maxLength={config.consultar ? 120 : undefined}
         onChange={e => { setBusqueda(e.target.value); if (config.consultar) setPagina(1) }} className={`${config.consultar ? 'w-full min-w-0 ' : ''}rounded border p-2`} /></label>

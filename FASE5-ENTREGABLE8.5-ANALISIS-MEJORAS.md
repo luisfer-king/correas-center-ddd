@@ -1,4 +1,12 @@
-## Estado vigente — V05 extendido y V09 implementados (09/11/2026)
+## Estado vigente — Selectores: piloto global (09/11/2026)
+
+Autorizado e implementado solo Productos en Categorías: filtro del listado y padre durante creación. Elegido por reutilizar consulta global existente, permisos, auditoría y estado activo antes de paginar, sin ampliar backend/esquema. Nombre/slug son los campos reales buscables; orden nombre con desempate estable del servidor, total y páginas. No descarga todo el conjunto. El selector genérico y restantes consumidores conservan búsqueda local explícita/Cargar más.
+
+Implementado y comprobado por el agente, pendiente del propietario. Edge aislado/API real en cuatro anchos y ambos temas; muestra final4175 y creación/recarga reales de fixture71, retirada por baja lógica con dependencias/auditoría comprobadas. SQL efímero120productos demuestra búsqueda fuera de primera página; sesión/permisos/auditoría del arnés son dobles. Ocho tests dirigidos, tipos y build aprobados; nuevo selector/test sin lint y consumidores con4errores anteriores,0nuevos. Detalle/límites en FASE5-ENTREGABLE8.5.md.
+
+Este estado sustituye las menciones históricas de selectores totalmente aplazados únicamente para el piloto. V04/V05/V09 y piloto actual conservan su revisión manual pendiente. E8.5 abierto, sin extender a otras referencias ni abrir SEO opcional, I2, H1/Node→RPC/H2–H4 o hosting.
+
+## Antecedente — V05 extendido y V09 implementados (09/11/2026)
 
 V09 implementado/comprobado: cabecera compacta solo /products y fallback de ImagenCatalogo con caja estable/estado por URL; imágenes y contenido real sin modificaciones. Reducción de desplazamiento88px móvil/104px escritorio hasta la primera tarjeta, no de tiempo de carga. Filtros/URL/vistas y Gamas reales conservados; errores de imagen simulados explícitamente, no fallo de Storage. V05 y V09 pendientes del propietario; pruebas/límites y revisión manual en FASE5-ENTREGABLE8.5.md. Servicios habituales disponibles, pausa finalizada y evidencia privada ignorada. No cambian pendientes de rendimiento/hosting/seguridad/restauración ni se abren selectores, SEO opcional u otros bloques.
 
@@ -43,7 +51,7 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | V05 / tablas administrativas | Piloto y extensión a Catálogo/CRM/CMS/IAM implementados y comprobados09/11; propietario pendiente |
 | V09 / presentación pública | Implementado y comprobado09/11 en Catálogo, propietario pendiente; sin rediseño general ni imágenes nuevas |
 | Cosmética no impeditiva restante | Aplazada: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
-| Selectores con búsqueda local explícita/Cargar más | Conservados; no presentarlos como búsqueda global. Mejora de comodidad aplazada, sin evidencia de asociación imposible |
+| Selectores con búsqueda local explícita/Cargar más | Piloto global de Productos en Categorías implementado/comprobado, pendiente del propietario. Restantes referencias conservadas y extensión aplazada; no presentarlas como globales |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |
 
 La correspondencia se hace por comportamiento y bloque consolidado; los N01–N04 históricos conservan su contexto original y no se reutilizan como identificadores de esta tanda. [Implementación, archivos, pruebas y revisión manual](FASE5-ENTREGABLE8.5.md#cierre-técnico-de-pendientes-esenciales-c85-3--c85-4-y-preparación-e9-06112026):25tests SQL efímeros reales; permisos IAM reales con datos sintéticos; tres rutas HTTP con sesión/auditoría dobladas;24combinaciones Edge administrativo más borrador409 y4públicas **con API simulada**, no persistencia remota ni Chrome conectado. Tipos/build aprobados y lint sin hallazgos nuevos frente a HEAD, no lint global limpio. Revisión manual de los recorridos nuevos pendiente, E8.5 abierto.
