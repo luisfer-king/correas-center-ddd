@@ -9,6 +9,7 @@ export function rutaConsultaCrm<T>(app: FastifyInstance, base: string, recurso: 
   sesion: ReturnType<typeof exigirSesion>, caso: ConsultarListadoCrm<T>, dto: (fila: T) => unknown, auditar: (actor: string) => Promise<void>) {
   app.get<{ Querystring: ConsultaListadoCrm }>(`${base}/consulta`, { schema: {
     tags: ['CRM'], security: [{ cookieAuth: [] }], querystring: { type: 'object', additionalProperties: false, properties: {
+      ...(recurso === 'contactos' ? { empresaId: { type: 'string', pattern: '^[1-9][0-9]{0,18}$' }, excluirEliminados: { type: 'boolean' } } : {}),
       pagina: { type: 'integer', minimum: 1, maximum: 10000 }, busqueda: { type: 'string', maxLength: 120 },
       estado: { type: 'string', enum: ['todos','eliminado',...estadosListadoCrm[recurso]] },
       orden: { type: 'string', enum: recurso === 'leads' ? ['id','creadoEn'] : ['id','creadoEn','nombre'] }, direccion: { type: 'string', enum: ['asc','desc'] },
@@ -18,7 +19,7 @@ export function rutaConsultaCrm<T>(app: FastifyInstance, base: string, recurso: 
   } }, async (req, reply) => {
     const actor = await sesion(req, reply); if (!actor) return reply
     const q = req.query
-    const r = await caso.ejecutar(actor, { pagina: q.pagina ?? 1, busqueda: q.busqueda ?? '', estado: q.estado ?? 'todos', orden: q.orden ?? 'creadoEn', direccion: q.direccion ?? 'desc' })
+    const r = await caso.ejecutar(actor, { pagina: q.pagina ?? 1, busqueda: q.busqueda ?? '', estado: q.estado ?? 'todos', orden: q.orden ?? 'creadoEn', direccion: q.direccion ?? 'desc', ...(q.empresaId !== undefined ? { empresaId: q.empresaId } : {}), ...(q.excluirEliminados !== undefined ? { excluirEliminados: q.excluirEliminados } : {}) })
     await auditar(actor)
     return { ...r, filas: r.filas.map(dto) }
   })

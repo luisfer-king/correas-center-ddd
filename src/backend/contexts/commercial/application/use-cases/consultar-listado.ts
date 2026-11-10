@@ -15,6 +15,10 @@ export class ConsultarListadoCrm<T> {
       typeof c.busqueda !== 'string' || c.busqueda.length > 120 ||
       !['todos','eliminado',...estados].includes(c.estado) || !['id','creadoEn','nombre'].includes(c.orden) ||
       (this.recurso === 'leads' && c.orden === 'nombre') || !['asc','desc'].includes(c.direccion)) throw new Error('Solicitud inválida')
+    if ((c.empresaId !== undefined || c.excluirEliminados !== undefined) && this.recurso !== 'contactos') throw new Error('Solicitud inválida')
+    if (c.empresaId !== undefined && (typeof c.empresaId !== 'string' || !/^[1-9][0-9]{0,18}$/.test(c.empresaId) || BigInt(c.empresaId) > 9223372036854775807n)) throw new Error('Solicitud inválida')
+    if (c.excluirEliminados !== undefined && typeof c.excluirEliminados !== 'boolean') throw new Error('Solicitud inválida')
+    if (c.excluirEliminados && c.estado === 'eliminado') throw new Error('Solicitud inválida')
     const incluir = await puedeVerEliminados(this.auth, actor)
     if (c.estado === 'eliminado' && !incluir) throw new Error('Acceso denegado')
     return this.repo.consultar({ ...c, busqueda: c.busqueda.trim() }, incluir)

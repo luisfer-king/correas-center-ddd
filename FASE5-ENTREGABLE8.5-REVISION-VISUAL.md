@@ -1,5 +1,9 @@
 # E8.5 · Revisión visual general y lotes
 
+## Actualización · Extensión de selectores (09/11/2026)
+
+Implementada/comprobada en Catálogo, CRM y CMS, pendiente de revisión manual. Reutiliza motor del piloto, conserva UI/validaciones/slug/borradores y añade total/páginas reales; filtros por empresa/producto en servidor. Se corrigió desborde de Crear lead encontrado a390claro (formulario/selectorResponsable/pie), sin rediseño. Edge aislado/API real24combinaciones, ambos temas y cuatro anchos; muestra habitual12y guardados sintéticos reales con persistencia/limpieza auditada. Fallos/permisos inducidos con dobles separados de API real; no Chrome conectado. Detalle, archivos y límites en E8.5; estado único en análisis. SEO y ajustes menores se verifican por separado, E8.5 abierto.
+
 ## Actualización · Selectores: piloto global (09/11/2026)
 
 Productos en Categorías (filtro y creación) implementado/comprobado, pendiente del propietario. No es extensión del selector genérico ni un rediseño. Consulta nombre/slug en backend, paginación/total, selección persistente fuera de resultados, estados separados y reintento; sin descargar todas las páginas. Edge aislado/API real en320/390/1440/1920 y ambos temas, foco/Tab y contención; muestra final4175 en390/1440. Creación y recarga reales de fixture71, retirada por baja lógica propia y auditoría conservada. Pruebas de respuestas tardías/errores/403 con dobles; búsqueda fuera de página comprobada en PostgreSQL efímero. No Chrome conectado ni aprobación manual atribuida. Detalle en E8.5; lista vigente de estados en análisis. Restantes selectores continúan aplazados; E8.5 abierto.

@@ -9,12 +9,12 @@ export function SelectorRegistroCrm({ etiqueta, valor, opciones, cambiar, obliga
     const [buscar, setBuscar] = useState('')
     const visibles = opciones.filter((o) => o.id === valor || o.etiqueta.toLocaleLowerCase('es').includes(buscar.trim().toLocaleLowerCase('es')))
     const ausente = !!valor && !opciones.some((o) => o.id === valor)
-    return <div className="grid gap-2">
+    return <div className="grid min-w-0 max-w-full gap-2">
         <label htmlFor={id} className="text-sm font-medium">{etiqueta}</label>
         <input type="search" aria-label={`Buscar ${etiqueta.toLocaleLowerCase('es')}`} placeholder="Buscar…"
-            value={buscar} disabled={bloqueado || cargando || !!error} onChange={(e) => setBuscar(e.target.value)} className="rounded border bg-white p-2" />
+            value={buscar} disabled={bloqueado || cargando || !!error} onChange={(e) => setBuscar(e.target.value)} className="w-full min-w-0 max-w-full rounded border bg-white p-2" />
         <select id={id} required={obligatorio} disabled={bloqueado || cargando || !!error} value={valor}
-            onChange={(e) => cambiar(e.target.value)} className="rounded border bg-white p-2">
+            onChange={(e) => cambiar(e.target.value)} className="w-full min-w-0 max-w-full rounded border bg-white p-2">
             <option value="">{cargando ? 'Cargando…' : error ? 'No se pudieron cargar los registros' : vacio}</option>
             {ausente && <option value={valor} disabled>Registro asignado no disponible</option>}
             {visibles.map((o) => <option key={o.id} value={o.id}>{o.etiqueta}</option>)}

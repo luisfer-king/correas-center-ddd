@@ -15,7 +15,8 @@ export class PrismaContactosEntrantes implements RepositorioContactosEntrantes {
     async consultar(c: ConsultaListadoCrm, incluirEliminados: boolean) {
         const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
         const where: Prisma.ContactoEntranteWhereInput = {
-            ...sinEliminados(incluirEliminados),
+            ...sinEliminados(incluirEliminados && !c.excluirEliminados),
+            ...(c.empresaId !== undefined ? { empresaId: BigInt(c.empresaId) } : {}),
             ...(c.estado === 'eliminado' ? { eliminadoEn: { not: null } } : c.estado === 'todos' ? {} : { estado: c.estado as Prisma.ContactoEntranteWhereInput['estado'] }),
             ...(texto ? { OR: [{ nombre: { contains: texto, mode: 'insensitive' as const } }, { empresaDeclarada: { contains: texto, mode: 'insensitive' as const } }, { telefono: { contains: texto, mode: 'insensitive' as const } }, { email: { contains: texto, mode: 'insensitive' as const } }, { mensaje: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ id: BigInt(c.busqueda) }] : [])] } : {}),
         }

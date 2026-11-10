@@ -16,9 +16,9 @@ export function rutasCategorias(app: FastifyInstance, casos: CasosCatalogo, iam:
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · Categorias'], security: [{ cookieAuth: [] }] }
-  app.get<{ Querystring: Omit<ConsultaCategorias, 'productoId'> & { productoId?: string } }>(`${base}/consulta`, {
+  app.get<{ Querystring: Omit<ConsultaCategorias, 'productoId' | 'empresaId'> & { productoId?: string; empresaId?: string } }>(`${base}/consulta`, {
     schema: { ...meta, querystring: cuerpo({ pagina: pagina.properties.pagina,
-      busqueda: { type: 'string', maxLength: 120 }, productoId: id,
+      busqueda: { type: 'string', maxLength: 120 }, productoId: id, empresaId: id, padresActivos: { type: 'boolean' },
       estado: { type: 'string', enum: ['todos','activo','inactivo','eliminado'] },
       orden: { type: 'string', enum: ['orden','nombre','id'] }, direccion: { type: 'string', enum: ['asc','desc'] },
     }, []), response: { 200: cuerpo({ filas: lista, total: { type: 'integer' }, pagina: { type: 'integer' }, tamanoPagina: { type: 'integer' } }), ...errores } },
@@ -27,7 +27,8 @@ export function rutasCategorias(app: FastifyInstance, casos: CasosCatalogo, iam:
     const q = req.query
     const resultado = await casosRecurso.consultar.ejecutar(actor, { pagina: q.pagina ?? 1,
       busqueda: q.busqueda ?? '', estado: q.estado ?? 'todos', orden: q.orden ?? 'orden', direccion: q.direccion ?? 'asc',
-      productoId: q.productoId === undefined ? undefined : BigInt(q.productoId) })
+      productoId: q.productoId === undefined ? undefined : BigInt(q.productoId),
+      empresaId: q.empresaId === undefined ? undefined : BigInt(q.empresaId), padresActivos: q.padresActivos })
     await casos.registrarLectura.ejecutar(actor, 'categorias')
     return { ...resultado, filas: resultado.filas.map(dtoCategoria) }
   })

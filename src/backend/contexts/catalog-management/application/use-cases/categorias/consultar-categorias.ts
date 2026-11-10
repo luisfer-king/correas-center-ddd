@@ -9,7 +9,11 @@ export class ConsultarCategorias {
       typeof entrada.busqueda !== 'string' || entrada.busqueda.length > 120 ||
       !['todos','activo','inactivo','eliminado'].includes(entrada.estado) ||
       !['orden','nombre','id'].includes(entrada.orden) || !['asc','desc'].includes(entrada.direccion)) throw new Error('Solicitud inválida')
-    if (entrada.productoId !== undefined) idCatalogo(entrada.productoId)
+    for (const id of [entrada.productoId, entrada.empresaId]) if (id !== undefined) {
+      idCatalogo(id)
+      if (id > 9223372036854775807n) throw new Error('Solicitud inválida')
+    }
+    if (entrada.padresActivos !== undefined && typeof entrada.padresActivos !== 'boolean') throw new Error('Solicitud inválida')
     const incluir = await puedeVerEliminados(this.autorizar, actor)
     if (entrada.estado === 'eliminado' && !incluir) throw new Error('Acceso denegado')
     return this.repositorio.consultar({ ...entrada, busqueda: entrada.busqueda.trim() }, incluir)

@@ -14,6 +14,10 @@ export class PrismaCategorias implements RepositorioCategorias, ConsultaCategori
     const where: Prisma.CategoriaWhereInput = {
       ...sinEliminados(incluirEliminados),
       ...(c.productoId === undefined ? {} : { productoId: c.productoId }),
+      ...(c.empresaId !== undefined || c.padresActivos ? { producto: {
+        ...(c.empresaId === undefined ? {} : { empresaId: c.empresaId }),
+        ...(c.padresActivos ? { estado: 'activo', eliminadoEn: null } : {}),
+      } } : {}),
       ...(c.estado === 'todos' ? {} : { estado: c.estado }),
       ...(texto ? { OR: ['nombre','slug','descripcion','descripcionCorta','uso'].map(campo => ({ [campo]: { contains: texto, mode: 'insensitive' } })) } : {}),
     }

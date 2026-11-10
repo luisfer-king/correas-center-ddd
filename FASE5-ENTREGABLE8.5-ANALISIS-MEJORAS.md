@@ -1,4 +1,10 @@
-## Estado vigente — Selectores: piloto global (09/11/2026)
+## Estado vigente — Extensión de selectores (09/11/2026)
+
+Autorización posterior incluye selectores/SEO/ajustes menores. Extensión selectores implementada/comprobada, pendiente del propietario: Catálogo ocho referencias, Empresas/Contactos CRM y fuentes/destinos CMS con scope de empresa/producto. Motor único con selección y borradores preservados; lectura opcional scoped antes de total/página en Categorías/Contactos, sin migración ni permisos nuevos. Se eliminaron recorridos de todas las páginas en los selectores afectados; IAMResponsable conserva su lista autorizada/reglas sin cambio. La excepción histórica del producto directo inactivo permanece. No implica una búsqueda global nueva para referencias sin contrato consultable.
+
+18regresiones y SQL efímero120/120, tipos/build y muestra Edge aislado/API real aprobados; escritura UI sintética y limpieza auditada. Desborde real de Crear lead corregido. Detalle en E8.5; SEO/ajustes públicos se incorporan aparte. Los cierres manuales previos se conservan, sin atribuir aprobación general ni abrir hosting/otros bloques. E8.5 abierto.
+
+## Antecedente — Selectores: piloto global (09/11/2026)
 
 Autorizado e implementado solo Productos en Categorías: filtro del listado y padre durante creación. Elegido por reutilizar consulta global existente, permisos, auditoría y estado activo antes de paginar, sin ampliar backend/esquema. Nombre/slug son los campos reales buscables; orden nombre con desempate estable del servidor, total y páginas. No descarga todo el conjunto. El selector genérico y restantes consumidores conservan búsqueda local explícita/Cargar más.
 
@@ -51,7 +57,7 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | V05 / tablas administrativas | Piloto y extensión a Catálogo/CRM/CMS/IAM implementados y comprobados09/11; propietario pendiente |
 | V09 / presentación pública | Implementado y comprobado09/11 en Catálogo, propietario pendiente; sin rediseño general ni imágenes nuevas |
 | Cosmética no impeditiva restante | Aplazada: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
-| Selectores con búsqueda local explícita/Cargar más | Piloto global de Productos en Categorías implementado/comprobado, pendiente del propietario. Restantes referencias conservadas y extensión aplazada; no presentarlas como globales |
+| Selectores con búsqueda local explícita/Cargar más | Extensión implementada/comprobada Catálogo/CRM/CMS, pendiente del propietario. Referencias sin consulta global y lista autorizada de Responsables IAM conservadas explícitamente; no afirmar extensión universal |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |
 
 La correspondencia se hace por comportamiento y bloque consolidado; los N01–N04 históricos conservan su contexto original y no se reutilizan como identificadores de esta tanda. [Implementación, archivos, pruebas y revisión manual](FASE5-ENTREGABLE8.5.md#cierre-técnico-de-pendientes-esenciales-c85-3--c85-4-y-preparación-e9-06112026):25tests SQL efímeros reales; permisos IAM reales con datos sintéticos; tres rutas HTTP con sesión/auditoría dobladas;24combinaciones Edge administrativo más borrador409 y4públicas **con API simulada**, no persistencia remota ni Chrome conectado. Tipos/build aprobados y lint sin hallazgos nuevos frente a HEAD, no lint global limpio. Revisión manual de los recorridos nuevos pendiente, E8.5 abierto.

@@ -1,4 +1,12 @@
-## Estado vigente · Selectores: piloto global (09/11/2026)
+## Estado vigente · Selectores extendidos (09/11/2026)
+
+Autorizados extensión, SEO estructurado y ajustes menores. Selectores implementados/comprobados, pendientes del propietario: motor remoto compartido; ocho referencias de Catálogo; Empresas en Sucursal/Lead y Contactos por empresa; Empresas/Tipos de sección y destinos Menús/Footer/Subenlaces CMS. Contratos opcionales de lectura Categorías(empresaId/padresActivos) y Contactos(empresaId/excluirEliminados) filtran antes de count/página, sin esquema/permisos nuevos. Defaults y excepción de producto directo inactivo preservados. Responsable IAM mantiene su lista/reglas existentes. No recorrer todas las páginas para simular búsqueda; fallback no consultable explícito. Wrapper del piloto conservado.
+
+Corregidos recuperación de metadata tras401/403 sin perder IDs/contacto, mensajes inválidos400 y desborde real de Crear lead en390.18tests dirigidos y SQL efímero120categorías/120contactos aprobados; tipos/build aprobados,156locks conservados. Lint dirigido9previos→7,0nuevos. Edge aislado/API real24combinaciones y muestra habitual12más contratos400; no Chrome conectado. Guardados UI reales producto/categoría/lead/menú/subenlace y persistencia; nueve fixtures propios retirados por baja lógica, auditoría comprobada, sin correos/Storage/identidades. Primer arnés falló antes de POSTMenú por label; soloCMS repetido. Detalle/límites en E8.5, evidencia privada ignorada backup/fase85/selectores-extension-seo-20261109.
+
+Pausa anunciada, control previo0transacciones runtime, incorporación aislada34archivos y reinicio solo3003;4175 conservado. Se prepara SEO/ajustes públicos como unidad separada dentro de esta intervención; no otro lote ni publicación. E8.5 abierto, revisiones manuales anteriores conservadas; rendimiento/pico3min y hosting/HTTPS/seguridad/restauración siguen pendientes. No reabrir H1/Node→RPC/H2–H4/I2 ni iniciar E9.
+
+## Antecedente · Selectores: piloto global (09/11/2026)
 
 Implementado únicamente Productos en filtro de Categorías y en Crear categoría. Reutiliza productosApi.consultar/obtener: búsqueda nombre/slug global antes de paginar, activos/nombre asc, total y páginas; debounce275ms, abort/descarte tardío, selección conservada fuera de página/búsqueda y carga/vacío/error/reintento separados. Sin caché persistente entre identidades ni consultas por opción; 401/403 retiran metadatos. No altera permisos, esquema, guardados, slug, imágenes o relaciones. SelectorCatalogo y demás referencias siguen locales/Cargar más, sin extensión automática.
 

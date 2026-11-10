@@ -59,3 +59,20 @@ test('contacto: baja lógica se registra como Eliminación aunque el estado siga
     await new PrismaContactosEntrantes(db).guardar(contacto, antes, actor)
     assert.equal(accion, 'Eliminación')
 })
+
+test('consulta contactos aplica empresa y exclusión antes de contar y paginar', async () => {
+    let filtro: unknown
+    let leido = false
+    const tx = { contactoEntrante: {
+        count: async ({ where }: { where: unknown }) => { filtro = where; return 101 },
+        findMany: async ({ where, skip, take }: { where: unknown; skip: number; take: number }) => {
+            assert.equal(where, filtro)
+            assert.deepEqual(where, { eliminadoEn: null, empresaId: 21n })
+            assert.equal(skip, 100); assert.equal(take, 100); leido = true
+            return []
+        },
+    } }
+    const db = { $transaction: async (fn: (scope: typeof tx) => Promise<unknown>) => fn(tx) } as unknown as PrismaClient
+    const resultado = await new PrismaContactosEntrantes(db).consultar({ pagina: 2, busqueda: '', estado: 'todos', orden: 'nombre', direccion: 'asc', empresaId: '21', excluirEliminados: true }, true)
+    assert.equal(leido, true); assert.equal(resultado.total, 101)
+})
