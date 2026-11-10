@@ -40,10 +40,12 @@ export async function copiarEstructuraGama(s:SesionGama,d:OpcionesCopiaGama) {
     if (f.estado==='inactivo') {nuevo.inactivar(s.cuando);await s.filas.guardar(nuevo)}
     filas.set(f.id,nuevo.id)
   }
-  let valores=0
+  const cambios: {filaId:bigint;columnaId:bigint;valor:typeof e.valores[number]['valor']}[]=[]
   if (opciones.copiarValores) for (const v of e.valores) {
     const filaId=filas.get(v.filaId),columnaId=columnas.get(v.columnaId)
-    if (filaId!==undefined && columnaId!==undefined) {await s.valores.poner(filaId,columnaId,v.valor);valores++}
+    if (filaId!==undefined && columnaId!==undefined) cambios.push({filaId,columnaId,valor:v.valor})
   }
-  return {gruposColumnas:gruposColumnas.size,gruposFilas:gruposFilas.size,columnas:columnas.size,filas:filas.size,valores}
+  // Segmentos internos del adaptador, siempre en la MISMA UoW/transacción. No hay commits parciales.
+  for(let i=0;i<cambios.length;i+=1000)await s.valores.guardarLote(cambios.slice(i,i+1000))
+  return {gruposColumnas:gruposColumnas.size,gruposFilas:gruposFilas.size,columnas:columnas.size,filas:filas.size,valores:cambios.length}
 }
