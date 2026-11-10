@@ -1,5 +1,51 @@
 # Preparación de despliegue y compatibilidad Plesk
 
+## Subida preparada dentro de httpdocs · decisión vigente 10/11/2026
+
+El propietario solicita conservar todo el estado documental antes de preparar la subida. Commit previo: **1d74932**. Incluye GA, Proyecto de Grado, masterclass y respaldos documentales; mantiene las reorganizaciones existentes. Se excluyen los perfiles de navegador/cachés de entrega/_tmp, secretos, dumps de datos y dependencias; no se eliminan del disco. La revisión de 50 archivos, incluidos textos extraídos de PDF y XML de Office, no encontró valores privados conocidos. No constituye una autorización para publicar documentos: **docs no entra en la release**.
+
+### Qué subir y dónde
+
+Archivo preparado: **release/subida/correas-center-20261110.zip**. Contiene una única carpeta **correas-center-20261110/** con el contenido auditado de release/plesk:
+
+- public/: frontend, assets, robots.txt y .htaccess públicos.
+- server/: backend JavaScript compilado; no es público.
+- app.cjs: arranque operativo; compat.cjs: diagnóstico sin rutas de negocio; comprobar-conexion.cjs: comprobación TLS por CLI con rol limitado.
+- package.json y package-lock.json: dependencias de ejecución Linux se instalan en Plesk con npm ci; no se sube node_modules de Windows.
+- DEPLOY.md y FILES.json: instrucciones y relación de archivos, fuera de public.
+
+Destino propuesto, **pendiente de comprobar que Plesk lo permite**:
+
+    /httpdocs/                         sitio antiguo conservado para reversión
+      index.html, assets/, .htaccess  originales sin sustituir
+      correas-center-20261110/         raíz de aplicación Node nueva
+        public/                       ÚNICA raíz de documento nueva
+        server/
+        app.cjs, compat.cjs, package*.json
+
+Panel futuro: raíz aplicación **/httpdocs/correas-center-20261110**; raíz documento **/httpdocs/correas-center-20261110/public**; Node **26.13.0** observado; npm; production. Primero inicio **compat.cjs**, y después **app.cjs** solo al superar compatibilidad y configurar la operación. No renombrar a app.js por el valor por defecto del panel. API_PORT/puerto/socket y TRUSTED_PROXY_CIDRS requieren la modalidad real del proveedor; no copiar los valores locales como hechos del hosting.
+
+**No extraer ni copiar server/manifiestos/configuración mientras el DocumentRoot siga siendo /httpdocs.** Estar dentro de httpdocs no vuelve privada una carpeta. .htaccess es defensa adicional pendiente de probar, no sustituto de la separación. No colocar las variables o certificados dentro de public. No subir el ZIP al directorio que actualmente sirve la web: cargarlo en el directorio principal fuera de la raíz pública; si solo es posible subirlo a httpdocs, primero coordinar la ventana y cambiar el DocumentRoot como se indica abajo. No se accedió al hosting en esta preparación.
+
+### Secuencia de prueba (no ejecutada; implica interrupción del sitio actual)
+
+1. Acordar ventana sin escrituras. Respaldar fuera de httpdocs todos los archivos actuales (incluido .htaccess) y registrar raíces, inicio, Node, variables sin revelar valores, proxy, HTTPS y redirecciones. No borrar el sitio ni restaurar BD vieja.
+2. Confirmar que el panel admite las dos raíces propuestas y cuál es el arranque real. Revisar también si el .htaccess antiguo de /httpdocs se hereda y captura las rutas de la subcarpeta; no asumir que queda sin efecto al cambiar DocumentRoot. Cualquier ajuste puntual del archivo padre requiere copia y ventana autorizada, conservando su reversión. Crear la carpeta correas-center-20261110/public vacía. Antes de extraer el paquete, cambiar la raíz del documento a ese public en la ventana acordada. **Efecto: el sitio anterior deja de servirse y la carpeta vacía puede mostrar error hasta completar la prueba.** Si no se acepta esa interrupción o Plesk rechaza las rutas, detener la prueba y mantener el sitio anterior; hace falta un espacio aislado autorizado.
+3. Subir el ZIP fuera del DocumentRoot nuevo y extraer una sola vez en /httpdocs. Resultado exacto: /httpdocs/correas-center-20261110/public/index.html, sin duplicar correas-center-20261110/correas-center-20261110. No mover los archivos antiguos. El ZIP y las instrucciones nunca dentro de public.
+4. Establecer raíz de aplicación nueva, Node26.13.0 y comprobar también el Node efectivo de la consola/npm. Ejecutar **npm ci --omit=dev --no-audit --no-fund** en esa raíz. No usar npm update ni copiar node_modules. Si falta un binario nativo, detenerse y resolver solo el paquete/plataforma; no aprobar scripts globalmente por comodidad.
+5. Configurar inicio compat.cjs y activar Node únicamente durante la ventana autorizada. Confirmar /api/health con modo compatibilidad y nativas=true, HTTPS y separación: /server/backend/main.js, /package.json, /app.cjs y certificados deben ser inaccesibles (403/404). Esta fase **no muestra la aplicación operativa**. Un 200 de salud no prueba el negocio ni la conexión a BD. Si Passenger no acepta el arranque/escucha, conservar evidencias y revertir; no inventar un socket/puerto.
+6. Para conectar, preparar CA de PostgreSQL fuera de public y credencial limitada por canal privado. Comprobar TLS desde CLI con comprobar-conexion.cjs, sin migración, seed ni DDL. No subir ningún dump a la aplicación.
+7. Solo tras compatibilidad: configurar las variables operativas de este documento en el panel, no en el frontend. NODE_ENV=production, IAM_AUTH_PROVIDER=supabase, IAM_DATABASE_TARGET=operativo, PORTAL_ORIGIN=https://correascenter.com, PUBLIC_EMPRESA_ID del entorno autorizado, DATABASE_URL del runtime y SUPABASE_AUTH_DATABASE_URL de Auth separadas, CA de ambas conexiones, SUPABASE_URL y SUPABASE_SECRET_KEY privadas; proxy real explícito. CONTACT_MAIL_MODE=prueba, CONTACT_MAIL_DISPATCH_ENABLED=0, CRM_MAIL_DISPATCH_ENABLED=0, WEB_PUBLIC_URL=https://correascenter.com, **WEB_INDEXABLE=0**. app.cjs fija WEB_PUBLIC_DIR relativo a su public. No instalar credenciales de migración o respaldo en el proceso web.
+8. Cambiar inicio a app.cjs/reiniciar solo la aplicación nueva y comprobar recursos estáticos, rutas directas, API/404, metadatos sin JS, cookies Secure/HttpOnly, sesión, permisos, CSRF, recuperación y Auth. Las URLs de retorno del dominio final deben verificarse/autorizarse separadamente; no se cambiaron ahora. No activar correos ni indexación como parte de esta prueba. Si falla una validación obligatoria, corregir la configuración, nunca eliminar la guarda.
+9. Al terminar la prueba, retirar el ZIP del hosting y conservar la release anterior. Si solo se autorizó compatibilidad, volver a la configuración antigua; no convertir una prueba satisfactoria en corte productivo automáticamente. E10 conserva su aprobación, corte y restauración aislada definitiva de BD+Storage.
+
+### Reversión de la prueba
+
+Detener/desactivar únicamente la nueva aplicación. Restaurar raíces anteriores (/httpdocs según panel observado), configuración Node anterior desactivada y ajustes de proxy/hosting respaldados. Los index/assets/.htaccess antiguos permanecen intactos. Comprobar HTTPS y navegación del sitio anterior. Conservar la carpeta nueva fuera del DocumentRoot efectivo o retirar sus archivos únicamente bajo una acción coordinada: **no devolver /httpdocs a raíz pública dejando el backend accesible en su subcarpeta**. Antes de revertir la raíz, mover la release completa fuera de httpdocs mediante administrador de archivos (si está permitido) o retirar SOLO la release nueva identificada después de respaldarla; nunca archivos antiguos ni datos recientes. Si no se puede asegurar esta separación, no iniciar la prueba. No revertir datos operativos mediante un dump antiguo.
+
+Preparación local solamente: paquete actual ya compilado/verificado; no se repiten build o suites por documentación/ZIP. El SHA256 adjunto identifica el ZIP; se verifican todas sus entradas y bytes contra release/plesk. La compatibilidad Linux/Passenger/HTTPS continúa pendiente y el paquete no incluye secretos, datos de BD, imágenes persistentes de usuarios ni documentos de docs.
+
+
 Estado: preparación local completada y verificada en Windows. Compatibilidad Plesk/Linux NO comprobada.
 
 ## Validación técnica local y recuperación SQL · 10/11/2026
