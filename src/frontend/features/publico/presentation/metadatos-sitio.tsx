@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { esRutaPrivadaSeo, sitioPublicoPrevisto, textoSeo, urlMetadatos, type SeoPublico } from '../../../../shared/publico/metadatos'
 import { paginasPublicas } from './datos-marco-publico'
+import { actualizarDatosEstructurados, retirarDatosEstructurados } from './datos-estructurados-dom'
 const claves=['description','robots','twitter:card','twitter:title','twitter:description','twitter:image','twitter:image:alt']
 const propiedades=['og:title','og:description','og:type','og:locale','og:site_name','og:url','og:image','og:image:alt']
 /** Un único propietario de las etiquetas, también para acceso/recuperación y suscripción. */
@@ -30,13 +31,14 @@ export function MetadatosPublicos() {
    const o:Record<string,string|undefined>={'og:title':privado?undefined:titulo,'og:description':descripcion,'og:type':privado?undefined:'website','og:locale':privado?undefined:'es_BO','og:site_name':privado?undefined:empresa,'og:url':canonical||undefined,'og:image':imagen||undefined,'og:image:alt':imagen?nombre:undefined}
    claves.forEach(k=>meta(k,n[k]));propiedades.forEach(k=>meta(k,o[k],true))
    if(canonical){const e=unico('link[rel="canonical"]',()=>{const n=document.createElement('link');n.setAttribute('rel','canonical');document.head.append(n);return n});if(e.getAttribute('href')!==canonical)e.setAttribute('href',canonical)}else document.head.querySelectorAll('link[rel="canonical"]').forEach(e=>e.remove())
+   actualizarDatosEstructurados(privado ? null : main, ruta, base, ausente)
   }
   claves.filter(k=>k!=='robots').forEach(k=>meta(k,undefined));propiedades.forEach(k=>meta(k,undefined,true));document.head.querySelectorAll('link[rel="canonical"]').forEach(e=>e.remove())
-  actualizar()
+  retirarDatosEstructurados();actualizar()
   if(esRutaPrivadaSeo(pathname))return
   const observer=typeof MutationObserver==='undefined'?null:new MutationObserver(actualizar)
   observer?.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-meta-ruta','data-meta-empresa','data-meta-seo','data-meta-logo','src']})
-  return()=>observer?.disconnect()
+  return()=>{observer?.disconnect();retirarDatosEstructurados()}
  },[pathname])
  return null
 }

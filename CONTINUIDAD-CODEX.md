@@ -1,4 +1,12 @@
-## Estado vigente · Selectores extendidos (09/11/2026)
+## Estado vigente · Selectores, SEO estructurado y ajustes menores (09/11/2026)
+
+Selectores guardados en2741477, pendientes del propietario. Segunda unidad SEO implementada/comprobada: Organization enInicio desdeempresa pública; BreadcrumbList desde navegación visible; Place para sucursales con nombre/dirección/teléfono publicados. Un script JSON-LD propio seguro/actualizable, sin URLs privadas/localhost ni datos comerciales inventados; se retira en rutas privadas, ausencias y navegación. Continúa generado solo porJS, ausente delHTMLinicial; noindex conservado. Google/Rich Results/compartir sinJS y HTTP/hosting siguen pendientes, no se acreditan por DOM. Fuentes oficiales/matriz/límites en E8.5.
+
+Logos públicos: fallo vinculado aURL en componente compartido, nombrefallback visible y nuevaURL recuperable, sin modificar imágenes/referencias/datos.8pruebas dirigidas, muestra Edgeaislado/APIreal de7rutas aisladas+7finales4175, tipos/lint/build aprobados;1errorFastRefresh preexistente en consumidor,0nuevos. No Chromeconectado ni aprobación manual atribuida. Evidencias privadas ignoradas enbackup/fase85/selectores-extension-seo-20261109.
+
+Control final: health3003/proxy4175 yportal200, consultas nuevas anónimas401; despachos locales no habilitados ymodo prueba conservado, sincorreos. Nuevefixtures deSelectores retirados/auditados (incluido menú oculto ysubenlace),0objetosStorage nuevos. Auxiliares3004/4176 propios retirados, sesiones propias cerradas; habituales3003/4175 disponibles, pausa finalizada yedición habilitada. No máscambios funcionales previstos enesta tanda. E8.5 abierto/revisión manual pendiente; conservar rendimiento/pico3min, seguridad, HTTPS/Plesk/Linux yrestauración aislada definitivaBD+Storage antesE10. Sin nuevosalcances/I2/H1/Node→RPC/H2–H4/E9, push/merge/producción.
+
+## Selectores extendidos (09/11/2026; detalle de primera unidad)
 
 Autorizados extensión, SEO estructurado y ajustes menores. Selectores implementados/comprobados, pendientes del propietario: motor remoto compartido; ocho referencias de Catálogo; Empresas en Sucursal/Lead y Contactos por empresa; Empresas/Tipos de sección y destinos Menús/Footer/Subenlaces CMS. Contratos opcionales de lectura Categorías(empresaId/padresActivos) y Contactos(empresaId/excluirEliminados) filtran antes de count/página, sin esquema/permisos nuevos. Defaults y excepción de producto directo inactivo preservados. Responsable IAM mantiene su lista/reglas existentes. No recorrer todas las páginas para simular búsqueda; fallback no consultable explícito. Wrapper del piloto conservado.
 

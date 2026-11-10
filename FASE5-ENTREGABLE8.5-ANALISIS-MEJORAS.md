@@ -1,4 +1,10 @@
-## Estado vigente — Extensión de selectores (09/11/2026)
+## Estado vigente — Selectores, SEO y ajustes menores (09/11/2026)
+
+Extensión de selectores implementada/comprobada en2741477, pendiente manual. S05ahora implementado dentro de la SPA: Organization/BreadcrumbList/Place desde datos públicos existentes, sin nuevas consultas/datos comerciales inventados. Un único JSON-LD actualizado y retirado en privado/error/ausencia; noindex conservado. Comprobado DOM/API real, no HTML inicial ni Google/previsualizadores/hosting. Sigue pendiente la verificación de esos límites en validación de publicación. Fuentes oficiales, matriz y ocho pruebas en E8.5; no SSR/prerender ni indexación activados.
+
+Ajustes menores comprobados: contención de Crear lead en extensión y logos que recuperan visibilidad al cambiar una URL fallida. No rediseño ni sustitución de imágenes. Servicios habituales disponibles, auxiliares retirados, pausa finalizada; E8.5 abierto a revisión manual. No se abren nuevos bloques ni se reatribuyen aprobaciones anteriores.
+
+## Extensión de selectores (09/11/2026; detalle)
 
 Autorización posterior incluye selectores/SEO/ajustes menores. Extensión selectores implementada/comprobada, pendiente del propietario: Catálogo ocho referencias, Empresas/Contactos CRM y fuentes/destinos CMS con scope de empresa/producto. Motor único con selección y borradores preservados; lectura opcional scoped antes de total/página en Categorías/Contactos, sin migración ni permisos nuevos. Se eliminaron recorridos de todas las páginas en los selectores afectados; IAMResponsable conserva su lista autorizada/reglas sin cambio. La excepción histórica del producto directo inactivo permanece. No implica una búsqueda global nueva para referencias sin contrato consultable.
 
@@ -58,6 +64,7 @@ Esta sección actualiza estados, no crea otro plan ni entregable. H1 concluido, 
 | V09 / presentación pública | Implementado y comprobado09/11 en Catálogo, propietario pendiente; sin rediseño general ni imágenes nuevas |
 | Cosmética no impeditiva restante | Aplazada: no uniformidad/rediseño general, animaciones ni nuevas imágenes masivas |
 | Selectores con búsqueda local explícita/Cargar más | Extensión implementada/comprobada Catálogo/CRM/CMS, pendiente del propietario. Referencias sin consulta global y lista autorizada de Responsables IAM conservadas explícitamente; no afirmar extensión universal |
+| S05 / SEO estructurado | Implementado/comprobado en cliente, pendiente de revisión y validación externa/publicación. HTML inicial sin JSON-LD; no indexación ni rich results acreditados |
 | E9/E10 y límites operativos | Preparación local documentada, sin despliegue/corte. Falta Plesk real, HTTPS/privados, Auth/BD production segura, restauración aislada y pendientes de seguridad; no ocultarlos con cosmética |
 
 La correspondencia se hace por comportamiento y bloque consolidado; los N01–N04 históricos conservan su contexto original y no se reutilizan como identificadores de esta tanda. [Implementación, archivos, pruebas y revisión manual](FASE5-ENTREGABLE8.5.md#cierre-técnico-de-pendientes-esenciales-c85-3--c85-4-y-preparación-e9-06112026):25tests SQL efímeros reales; permisos IAM reales con datos sintéticos; tres rutas HTTP con sesión/auditoría dobladas;24combinaciones Edge administrativo más borrador409 y4públicas **con API simulada**, no persistencia remota ni Chrome conectado. Tipos/build aprobados y lint sin hallazgos nuevos frente a HEAD, no lint global limpio. Revisión manual de los recorridos nuevos pendiente, E8.5 abierto.
@@ -647,7 +654,7 @@ Actualización V03: V01, V10 y V02 cerrados por confirmación manual expresa del
 | N08 / K | Runbook de respaldos propuesto; pendiente | Restauración aislada definitiva BD+Storage previa a producción sigue obligatoria |
 | S01–S03 | Metadatos/dominio/indexación pendientes | Sin SSR ni cambios de arquitectura/hosting implícitos |
 | S04 / V08 | SEO HTTP previo pendiente; incoherencia enlace humano confirmada |«Mapa del Sitio» lleva a /branches; decisión editorial antes de crear índice nuevo |
-| S05 | Datos estructurados propuestos, aplazables | Solo datos reales, sin garantías de resultados enriquecidos |
+| S05 | Implementados en cliente bajo autorización posterior; especificación histórica abajo conservada | Solo datos reales; pendientes HTML inicial/validación externa, sin garantías de resultados enriquecidos |
 | V10 | Cerrado: aprobación manual del propietario24/10/2026 | Avatar privado IAM, fuente única existente; Edge aislado/API/Storage reales y fallos inducidos diferenciados; sin migración |
 | V01 | Cerrado: aprobación manual del propietario24/10/2026 | Formulario Empresas móvil, preparación aislada/pausa autorizada; pruebas y límites en sección V01 del informe E8.5 |
 | V02 | Cerrado: aprobación manual del propietario24/10/2026 | Solo CSS del portal; no se atribuye confirmación manual a automatización Chrome |

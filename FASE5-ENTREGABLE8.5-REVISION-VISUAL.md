@@ -1,5 +1,9 @@
 # E8.5 · Revisión visual general y lotes
 
+## Actualización · SEO estructurado y ajustes menores (09/11/2026)
+
+SEO incorporado sin rediseño: datos estructurados de empresa/migas/sucursales desde contenido real, solo después deJS ycon noindex conservado. No prueba de Google/HTML inicial/hosting. Ajuste de logos públicos conserva dimensiones/nombre y permite recuperar URL nueva tras fallo; fallo deimagen simulado enReact, noStorage modificado.8pruebas y7rutas Edgeaislado/APIreal enisolado+habitual, sinChromeconectado. Desborde real deCrearLead corregido enunidad deSelectores. Ambas unidades pendientes delpropietario, E8.5 abierto; evidencias ylímites eninforme principal, estado único enanálisis. Pausa finalizada y3003/4175 disponibles.
+
 ## Actualización · Extensión de selectores (09/11/2026)
 
 Implementada/comprobada en Catálogo, CRM y CMS, pendiente de revisión manual. Reutiliza motor del piloto, conserva UI/validaciones/slug/borradores y añade total/páginas reales; filtros por empresa/producto en servidor. Se corrigió desborde de Crear lead encontrado a390claro (formulario/selectorResponsable/pie), sin rediseño. Edge aislado/API real24combinaciones, ambos temas y cuatro anchos; muestra habitual12y guardados sintéticos reales con persistencia/limpieza auditada. Fallos/permisos inducidos con dobles separados de API real; no Chrome conectado. Detalle, archivos y límites en E8.5; estado único en análisis. SEO y ajustes menores se verifican por separado, E8.5 abierto.

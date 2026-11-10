@@ -14,7 +14,7 @@ function DetalleSucursal({ sucursal }: { sucursal: SucursalPublica }) {
  const ubicacion = ubicacionSucursal(sucursal)
  const telefono = telefonoSucursal(sucursal.telefono)
  const correo = correoSucursal(sucursal.email ?? '')
- return <details className="sucursales-publicas-tarjeta" onToggle={evento => setAbierta(evento.currentTarget.open)}>
+ return <details data-sucursal-publica={sucursal.id} className="sucursales-publicas-tarjeta" onToggle={evento => setAbierta(evento.currentTarget.open)}>
   <summary>
    <MapPin aria-hidden="true" size={24}/>
    <div className="sucursales-publicas-resumen">
