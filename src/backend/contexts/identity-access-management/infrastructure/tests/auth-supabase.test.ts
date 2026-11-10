@@ -81,8 +81,8 @@ test('cambio de clave concurrente invalida la comprobación remota previa',async
     await assert.rejects(new PrismaMiPerfil(db,auth).cambiarClave(id,'anterior','NuevaClaveLarga123!'),/Contraseña actual incorrecta/)
     assert.equal(escritura,false)
 })
-test('configuración rechaza Supabase en producción y proyecto antiguo',()=>{
-    assert.throws(()=>configurarAuth({IAM_AUTH_PROVIDER:'supabase',NODE_ENV:'production'}),/solo para desarrollo/)
+test('configuración rechaza producción incompleta y proyecto antiguo',()=>{
+    assert.throws(()=>configurarAuth({IAM_AUTH_PROVIDER:'supabase',NODE_ENV:'production'}),/destino operativo y clave privada/)
     assert.throws(()=>configurarAuth({IAM_AUTH_PROVIDER:'supabase',SUPABASE_URL:'https://qbanemsoqugelrgrynms.supabase.co',SUPABASE_SECRET_KEY:'ficticia'}),/proyecto nuevo/)
 })
 test('PKCE: desafía/verifica, firma comprobante, rechaza alteración y revoca sesión de recuperación (HTTP simulado)',async()=>{

@@ -2,6 +2,59 @@
 
 Estado: preparación local completada y verificada en Windows. Compatibilidad Plesk/Linux NO comprobada.
 
+## Validación técnica local y recuperación SQL · 10/11/2026
+
+La ampliación actual autoriza validación local de seguridad, SEO técnico y restauración aislada. No autoriza activar Node, modificar raíces/HTTPS/DNS, subir archivos ni cortar producción. El resto del procedimiento histórico se conserva; este apartado actualiza los pendientes. Resultado detallado en FASE5-ENTREGABLE8.5.md y estado vigente en CONTINUIDAD-CODEX.md.
+
+### Respaldo y recuperación reproducibles
+
+Desde la raíz del proyecto, con herramientasPostgreSQL instaladas(PG_DUMP_PATH) y configuración privada autorizada, nunca desde public ni desde el proceso web:
+
+```powershell
+node scripts/recuperacion/respaldo-operativo.mjs
+node scripts/recuperacion/restaurar-aislado.mjs backup/validacion-tecnica/corte-20261110-xkgx1x
+```
+
+El primer comando crea **otro directorio de corte nuevo**, no sobrescribe el indicado en el ejemplo. El segundo debe recibir esa carpeta exacta y completa, con manifiesto; comprueba hashes antes de crear destino y NO admite una URL de BD. No ejecutarlo nuevamente por rutina sobre el corte ya comprobado. Herramientas administrativas locales excluidas del runtime/release; `pnpm build` sigue siendo el único comando de preparación del paquete y no se conecta a una base.
+
+El corte comprobado es `backup/validacion-tecnica/corte-20261110-xkgx1x`, fechaUTC10/11/2026 12:55:35–12:58:59. Contiene **scripts.sql reales**:
+
+- `base_datos.sql`: esquema, datos, funciones, índices, restricciones, ACL ysecuencias de public,cc_stage,cc_stage_auth,cc_iam,cc_catalogo,cc_cms,cc_crm,cc_comun,cc_h1,auth,storage. Es privado y sensible; no se incorpora aGit ni se sube aPlesk.
+- `roles.sql`: roles/grants para recuperación local, todosNOLOGIN ysin passwords; `extensiones.sql`: uuid-ossp/pgcrypto. No son instrucciones para cambiar roles del origen.
+- `restaurar.sql`: incluye guardsSQL,roles,extensiones ybase_datos; psql single-transaction/ON_ERROR_STOP. Guard exigeBDnueva con nombrealeatorio,usuarioespecífico,loopback ymarcador; rechaza destino con esquema operativo existente. `DROP SCHEMA public` afecta solo al esquema vacío de esa nuevaBD y no usaCASCADE.
+- `manifiesto.json`, `seguridad.json`, `storage.json`, `referencias.json` y `objetos/`: hashes, tamaños, relaciones, permisos ybinarios. Mantenerlos juntos yprivados; no adjuntarlos al chat.
+
+Restauración local real aprobada en `backup/validacion-tecnica/restaurado-gsdZal`:126tablas/23.674filas,64secuencias,59políticas,126ACL/RLS,131FK/0sinvalidar.172archivos(170públicos/2privados),87.045.451bytes ySHA256idénticos.0referencias operativas faltantes;3URLhistóricas en auditoría sin objeto actual conservadas como evidencia. DestinoPG18.6Windows/fuente17.11, cluster final detenido. No equivale aSupabasegestionado ni misma versión/Linux; no se restauró nada en el ensayo activo. Los intentos de comprobación previos y sus fallos están documentados, no eliminados.
+
+Para recuperar de verdad en un futuro destino Supabase: **no ejecutar este SQL completo sobre Auth/Storage administrados**. Primero identificar/versionar un destino nuevo compatible y procedimiento oficial del proveedor. Coordinar restauración de esquemas propios, políticas/grants y referencias; recuperar objetos mediante API/S3 con bucket/nombre/tipo/tamaño/hash del manifiesto, sin hotlink, sobrescritura ni limpieza global. Recrear configuración/Secrets por canalprivado y comprobar realmente Auth/StorageHTTP yTLS allí. Esta fase gestionada no se ejecutó ni se contrató un destino nuevo. El respaldo dePostgreSQL no contiene los binarios deStorage, conforme a la [documentación de respaldos deSupabase](https://supabase.com/docs/guides/platform/backups)(consulta10/11/2026).
+
+AntesE10: pausar/coordinarlas escrituras para el corte definitivo, hacer copia **actualizada**SQL+Storage, restaurar/conciliar ese mismo corte, verificar copia cifrada fuera del equipo y custodiar por separado Secrets/configuración y claves de tokens cifrados de la cola. No arrancar workers/restaurar como válidas sesiones históricas ni reenviar correos entregados/ambiguos. Este ensayo fechado no permite retroceder datos posteriores. La credencial debackupactual espostgres(privilegiada) yla deStorageesservidor: no trasladarlas al proceso web; runtime/Authsiguen limitados e independientes. Mode0600es una solicitudPOSIX, no prueba deACLNTFS: verificar acceso debackup/copia externa por el propietario, no compartir ni publicar los archivos.
+
+### Seguridad: listo para revisar y bloqueos antes de publicar
+
+Lecturas SQL con roles reales yTLS:sin administración heredable, ni acceso aAuthcrudo/staging;89tablas sin CRUDAPIanon/authenticated y auditoría inmutable para runtime.287operacionesportal401sin sesión conappreal/inject. H1 sigue revocado al público. StorageprivadoHTTPanónimo400/firmado200 para sus2objetos; público200. Advisor43INFO RLSsinpolítica sin exposiciónAPI en las tablas revisadas,1WARN de protección decontraseñas filtradas pendiente. Evidencias privadas enbackup/validacion-tecnica; no hubo cambio deprivilegios/Auth/SMTP.
+
+**Bloqueo detectado:** auditoría del lock/manifiesto runtime existente:7paquetes(2high,4moderate,1low),0critical. Sharp0.34.5 ystaticvíaSwagger, además defast-uri,glob,minimatch,SwaggerUIyFastify; detalle/rangos/fuentes en E8.5. Revisar/corregir con actualizaciones dirigidas y equivalencia de lock antes de publicar. No hubo audit fix ni actualización automática; estar desactivado Swagger enproductionmitiga su ruta, no elimina dependencias vulnerables. El auditpnpmgeneral da21avisos de un conjunto distinto.
+
+44pruebas dirigidas únicas pasaron; los proveedores/PKCE,superadmin/conflictos,cookiesSecure yfallosusan dobles oinject. No atribuirles revocación/expiración/recuperación end-to-end real. Recuperación4175configurada pero no repetida; expiración remota,JWTauthenticatedporHTTP,HTTPS/proxy/cookies yseparación de privadosenhosting quedan por comprobar. No se envía correo para cerrar estos puntos sin autorización de la prueba correspondiente. Producción exige CONTACT_MAIL_MODE=prueba yambosdespachos=0explícitos; el desarrollo conservaflagsprivados0y no habilita envíos.
+
+### Matriz SEO de despliegue
+
+| Rutas / recurso | HTML inicial comprobado del paquete actual | Después deJS / fuente | Criterio pendiente para publicación |
+|---|---|---|---|
+| Inicio y rutas públicas de catálogo/contenido | Título genérico,langes-BO,noindex,nofollow; sin description/canonical/OG/Twitter/JSON-LDespecíficos | CMS/CRM,datos publicados yh1 por propietario único deetiquetas; Organization/Breadcrumb/Place según contenido | Elegir alcance de previews sinJS y metadatosiniciales. No prometer que todoslosrobots renderizanJS. NoSSR/prerender automáticamente |
+| Portal,recuperación,suscripción | MismoHTMLinicial noindex | Privadosnoindex,nofollow;sin canonical/JSON-LDprivado | Conservar exclusión inicial yservidor; noindexno es autenticación. No consumir tokens reales para probar SEO |
+| Búsqueda/recursos ausentes | HTMLSPAgenérico | Omitir canonical/marcado enausencia/error conforme a pruebasDOM | Verificar404/410reales,API ySPA; previewlocaldevuelve200enrutainexistente, no acredita respuestaPlesk |
+| robots.txt |200local,Disallowvacío; permiterastrearparaver noindex | No haymutaciónJSde robots | Mantenerensayonoindex; no bloquearrastreo y asumir que elrobot leerálaetiqueta. Definirrobotsdepublicaciónporentorno |
+| sitemap.xml | No generado enpublicactual | No mecanismo depublicación vigente | PrepararlistaURLcanónicas/publicadas y excluirprivadas/búsqueda/retiradas. Hacerlo enbackend/tareaoperativa autorizada, no conectarbuildaBDporcrear sitemap |
+| Canonical/OG/imágenes | Ausentes porpágina enHTMLinicial | URLsHTTPS,origenfinalprevisto,no localhost/URLsfirmadas;valoresCMSvalidos | VerificarHTTPfinal,sin metadatosdelregistroanterior,unadirectivacoherente,www/naked/redirecciones sinbucle,imágenes accesiblesa crawlers |
+
+PruebaHTTPreal de **previewlocal** efímero,8rutas,sinbrowser:200yHTMLgenérico/noindexen todas, incluidarutainexistente. PruebasDOM:3casos deunicidad,URLsseguras,cambiosderuta yprivacidad aprobados. NoChrome conectado,crawler,SearchConsole,RichResults niPlesk. Efectosdehosting,TLS,headers,redirecciones yfiltrodefallback siguen pendientes.
+
+Para autorizar indexación posteriormente: primero decidir/resolverHTMLinicial y404/sitemap, luego quitarnoindex **solo de públicas productivas** desdeuna configuración explícita aprobada. Googlepuede omitirrenderizado alver noindexinicial; retirarloporJSno es unplan fiable. Los previews que noejecutanJSnecesitan metadatosiniciales. Alternativas: contenidoestático controlado,HTMLporrutaenNodeo prerender acotado; cada una requiere propuesta/compatibilidad, no está implementada. No renovar arquitectura sin decisión.
+
+Fuentes oficiales consultadas el 10/11/2026: [SEO JavaScript de Google](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [noindex y rastreo](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [acceso a Storage](https://supabase.com/docs/guides/storage/security/access-control). Los servicios habituales 3003/4175 permanecen detenidos; el preview local y los clusters propios finalizaron. No se modificó Plesk ni producción.
+
 ## Transición local a E9 — estado vigente 07/11/2026
 
 Se conserva frontend + backend Node en Plesk y PostgreSQL/Auth/Storage/Edge de Supabase. H1 terminó evaluado y no promovido, con ejecución pública revocada; no forma parte de la salida habitual. Node→RPC y H2–H4 aplazados, sin propuesta de activarlos como próximo paso. Esta actualización prepara instrucciones; no ejecuta E9 en hosting ni autoriza el corte E10.
