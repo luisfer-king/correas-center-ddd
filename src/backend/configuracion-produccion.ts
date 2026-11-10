@@ -11,6 +11,9 @@ export function rechazarConfiguracion(mensaje: string): never {
 
 /** Validación previa al puerto/BD: no interpreta metadatos de usuarios ni cambia permisos. */
 export function validarProduccion(env: NodeJS.ProcessEnv) {
+  if(env.WEB_PUBLIC_URL && env.WEB_PUBLIC_URL!=='https://correascenter.com')rechazarConfiguracion('WEB_PUBLIC_URL debe ser el dominio público final autorizado')
+  if(env.WEB_INDEXABLE!==undefined&&!['0','1'].includes(env.WEB_INDEXABLE))rechazarConfiguracion('WEB_INDEXABLE admite únicamente 0 o 1')
+  if(env.WEB_INDEXABLE==='1'&&(env.NODE_ENV!=='production'||env.PORTAL_ORIGIN!=='https://correascenter.com'||!env.WEB_PUBLIC_DIR))rechazarConfiguracion('Indexación requiere production, origen final HTTPS y directorio público explícito')
   if (env.NODE_ENV !== 'production') return
   if (env.IAM_AUTH_PROVIDER !== 'supabase' || env.IAM_DATABASE_TARGET !== 'operativo')
     rechazarConfiguracion('Producción requiere IAM_AUTH_PROVIDER=supabase e IAM_DATABASE_TARGET=operativo')

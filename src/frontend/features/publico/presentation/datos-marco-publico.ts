@@ -2,11 +2,8 @@ import type { DatosMarcoPublico } from '../api/cliente-marco-publico'
 import type { GrupoPublico, VistaPublica } from '../../../../shared/vista-publica'
 import { enlacePublico } from '../../../../shared/publico/rutas'
 export function normalizarRutaPublica(ruta: string) { return ruta.split(/[?#]/)[0].replace(/\/+$/, '') || '/' }
-export const paginasPublicas = [
- { ruta: '/', nombre: 'Inicio' }, { ruta: '/products', nombre: 'Productos' }, { ruta: '/applications', nombre: 'Industrias' },
- { ruta: '/services', nombre: 'Servicios' }, { ruta: '/about', nombre: 'Nosotros' }, { ruta: '/branches', nombre: 'Sucursales' },
- { ruta: '/contact', nombre: 'Contacto' }, { ruta: '/privacy', nombre: 'Privacidad' }, { ruta: '/terms', nombre: 'Términos y condiciones' }, { ruta: '/search', nombre: 'Buscar' },
-]
+import {paginasSeoPublicas as paginasPublicas} from '../../../../shared/publico/seo-documento'
+export {paginasPublicas}
 export function vistaParaNavigation(datos: DatosMarcoPublico): VistaPublica {
  const menus: VistaPublica['menus'] = { Producto: [], Aplicacion: [], Servicio: [] }
  for (const m of datos.menus) {

@@ -32,6 +32,8 @@ import { registrarLecturasPorSolicitud } from './shared/infrastructure/lecturas-
 import { registrarInicioPortal } from './composition/inicio-portal.js';
 import { registrarDiagnosticoHttp } from './diagnostico-http.js';
 import { rechazarConfiguracion, validarProduccion } from './configuracion-produccion.js';
+import {componerSeoPublico} from './composition/seo-publico.js';
+import {registrarWebPublica} from './shared/presentation/web-publica.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
   if (!pruebas) validarProduccion(process.env);
@@ -177,7 +179,15 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
   // CMS público: vista inicial v1
   if (db) registrarRutasPublicasCms(app, componerCmsPublico(db), empresaPublicaDesdeEntorno());
 // Fase 4, entrega 1: consultas públicas por contexto, sin sesión IAM.
-  if (db || pruebas?.publico) await app.register(async scope => registrarPublicacion(scope,
-    pruebas?.publico ?? componerPublicacion(db!), pruebas?.empresaPublicaId ?? empresaPublicaDesdeEntorno(), config.origen));
+  const publicacion=pruebas?.publico ?? (db ? componerPublicacion(db) : undefined);
+  if(publicacion){
+    const empresaId=pruebas?.empresaPublicaId ?? empresaPublicaDesdeEntorno();
+    await app.register(async scope=>registrarPublicacion(scope,publicacion,empresaId,config.origen));
+    if(process.env.WEB_PUBLIC_DIR){
+      const base=process.env.WEB_PUBLIC_URL ?? 'https://correascenter.com';
+      const indexable=process.env.NODE_ENV==='production'&&process.env.WEB_INDEXABLE==='1';
+      await registrarWebPublica(app,{directorio:process.env.WEB_PUBLIC_DIR,base,publicacion:indexable,seo:componerSeoPublico(publicacion,empresaId,base,indexable)});
+    }
+  }
   return app;
 }

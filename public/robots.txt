@@ -1,3 +1,4 @@
 User-agent: *
 Disallow:
 # Ensayo: el HTML incluye noindex; no constituye control de acceso.
+# En Plesk Node decide por entorno y publica el sitemap solo al autorizar indexacion.

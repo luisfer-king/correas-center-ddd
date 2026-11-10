@@ -1657,3 +1657,7 @@ público y episodio extremo; esta mejora visual no demuestra una mejora temporal
 ### Cierre de la unidad N04 (24/10)
 
 Ensayo remoto: gamas3/4, filas20–43 y44–46,7columnas/84celdas,27descripciones nulas verificadas.16casos Edge aislado/API real; no Chrome conectado ni aprobación humana. Datos permanentes, sin limpieza de originales. Fallos reales503/P2028 con72y4celdas, rollback/versiones comprobados y carga reanudada en lotes3/2; R03/D continúa pendiente, no se atribuye pico3min. Manifiesto técnico sin secretos y evidencias privadas; detalle/fuentes/matriz en FASE5-ENTREGABLE8.5-AMPLIACION-PUBLICA.md. En ese corte PowerGrip GT estaba pendiente de aclaración; resuelto en la actualización posterior, sin cerrar E8.5 ni anticipar revisión humana. Mantener V03 pendiente y los cierres humanos V01/V02/V10.
+
+## Estado de bloqueos locales y SEO · 10/11/2026
+
+Corrección dirigida de dependencias (0c71110), copia de estructura de gamas atómica sin P2028 en los casos aislados medidos (5e6e51d) y entrega de metadatos iniciales, robots/sitemap y .htaccess implementados localmente. Matriz, pruebas, causas y límites vigentes en FASE5-ENTREGABLE8.5.md y PREPARACION-PLESK.md. Se conserva el plan, sin reabrir H1, H2–H4, Node→RPC o I2. Node26 comprobado en Windows no acredita Linux/Passenger. Pico histórico, seguridad y controles de producción mantienen los pendientes concretos; no afirmar cierre general ni nueva aprobación manual.

@@ -1,4 +1,4 @@
-import { esRutaPrivadaSeo, textoSeo, urlMetadatos } from './metadatos'
+import { esRutaPrivadaSeo, textoSeo, urlMetadatos } from './metadatos.js'
 
 export interface MigaEstructurada { nombre: string; ruta: string }
 export interface UbicacionEstructurada { id: string; nombre: string; direccion: string; telefono?: string }
