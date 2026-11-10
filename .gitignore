@@ -50,3 +50,6 @@ dist-ssr
 /release
 
 /src/backend/generated/prisma-operativo
+
+# Perfiles privados de navegador y caches de herramientas documentales
+/docs/masterclass/entrega/_tmp/
