@@ -18,11 +18,13 @@ test('producción explícita: válida y configuración incompleta/insegura recha
  assert.doesNotThrow(()=>validarProduccion({NODE_ENV:'development'}))
 })
 test('indexación es explícita y exclusiva del origen final; nunca habilita un ensayo',()=>{
- assert.doesNotThrow(()=>validarProduccion({...base,WEB_PUBLIC_URL:'https://correascenter.com',WEB_INDEXABLE:'0'}))
+ assert.doesNotThrow(()=>validarProduccion({...base,PORTAL_ORIGIN:'https://correascenter.com',WEB_PUBLIC_URL:'https://correascenter.com',WEB_INDEXABLE:'0'}))
  assert.throws(()=>validarProduccion({...base,WEB_INDEXABLE:'1'}),/Indexación/)
  assert.throws(()=>validarProduccion({...base,WEB_PUBLIC_URL:'https://correascenter.netlify.app'}),/dominio público final/)
  assert.throws(()=>validarProduccion({...base,WEB_INDEXABLE:'true'}),/0 o 1/)
- assert.doesNotThrow(()=>validarProduccion({...base,PORTAL_ORIGIN:'https://correascenter.com',WEB_PUBLIC_DIR:'public',WEB_INDEXABLE:'1'}))
+ assert.doesNotThrow(()=>validarProduccion({...base,PORTAL_ORIGIN:'https://correascenter.com',WEB_PUBLIC_URL:'https://correascenter.com',WEB_PUBLIC_DIR:'public',WEB_INDEXABLE:'1'}))
+ assert.doesNotThrow(()=>validarProduccion({...base,PORTAL_ORIGIN:'https://www.correascenter.com',WEB_PUBLIC_URL:'https://www.correascenter.com',WEB_PUBLIC_DIR:'public',WEB_INDEXABLE:'1'}))
+ assert.throws(()=>validarProduccion({...base,PORTAL_ORIGIN:'https://www.correascenter.com',WEB_PUBLIC_URL:'https://correascenter.com'}),/coincidir/)
 })
 test('conexiones limitadas y TLS: directo/session admitidos; overrides y roles administrativos rechazados',()=>{
  for(const rol of['cc_operativo_runtime','cc_auth_backend']){

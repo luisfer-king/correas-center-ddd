@@ -1,5 +1,26 @@
 # Preparación de despliegue y compatibilidad Plesk
 
+## Evidencia del hosting y corrección de proxy/dominio · 11/11/2026
+
+Estado vigente: el propietario instaló 123 paquetes con npm ci en Linux x64/Node26.13.0 y comprobó health de compatibilidad por HTTPS. El proceso web (a diferencia del ejecutor npm del panel) recibe variables y secretos: diagnóstico privado de 15:47 UTC confirma conexiones runtime/Auth con CA, TLS verificado y rol sin super/bypass/createdb/createrole. Es una verificación SQL; no equivale a login/recuperación ni a todas las comprobaciones de grants del arranque operativo.
+
+Aplicación física confirmada: `/var/www/vhosts/correascenter.com/httpdocs/correas-center-20261111`; DocumentRoot es su subcarpeta public; CA en private/certs/ca.crt. Mantener archivos previos y secretos existentes. El propietario observó 403 en package.json/app.cjs y 404 en server/backend/main.js; evidencia proporcionada, no navegación del agente.
+
+El dominio sin www redirige a https://www.correascenter.com. Passenger está presente; socket observado 127.0.0.1, TLS termina antes de Node. La prueba HTTPS con X-Forwarded-Proto:http llega como `http, https`; HTTP con cabecera https redirige 301 a HTTPS. Fastify5.12.8 toma el último valor de protocolo desde un peer confiable. X-Forwarded-Host:prueba.invalid atraviesa el proxy sin saneamiento: no se debe confiar en él para la autoridad del sitio.
+
+Corrección local: hook temprano de producción descarta X-Forwarded-Host/Forwarded y exige Host igual al PORTAL_ORIGIN explícito (421 en discrepancia), antes de rutas y rate limits. No modifica Origin ni CSRF; no confía en todas las redes ni por número de saltos. URL pública admite exclusivamente los dos dominios HTTPS de Correas Center y debe coincidir con PORTAL_ORIGIN en producción. Default SEO/frontend actualizado a www, incluyendo metadatos tras navegación. Se mantiene WEB_INDEXABLE=0 y despachos apagados; no se modifican configuración CMS, URLs Auth ni hosting.
+
+### Antes del arranque operativo
+
+1. Completar prueba de X-Forwarded-For: copiar deploy/plesk/diagnostico-proxy.cjs (versión2) a la raíz de aplicación, reiniciar solo diagnóstico y realizar health normal y health con X-Forwarded-For:198.51.100.23. El JSON privado clasifica las IP sin guardar la IP del visitante. No afirmar seguridad de límites/auditoría hasta verificar cómo queda el último salto de esa cadena. No publicar el JSON.
+2. Después de comprobarlo y actualizar el paquete, configurar PORTAL_ORIGIN y WEB_PUBLIC_URL como https://www.correascenter.com, sin barra final. Conservar CA/credenciales/noindex/prueba. TRUSTED_PROXY_CIDRS candidato restringido a 127.0.0.1/32, todavía pendiente de la prueba IP; no activar app.cjs anticipadamente.
+3. Instalar actualización sin reemplazar private, node_modules o los diagnósticos locales. Conservar copia privada de archivos sustituidos para reversión. Los manifiestos/dependencias no cambiaron en esta corrección; no requiere repetir npm ci por ese motivo.
+4. Arranque operativo, cookies/CSRF, permisos, recuperación y encabezados host/proto/IP manipulados aún requieren pruebas reales en hosting. No se han cambiado secretos/Auth remotos ni realizado un corte operativo. El puerto predeterminado del diagnóstico es3102; el del main operativo3001: la compatibilidad de su arranque no se infiere solo del health del diagnóstico.
+
+Esta sección sustituye referencias anteriores al dominio sin www como único destino. Mantiene su historia; no habilita indexación ni certifica el resto de E9/E10.
+
+Validación local de esta unidad: 18 pruebas aprobadas (9 configuración/proxy/SEO; 9 hardening HTTP/IAM con dobles de aplicación y solicitudes inject, además del servidor HTTP local de SEO). En la primera regresión el arnés omitía Host y recibió el nuevo421; se añadió el Host sintético correcto para seguir verificando403 por protocolo, cookies Secure/HttpOnly/SameSite y docs cerradas, sin cambiar expectativas de seguridad. Tipos frontend/backend/emisión y pnpm build correctos; lint dirigido y sintaxis del diagnóstico correctos. Sin llamadas a datos reales ni reinicios de3003/4175 (sin listeners al comprobar). No se ejecutó la corrección en Plesk ni en Chrome del propietario. ZIP separado release/subida/correas-center-20261111-proxy-www.zip, auditado sin private/node_modules/docs/.env y con .htaccess; no sobrescribe el ZIP anterior. Diagnóstico versión2 se entrega separado para actualizar primero la comprobación, no para habilitar operación.
+
 ## Adaptación autorizada: contraseñas delegadas a Supabase Auth · 11/11/2026
 
 El propietario autoriza exclusivamente esta adaptación de IAM para retirar argon2 del runtime Plesk, no el resto de I2 ni H1/H2–H4. Bloqueo real informado por el propietario: npm ci de argon2 0.45.1 intenta compilar; Linux x64, glibc2.28, Node26.13.0, Python3.7.3, sin Python moderno/make/g++, gcc8.3.0. No se contrató ni solicitó una actualización del sistema. No cambiar Python/glibc, ignorar scripts globalmente ni trasladar node_modules Windows.

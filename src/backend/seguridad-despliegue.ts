@@ -1,4 +1,18 @@
 import { isIP } from 'node:net'
+import type { FastifyInstance } from 'fastify'
+
+/** Host es autoridad local explícita; X-Forwarded-Host no es saneado por este hosting. */
+export function protegerHostProduccion(app: FastifyInstance, origen: string) {
+  const esperado = new URL(origen).host.toLowerCase()
+  app.addHook('onRequest', async (req, reply) => {
+    delete req.headers['x-forwarded-host']
+    delete req.headers.forwarded
+    const host = req.headers.host?.toLowerCase()
+    if (host !== esperado && host !== `${esperado}:443`) {
+      return reply.code(421).send({ error: 'Dominio de solicitud no autorizado' })
+    }
+  })
+}
 
 /** Solo direcciones o redes explícitas; nunca confiar en cualquier emisor o número de saltos. */
 export function proxiesConfiables(valor?: string): false | string[] {

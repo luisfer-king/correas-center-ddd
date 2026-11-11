@@ -27,7 +27,8 @@ import type { SeguridadIam } from './contexts/identity-access-management/present
 import { exigirOrigen, exigirSesion } from './contexts/identity-access-management/presentation/seguridad-http.js';
 import { configurarAuth } from './contexts/identity-access-management/infrastructure/configuracion-auth.js';
 import { SupabaseIdentidades } from './contexts/identity-access-management/infrastructure/supabase-identidades.js';
-import { proxiesConfiables, solicitudParaLog } from './seguridad-despliegue.js';
+import { proxiesConfiables, solicitudParaLog, protegerHostProduccion } from './seguridad-despliegue.js';
+import { sitioPublicoPrevisto } from '../shared/publico/metadatos.js';
 import { registrarLecturasPorSolicitud } from './shared/infrastructure/lecturas-por-solicitud.js';
 import { registrarInicioPortal } from './composition/inicio-portal.js';
 import { registrarDiagnosticoHttp } from './diagnostico-http.js';
@@ -41,6 +42,7 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     'req.body.imagenBase64', 'req.body.avatarBase64', 'req.body.password', 'req.body.actual', 'req.body.nueva', 'req.body.code', 'res.headers.set-cookie'] },
     trustProxy: proxiesConfiables(process.env.TRUSTED_PROXY_CIDRS),
     ajv: { customOptions: { removeAdditional: false } } });
+  if (process.env.NODE_ENV === 'production') protegerHostProduccion(app, pruebas?.config.origen ?? process.env.PORTAL_ORIGIN!);
   registrarLecturasPorSolicitud(app);
   registrarDiagnosticoHttp(app);
   const origen = pruebas?.config.origen ?? process.env.PORTAL_ORIGIN ?? 'http://localhost:5173';
@@ -184,7 +186,7 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
     const empresaId=pruebas?.empresaPublicaId ?? empresaPublicaDesdeEntorno();
     await app.register(async scope=>registrarPublicacion(scope,publicacion,empresaId,config.origen));
     if(process.env.WEB_PUBLIC_DIR){
-      const base=process.env.WEB_PUBLIC_URL ?? 'https://correascenter.com';
+      const base=process.env.WEB_PUBLIC_URL ?? sitioPublicoPrevisto;
       const indexable=process.env.NODE_ENV==='production'&&process.env.WEB_INDEXABLE==='1';
       await registrarWebPublica(app,{directorio:process.env.WEB_PUBLIC_DIR,base,publicacion:indexable,seo:componerSeoPublico(publicacion,empresaId,base,indexable)});
     }

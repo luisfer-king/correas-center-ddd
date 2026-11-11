@@ -2,7 +2,8 @@ export interface SeoPaginaPublica { titulo?:string; descripcion?:string; imagen?
 export interface SeoPublico extends SeoPaginaPublica { urlSitio?:string; paginas?:Record<string,SeoPaginaPublica> }
 // Dominio final solicitado por el propietario; no habilita publicación/indexación.
 export const esRutaPrivadaSeo=(ruta:string)=>/^\/(portal|suscripcion)(\/|$)/i.test(ruta)
-export const sitioPublicoPrevisto='https://correascenter.com'
+export const sitioPublicoPrevisto='https://www.correascenter.com'
+export const esOrigenPublicoAutorizado=(valor:string)=>['https://correascenter.com',sitioPublicoPrevisto].includes(valor)
 export const textoSeo=(s:string)=>s.replace(/[\s\u200B-\u200D\uFEFF]+/g,' ').trim().slice(0,160)
 export function urlMetadatos(valor:string|null|undefined,base?:string):string|null {
  if(!valor?.trim())return null

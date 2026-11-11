@@ -69,8 +69,8 @@ test('HTTPS/proxy configurado: origen no confiable no falsifica protocolo; cooki
   const c=casos();c.iniciar={ejecutar:async()=>'ficticio'} as CasosIam['iniciar']
   const app=await createApp({casos:c,config:{origen:'https://portal.example',cookie:'__Host-test',secure:true}})
   try {
-    assert.equal((await app.inject({url:'/api/health',remoteAddress:'198.51.100.9',headers:{'x-forwarded-proto':'https'}})).statusCode,403)
-    const h={'x-forwarded-proto':'https',origin:'https://portal.example','x-portal-request':'1'}
+    assert.equal((await app.inject({url:'/api/health',remoteAddress:'198.51.100.9',headers:{host:'portal.example','x-forwarded-proto':'https'}})).statusCode,403)
+    const h={host:'portal.example','x-forwarded-proto':'https',origin:'https://portal.example','x-portal-request':'1'}
     const r=await app.inject({method:'POST',url:'/api/iam/sesion',remoteAddress:'127.0.0.1',headers:h,payload:{email:'prueba@example.com',password:'ficticia'}})
     assert.equal(r.statusCode,200);const cookie=String(r.headers['set-cookie']);assert.match(cookie,/Secure/);assert.match(cookie,/HttpOnly/);assert.match(cookie,/SameSite=Strict/i);assert.match(cookie,/Path=\//);assert.doesNotMatch(cookie,/Domain=/)
     assert.equal((await app.inject({url:'/api/docs/',remoteAddress:'127.0.0.1',headers:h})).statusCode,404)

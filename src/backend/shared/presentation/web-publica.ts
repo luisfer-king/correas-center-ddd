@@ -5,10 +5,11 @@ import {cabeceraSeo,insertarCabecera,metadatosDocumento,escaparHtml,robotsPagina
 import type {componerSeoPublico} from '../../composition/seo-publico.js'
 import {EmpresaNoPublicada} from '../application/lectura-publica.js'
 import {rechazarConfiguracion} from '../../configuracion-produccion.js'
+import {esOrigenPublicoAutorizado} from '../../../shared/publico/metadatos.js'
 
 const mime:Record<string,string>={'.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.gif':'image/gif','.svg':'image/svg+xml','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf'}
 export async function registrarWebPublica(app:FastifyInstance,d:{directorio:string;base:string;publicacion:boolean;seo:ReturnType<typeof componerSeoPublico>}){
- if(d.base!=='https://correascenter.com')rechazarConfiguracion('El documento público requiere el dominio final HTTPS autorizado')
+ if(!esOrigenPublicoAutorizado(d.base))rechazarConfiguracion('El documento público requiere el dominio final HTTPS autorizado')
  let root:string,html:string
  try{root=await realpath(resolve(d.directorio));html=await readFile(resolve(root,'index.html'),'utf8')}catch{return rechazarConfiguracion('Falta index.html en WEB_PUBLIC_DIR; compila y revisa la raíz pública de la release')}
  const limiteSitemap=app.createRateLimit({max:5,timeWindow:'1 minute',keyGenerator:req=>'sitemap:'+req.ip})
