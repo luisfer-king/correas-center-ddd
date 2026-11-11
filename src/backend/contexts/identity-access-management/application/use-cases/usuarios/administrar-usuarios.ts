@@ -1,5 +1,4 @@
 import type { AlmacenAvatares } from '../../ports/avatares.js'
-import { argon2id, hash } from 'argon2'
 import { Email } from '../../../../../shared/domain/value-objects.js'
 import { texto, uuid } from '../../../domain/iam-values.js'
 import type { RepositorioAdministracionUsuarios } from '../../ports/repositorio-administracion-usuarios.js'
@@ -9,7 +8,11 @@ import { ExigirPermiso } from '../autorizacion/exigir-permiso.js'
 export class AdministrarUsuarios {
     constructor(private readonly perfiles: RepositorioPerfiles,
         private readonly escritura: RepositorioAdministracionUsuarios, private readonly autorizar: ExigirPermiso,
-        private readonly avatares?: AlmacenAvatares) { }
+        private readonly avatares?: AlmacenAvatares,
+        private readonly prepararClave: (password:string)=>Promise<string> = async password => {
+            const a=await import('argon2')
+            return a.hash(password,{type:a.argon2id,memoryCost:19456,timeCost:2,parallelism:1})
+        }) { }
 
     private validar(datos: { nombreCompleto: string; email: string; telefono: string | null }) {
         return {
@@ -22,16 +25,13 @@ export class AdministrarUsuarios {
         await this.autorizar.ejecutar(actorId, 'iam.usuarios.create')
         const validos = this.validar(datos)
         if (datos.password.length < 12 || datos.password.length > 256) throw new Error('Contraseña inicial inválida')
-        const clave = await hash(datos.password, {
-            type: argon2id,
-            memoryCost: 19456, timeCost: 2, parallelism: 1
-        })
+        const clave = await this.prepararClave(datos.password)
         let avatarUrl: string | undefined
         if (datos.avatarBase64 !== undefined) {
             if (!this.avatares) throw new Error('Almacén privado de avatares no disponible')
             avatarUrl = await this.avatares.guardar(datos.avatarBase64)
         }
-        return this.escritura.crear({ ...validos, hash: clave, ...(avatarUrl ? { avatarUrl } : {}) }, actorId)
+        return this.escritura.crear({ ...validos, hash: clave, ...(avatarUrl ? { avatarUrl } : {}) }, actorId, datos.password)
     }
 
     async editar(actorId: string, id: string, datos: {
@@ -45,12 +45,10 @@ export class AdministrarUsuarios {
         const perfil = await this.perfiles.buscarPorId(uuid(id))
         if (!perfil || perfil.estado === 'eliminado') throw new Error('Usuario no encontrado')
         const hashNuevo = datos.password === undefined ? {} : {
-            hash: await hash(datos.password, {
-                type: argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1,
-            })
+            hash: await this.prepararClave(datos.password)
         }
         const actualizado = await this.escritura.actualizar(id, { ...this.validar(datos), ...hashNuevo }, perfil.actualizadoEn, actorId)
-        if (datos.password !== undefined) await this.escritura.sincronizarClave?.(id, datos.password)
+        if (datos.password !== undefined) await this.escritura.sincronizarClave?.(id, datos.password, hashNuevo.hash)
         return actualizado
     }
 

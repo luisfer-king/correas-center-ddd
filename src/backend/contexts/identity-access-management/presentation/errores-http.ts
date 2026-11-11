@@ -12,6 +12,7 @@ export function registrarErroresIam(app: FastifyInstance) {
         if ([400,413,415].includes(fallo.statusCode ?? 0)) return reply.code(fallo.statusCode!).send({ error: 'Solicitud inválida' })
         if (fallo.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas solicitudes' })
         const msg = fallo.message
+        if(msg === 'Contraseña nueva inválida: Supabase Auth admite hasta 72 bytes UTF-8') return reply.code(400).send({error:msg})
         if (msg === 'Sesión inválida' || msg === 'Credenciales inválidas' || msg === 'Recuperación inválida') {
             return reply.code(401).send({ error: msg })
         }

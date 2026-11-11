@@ -1,5 +1,10 @@
 ## Estado vigente · Revisión esencial de E8.5 (10/11/2026)
 
+## Contraseñas Supabase sin argon2 en Plesk · 11/11/2026
+
+Adaptación acotada autorizada por el propietario, no el resto de I2/H1/H2–H4. Código aislado y pruebas aprobadas: Supabase gestiona altas/cambios/recuperación; Node conserva IAM/sesiones/permisos/auditoría y operación pendiente con referencia opaca de versión, sin contraseñas persistidas ni migración. Local conserva Argon2 diferido; Plesk lo excluye y lock147 coincide con pnpm. SQL real efímero local/cc_iam y proveedor doble, SDK HTTP doble; login/consulta/cierre propios reales con compilado production sin Argon2 aprobados. No se cambiaron contraseñas reales, roles o configuración remota ni se enviaron correos. Paquete limpio Node26 Windows122paquetes y hook de aislamiento; hosting sigue pendiente. Alta/cambio/recuperación completa contra Auth real sintético aún pendientes. Detalle, incidentes de arnés y sesión residual revocada en IAM documentados en E8.5/PREPARACION-PLESK. Nuevo ZIPcorreas-center-20261111; no mezclar con instalación fallida anterior. Modo prueba/despachos0/noindex conservados. Documento de Examen de Grado lehi.docx apareció como trabajo ajeno en docs durante la tarea: conservar fuera del commit de IAM.
+
+
 ## Bloqueos locales y SEO de publicación · 10/11/2026 (estado vigente)
 
 Implementación local en copia aislada, sin cambios de datos, hosting, secretos ni configuración remota. Se conserva el ensayo en modo prueba y despacho apagado. Los resultados siguientes sustituyen exclusivamente los pendientes locales indicados; no cierran E8.5 ni acreditan Plesk.
@@ -1720,3 +1725,9 @@ Revisión breve del propietario: en http://localhost:4175/products abrir Trapezo
 ## Preparación de subida dentro de httpdocs · 10/11/2026
 
 Commit previo solicitado 1d74932 conserva documentos de docs (50 archivos con reorganizaciones), sin perfiles privados de navegador, cachés, dumps ni secretos. No se enviaron a un remoto. Paquete preparado en release/subida/correas-center-20261110.zip, una carpeta versionada con public/server separados. Destino previsto aplicación /httpdocs/correas-center-20261110 y documento /httpdocs/correas-center-20261110/public, sujeto a Plesk; no extraer backend con /httpdocs aún público. Procedimiento, efectos de interrupción, compat.cjs→app.cjs, configuración privada pendiente y reversión segura en el primer apartado vigente de PREPARACION-PLESK.md. Sin nuevas modificaciones funcionales, reinicios, escrituras remotas o cambios de hosting; no se repiten pruebas aprobadas ni build para empaquetar bytes ya compilados. Node26 Windows aprobado no acredita Linux/Passenger. E8.5/revisiones y pendientes de producción se conservan.
+
+### Estado final de incorporación local · 11/11/2026
+
+Build final del árbol activo aprobado, sin migraciones ni conexión a BD durante compilación. El preflight detectó SHA del lock distinto solo por CRLF/LF del worktree: la huella se normaliza a LF, manteniendo las147versiones/integridades sin cambios. Se incorporaron solo21archivos propios; el documento ajeno en docs se conserva sin añadirlo al commit. Antes de detener el backend habitual se verificaron0transacciones runtime abiertas y el PID/comando del proyecto. El puerto4175 ya estaba detenido.
+
+El comando para volver a arrancar3003 fue rechazado por la revisión automática de herramientas con el único motivo «blocked by policy». No se intentó eludirlo. **Backend3003 queda detenido, igual que frontend4175; no se declara disponible el portal local.** El propietario puede arrancar el backend desde la raíz con node --import tsx scripts/iniciar-backend-operativo.ts y, cuando responda su health, el frontend con node scripts/iniciar-frontend-operativo.mjs. Configuración privada conservada. Esta limitación no cambia la evidencia del compilado aislado que sí arrancó y pasó el login real antes de incorporar. Plesk continúa pendiente de la instalación del nuevo ZIP y de su diagnóstico real; no se accedió al hosting.

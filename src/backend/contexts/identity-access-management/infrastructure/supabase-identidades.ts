@@ -90,8 +90,8 @@ export class SupabaseIdentidades implements ProveedorIdentidades {
             const result = await this.admin.auth.admin.updateUserById(datos.id, { ...attrs, ...(datos.password ? { password: datos.password } : {}) })
             if (result.error) throw new Error('No se pudo sincronizar la identidad')
         } else {
-            if (!datos.hash || registro.rows[0]?.auth_user_id) throw new Error('Correspondencia de identidad en conflicto')
-            const result = await this.admin.auth.admin.createUser({ ...attrs, password_hash: normalizarHashArgon2(datos.hash), id: datos.id,
+            if ((!datos.hash && !datos.password) || registro.rows[0]?.auth_user_id) throw new Error('Correspondencia de identidad en conflicto')
+            const result = await this.admin.auth.admin.createUser({ ...attrs, ...(datos.password ? {password:datos.password} : {password_hash:normalizarHashArgon2(datos.hash!)}), id: datos.id,
                 app_metadata: { cc_iam_usuario_id: datos.id, cc_proyecto: proyectoAuth } })
             if (result.error || result.data.user?.id !== datos.id) {
                 const code = result.error?.code

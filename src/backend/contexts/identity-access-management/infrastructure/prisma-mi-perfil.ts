@@ -1,4 +1,4 @@
-import { argon2id, hash, verify } from 'argon2'
+import {hashLocal,verificarLocal,revisionClaveAuth} from './claves-iam.js'
 import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioMiPerfil } from '../application/ports/repositorio-mi-perfil.js'
 import { EventoAuditoria } from '../domain/evento-auditoria.js'
@@ -41,7 +41,7 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
                 !await this.auth.proveedor.verificarClave(actorId, cuenta.email, actual)) throw new Error('Contraseña actual incorrecta')
         }
         // Hash fuera de la transacción; revalidar la clave local o su versión dentro.
-        const hashNuevo = await hash(nueva, { type: argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 })
+        const hashNuevo = this.auth ? revisionClaveAuth(nueva) : await hashLocal(nueva)
         await this.db.$transaction(async (tx) => {
             const cuenta = await tx.usuario.findUnique({
                 where: { id: actorId }, select: {
@@ -50,7 +50,7 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
             })
             if (!cuenta?.encryptedPassword || cuenta.relPerfil?.estado !== 'activo' ||
                 (this.auth && cuenta.encryptedPassword !== versionClave) ||
-                (!this.auth && !await verify(cuenta.encryptedPassword, actual))) throw new Error('Contraseña actual incorrecta')
+                (!this.auth && !await verificarLocal(cuenta.encryptedPassword, actual))) throw new Error('Contraseña actual incorrecta')
             await tx.usuario.update({ where: { id: actorId }, data: { encryptedPassword: hashNuevo } })
             if (this.auth) await this.auth.pendiente(tx, actorId, true)
             await tx.sesion.updateMany({
@@ -63,6 +63,6 @@ export class PrismaMiPerfil implements RepositorioMiPerfil {
                 metadata: { operacion: 'iam.mi_perfil.cambiar_clave' }, creadoEn: new Date(),
             }))
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
-        if (this.auth) await this.auth.sincronizar(actorId, nueva, 'clave_propia')
+        if (this.auth) await this.auth.sincronizar(actorId, nueva, 'clave_propia', hashNuevo)
     }
 }

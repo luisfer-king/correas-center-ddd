@@ -1,5 +1,5 @@
 import Fastify from 'fastify'
-import argon2 from 'argon2'
+import {createClient} from '@supabase/supabase-js'
 import sharp from 'sharp'
 import { Pool } from 'pg'
 import { readFile } from 'node:fs/promises'
@@ -7,14 +7,13 @@ import { PrismaClient } from './generated/prisma/client.js'
 
 export async function iniciarCompatibilidad() {
   // No business routes, credentials or database access on HTTP requests.
-  const hash = await argon2.hash('dato-sintetico-compatibilidad')
-  if (!await argon2.verify(hash, 'dato-sintetico-compatibilidad')) throw new Error('argon2')
+  if(typeof createClient !== 'function')throw new Error('SDK Auth')
   await sharp({ create: { width: 1, height: 1, channels: 3, background: '#ffffff' } }).png().toBuffer()
   if (typeof PrismaClient !== 'function') throw new Error('Prisma generado')
   const app = Fastify({ logger: false })
   app.get('/api/health', async (_req, reply) => {
     reply.header('Cache-Control', 'no-store').header('X-Content-Type-Options', 'nosniff')
-    return { ok: true, modo: 'compatibilidad', nativas: true }
+    return { ok: true, modo: 'compatibilidad', nativas: true, autenticacion: 'supabase' }
   })
   const port = Number(process.env.PORT ?? process.env.API_PORT ?? 3102)
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Puerto inválido')

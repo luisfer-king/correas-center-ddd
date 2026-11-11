@@ -1,3 +1,4 @@
+import {revisionClaveAuth} from './claves-iam.js'
 import { ArchivosAvatares } from './almacen-avatares.js'
 import { PrismaAvatares } from './prisma-avatares.js'
 import { Avatares } from '../application/use-cases/perfil/avatares.js'
@@ -51,7 +52,7 @@ export function componerIam(db: PrismaClient, secret: string, issuer: string, au
     const usuarios = new PrismaUsuarios(db)
     const perfiles = new PrismaPerfiles(db)
     const administracionUsuarios = new AdministrarUsuarios(perfiles, new PrismaAdministracionUsuarios(db, auth),
-        new ExigirPermiso(new PrismaAutorizacion(db)), archivosAvatar)
+        new ExigirPermiso(new PrismaAutorizacion(db)), archivosAvatar, auth ? async password=>revisionClaveAuth(password) : undefined)
     const roles = new PrismaRoles(db)
     const permisos = new PrismaPermisos(db)
     const sesiones = new PrismaSesiones(db)

@@ -9,9 +9,9 @@ import type { GestorIdentidadesAuth } from './gestor-identidades-auth.js'
 
 export class PrismaAdministracionUsuarios implements RepositorioAdministracionUsuarios {
     constructor(private readonly db: PrismaClient, private readonly auth?: GestorIdentidadesAuth) { }
-    async sincronizarClave(id: string, password: string) { if (this.auth) await this.auth.sincronizar(id, password, 'clave_ajena') }
+    async sincronizarClave(id: string, password: string, revision?: string) { if (this.auth) await this.auth.sincronizar(id, password, 'clave_ajena', revision) }
 
-    async crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string; avatarUrl?: string }, actorId: string) {
+    async crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string; avatarUrl?: string }, actorId: string, password?: string) {
         const perfil = await this.db.$transaction(async (tx) => {
             await exigirPermisoEnTransaccion(tx, actorId, 'iam.usuarios.create')
             const cuenta = await tx.usuario.create({ data: { email: datos.email, encryptedPassword: datos.hash } })
@@ -31,7 +31,7 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
             }))
             return aPerfil(fila)
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
-        if (this.auth) await this.auth.sincronizar(perfil.id, undefined, 'usuario_crear')
+        if (this.auth) await this.auth.sincronizar(perfil.id, password, 'usuario_crear', datos.hash)
         return perfil
     }
 

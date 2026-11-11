@@ -1,5 +1,6 @@
 import { iniciarMedicionIdentidad, medirProveedorIdentidad, type MetricaIdentidad, type OrigenSincronizacion } from './diagnostico-identidades.js'
-import { argon2id, hash, verify } from 'argon2'
+import {revisionClaveAuth} from './claves-iam.js'
+import {esRevisionClaveAuth} from '../domain/revision-clave-auth.js'
 import { randomBytes } from 'node:crypto'
 import { Email } from '../../../shared/domain/value-objects.js'
 import type { Prisma, PrismaClient } from '../../../generated/prisma/client.js'
@@ -26,7 +27,7 @@ export class GestorIdentidadesAuth {
         const v = await this.db.identidadAuth.findUnique({ where: { usuarioId: id } })
         return Boolean(v && v.authUserId === id && v.proyecto === 'waeagbxknzkygvhpijcq')
     }
-    async sincronizar(id: string, password?: string, origen: OrigenSincronizacion = 'manual') {
+    async sincronizar(id: string, password?: string, origen: OrigenSincronizacion = 'manual', revision?: string) {
         const medicion = iniciarMedicionIdentidad(origen, this.observar)
         try {
             await this.db.$transaction(async tx => {
@@ -42,11 +43,12 @@ export class GestorIdentidadesAuth {
                     const p = cuenta.relPerfil
                     if (!p || !p.email || p.email !== cuenta.email) throw new Error('Correspondencia de identidad en conflicto')
                     const email = p.email
-                    if (password && (!cuenta.encryptedPassword || !await verify(cuenta.encryptedPassword,password))) throw new Error('Sincronización concurrente')
+                    if (password !== undefined && (!revision || cuenta.encryptedPassword !== revision || !esRevisionClaveAuth(revision))) throw new Error('Sincronización concurrente')
+                    if (identidad.sincronizarClave && esRevisionClaveAuth(cuenta.encryptedPassword) && password === undefined) throw new Error('Reingresa la contraseña para completar sincronización')
                     await medirProveedorIdentidad(medicion, () => this.proveedor.sincronizar({ id, email, verificado: Boolean(p.emailVerifiedAt),
                         activo: p.estado === 'activo' && !p.eliminadoEn,
                         ...(identidad.sincronizarClave && password ? { password } : {}),
-                        ...(identidad.sincronizarClave && cuenta.encryptedPassword ? { hash: cuenta.encryptedPassword } : {}) }))
+                        ...(identidad.sincronizarClave && cuenta.encryptedPassword && !esRevisionClaveAuth(cuenta.encryptedPassword) ? { hash: cuenta.encryptedPassword } : {}) }))
                     const ready = await tx.identidadAuth.updateMany({ where: { usuarioId: id, version: identidad.version },
                         data: { pendiente: false, sincronizarClave: false } })
                     if (ready.count !== 1) throw new Error('Sincronización concurrente')
@@ -88,10 +90,10 @@ export class GestorIdentidadesAuth {
     }
     async completarRecuperacion(code: string, verifier: string, nueva: string) {
         if (nueva.length < 12 || nueva.length > 256) throw new Error('Contraseña nueva inválida')
+        const clave = revisionClaveAuth(nueva)
         const id = await this.proveedor.comprobarRecuperacion(code, verifier)
         // Permitir recuperación también tras un fallo de sincronización de clave.
         if (!await this.vinculada(id)) throw new Error('Recuperación inválida')
-        const clave = await hash(nueva, { type: argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 })
         await this.db.$transaction(async tx => {
             const perfil = await tx.perfil.findUnique({ where: { id } })
             if (!perfil || perfil.estado !== 'activo' || perfil.eliminadoEn || !perfil.emailVerifiedAt) throw new Error('Recuperación inválida')
@@ -105,6 +107,6 @@ export class GestorIdentidadesAuth {
                 registroId: id, datosAnteriores: null, datosNuevos: null, ipAddress: null, userAgent: null,
                 metadata: { operacion: 'iam.recuperacion.completar' }, creadoEn: new Date() }))
         })
-        await this.sincronizar(id, nueva, 'recuperacion')
+        await this.sincronizar(id, nueva, 'recuperacion', clave)
     }
 }

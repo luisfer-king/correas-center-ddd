@@ -4,9 +4,11 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {parse}=createRequire(require.resolve('vite/package.json'))('yaml');
-const source=readFileSync('pnpm-lock.yaml','utf8');
+// Huella canónica: un checkout CRLF no cambia versiones ni integridades.
+const source=readFileSync('pnpm-lock.yaml','utf8').replace(/\r\n/g,'\n');
 const pnpm=parse(source);
 const manifest=JSON.parse(readFileSync('deploy/runtime/package.json'));
+assert.equal(manifest.dependencies.argon2,undefined,'Argon2 local no debe entrar en el runtime Plesk con Supabase Auth');
 const importer=pnpm.importers['.'];
 const visited=new Set(), overrides={}, expected=new Set();
 function visit(key) {
