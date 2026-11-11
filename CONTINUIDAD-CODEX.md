@@ -1,5 +1,13 @@
 ## Estado vigente · Revisión esencial de E8.5 (10/11/2026)
 
+## Autorización vigente: indexación pública y primera revisión de rendimiento · 11/11/2026
+
+Entrega:9pruebas pertinentes y build completo correctos; .htaccess nuevo también en release/plesk/public y copia txt en release/subida/htaccess-public-inicio-seo-cache.txt. Pendientes reales: aplicar archivo en Plesk, activar WEB_INDEXABLE=1 autorizado, comprobar HTML/sitemap/privado, obtener métricas de PageSpeed y diagnosticar lentitud de API/portal. No afirmar optimización global ni agentes sin JS comprobados. ZIP proxy-www anterior no contiene este ajuste: evitar restaurarlo encima.
+
+Propietario confirma login en Plesk e Inicio visual; APIhealth200JSON/sesiónsin cookie401. .htaccess faltaba en public y se subió manualmente; bucle308de raíz resuelto con THE_REQUEST en hosting. Agente encontró luego raíz estática684bytes/noindex mientras /__cc_page/entrega metadatos; corrige localmente DirectoryIndex/raíz explícita y conserva THE_REQUEST. JS principal gzip pero sin Cache-Control: cabecera immutable solo bundles versionados, no datos privados. Lecturas públicas únicas empresa/config/secciones3,7–4,2s, payloadspequeños; no prueban SQL ni tiempos de usuario ni explican lentitud portal/pico3min. Informes PageSpeed no legibles por herramienta web; Browser Use sin créditos; no inventar puntuaciones. Documentado en PREPARACION-PLESK.
+
+El propietario autorizó retirar ahora noindex exclusivamente público y publicar sitemap. WEB_INDEXABLE=1 se aplicará manualmente tras corregir/verificar raíz; mantener origen y URLwww, correo prueba/despachos0, portal/recuperación/suscripción noindex. NO constatar activación remota sin evidencia. Navegación de agentes pública con JS no implica cuerpo SSR ni acceso IAM; no se crea llms.txt como falsa solución, no se habilitan APIs privilegiadas ni H1. Cambios de código o arquitectura adicionales requieren diagnóstico/propuesta concreta; E8.5/E9con límites previos, sin declarar corte completo.
+
 ## Hosting: evidencia del propietario y corrección de proxy · 11/11/2026
 
 Validación de la corrección: 18 pruebas dirigidas aprobadas, lint y pnpm build con tipos/auditoría del paquete correctos. ZIP proxy-www separado, sin secretos ni node_modules; diagnóstico2 separado. La primera regresión requería Host explícito en el arnés de producción (421nuevo); corregido el arnés y conservadas las pruebas403/cookies/CSRF. No es prueba en hosting. Los puertos locales3003/4175 estaban sin listener; no se iniciaron procesos del portal ni se cambió su configuración.
