@@ -1,5 +1,11 @@
 ## Estado vigente · Revisión esencial de E8.5 (10/11/2026)
 
+## Capturas PageSpeed y correo no habilitado · 11/11/2026
+
+14capturas ya permiten leer laboratorio: móvil41/LCP17,9s/CLS0,893/TBT10ms, escritorio48/LCP3,4s/CLS0,922/TBT40ms, accesibilidad90/recomendaciones96/SEO61ambos; agentes0/2porCLS/árbol accesible, no por robots. Corregida explicación previa: rastreo/GoogleIA y categoría Lighthouse agentes son distintos; WebMCP experimental no se activa para resolver estos2fallos. Imágenes≈5.260KiBoptimizables sobre≈8.550KiB, falta geometría/estabilidad y erroresARIA; identificar nodos de paneles/trace antes de atribuir. Marco público espera datos y sustituye contenedor pequeño: candidato aCLS; hero ya tiene eager/high/dimensiones. Rendimiento portal/SQL/pico3minno explicado. Informe detallado incorporado a PREPARACION-PLESK. Aplicación remota del último .htaccess/WEB_INDEXABLE=1 no confirmada; pregunta pendiente.
+
+Correo sigue deliberadamente apagado, pero también faltan adaptaciones de producción: validarProduccion exige flags0/prueba; despacharContactos/Crm rechazan production, CRM usa cabecera test-only y enlaces Edge localhost4175. No instruir solo flags1: bloquearía arranque/no habilita flujo final. Preparar validación explícita, URL segura de Edge, diagnóstico agregado de outbox y configuración; ninguna liberación de cola ni prueba real sin autorización puntual de destinatario/contenido/cantidad. No se revisó SMTP remoto ni recepción en esta continuación; Auth correo separado. Sin cambios funcionales/BD/secretos/permisos/hosting; análisis documental, sin build repetido.
+
 ## Autorización vigente: indexación pública y primera revisión de rendimiento · 11/11/2026
 
 Entrega:9pruebas pertinentes y build completo correctos; .htaccess nuevo también en release/plesk/public y copia txt en release/subida/htaccess-public-inicio-seo-cache.txt. Pendientes reales: aplicar archivo en Plesk, activar WEB_INDEXABLE=1 autorizado, comprobar HTML/sitemap/privado, obtener métricas de PageSpeed y diagnosticar lentitud de API/portal. No afirmar optimización global ni agentes sin JS comprobados. ZIP proxy-www anterior no contiene este ajuste: evitar restaurarlo encima.
