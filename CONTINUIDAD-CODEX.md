@@ -1,3 +1,11 @@
+## Decisión vigente de Git y cierre de Fase 5 · 12/11/2026
+
+El propietario decide conservar el commit 0749938cd176af5438fd09bf7018119f3b2e5a9b y aplazar el push. No autoriza sustituir ahora el historial local por la copia saneada. Se conserva feature/fase-5 con su historia original; sin push, force-push, merge, git-flow finish, eliminación de rama ni tag de cierre. La copia saneada y el bundle original permanecen privados, sin publicarse ni aplicarse. La pregunta anterior de autorización para sanear/publicar queda resuelta como aplazamiento, no pendiente de respuesta.
+
+Objetivo: completar los pendientes reales de Fase 5 y finalizar la rama únicamente después de verificar el cierre completo, no por estar operativo el sitio. Se mantienen recuperación/expiración/revocación en hosting, respaldo definitivo actualizado BD+Storage con restauración aislada/custodia externa y revisión final acotada E9/E10. Esta decisión no acredita pruebas pendientes ni inicia por sí sola su ejecución. Antes de cualquier publicación futura deberá resolverse el .env del historial saliente; no publicar la historia original con credenciales.
+
+Actualización exclusivamente documental; sin build, suites, cambios funcionales, datos, secretos, servicios o hosting. El nuevo commit documental conserva el commit indicado como antecesor.
+
 ## Balance de Fase 5 y preparación de publicación Git · 12/11/2026
 
 El propietario confirma que aplicó la configuración y funcionó correctamente tras fijar MAIL_DISPATCH_FROM. Se registra como confirmación del propietario del recorrido realizado; no como prueba automatizada ni aprobación de todos los recorridos. Sustituye el pendiente de aplicar la configuración de correo de los apartados anteriores. Se conservan destinatarios definitivos, corte histórico, reintentos/ambigüedad y secretos exclusivamente privados.
