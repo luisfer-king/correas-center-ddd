@@ -1,3 +1,28 @@
+## Balance de Fase 5 y preparación de publicación Git · 12/11/2026
+
+El propietario confirma que aplicó la configuración y funcionó correctamente tras fijar MAIL_DISPATCH_FROM. Se registra como confirmación del propietario del recorrido realizado; no como prueba automatizada ni aprobación de todos los recorridos. Sustituye el pendiente de aplicar la configuración de correo de los apartados anteriores. Se conservan destinatarios definitivos, corte histórico, reintentos/ambigüedad y secretos exclusivamente privados.
+
+Lecturas públicas reales nuevas del12/11, sin sesión ni escrituras: Inicio200HTML index,follow con description y canonical iniciales; health200JSON; sesión anónima401JSON; robots200 con referencia a sitemap. No sustituyen recuperación, expiración ni persistencia autenticada. No hubo nuevos correos, cambios de datos, servicios o hosting.
+
+### Hecho que no debe repetirse
+
+E3–E8 documentados: Auth operativo con permisos/sesiones, migración y archivos, contacto/CRM/outbox, suscripción de ensayo, Sucursales y Nosotros. E8.5 incluye guardados atómicos de gamas, asociaciones de marcas por categoría, búsqueda/filtros/paginación y selectores globales implementados según su cobertura, tablas/formularios/avatares/contraste y contenido técnico/imágenes acordados. Última tanda: corrección de accesos CMS, contacto teléfono o email y mínimo8dígitos, hero y carga por paso del wizard. Correos reales recibidos y confirmados por el propietario en Gmail y Ventas; activación del entorno ahora informada como correcta. Rendimiento de Inicio aportado por el propietario: móvil87/escritorio92 y SEO100 en Lighthouse, distinto de indexación efectiva/CrUX. Código/tipos/lint dirigido/build y regresiones pertinentes de cada unidad ya registrados: este balance documental no los repite.
+
+### Qué falta para cerrar toda la fase
+
+1. Cerrar la verificación representativa de E9 en el hosting: recuperación/PKCE completa, expiración/revocación y permisos con sesiones reales y los límites ya documentados de administración/archivos privados. Alta/cambio/recuperación de credenciales contra Auth real conservan sus pendientes de equivalencia cuando solo se probaron dobles. No afirmar que health o login acreditan esos recorridos. Revisar la protección de contraseñas filtradas (decisión/configuración pendiente), sin habilitarla aquí.
+2. Antes del cierre formal de E10: corte definitivo ACTUALIZADO de BD+Storage, restauración aislada de ese corte, copia cifrada fuera del equipo y custodia separada de secretos. La restauración SQL local del10/11 sí fue realizada (126tablas/23.674filas/172objetos verificados), pero no acredita datos y objetos añadidos después. No restaurar el ensayo o producción sobre datos actuales.
+3. Revisión manual acotada de cambios recientes en hosting (portal, contacto, hero y wizard) y comprobar tiempos reales del wizard después de desplegar. La recepción de correos no equivale a revisión completa de esas pantallas. La latencia pública residual y el pico histórico3min no están explicados/eliminados; conservar captura, no bloquear indefinidamente por su no reproducción.
+4. Registrar resultado de E9/E10, procedimiento de reversión y decisión final de cierre. No existen informes independientes E9/E10 cerrados en el repositorio; la preparación y evidencias parciales están en PREPARACION-PLESK.md. No crear un cierre ficticio por estar ya sirviendo el dominio.
+
+Por ello NO se ejecuta git-flow finish, merge a develop/master, borrado de rama ni tag de cierre total. La rama feature/fase-5 conserva trabajo y trazabilidad. Opcionales cosméticos, rendimiento adicional sin causa demostrada e iniciativas H1/Node→RPC/H2–H4/I2 no son el siguiente trabajo de esta revisión y siguen aplazados.
+
+### Alcance de “subir todo” y control previo
+
+Autorización vigente permite incluir documentación antes excluida, incluido docs/Proyecto de Grado/Documento de Examen de Grado lehi.docx, sin modificar su contenido. Revisión ZIP/XML del documento: sin macros ni patrones de secretos detectados; no equivale a una auditoría de todo su contenido académico. Proyecto y documentación versionables se publican juntos; .env, contraseñas/certificados, dumps, backup, node_modules, release y temporales permanecen privados/ignorados. Los archivos docs ya versionados (incluidos GA/masterclass) se conservan, no se fuerzan dumps ni temporales ignorados.
+
+Control de historial detectó .env en commits locales antiguos e06ce82/e7afcf4: contiene credenciales locales de BD/administrador y clave JWT; no imprimir ni publicar sus valores. El borrado actual y .gitignore NO los retiran del historial saliente. Preparar copia saneada de la historia saliente conservando el árbol final idéntico, metadatos y trazabilidad de hashes; guardar original en bundle privado y revisar equivalencia antes de publicar. El push normal de la historia original queda retenido por este hallazgo; la publicación de hashes saneados requiere explicar y acordar ese ajuste. No force-push ni modificación de ramas remotas compartidas. Estado final del push debe registrarse cuando exista resultado, sin anticiparlo.
+
 ## Contacto operativo, entrada al portal, hero y wizard · 12/11/2026
 
 Estado vigente: código preparado localmente, funciones Edge actualizadas y pruebas acotadas; aplicación Plesk pendiente de subir el paquete y configurar el despacho. No atribuir cierre general ni nuevas aprobaciones visuales.
