@@ -24,7 +24,7 @@ export function MetadatosPublicos() {
    const cabecera=h1?.closest('header'),p=cabecera?.querySelector('p:not([role])')
    const base=sitioPublicoPrevisto
    const publicacion=document.querySelector('meta[name="cc-indexacion"]')?.getAttribute('content')==='publico'&&window.location.origin===sitioPublicoPrevisto
-   const m=metadatosDocumento({ruta,base,empresa,seo,nombre,descripcion:p?.textContent,imagen:cabecera?.querySelector('img')?.getAttribute('src'),logo:main?.dataset.metaLogo,publicacion,ausente})
+   const m=metadatosDocumento({ruta,base,empresa,seo,nombre,descripcion:(main?.dataset.metaDescripcion||p?.textContent)?.replace(/<[^>]*>/g,' '),imagen:cabecera?.querySelector('img')?.getAttribute('src'),logo:main?.dataset.metaLogo,publicacion,ausente})
    const {titulo,descripcion,canonical,imagen}=m;document.title=titulo
    const n:Record<string,string|undefined>={description:descripcion,robots:m.robots,'twitter:card':privado?undefined:imagen?'summary_large_image':'summary','twitter:title':privado?undefined:titulo,'twitter:description':descripcion,'twitter:image':imagen||undefined,'twitter:image:alt':imagen?nombre:undefined}
    const o:Record<string,string|undefined>={'og:title':privado?undefined:titulo,'og:description':descripcion,'og:type':privado?undefined:'website','og:locale':privado?undefined:'es_BO','og:site_name':privado?undefined:empresa,'og:url':canonical||undefined,'og:image':imagen||undefined,'og:image:alt':imagen?nombre:undefined}
@@ -36,7 +36,7 @@ export function MetadatosPublicos() {
   retirarDatosEstructurados();actualizar()
   if(esRutaPrivadaSeo(pathname))return
   const observer=typeof MutationObserver==='undefined'?null:new MutationObserver(actualizar)
-  observer?.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-meta-ruta','data-meta-empresa','data-meta-seo','data-meta-logo','src']})
+  observer?.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-meta-ruta','data-meta-empresa','data-meta-seo','data-meta-logo','data-meta-descripcion','src']})
   return()=>{observer?.disconnect();retirarDatosEstructurados()}
  },[pathname])
  return null

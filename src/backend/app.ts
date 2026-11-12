@@ -35,6 +35,7 @@ import { registrarDiagnosticoHttp } from './diagnostico-http.js';
 import { rechazarConfiguracion, validarProduccion } from './configuracion-produccion.js';
 import {componerSeoPublico} from './composition/seo-publico.js';
 import {registrarWebPublica} from './shared/presentation/web-publica.js';
+import {registrarDerivadasPublicas} from './shared/imagenes/derivadas-publicas.js';
 
 export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIam; crm?: CasosCrm; catalogo?: CasosCatalogo; cms?: CasosCms; gamas?: CasosGamas; publico?: CasosPublicacion; empresaPublicaId?: bigint }) {
   if (!pruebas) validarProduccion(process.env);
@@ -122,6 +123,7 @@ export async function createApp(pruebas?: { casos: CasosIam; config: SeguridadIa
   });
   await app.register(cookie);
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
+  registrarDerivadasPublicas(app);
   if(db)registrarEnlacesSuscripcion(app,new CambiarSuscripcionPublica(new PrismaRecepcionSuscripcionesPublicas(db)),origen)
   const sesionPortal = exigirSesion(casos, config);
   const origenPortal = exigirOrigen(config);

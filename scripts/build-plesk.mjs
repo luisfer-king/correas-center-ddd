@@ -29,6 +29,10 @@ run('node_modules/typescript/bin/tsc',['-p','tsconfig.backend.json']);
 await auditarPublicOrigen(join(root,'public'));
 run('node_modules/vite/bin/vite.js',['build','--config','deploy/vite-build.config.ts','--outDir','release/plesk/public']);
 run('node_modules/typescript/bin/tsc',['-p','tsconfig.backend.build.json']);
+// Passenger sirve public/index.html antes de Node: la plantilla NO es un recurso público.
+await mkdir(join(target,'server/web'),{recursive:true});
+await cp(join(target,'public/index.html'),join(target,'server/web/index.html'));
+await rm(join(target,'public/index.html'));
 for(const name of ['app.cjs','compat.cjs','comprobar-conexion.cjs']) await cp(join(root,'deploy/plesk',name),join(target,name));
 for(const name of ['package.json','package-lock.json']) await cp(join(root,'deploy/runtime',name),join(target,name));
 await cp(join(root,'PREPARACION-PLESK.md'),join(target,'DEPLOY.md'));

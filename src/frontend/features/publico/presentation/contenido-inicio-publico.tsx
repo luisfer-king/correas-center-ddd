@@ -5,14 +5,13 @@ import './captacion-publica.css'
 import type { DatosMarcoPublico } from '../api/cliente-marco-publico'
 import { productosInicio, industriasInicio, serviciosInicio } from '../api/cliente-contenido-publico'
 import { MarcasInicio } from './marcas-inicio'
-import { HeroPublico } from './hero-publico'
 import { BloqueCatalogoInicio } from './bloque-catalogo-inicio'
 import { BloqueCmsInicio } from './bloque-cms-inicio'
 import { SucursalesInicio } from './sucursales-inicio'
 export function ContenidoInicioPublico({datos}:{datos:DatosMarcoPublico}) {
  const delTipo=(...tipos:string[])=>datos.secciones.filter(s=>tipos.includes(s.tipo.toLowerCase()))
  const reconocidos=new Set(['hero','diferencial','diferenciales','por-que-elegirnos','caracteristica-de-infraestructura','capacidad-de-infraestructura'])
- return <><HeroPublico slides={delTipo('hero')} empresa={datos.empresa.nombre} />
+ return <>
   <Suspense fallback={null}><Asistente datos={datos}/></Suspense>
   <BloqueCatalogoInicio titulo="Nuestros Productos" subtitulo="Soluciones industriales" tipo="producto" lista="/products" leer={productosInicio} datos={datos} />
   <MarcasInicio modoInicial={datos.configuracion.marcas?.presentacion ?? 'carrusel'} />

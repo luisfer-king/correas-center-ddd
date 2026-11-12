@@ -4,6 +4,7 @@ import {paginasSeoPublicas,metadatosDocumento} from '../../shared/publico/seo-do
 import {rutaCategoriaPublica,rutaProductoPublica} from '../../shared/publico/rutas.js'
 import {datosEstructuradosPublicos} from '../../shared/publico/datos-estructurados.js'
 import {EmpresaNoPublicada} from '../shared/application/lectura-publica.js'
+import type {InicioDocumento} from '../../shared/publico/inicio-documento.js'
 
 async function todas<T>(leer:(p:ConsultaPaginaPublica)=>Promise<PaginaPublica<T>>){
  const out:T[]=[]
@@ -14,9 +15,11 @@ export function componerSeoPublico(c:CasosPublicacion,empresaId:bigint,base:stri
  return {
   async pagina(ruta:string){
    if(/^\/(portal|suscripcion)(\/|$)/i.test(ruta))return {status:200,meta:metadatosDocumento({ruta,base,empresa:'Correas Center',nombre:'Portal',publicacion:false}),estructurados:null}
-   const [empresa,config]=await Promise.all([c.empresa.ejecutar(empresaId,undefined),c.configuracion.ejecutar(empresaId,undefined)])
+   const [empresa,config,secciones]=await Promise.all([c.empresa.ejecutar(empresaId,undefined),c.configuracion.ejecutar(empresaId,undefined),ruta==='/'?todas(p=>c.secciones.ejecutar(empresaId,p)):Promise.resolve([])])
    if(!empresa)throw new EmpresaNoPublicada()
    let nombre=paginasSeoPublicas.find(p=>p.ruta===ruta)?.nombre,descripcion:string|null=null,imagen:string|null=null,canonical=ruta,ausente=false
+   const inicio:InicioDocumento|undefined=ruta==='/'?{empresa,configuracion:config,secciones}:undefined
+   if(inicio){const primera=secciones.find(s=>s.tipo.toLowerCase()==='hero');descripcion=primera?.descripcion||primera?.subtitulo||null}
    const partes=ruta.split('/').slice(1),familia=partes[0],slug=partes[1]
    if(!nombre){
     if(familia==='products'&&partes.length===2){const p=await c.detalle_producto.ejecutar(empresaId,slug);if(p){nombre=p.nombre;imagen=p.imagen;canonical=rutaProductoPublica(p.slug)}}
@@ -29,7 +32,7 @@ export function componerSeoPublico(c:CasosPublicacion,empresaId:bigint,base:stri
    const padre=paginasSeoPublicas.find(p=>p.ruta==='/'+familia)
    const migas=ruta==='/'||ausente?[]:[{nombre:'Inicio',ruta:'/'},...(slug&&padre?[{nombre:padre.nombre,ruta:padre.ruta}]:[]),{nombre,ruta:canonical}]
    const ubicaciones=ruta==='/branches'?await todas(p=>c.sucursales.ejecutar(empresaId,p)):[]
-   return {status:ausente?404:200,meta,estructurados:ausente?null:datosEstructuradosPublicos({ruta:canonical,base,empresa:empresa.nombre,logo:empresa.logo,migas,ubicaciones}),canonical}
+   return {status:ausente?404:200,meta,estructurados:ausente?null:datosEstructuradosPublicos({ruta:canonical,base,empresa:empresa.nombre,logo:empresa.logo,migas,ubicaciones}),canonical,inicio}
   },
   async sitemap(){
    if(!publicacion)return []

@@ -9,10 +9,11 @@ import {componerSeoPublico} from '../src/backend/composition/seo-publico.js'
 import type {CasosPublicacion} from '../src/backend/composition/componer-publicacion.js'
 import {registrarWebPublica} from '../src/backend/shared/presentation/web-publica.js'
 import {metadatosDocumento,cabeceraSeo,insertarCabecera} from '../src/shared/publico/seo-documento.js'
+import {cabeceraInicio,type InicioDocumento} from '../src/shared/publico/inicio-documento.js'
 const base='https://correascenter.com'
 function casos(){let llamadas=0;const leer=<T>(d:T)=>({ejecutar:async()=>{llamadas++;return d}}),pagina=<T>(items:T[])=>({items,limite:100,desplazamiento:0,hayMas:false})
  const producto={id:'1',nombre:'Producto real sintético',slug:'producto',imagen:null,orden:1},cat={id:'2',nombre:'Categoría sintética',slug:'producto/categoria',producto,detalleDisponible:true,descripcion:'Descripción editable',imagen:null}
- return {llamadas:()=>llamadas,c:{empresa:leer({id:'1',nombre:'Correas Center',logo:null}),configuracion:leer({seo:{descripcion:'Descripción CMS',paginas:{'/products':{titulo:'Título CMS'}}}}),detalle_producto:leer(producto),categorias:leer(pagina([cat])),detalle_servicio:leer(null),detalle_industria:leer(null),sucursales:leer(pagina([])),productos:leer(pagina([producto])),servicios:leer(pagina([])),industrias:leer(pagina([]))} as unknown as CasosPublicacion}
+ return {llamadas:()=>llamadas,c:{empresa:leer({id:'1',nombre:'Correas Center',logo:null}),configuracion:leer({seo:{descripcion:'Descripción CMS',paginas:{'/products':{titulo:'Título CMS'}}}}),secciones:leer(pagina([])),detalle_producto:leer(producto),categorias:leer(pagina([cat])),detalle_servicio:leer(null),detalle_industria:leer(null),sucursales:leer(pagina([])),productos:leer(pagina([producto])),servicios:leer(pagina([])),industrias:leer(pagina([]))} as unknown as CasosPublicacion}
 }
 test('head inicial seguro, etiquetas únicas y sin valores del documento anterior',()=>{
  const m=metadatosDocumento({ruta:'/products',base,empresa:'Empresa <sintética>',nombre:'Productos',descripcion:'Texto " con <script>',imagen:'http://localhost/x',publicacion:false})
@@ -35,12 +36,13 @@ test('sitemap no devuelve una respuesta truncada ni convierte fallo de consulta 
  d.c.productos.ejecutar=async()=>({items:[],limite:100,desplazamiento:0,hayMas:true});await assert.rejects(componerSeoPublico(d.c,1n,base,true).sitemap(),/límite de consulta/)
 })
 test('HTTP real de Fastify: metatags en HTML, 404/503, robots/sitemap y archivos privados denegados',async t=>{
- const dir=await mkdtemp(join(tmpdir(),'cc-seo-http-'));await mkdir(join(dir,'assets'));await writeFile(join(dir,'index.html'),'<html lang="es-BO"><head><title>Inicial</title><meta name="robots" content="noindex,nofollow"></head><body><div id="root"></div></body></html>');await writeFile(join(dir,'assets','demo-12345678.js'),'/* sintético */');await writeFile(join(dir,'.env'),'secreto-no-publicar')
+ const carpeta=await mkdtemp(join(tmpdir(),'cc-seo-http-')),dir=join(carpeta,'public');await mkdir(join(dir,'assets'),{recursive:true});await mkdir(join(carpeta,'server/web'),{recursive:true});await writeFile(join(carpeta,'server/web/index.html'),'<html lang="es-BO"><head><title>Inicial</title><meta name="robots" content="noindex,nofollow"></head><body><div id="root"></div></body></html>');await writeFile(join(dir,'assets','demo-12345678.js'),'/* sintético */');await writeFile(join(dir,'.env'),'secreto-no-publicar')
  const d=casos(),app=Fastify();t.after(()=>app.close());await app.register(rateLimit,{global:false});await registrarWebPublica(app,{directorio:dir,base,publicacion:true,seo:componerSeoPublico(d.c,1n,base,true)})
  const h={host:'correascenter.com'},r=await app.inject({url:'/products',headers:h});assert.equal(r.statusCode,200);assert(r.body.includes('Título CMS'));assert(r.body.includes('index,follow'));assert(!r.body.includes('noindex'));assert(r.body.includes('cc-indexacion" content="publico'))
  const preview=await app.inject('/products');assert(preview.body.includes('noindex,follow'));assert(preview.body.includes('cc-indexacion" content="prueba'))
  const privado=await app.inject({url:'/portal/acceso?code=NO_PUBLICAR',headers:h});assert.equal(privado.statusCode,200);assert(privado.body.includes('noindex,nofollow'));assert(!privado.body.includes('NO_PUBLICAR'));assert(!privado.body.includes('rel="canonical"'))
- for(const ruta of ['/.env','/.htaccess','/server/config.js','/package.json','/api/inexistente','/assets/no-existe.js'])assert.equal((await app.inject(ruta)).statusCode,404,ruta)
+ const inicio=await app.inject({url:'/',headers:h});assert.equal(inicio.statusCode,200);assert(inicio.body.includes('cc-inicio-publico'));assert(inicio.body.includes('rel="canonical"'));assert(!privado.body.includes('cc-inicio-publico'))
+ for(const ruta of ['/.env','/.htaccess','/server/config.js','/server/web/index.html','/package.json','/api/inexistente','/assets/no-existe.js'])assert.equal((await app.inject(ruta)).statusCode,404,ruta)
  assert.equal((await app.inject('/ruta-inexistente')).statusCode,404)
  assert.equal((await app.inject('/__cc_page/ruta-inexistente')).statusCode,404)
  assert.match((await app.inject('/assets/demo-12345678.js')).headers['cache-control']!,/immutable/)
@@ -51,4 +53,13 @@ test('HTTP real de Fastify: metatags en HTML, 404/503, robots/sitemap y archivos
  assert.equal((await app.inject('/sitemap.xml')).statusCode,429)
  d.c.configuracion.ejecutar=async()=>{throw Error('secreto-no-publicar')};const fallo=await app.inject({url:'/products',headers:h});assert.equal(fallo.statusCode,503);assert.equal(fallo.headers['retry-after'],'60');assert(!fallo.body.includes('secreto-no-publicar'));assert(fallo.body.includes('noindex,nofollow'))
  assert.equal(await readFile(join(dir,'.env'),'utf8'),'secreto-no-publicar')
+})
+
+test('datos iniciales públicos: JSON seguro, preload limitado y exceso omite sin truncar',()=>{
+ const d={empresa:{id:'1',nombre:'</script><script>NO_EJECUTAR</script>'},configuracion:{},secciones:[{id:'1',tipo:'hero',imagen:'https://waeagbxknzkygvhpijcq.supabase.co/storage/v1/object/public/cc-imagenes-publicas/cms/contenidos-seccion/00000000-0000-4000-8000-000000000001.png',metadata:{},descripcion:'Texto CMS'}]} as unknown as InicioDocumento
+ const h=cabeceraInicio(d);assert(!h.includes('</script><script>NO_EJECUTAR'))
+ assert(h.includes('as="image"'));assert(h.includes('/api/publico/imagenes/banner/960/'))
+ const json=h.match(/<script[^>]+id="cc-inicio-publico">([\s\S]*)<\/script>/)![1]
+ assert.equal(JSON.parse(json).empresa.nombre,d.empresa.nombre)
+ assert.equal(cabeceraInicio({...d,empresa:{...d.empresa,nombre:'x'.repeat(140*1024)}}),'')
 })

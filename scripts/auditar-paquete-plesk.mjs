@@ -15,7 +15,8 @@ export async function auditarPaquete(target) {
    }
    if(!entry.isFile()) throw new Error('Archivo especial: '+rel);
    if(!rel.includes('/')&&!rootFiles.has(rel)) throw new Error('Archivo raíz imprevisto: '+rel);
-   if(rel.startsWith('server/')&&extname(rel)!=='.js') throw new Error('Backend sin compilar: '+rel);
+   if(rel.startsWith('server/')&&extname(rel)!=='.js'&&rel!=='server/web/index.html') throw new Error('Backend sin compilar: '+rel);
+   if(rel==='public/index.html') throw new Error('La plantilla HTML debe quedar en server/web/index.html, fuera de public');
    if(rel.startsWith('public/')&&!['public/robots.txt','public/.htaccess'].includes(rel)&&!publicExtensions.has(extname(rel).toLowerCase())) throw new Error('Recurso público no autorizado: '+rel);
    files.push(rel);
   }

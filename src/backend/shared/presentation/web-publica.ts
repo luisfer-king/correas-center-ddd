@@ -6,12 +6,13 @@ import type {componerSeoPublico} from '../../composition/seo-publico.js'
 import {EmpresaNoPublicada} from '../application/lectura-publica.js'
 import {rechazarConfiguracion} from '../../configuracion-produccion.js'
 import {esOrigenPublicoAutorizado} from '../../../shared/publico/metadatos.js'
+import {cabeceraInicio} from '../../../shared/publico/inicio-documento.js'
 
 const mime:Record<string,string>={'.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.avif':'image/avif','.gif':'image/gif','.svg':'image/svg+xml','.ico':'image/x-icon','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf'}
 export async function registrarWebPublica(app:FastifyInstance,d:{directorio:string;base:string;publicacion:boolean;seo:ReturnType<typeof componerSeoPublico>}){
  if(!esOrigenPublicoAutorizado(d.base))rechazarConfiguracion('El documento público requiere el dominio final HTTPS autorizado')
  let root:string,html:string
- try{root=await realpath(resolve(d.directorio));html=await readFile(resolve(root,'index.html'),'utf8')}catch{return rechazarConfiguracion('Falta index.html en WEB_PUBLIC_DIR; compila y revisa la raíz pública de la release')}
+ try{root=await realpath(resolve(d.directorio));html=await readFile(resolve(root,'../server/web/index.html'),'utf8')}catch{return rechazarConfiguracion('Falta la plantilla privada server/web/index.html; compila y revisa la release')}
  const limiteSitemap=app.createRateLimit({max:5,timeWindow:'1 minute',keyGenerator:req=>'sitemap:'+req.ip})
  const limiteRobots=app.createRateLimit({max:60,timeWindow:'1 minute',keyGenerator:req=>'robots:'+req.ip})
  const send=async(req:FastifyRequest,reply:import('fastify').FastifyReply)=>{
@@ -41,7 +42,7 @@ export async function registrarWebPublica(app:FastifyInstance,d:{directorio:stri
    const pagina=await d.seo.pagina(ruta)
    pagina.meta.robots=robotsPagina(ruta,publicacion,pagina.status!==200)
    reply.header('X-Robots-Tag',pagina.meta.robots)
-   return reply.code(pagina.status).type('text/html; charset=utf-8').send(insertarCabecera(html,cabeceraSeo(pagina.meta,publicacion,pagina.estructurados)))
+   return reply.code(pagina.status).type('text/html; charset=utf-8').send(insertarCabecera(html,cabeceraSeo(pagina.meta,publicacion,pagina.estructurados)+('inicio' in pagina&&pagina.inicio?'\n'+cabeceraInicio(pagina.inicio):'')))
   }catch(error){
    const status=error instanceof EmpresaNoPublicada?404:503
    app.log.error({evento:'error_documento_publico',status},'No se pudo preparar el documento público')

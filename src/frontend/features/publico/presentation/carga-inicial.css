@@ -1,0 +1,7 @@
+.publico-carga-cabecera{height:80px;background:#b00020}
+.publico-carga-inicio .publico-hero-inicio{justify-content:center}
+.publico-inicio-secundario-espera{min-height:400px;padding:48px 24px}
+.publico .publico-logo img{width:84px}
+.publico .publico-logo picture{display:flex;flex:none}
+@media(max-width:1023px){.publico-carga-cabecera{height:72px}}
+@media(max-width:639px){.publico-carga-cabecera{height:64px}.publico .publico-logo img{width:60px}}
