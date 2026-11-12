@@ -31,9 +31,11 @@ export function crearHandlerCrm(env:EntornoCorreo,conectar:()=>Promise<BaseCorre
   else{if(typeof fila.destinatario!=='string')throw new ErrorSmtp('datos_invalidos');to=[fila.destinatario]}
   const c:ConfigSmtp={host:env.get('CONTACT_SMTP_HOST')??'',port:465,usuario:env.get('CONTACT_SMTP_USER')??'',clave:env.get('CONTACT_SMTP_PASSWORD')??'',from:env.get('CONTACT_MAIL_FROM')??'',to}
   validarConfig(c)
+  const base=env.get('CRM_PUBLIC_URL')??(modo==='prueba'?'http://localhost:4175':'')
+  if(modo==='operativo'&&base!=='https://www.correascenter.com')throw new ErrorSmtp('configuracion')
   let enlaces:{portal?:string;confirmar?:string;baja?:string}
-  if(fila.tipo==='lead_asignado'){if(!uuid(d.leadId))throw new ErrorSmtp('datos_invalidos');enlaces={portal:'http://localhost:4175/portal/crm/leads/'+d.leadId}}
-  else{const t=await abrirTokens(env.get('CRM_TOKEN_KEY'),fila.secreto);enlaces={confirmar:'http://localhost:4175/suscripcion#accion=confirmar&token='+t.confirmar,baja:'http://localhost:4175/suscripcion#accion=baja&token='+t.baja}}
+  if(fila.tipo==='lead_asignado'){if(!uuid(d.leadId))throw new ErrorSmtp('datos_invalidos');enlaces={portal:base+'/portal/crm/leads/'+d.leadId}}
+  else{const t=await abrirTokens(env.get('CRM_TOKEN_KEY'),fila.secreto);enlaces={confirmar:base+'/suscripcion#accion=confirmar&token='+t.confirmar,baja:base+'/suscripcion#accion=baja&token='+t.baja}}
   const contenido=contenidoCorreoCrm(fila.tipo as 'lead_asignado'|'suscripcion_confirmar',d,enlaces)
   if(modo==='prueba')contenido.asunto='[PRUEBA E7] '+contenido.asunto
   const mime=crearMimeCorreo(c,contenido,body.eventoId)

@@ -22,7 +22,7 @@ export function sucursalDto(sucursal: Sucursal) {
 }
 export function contactoDto(contacto: ContactoEntrante) {
   return { id: contacto.id.toString(), empresaId: contacto.empresaId.toString(), nombre: contacto.nombre,
-    empresaDeclarada: contacto.empresaDeclarada, telefono: contacto.telefono, email: contacto.email.value,
+    empresaDeclarada: contacto.empresaDeclarada, telefono: contacto.telefono, email: contacto.email?.value ?? '',
     mensaje: contacto.mensaje, estado: contacto.estado,
     creadoEn: fecha(contacto.creadoEn), actualizadoEn: fecha(contacto.actualizadoEn),
     eliminadoEn: fecha(contacto.eliminadoEn) }

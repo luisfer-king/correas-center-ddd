@@ -57,7 +57,7 @@ export class PrismaContactosEntrantes implements RepositorioContactosEntrantes {
                 data: {
                     empresaId: datos.empresaId, nombre: datos.nombre,
                     empresaDeclarada: datos.empresaDeclarada, telefono: datos.telefono,
-                    email: datos.email.value, mensaje: datos.mensaje,
+                    email: datos.email?.value ?? '', mensaje: datos.mensaje,
                     estado: 'nuevo', creadoEn: ahora, actualizadoEn: ahora,
                 }
             })

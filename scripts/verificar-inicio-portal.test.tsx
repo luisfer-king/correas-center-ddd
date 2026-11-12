@@ -12,6 +12,7 @@ import { inicioPortalApi, type DatosInicioPortal } from '../src/frontend/feature
 
 test('inicio usa nombre y permisos compartidos, cierra fallos y descarta otra identidad', async () => {
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/portal' })
+    Object.defineProperty(dom.window,'matchMedia',{value:()=>({matches:false,addEventListener(){},removeEventListener(){}})})
     const prev = { window: globalThis.window, document: globalThis.document, fetch: globalThis.fetch }
     Object.assign(globalThis, { window: dom.window, document: dom.window.document, React, IS_REACT_ACT_ENVIRONMENT: true })
     const originales = { iam: { ...iamApi }, inicio: { ...inicioPortalApi } }
@@ -41,7 +42,7 @@ test('inicio usa nombre y permisos compartidos, cierra fallos y descarta otra id
         const destinos = () => Array.from(main().querySelectorAll('a')).map(a => a.getAttribute('href'))
         assert.deepEqual(destinos(), ['/portal/usuarios', '/portal/crm/leads', '/portal/mi-perfil'])
         assert.equal(solicitudesIam, 1, 'Marco e Inicio comparten una sola petición de arranque')
-        assert.match(main().textContent!, /Solo se muestran los accesos confirmados/)
+        assert.doesNotMatch(main().textContent!, /No se pudieron consultar algunos permisos|Solo se muestran los accesos confirmados/)
         assert.doesNotMatch(main().textContent!, /identidad-privada/)
         await act(async () => dom.window.document.querySelector<HTMLButtonElement>('button')!.click())
         assert.equal(main().querySelector('h1')?.textContent, 'Bienvenido')

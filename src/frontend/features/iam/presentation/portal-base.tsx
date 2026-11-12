@@ -20,10 +20,6 @@ export function PortalBase() {
         <section className="mt-7" aria-labelledby="accesos-titulo">
             <h2 id="accesos-titulo" className="text-xl font-semibold">Accesos rápidos</h2>
             {inicio.cargando && <p role="status" className="mt-4 text-sm text-neutral-600">Consultando tus accesos…</p>}
-            {inicio.errorCapacidades && <div role="alert" className="mt-4 rounded-md bg-red-50 p-4 text-sm text-red-800">
-                <p>No se pudieron consultar algunos permisos. Solo se muestran los accesos confirmados.</p>
-                <button type="button" onClick={inicio.recargarCapacidades} className={`mt-3 min-h-11 rounded-md border border-neutral-300 bg-white px-4 py-2 font-semibold ${foco}`}>Reintentar accesos</button>
-            </div>}
             <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {inicio.grupos.map(grupo => <section key={grupo.id} aria-labelledby={`acceso-${grupo.id}`} className="rounded-md border border-neutral-200 bg-white p-5">
                     <h3 id={`acceso-${grupo.id}`} className="text-lg font-semibold">{grupo.titulo}</h3>

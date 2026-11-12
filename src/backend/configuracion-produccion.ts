@@ -1,3 +1,4 @@
+import {validarDespacho} from './contexts/commercial/infrastructure/configuracion-correo.js'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { X509Certificate } from 'node:crypto'
@@ -29,8 +30,11 @@ export function validarProduccion(env: NodeJS.ProcessEnv) {
   try { proxiesConfiables(env.TRUSTED_PROXY_CIDRS) } catch { rechazarConfiguracion('TRUSTED_PROXY_CIDRS inválido: usa IP o CIDR explícitos') }
   if (env.NODE_TLS_REJECT_UNAUTHORIZED === '0' || /--(?:tls-min-v1\.0|tls-min-v1\.1)\b/.test(env.NODE_OPTIONS ?? ''))
     rechazarConfiguracion('No se permite desactivar o degradar TLS en producción')
-  if (env.CONTACT_MAIL_DISPATCH_ENABLED !== '0' || env.CRM_MAIL_DISPATCH_ENABLED !== '0' || env.CONTACT_MAIL_MODE !== 'prueba')
-    rechazarConfiguracion('Esta preparación requiere CONTACT_MAIL_MODE=prueba y ambos despachos explícitamente en 0')
+  if(!['0','1'].includes(env.CONTACT_MAIL_DISPATCH_ENABLED??'')||!['0','1'].includes(env.CRM_MAIL_DISPATCH_ENABLED??'')||!['prueba','operativo'].includes(env.CONTACT_MAIL_MODE??''))rechazarConfiguracion('Configura modo y flags de correo explícitos')
+  if(env.CONTACT_MAIL_DISPATCH_ENABLED==='1'||env.CRM_MAIL_DISPATCH_ENABLED==='1'){
+    try{validarDespacho(env)}catch(e){rechazarConfiguracion(e instanceof Error?e.message:'Configuración de correo inválida')}
+    if(!env.CONTACT_EDGE_DISPATCH_KEY||env.CONTACT_EDGE_DISPATCH_KEY.length<40)rechazarConfiguracion('Configura la clave privada de despacho Edge')
+  }
   if (!/^[1-9][0-9]{0,18}$/.test(env.PUBLIC_EMPRESA_ID ?? '') || BigInt(env.PUBLIC_EMPRESA_ID!) > 9223372036854775807n)
     rechazarConfiguracion('Configura PUBLIC_EMPRESA_ID válido')
   if (!env.DATABASE_URL || !env.SUPABASE_AUTH_DATABASE_URL || env.DATABASE_URL === env.SUPABASE_AUTH_DATABASE_URL)

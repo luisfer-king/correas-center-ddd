@@ -20,6 +20,10 @@ test('API con repositorio simulado: teléfono omitido/vacío permitido, teléfon
   assert.deepEqual(registros.map(d=>d.telefono),['','','000000000']);assert.ok(registros.every(d=>d.empresaDeclarada===null))
   for(const telefono of ['123','x'.repeat(41),null,42])assert.equal((await enviar({...datos,telefono})).statusCode,400)
   for(const campo of ['to','cc','bcc','from'])assert.equal((await enviar({...datos,[campo]:'otro@example.invalid'})).statusCode,400)
-  assert.equal(registros.length,3)
+  assert.equal((await enviar({...datos,email:'',telefono:'00000000'})).statusCode,202)
+  assert.equal(registros.at(-1)?.email,null)
+  assert.equal((await enviar({...datos,email:undefined,telefono:'12345678'})).statusCode,202)
+  for(const payload of [{...datos,email:'',telefono:''},{...datos,email:'',telefono:'1234567'},{...datos,email:'mal',telefono:'12345678'},{...datos,email:null},{...datos,email:42}])assert.equal((await enviar(payload)).statusCode,400)
+  assert.equal(registros.length,5)
  }finally{await app.close()}
 })

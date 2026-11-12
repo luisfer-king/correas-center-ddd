@@ -14,7 +14,7 @@ const cabeceraUtf8=(s:string)=>{
 }
 export function contenidoCorreo(d:ConsultaCorreo){
  const empresa=d.empresaDeclarada?.trim()||'No especificada',telefono=d.telefono?.trim()||'No especificado'
- const campos=[['Nombre',d.nombre],['Empresa',empresa],['Teléfono',telefono],['Email',d.email]]
+ const campos=[['Nombre',d.nombre],['Empresa',empresa],['Teléfono',telefono],['Email',d.email||'No especificado']]
  const texto='Nuevo mensaje desde el sitio web\n\n'+campos.map(([k,v])=>k+': '+v).join('\n')+'\n\nMensaje:\n'+d.mensaje
  const html=presentarCorreoMarca('Nueva consulta desde el sitio web',campos,d.mensaje)
  return {texto,html}
@@ -36,18 +36,18 @@ export function presentarCorreoMarca(titulo:string,campos:readonly (readonly str
 }
 export function mensajeSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boolean){
  validarConfig(c)
- if(!/^[0-9a-f-]{36}$/.test(id)||!email(d.email)||d.mensaje.length>5000||d.nombre.length>120)throw new ErrorSmtp('datos_invalidos')
+ if(!/^[0-9a-f-]{36}$/.test(id)||(d.email?!email(d.email):d.telefono.replace(/\D/g,'').length<8)||d.mensaje.length>5000||d.nombre.length>120)throw new ErrorSmtp('datos_invalidos')
  const asunto=prueba?'[PRUEBA E6] Contacto desde Inicio — no es una consulta comercial':'Nuevo Mensaje de Contacto: '+d.nombre
  const {texto,html}=contenidoCorreo(d)
  const revision=prueba&&d.pruebaDiseno?.revision==='e6-diseno-2'?'.e6-diseno-2':''
- return crearMimeCorreo(c,{asunto,texto,html,replyTo:d.email},id+revision)
+ return crearMimeCorreo(c,{asunto,texto,html,replyTo:d.email||undefined},id+revision)
 }
 export function crearMimeCorreo(c:ConfigSmtp,d:{asunto:string;texto:string;html:string;replyTo?:string},id:string){
  validarConfig(c);if(!/^[a-z0-9.-]{1,100}$/.test(id)||(d.replyTo&&!email(d.replyTo)))throw new ErrorSmtp('datos_invalidos')
  const limite='cc_contacto_'+id
  const base64Lineas=(s:string)=>b64(s).match(/.{1,76}/g)!.join('\r\n')
  const parte=(tipo:string,cuerpo:string)=>['--'+limite,'Content-Type: '+tipo+'; charset=UTF-8','Content-Transfer-Encoding: base64','',base64Lineas(cuerpo)].join('\r\n')
- return ['From: "Correas Center Web" <'+c.from+'>','To: '+c.to.join(', '),'Reply-To: '+(d.replyTo??c.from),'Subject: '+cabeceraUtf8(d.asunto),'Message-ID: <'+id+'@'+c.from.split('@')[1]+'>','MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+limite+'"','',parte('text/plain',d.texto),parte('text/html',d.html),'--'+limite+'--',''].join('\r\n')
+ return ['From: "Correas Center Web" <'+c.from+'>','To: '+c.to.join(', '),...(d.replyTo?['Reply-To: '+d.replyTo]:[]),'Subject: '+cabeceraUtf8(d.asunto),'Message-ID: <'+id+'@'+c.from.split('@')[1]+'>','MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+limite+'"','',parte('text/plain',d.texto),parte('text/html',d.html),'--'+limite+'--',''].join('\r\n')
 }
 /** TLS implícito solamente. No desactiva validación de certificados ni usa 25/587. */
 export async function enviarSmtp(c:ConfigSmtp,d:ConsultaCorreo,id:string,prueba:boolean,conectar:(host:string,port:465)=>Promise<SocketSmtp>){

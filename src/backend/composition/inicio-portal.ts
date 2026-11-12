@@ -54,8 +54,8 @@ export function registrarInicioPortal(app: FastifyInstance, fuentes: Fuentes, co
                 }),
                 leer('cms', async () => {
                     if (!fuentes.cms) throw Error('Contexto no disponible')
-                    const c = await fuentes.cms.capacidades.ejecutar(actor)
-                    await fuentes.cms.registrarLectura.ejecutar({ actorId: actor, ...contexto }, 'portal')
+                    const c = await fuentes.cms.capacidades.ejecutar(actor, true)
+                    if(Object.values(c.recursos).some(r=>r.leer||r.gestionar))await fuentes.cms.registrarLectura.ejecutar({ actorId: actor, ...contexto }, 'portal')
                     return c
                 }),
             ])

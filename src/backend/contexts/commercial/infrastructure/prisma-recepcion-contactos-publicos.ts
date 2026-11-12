@@ -7,16 +7,16 @@ import {CaptacionInvalida} from '../application/use-cases/publico/validar-captac
 export class PrismaRecepcionContactosPublicos implements RecepcionContactosPublicos {
  constructor(private readonly db:PrismaClient,private readonly correo=process.env.IAM_DATABASE_TARGET==='operativo'){}
  async recibir(d:DatosNuevoContactoEntrante,solicitudId?:string){await this.db.$transaction(async tx=>{
-  const huella=createHash('sha256').update(JSON.stringify({...d,empresaId:String(d.empresaId),email:d.email.value})).digest('hex')
+  const huella=createHash('sha256').update(JSON.stringify({...d,empresaId:String(d.empresaId),email:(d.email?.value ?? '')})).digest('hex')
   // Orden fijo: clave técnica antes del bloqueo de la regla de duplicados existente.
   if(this.correo&&solicitudId){
    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${String(d.empresaId)+':solicitud:'+solicitudId},0))::text`
    const prev=await tx.$queryRaw<{huella:string}[]>`SELECT huella FROM cc_crm.contacto_solicitudes WHERE empresa_id=${d.empresaId} AND solicitud_id=${solicitudId}::uuid`
    if(prev.length){if(prev[0].huella!==huella)throw new CaptacionInvalida('La solicitud cambió. Vuelve a enviar el formulario.');return}
   }
-  await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${String(d.empresaId)+':contacto:'+d.email.value},0))::text`
+  await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${String(d.empresaId)+':contacto:'+(d.email?.value ?? 'tel:'+d.telefono.replace(/\D/g,''))},0))::text`
   if(!await tx.empresa.findFirst({where:{id:d.empresaId,estado:'activo',eliminadoEn:null},select:{id:true}}))throw new EmpresaNoPublicada()
-  const datos={...d,email:d.email.value}
+  const datos={...d,email:(d.email?.value ?? '')}
   const repetido=await tx.contactoEntrante.findFirst({where:{...datos,eliminadoEn:null,creadoEn:{gte:new Date(Date.now()-120000)}},select:{id:true}})
   if(repetido){if(this.correo&&solicitudId)await tx.$executeRaw`INSERT INTO cc_crm.contacto_solicitudes(empresa_id,solicitud_id,huella,contacto_id) VALUES(${d.empresaId},${solicitudId}::uuid,${huella},${repetido.id})`;return}
   const contacto=await tx.contactoEntrante.create({data:datos,select:{id:true}})

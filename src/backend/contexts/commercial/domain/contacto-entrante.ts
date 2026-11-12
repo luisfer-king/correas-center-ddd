@@ -9,18 +9,18 @@ export class ContactoEntrante {
     readonly nombre: string
     readonly empresaDeclarada: string | null
     readonly telefono: string
-    readonly email: Email
+    readonly email: Email | null
     readonly mensaje: string
     private _estado: EstadoContacto
     private readonly _creadoEn: Date
     private _actualizadoEn: Date
     private _eliminadoEn: Date | null
 
-    constructor(d: { id: bigint; empresaId: bigint; nombre: string; empresaDeclarada: string | null; telefono: string; email: Email; mensaje: string; estado: EstadoContacto; fechas: FechasCRM }) {
+    constructor(d: { id: bigint; empresaId: bigint; nombre: string; empresaDeclarada: string | null; telefono: string; email: Email | null; mensaje: string; estado: EstadoContacto; fechas: FechasCRM }) {
         if (!['nuevo', 'respondido', 'archivado'].includes(d.estado)) throw new Error('Estado de contacto inválido')
         this.id = idCRM(d.id); this.empresaId = idCRM(d.empresaId)
         this.nombre = textoCRM(d.nombre, 'Nombre'); this.empresaDeclarada = d.empresaDeclarada
-        this.telefono = textoCRM(d.telefono, 'Teléfono'); this.email = d.email
+        this.telefono = d.telefono.trim() ? textoCRM(d.telefono, 'Teléfono') : ''; this.email = d.email
         this.mensaje = textoCRM(d.mensaje, 'Mensaje'); this._estado = d.estado
         this._creadoEn = fechaCRM(d.fechas.creadoEn)
         this._actualizadoEn = fechaCRM(d.fechas.actualizadoEn)

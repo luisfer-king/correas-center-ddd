@@ -5,3 +5,21 @@
 .publico .publico-logo picture{display:flex;flex:none}
 @media(max-width:1023px){.publico-carga-cabecera{height:72px}}
 @media(max-width:639px){.publico-carga-cabecera{height:64px}.publico .publico-logo img{width:60px}}
+
+/* Jerarquía del hero sin retrasar texto ni cambiar la geometría inicial. */
+.publico .publico-hero-texto>*{animation:none;opacity:1;filter:none;transform:none}
+.publico .publico-hero-texto{padding-bottom:100px}
+.publico .publico-hero-texto h1{max-width:1000px;text-wrap:balance;letter-spacing:-.025em;text-shadow:0 2px 14px #0008}
+.publico .publico-hero-texto>p{text-wrap:pretty;text-shadow:0 1px 8px #0009}
+.publico .publico-hero-sombra{background:linear-gradient(180deg,#0003,#0005 55%,#0009)}
+.publico .publico-hero-etiqueta{background:#1119;border-color:#ffffff80;color:white}
+.publico .publico-carrusel-controles{max-width:calc(100% - 24px);width:max-content;gap:8px;padding:8px 12px;border-radius:32px;background:#111b;backdrop-filter:blur(6px)}
+.publico .publico-carrusel-controles button{min-width:36px;min-height:36px;flex:none}
+.publico .publico-carrusel-controles .publico-carrusel-paginas{display:flex;gap:4px;overflow-x:auto;max-width:280px;align-items:center;scrollbar-width:thin}
+.publico .publico-carrusel-controles .publico-carrusel-paginas button{min-width:28px;min-height:36px;border-radius:20px}
+.publico .publico-carrusel-controles button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:639px){.publico .publico-hero-texto h1{font-size:clamp(30px,8vw,40px);line-height:1.12}.publico .publico-hero-texto>p{font-size:17px;line-height:1.55}.publico .publico-hero-texto .publico-acciones{gap:10px}.publico .publico-carrusel-controles{gap:4px;padding:6px 8px}.publico .publico-carrusel-controles .publico-carrusel-paginas{max-width:142px}}
+
+.publico .publico-carrusel-controles .publico-carrusel-paginas button{display:grid;place-items:center;background:transparent;border:0}
+.publico .publico-carrusel-controles .publico-carrusel-paginas button::before{content:'';display:block;width:7px;height:7px;border-radius:8px;background:#ffffff88}
+.publico .publico-carrusel-controles .publico-carrusel-paginas button.activo::before{width:20px;background:white}

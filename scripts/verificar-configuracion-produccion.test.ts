@@ -46,3 +46,11 @@ test('Auth/runtime: CA real parseada, certificados/clave publicable rechazados y
   writeFileSync(ca,'no es certificado');assert.throws(()=>configurarAuth(env),/CA/)
  }finally{rmSync(dir,{recursive:true});if(previo===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=previo}
 })
+
+test('producción habilita únicamente correo explícito con clave y corte; configuración parcial rechazada',()=>{
+ const operativo={...base,PORTAL_ORIGIN:'https://www.correascenter.com',WEB_PUBLIC_URL:'https://www.correascenter.com',CONTACT_MAIL_MODE:'operativo',CONTACT_MAIL_DISPATCH_ENABLED:'1',CRM_MAIL_DISPATCH_ENABLED:'1',CONTACT_EDGE_DISPATCH_KEY:'solo-sintetica-'.repeat(5),MAIL_DISPATCH_FROM:'2026-11-12T14:00:00.000Z'}
+ assert.doesNotThrow(()=>validarProduccion(operativo))
+ assert.throws(()=>validarProduccion({...operativo,CONTACT_EDGE_DISPATCH_KEY:undefined}),/clave/)
+ assert.throws(()=>validarProduccion({...operativo,MAIL_DISPATCH_FROM:undefined}),/MAIL_DISPATCH_FROM/)
+ assert.throws(()=>validarProduccion({...operativo,CONTACT_MAIL_MODE:'prueba'}),/operativo/)
+})
