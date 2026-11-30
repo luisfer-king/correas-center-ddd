@@ -1,3 +1,11 @@
+## Cierre pendiente tras despliegue operativo · 30/11/2026
+
+El dominio ya sirve frontend y backend con Supabase. Las instrucciones antiguas de instalación, argon2, proxy e indexación que aparecen debajo describen hitos previos; no repetirlas por este análisis. Lecturas nuevas del 30/11: Inicio 200 HTML con metadatos iniciales e index,follow, health 200 JSON, sesión anónima 401 JSON, acceso 200 HTML, robots 200 y sitemap XML 200 con 56 URL. Las cargas de contenido/Storage posteriores y la corrección autorizada de dos fixtures de Usuarios del 26/11 están registradas en E8.5 y continuidad.
+
+Falta evidencia final de E9 para los recorridos de recuperación/PKCE, expiración/revocación, permisos y archivos privados todavía no comprobados en hosting. Mantener distintas las pruebas HTTP, las simulaciones y la revisión manual. Antes del cierre formal E10 hace falta un nuevo corte BD mediante scripts SQL + Storage, restauración aislada de ese corte, verificación de referencias y custodia externa cifrada con secretos separados. La restauración del 10/11 conserva su evidencia y no incluye las incorporaciones posteriores.
+
+Control Git previo a publicar: peso estimado saliente 26,37 MiB y archivo mayor 11,38 MiB, sin archivos por encima de 50/100 MiB; el bloqueo actual es el .env histórico con credenciales en commits salientes y contraseñas repetidas en una versión antigua de .env.example. El ejemplo actual ya no contiene esas contraseñas. Saneamiento del historial aplazado por el propietario y pendiente antes del push. No sustituir HEAD por la copia antigua ni cerrar la rama mientras falten esos criterios. Detalle vigente en CONTINUIDAD-CODEX.md; no cambia la configuración del hosting ni autoriza nuevas intervenciones remotas.
+
 ## Decisión vigente de Git y cierre de Fase 5 · 12/11/2026
 
 El propietario decide conservar el commit 0749938cd176af5438fd09bf7018119f3b2e5a9b y aplazar el push. No autoriza sustituir ahora el historial local por la copia saneada. Se conserva feature/fase-5 con su historia original; sin push, force-push, merge, git-flow finish, eliminación de rama ni tag de cierre. La copia saneada y el bundle original permanecen privados, sin publicarse ni aplicarse. La pregunta anterior de autorización para sanear/publicar queda resuelta como aplazamiento, no pendiente de respuesta.
