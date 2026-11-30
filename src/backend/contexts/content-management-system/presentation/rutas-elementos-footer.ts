@@ -1,3 +1,4 @@
+import { rutaConsultaCms } from './consulta-listados-http.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosCms } from '../infrastructure/componer-cms.js'
 import * as S from './esquemas-cms.js'
@@ -12,6 +13,7 @@ export function rutasElementosFooter(app: FastifyInstance, casos: CasosCms): voi
   const base = '/api/portal/cms/elementos-footer'
   const recurso = casos['elementos-footer']
   const comun = { tags: ['CMS · ElementosFooter'], security: [{ cookieAuth: [] }] }
+  rutaConsultaCms(app, base, casos, 'elementos_footer', recurso.consultar, salidaFooterElemento, ["empresaId"], false)
   app.get(base, { schema: { ...comun, summary: 'Listar ElementosFooter', querystring: S.querySchemaCms(["empresaId"], false), response: { 200: { type: 'array', items: salidaFooterElementoSchema }, ...S.erroresSchemaCms } } }, async req => {
     const ctx = contextoHttpCms(req)
     return leerHttpCms(casos, req, 'elementos_footer', async () => (await recurso.listar.ejecutar(ctx.actorId, consultaHttpCms<Consulta>(req.query, ["empresaId"]))).map(salidaFooterElemento))

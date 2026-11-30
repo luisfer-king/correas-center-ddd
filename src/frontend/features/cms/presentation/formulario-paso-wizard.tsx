@@ -1,12 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { empresasApi } from '../../commercial/api/empresas'
+import { empresasSelectorCms } from './adaptadores-selector-cms'
 import { SelectorSeccion } from './selector-seccion'
 import type { DatosFormularioCms } from './campos-cms'
 
-async function cargarEmpresas(pagina: number, signal: AbortSignal) {
-  const lote = await empresasApi.listar(pagina, { signal })
-  return { opciones: lote.filter(e => e.estado === 'activo').map(e => ({ id: e.id, nombre: e.nombre })), mas: lote.length === 100 }
-}
+
 
 export function FormularioPasoWizard({ datos = {}, editar = false, guardar, ocupado, cancelar }: {
   datos?: DatosFormularioCms; editar?: boolean; guardar: (d: DatosFormularioCms) => Promise<void>; ocupado: boolean; cancelar: () => void
@@ -30,7 +27,7 @@ export function FormularioPasoWizard({ datos = {}, editar = false, guardar, ocup
     } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo guardar') }
   }
   return <form className="cms-form" onSubmit={e => void enviar(e)}><fieldset disabled={ocupado}>
-    <SelectorSeccion etiqueta="Empresa" valor={empresa} cargar={cargarEmpresas} cambiar={setEmpresa} bloqueado={editar || ocupado}/>
+    <SelectorSeccion etiqueta="Empresa" valor={empresa} adaptador={empresasSelectorCms} cambiar={setEmpresa} bloqueado={editar || ocupado}/>
     <label>Identificador *<input required readOnly={editar} value={identificador} placeholder="industria, producto o categoria" onChange={e => setIdentificador(e.target.value)}/><small>Código utilizado para guardar la selección de este paso.</small></label>
     <label>Título *<input required value={titulo} onChange={e => setTitulo(e.target.value)}/></label>
     <label>Descripción *<textarea required value={descripcion} onChange={e => setDescripcion(e.target.value)}/></label>

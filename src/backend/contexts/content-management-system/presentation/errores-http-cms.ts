@@ -14,7 +14,7 @@ export function registrarErroresCms(app: FastifyInstance): void {
     if (/modificad[oa]|debe avanzar|con contenidos activos|con ítems activos|Campo inmutable|mediante su repositorio|Registro no activo|Registro no inactivo|Registro eliminado/.test(e.message) || ['P2034'].includes(e.code ?? '')) return reply.code(409).send({ error: 'Operación en conflicto; vuelve a cargar los datos' })
     if (/no disponible|otra empresa|otra sección/.test(e.message)) return reply.code(404).send({ error: 'Registro no disponible' })
     if (/inválid|obligatori|no permitido|no corresponde|sin enlace|no declaradas|duplicadas|Metadata|metadata|inconsistente|retrocede/.test(e.message)) return reply.code(400).send({ error: 'Solicitud inválida' })
-    req.log.error({ err: error }, 'Fallo CMS')
+    req.log.error({ evento: 'error_contexto' }, 'Fallo CMS')
     return reply.code(500).send({ error: 'Error interno' })
   })
 }

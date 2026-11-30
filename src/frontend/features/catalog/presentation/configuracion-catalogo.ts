@@ -1,4 +1,4 @@
-import type { BaseCatalogo, FiltroCatalogo, RecursoCatalogo } from '../api/tipos-catalogo'
+import type { BaseCatalogo, ConsultaListadoCatalogo, ResultadoListadoCatalogo, FiltroCatalogo, RecursoCatalogo } from '../api/tipos-catalogo'
 export type Referencia = 'empresas' | RecursoCatalogo | 'destinos'
 export interface CampoCatalogo {
   clave: string
@@ -18,6 +18,7 @@ export interface ConfiguracionCatalogo<T extends BaseCatalogo> {
   campos: readonly CampoCatalogo[]
   filtro?: { clave: keyof FiltroCatalogo; etiqueta: string; referencia: Referencia; obligatorio?: boolean }
   listar: (pagina: number, filtros: FiltroCatalogo, opciones?: { signal?: AbortSignal }) => Promise<T[]>
+  consultar?: (consulta: ConsultaListadoCatalogo, opciones?: { signal?: AbortSignal }) => Promise<ResultadoListadoCatalogo<T>>
   obtener: (id: string, opciones?: { signal?: AbortSignal }) => Promise<T>
   crear: (datos: unknown) => Promise<T>
   editar: (id: string, datos: unknown) => Promise<T>

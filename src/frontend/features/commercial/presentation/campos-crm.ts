@@ -1,4 +1,5 @@
 import type { BaseCrm } from '../api/tipos-crm';
+import type { ConsultaListadoCrm, PaginaListadoCrm } from '../api/cliente-crm'
 
 export type CampoCrm = {
   clave: string; etiqueta: string; tipo?: 'email' | 'number' | 'textarea' | 'checkbox' | 'uuid';
@@ -12,6 +13,7 @@ export type ConfiguracionCrm<T extends BaseCrm, A extends string> = {
   editar?: (id: string, datos: Record<string, unknown>) => Promise<T>
   crear?: (datos: Record<string, unknown>) => Promise<T>
   listar: (pagina: number, opciones?: { signal?: AbortSignal }) => Promise<T[]>
+  consultar?: (consulta: ConsultaListadoCrm, opciones?: { signal?: AbortSignal }) => Promise<PaginaListadoCrm<T>>
   obtener: (id: string, opciones?: { signal?: AbortSignal }) => Promise<T>
   cambiar: (id: string, accion: A) => Promise<{ ok: boolean }>
 }

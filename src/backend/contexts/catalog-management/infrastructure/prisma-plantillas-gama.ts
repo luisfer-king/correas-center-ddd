@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioPlantillasGama } from '../application/ports/repositorio-plantillas-gama.js'
 import { idGama } from '../domain/gama-values.js'
@@ -13,7 +14,7 @@ export class PrismaPlantillasGama implements RepositorioPlantillasGama {
   seleccionar(productoId: bigint,gamaId: bigint,versionAnterior: Date|null,actorId: string) {
     return transaccionCatalogo(this.db,async tx=>{
       await permitirCatalogo(tx,actorId,'categorias')
-      idGama(productoId);await tx.$queryRaw`SELECT id FROM public.productos WHERE id=${productoId} FOR UPDATE`
+      idGama(productoId);await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id=${productoId} FOR UPDATE`
       await referenciaActiva(tx,'producto',productoId);await bloquearGama(tx,gamaId)
       const gama=await tx.gamaCategoria.findFirst({where:{id:gamaId,productoId,estado:'activo',eliminadoEn:null},select:{categoriaId:true}})
       if (!gama) throw new Error('Plantilla incompatible o no disponible')
@@ -30,7 +31,7 @@ export class PrismaPlantillasGama implements RepositorioPlantillasGama {
   quitar(productoId: bigint,versionAnterior: Date,actorId: string): Promise<void> {
     return transaccionCatalogo(this.db,async tx=>{
       await permitirCatalogo(tx,actorId,'categorias');idGama(productoId)
-      await tx.$queryRaw`SELECT id FROM public.productos WHERE id=${productoId} FOR UPDATE`
+      await tx.$queryRaw`SELECT id FROM ${tablaSql('productos')} WHERE id=${productoId} FOR UPDATE`
       const anterior=await tx.plantillaGamaProducto.findUnique({where:{productoId}})
       if (!anterior || anterior.actualizadoEn.getTime()!==versionCatalogo(versionAnterior).getTime()) throw new Error('Plantilla modificada por otra operación')
       await tx.plantillaGamaProducto.delete({where:{productoId}})

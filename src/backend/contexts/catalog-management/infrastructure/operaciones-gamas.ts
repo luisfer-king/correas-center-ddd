@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import type { TxCatalogo } from './operaciones-catalogo.js'
 import { referenciaActiva, versionCatalogo } from './operaciones-catalogo.js'
 import { idGama, ordenGama } from '../domain/gama-values.js'
@@ -36,7 +37,7 @@ export async function referenciaGrupo(tx: TxCatalogo, tipo: 'columna' | 'fila', 
   if (!grupo) throw new Error('Grupo no disponible en la gama')
 }
 export async function bloquearGama(tx: TxCatalogo, gamaId: bigint): Promise<void> {
-  await tx.$queryRaw`SELECT id FROM public.gamas_categoria WHERE id = ${idGama(gamaId)} FOR UPDATE`
+  await tx.$queryRaw`SELECT id FROM ${tablaSql('gamas_categoria')} WHERE id = ${idGama(gamaId)} FOR UPDATE`
 }
 export async function cargarGama(tx: TxCatalogo, id: bigint): Promise<GamaCompleta | null> {
   const f = await tx.gamaCategoria.findUnique({ where: { id: idGama(id) } })
@@ -60,10 +61,21 @@ export function visibilidadGama(datos: GamaCompleta | null, incluir: boolean): G
 export async function validarReferenciasGama(tx: TxCatalogo, d: GamaCompleta): Promise<void> {
   const g = d.gama, e = d.estructura
   await referenciaActiva(tx, 'categoria', g.categoriaId); await referenciaActiva(tx, 'producto', g.productoId)
-  if (g.estado !== 'activo' && await tx.plantillaGamaProducto.count({ where: { gamaId: g.id } })) throw new Error('Retira o cambia la plantilla antes de inactivar/eliminar la gama')
-  if (await tx.plantillaGamaProducto.count({where:{gamaId:g.id}}) && !e.columnas.some(c=>c.estado==='activo')) throw new Error('Retira o cambia la plantilla antes de quitar su última columna activa')
-  for (const c of e.columnas.filter(c => c.estado !== 'eliminado')) await referenciaGrupo(tx,'columna',g.id,c.presentacion.grupoId)
-  for (const f of e.filas.filter(f => f.estado !== 'eliminado')) await referenciaGrupo(tx,'fila',g.id,f.detalle.grupoId)
+  const esPlantilla = await tx.plantillaGamaProducto.count({ where: { gamaId: g.id } }) > 0
+  if (g.estado !== 'activo' && esPlantilla) throw new Error('Retira o cambia la plantilla antes de inactivar/eliminar la gama')
+  if (esPlantilla && !e.columnas.some(c=>c.estado==='activo')) throw new Error('Retira o cambia la plantilla antes de quitar su última columna activa')
+  // Validar los mismos IDs/estado/gama en la misma transacción, por conjuntos: el coste
+  // de viajes remotos no debe crecer por cada fila ni repetir un grupo compartido.
+  const columnas = [...new Set(e.columnas.filter(c => c.estado !== 'eliminado').map(c => c.presentacion.grupoId).filter((id): id is bigint => id !== null))]
+  const filas = [...new Set(e.filas.filter(f => f.estado !== 'eliminado').map(f => f.detalle.grupoId).filter((id): id is bigint => id !== null))]
+  if (columnas.length) {
+    const encontrados = await tx.grupoColumnaGama.findMany({ where: { id: { in: columnas }, gamaId: g.id, estado: { not: 'eliminado' } }, select: { id: true } })
+    if (encontrados.length !== columnas.length) throw new Error('Grupo no disponible en la gama')
+  }
+  if (filas.length) {
+    const encontrados = await tx.grupoFilaGama.findMany({ where: { id: { in: filas }, gamaId: g.id, estado: { not: 'eliminado' } }, select: { id: true } })
+    if (encontrados.length !== filas.length) throw new Error('Grupo no disponible en la gama')
+  }
 }
 export function jsonGama(d: GamaCompleta): Json {
   const g=d.gama,e=d.estructura

@@ -7,6 +7,7 @@ test('lote reutiliza vínculo inactivo, crea nuevo y desasigna sin borrar', asyn
     const pasos: string[] = []
     const vinculos = [{ id: 1n, productoId: 10n, marcaId: 2n, estado: 'inactivo' }, { id: 2n, productoId: 10n, marcaId: 4n, estado: 'activo' }]
     const tx = {
+        categoriaMarca: {count:async()=>0},
         perfil: { findFirst: async () => ({ id: actor }) }, producto: { findFirst: async () => ({ id: 10n }) },
         marca: { findFirst: async () => ({ id: 2n }) },
         $queryRaw: async () => { pasos.push('bloqueo'); return [] }, $executeRaw: async () => { pasos.push('auditoria'); return 1 },
@@ -35,6 +36,7 @@ test('lote reutiliza vínculo inactivo, crea nuevo y desasigna sin borrar', asyn
 test('una marca inválida aborta antes de cualquier escritura del lote', async () => {
     let escrituras = 0
     const tx = {
+        categoriaMarca: {count:async()=>0},
         perfil: { findFirst: async () => ({ id: actor }) }, producto: { findFirst: async () => ({ id: 10n }) },
         marca: { findFirst: async ({ where }: { where: { id: bigint } }) => where.id === 2n ? { id: 2n } : null },
         $queryRaw: async () => [], productoMarca: { create: async () => { escrituras++ } }, $executeRaw: async () => { escrituras++ }

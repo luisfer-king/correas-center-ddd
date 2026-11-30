@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.backend.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "release/plesk/server",
+    "sourceMap": false,
+    "declaration": false,
+    "noEmitOnError": true
+  },
+  "include": [
+    "src/backend/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "src/backend/**/tests/**",
+    "src/backend/**/*.test.ts"
+  ]
+}

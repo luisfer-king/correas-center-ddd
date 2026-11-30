@@ -1,3 +1,4 @@
+import { rutaConsultaCrm } from './consulta-listados-http.js'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { interpretarMapaSucursal } from '../../../../shared/mapa-sucursal.js'
 import type { CasosIam } from '../../identity-access-management/infrastructure/componer-iam.js'
@@ -16,6 +17,7 @@ export function rutasSucursales(app: FastifyInstance, casos: CasosCrm, iam: Caso
   const sesion = exigirSesion(iam, config)
   const actor = (req: FastifyRequest, reply: FastifyReply) => sesion(req, reply)
   const origen = exigirOrigen(config)
+  rutaConsultaCrm(app, base, 'sucursales', sesion, casos.sucursales.consultar, sucursalDto, actor => casos.registrarLectura.ejecutar(actor, 'sucursales'))
   app.get<{ Querystring: Pagina }>(base, {
     schema: {
       ...schema, summary: 'Listar sucursales', querystring: paginaCrm,

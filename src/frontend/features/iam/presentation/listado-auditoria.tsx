@@ -62,7 +62,7 @@ export function ListadoAuditoria() {
         const controlador = new AbortController()
         setConsulta({ tipo: 'cargando' })
         void iamApi.listarAuditoria(TAMANO_PAGINA + 1, cursores[pagina],
-            { signal: controlador.signal, ...rango })
+            { signal: controlador.signal, ...rango, q: busqueda.trim(), accion: accion === 'todas' ? undefined : accion })
             .then((datos) => {
                 if (controlador.signal.aborted) return
                 const eventos = datos.slice(0, TAMANO_PAGINA)
@@ -76,7 +76,7 @@ export function ListadoAuditoria() {
                     ? { tipo: 'sin-permiso' } : { tipo: 'error' })
             })
         return () => controlador.abort()
-    }, [pagina, revision])
+    }, [pagina, revision, busqueda, accion, rango, cursores])
 
     function actualizar() {
         setDetalle(null)
@@ -124,15 +124,9 @@ export function ListadoAuditoria() {
         setCursores((anteriores) => [...anteriores.slice(0, pagina + 1), cursor])
         setPagina((n) => n + 1)
     }
-    const texto = busqueda.trim().toLocaleLowerCase('es')
-    const visibles = consulta.tipo === 'lista' ? consulta.eventos.filter((evento) =>
-        (accion === 'todas' || evento.accion === accion) &&
-        (!texto || [evento.id ?? '', evento.tablaAfectada, evento.registroId ?? '', evento.usuarioId ?? '',
-        evento.metadata && typeof evento.metadata === 'object' && 'operacion' in evento.metadata
-            ? String(evento.metadata.operacion) : ''].some((v) => v.toLocaleLowerCase('es').includes(texto))),
-    ) : []
+    const visibles = consulta.tipo === 'lista' ? consulta.eventos : []
 
-    return <main className="w-full px-6 py-10 sm:px-10">
+    return <main className="min-w-0 w-full px-6 py-10 sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="text-sm font-semibold uppercase tracking-widest text-red-700">Identidad y acceso</p>
                 <h1 className="mt-2 text-3xl font-semibold">Auditoría</h1>
@@ -167,13 +161,13 @@ export function ListadoAuditoria() {
             </form>
             <p className="mt-2 text-sm text-neutral-600">El rango se aplica a todas las páginas antes de paginar. La fecha final incluye el día completo en tu zona horaria.</p>
             <div className="mt-5 flex flex-wrap gap-4 rounded-lg border border-neutral-200 bg-white p-5">
-                <label className="min-w-52 flex-1 text-sm font-medium">Buscar en esta página
-                    <input type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)}
+                <label className="min-w-0 flex-1 text-sm font-medium">Buscar en toda la auditoría
+                    <input type="search" maxLength={200} value={busqueda} onChange={(e) => { setBusqueda(e.target.value); setPagina(0); setCursores([undefined]) }}
                         placeholder="Actor, tabla, registro u operación"
                         className="mt-2 block w-full rounded-md border border-neutral-300 px-3 py-2" />
                 </label>
-                <label className="text-sm font-medium">Acción en esta página
-                    <select value={accion} onChange={(e) => setAccion(e.target.value)}
+                <label className="text-sm font-medium">Acción
+                    <select value={accion} onChange={(e) => { setAccion(e.target.value); setPagina(0); setCursores([undefined]) }}
                         className="mt-2 block rounded-md border border-neutral-300 bg-white px-3 py-2">
                         <option value="todas">Todas</option><option value="Lectura">Lectura</option>
                         <option value="Creación">Creación</option><option value="Edición">Edición</option>
@@ -192,7 +186,10 @@ export function ListadoAuditoria() {
             <p className="mt-2 text-xs text-neutral-600">Ambos archivos incluyen solo las filas visibles de esta página. El nombre indica las fechas aplicadas y la acción; sin rango usa la fecha de hoy y sin acción usa «general».</p>
             {visibles.length === 0 ? <p className="mt-6 rounded-lg border border-neutral-200 bg-white p-6">
                 {consulta.eventos.length === 0 ? 'No hay eventos registrados en esta página.' : 'No hay eventos que coincidan con estos filtros en esta página.'}
-            </p> : <div className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+            </p> : <div>
+                <p id="ayuda-tabla-auditoria" className="mt-4 text-sm text-neutral-600 sm:hidden">Desplaza la tabla horizontalmente para consultar todas las columnas.</p>
+                <div role="region" aria-label="Tabla de auditoría" aria-describedby="ayuda-tabla-auditoria" tabIndex={0}
+                    className="mt-4 overflow-x-auto rounded-lg border border-neutral-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
                 <table className="w-full min-w-[820px] border-collapse text-left text-sm">
                     <caption className="sr-only">Eventos de auditoría IAM, del más reciente al más antiguo</caption>
                     <thead className="bg-neutral-50"><tr>
@@ -203,15 +200,16 @@ export function ListadoAuditoria() {
                     <tbody>{visibles.map((evento, i) => <tr key={evento.id ?? `${pagina}-${i}`} className="border-t border-neutral-200">
                         <td className="whitespace-nowrap px-5 py-4">{fecha(evento.creadoEn)}</td>
                         <td className="px-5 py-4">{evento.accion}</td>
-                        <td className="px-5 py-4"><span className="font-medium">{evento.tablaAfectada}</span>
-                            <span className="block break-all text-xs text-neutral-600">{evento.registroId ?? 'Sin registro'}</span></td>
-                        <td className="break-all px-5 py-4 text-xs">{evento.usuarioId ?? 'Sistema'}</td>
+                        <td className="min-w-48 max-w-sm px-5 py-4"><span className="[overflow-wrap:anywhere] font-medium">{evento.tablaAfectada}</span>
+                            <span className="block [overflow-wrap:anywhere] text-xs text-neutral-600">{evento.registroId ?? 'Sin registro'}</span></td>
+                        <td className="min-w-48 max-w-sm [overflow-wrap:anywhere] px-5 py-4 text-xs">{evento.usuarioId ?? 'Sistema'}</td>
                         <td className="px-5 py-4"><button type="button" onClick={() => setDetalle(evento)}
-                            className="font-semibold text-red-700 underline">Ver evento</button></td>
+                            className="min-h-11 px-2 font-semibold text-red-700 underline">Ver evento</button></td>
                     </tr>)}</tbody>
                 </table>
+                </div>
             </div>}
-            <div className="mt-5 flex items-center justify-between gap-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <button type="button" disabled={pagina === 0} onClick={() => { setDetalle(null); setPagina((n) => n - 1) }}
                     className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-50">Anterior</button>
                 <button type="button" disabled={!consulta.siguiente} onClick={siguiente}

@@ -1,3 +1,4 @@
+import { rutaConsultaCms } from './consulta-listados-http.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosCms } from '../infrastructure/componer-cms.js'
 import * as S from './esquemas-cms.js'
@@ -12,6 +13,7 @@ export function rutasItemsMenu(app: FastifyInstance, casos: CasosCms): void {
   const base = '/api/portal/cms/items-menu'
   const recurso = casos['items-menu']
   const comun = { tags: ['CMS · ItemsMenu'], security: [{ cookieAuth: [] }] }
+  rutaConsultaCms(app, base, casos, 'items_menu', recurso.consultar, salidaMenuItem, ["menuId"], false)
   app.get(base, { schema: { ...comun, summary: 'Listar ItemsMenu', querystring: S.querySchemaCms(["menuId"], false), response: { 200: { type: 'array', items: salidaMenuItemSchema }, ...S.erroresSchemaCms } } }, async req => {
     const ctx = contextoHttpCms(req)
     return leerHttpCms(casos, req, 'items_menu', async () => (await recurso.listar.ejecutar(ctx.actorId, consultaHttpCms<Consulta>(req.query, ["menuId"]))).map(salidaMenuItem))

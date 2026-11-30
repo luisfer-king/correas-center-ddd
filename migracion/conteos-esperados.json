@@ -1,0 +1,162 @@
+[
+  {
+    "table": "cc_stage_auth.users",
+    "count": 2
+  },
+  {
+    "table": "cc_stage._prisma_migrations",
+    "count": 7
+  },
+  {
+    "table": "cc_stage.atributos_tecnico",
+    "count": 6
+  },
+  {
+    "table": "cc_stage.auditoria",
+    "count": 3938
+  },
+  {
+    "table": "cc_stage.categoria_atributo",
+    "count": 0
+  },
+  {
+    "table": "cc_stage.categorias",
+    "count": 64
+  },
+  {
+    "table": "cc_stage.columnas_gama",
+    "count": 6
+  },
+  {
+    "table": "cc_stage.configuracion_sitio",
+    "count": 17
+  },
+  {
+    "table": "cc_stage.contactos",
+    "count": 1
+  },
+  {
+    "table": "cc_stage.contenido_seccion",
+    "count": 27
+  },
+  {
+    "table": "cc_stage.empresas",
+    "count": 1
+  },
+  {
+    "table": "cc_stage.filas_gama",
+    "count": 17
+  },
+  {
+    "table": "cc_stage.footers",
+    "count": 17
+  },
+  {
+    "table": "cc_stage.gamas_categoria",
+    "count": 1
+  },
+  {
+    "table": "cc_stage.grupos_columnas_gama",
+    "count": 2
+  },
+  {
+    "table": "cc_stage.grupos_filas_gama",
+    "count": 0
+  },
+  {
+    "table": "cc_stage.industria_asignacion",
+    "count": 3
+  },
+  {
+    "table": "cc_stage.industrias",
+    "count": 9
+  },
+  {
+    "table": "cc_stage.leads",
+    "count": 1
+  },
+  {
+    "table": "cc_stage.marcas",
+    "count": 23
+  },
+  {
+    "table": "cc_stage.menu_item",
+    "count": 64
+  },
+  {
+    "table": "cc_stage.menus",
+    "count": 30
+  },
+  {
+    "table": "cc_stage.pasos_wizard",
+    "count": 2
+  },
+  {
+    "table": "cc_stage.perfiles",
+    "count": 2
+  },
+  {
+    "table": "cc_stage.permisos",
+    "count": 61
+  },
+  {
+    "table": "cc_stage.plantillas_gama_producto",
+    "count": 1
+  },
+  {
+    "table": "cc_stage.producto_marca",
+    "count": 25
+  },
+  {
+    "table": "cc_stage.productos",
+    "count": 15
+  },
+  {
+    "table": "cc_stage.registro_contenido",
+    "count": 19
+  },
+  {
+    "table": "cc_stage.registros",
+    "count": 6
+  },
+  {
+    "table": "cc_stage.rol_permiso",
+    "count": 124
+  },
+  {
+    "table": "cc_stage.roles",
+    "count": 4
+  },
+  {
+    "table": "cc_stage.servicios",
+    "count": 6
+  },
+  {
+    "table": "cc_stage.sesiones",
+    "count": 113
+  },
+  {
+    "table": "cc_stage.sucursales",
+    "count": 4
+  },
+  {
+    "table": "cc_stage.suscriptores",
+    "count": 0
+  },
+  {
+    "table": "cc_stage.tipo_atributo",
+    "count": 1
+  },
+  {
+    "table": "cc_stage.tipo_seccion",
+    "count": 5
+  },
+  {
+    "table": "cc_stage.usuario_rol",
+    "count": 3
+  },
+  {
+    "table": "cc_stage.valores_gama",
+    "count": 102
+  }
+]

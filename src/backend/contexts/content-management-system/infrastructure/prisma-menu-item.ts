@@ -1,4 +1,5 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import { Orden } from '../../../shared/domain/value-objects.js'
 import type { ConsultaItemsMenu, EscrituraMenuItem, NuevaMenuItem, RepositorioItemsMenu } from '../application/ports/repositorio-menu-item.js'
 import { idCMS } from '../domain/cms-values.js'
@@ -33,6 +34,23 @@ async function recolocar(tx: TxCms, lista: Fila[], ctx: EscrituraMenuItem, targe
 }
 export class PrismaItemsMenu implements RepositorioItemsMenu {
   constructor(private readonly db: PrismaClient) { }
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.MenuItemWhereInput = {
+      ...filtroEstadoCms(c),
+      menuId: c.menuId,
+      ...(texto ? { OR: [{ nombre: { contains: texto, mode: 'insensitive' as const } }, { ruta: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=9223372036854775807n ? [{ id: BigInt(c.q!) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'nombre' : c.orden === 'id' ? 'id' : 'orden'
+    return this.db.$transaction(async tx => {
+      const total = await tx.menuItem.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.menuItem.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearMenuItem), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(q: ConsultaItemsMenu): Promise<readonly MenuItem[]> { if (q.menuId !== undefined) idCMS(q.menuId); return (await this.db.menuItem.findMany({ where: { ...filtroEstadoCms(q), menuId: q.menuId }, ...paginaCms(q), orderBy: [{ orden: 'asc' }, { id: 'asc' }] })).map(mapearMenuItem) }
   async obtener(id: bigint): Promise<MenuItem | null> { const f = await this.db.menuItem.findUnique({ where: { id: idCMS(id) } }); return f ? mapearMenuItem(f) : null }
   async crear(d: NuevaMenuItem, ctx: EscrituraMenuItem): Promise<MenuItem> {

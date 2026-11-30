@@ -84,7 +84,7 @@ test('administración: conflicto en modal permite cerrarlo y recargar',async()=>
  const dialog=document.querySelector('dialog')!;assert.ok(dialog.open)
  const inputs=dialog.querySelectorAll<HTMLInputElement>('input');await valor(inputs[0]!,'fila-b');await valor(inputs[1]!,'Fila B')
  await act(async()=>{dialog.querySelector('form')!.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}))})
- assert.ok(dialog.textContent?.includes('Recarga la gama'));const cerrar=dialog.querySelector<HTMLButtonElement>('button[aria-label="Cerrar ventana"]')!;assert.equal(cerrar.disabled,false)
+ assert.ok(document.body.textContent?.includes('Recarga la gama'));assert.equal(dialog.querySelector<HTMLInputElement>('input')?.value,'fila-b');const cerrar=dialog.querySelector<HTMLButtonElement>('button[aria-label="Cerrar ventana"]')!;assert.equal(cerrar.disabled,false)
  await click(cerrar);assert.equal(document.querySelector('dialog'),null);await click(boton('Recargar'));assert.equal(boton('Agregar fila').disabled,false)
 }finally{await t.cerrar()}})
 

@@ -1,4 +1,5 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaListado } from '../application/ports/consulta-listados.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { DatosNuevaAsignacionIndustria, RepositorioAsignacionesIndustria } from '../application/ports/repositorio-asignaciones-industria.js'
 import type { AsignacionIndustria } from '../domain/asignacion-industria.js'
 import type { DestinoIndustria } from '../domain/asignacion-industria.js'
@@ -8,6 +9,24 @@ import { auditarCatalogo, paginaCatalogo, permitirCatalogo, referenciaActiva, si
 
 export class PrismaAsignacionesIndustria implements RepositorioAsignacionesIndustria {
   constructor(private readonly db: PrismaClient) {}
+
+  async consultar(c: ConsultaListado, incluirEliminados: boolean) {
+    const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.IndustriaAsignacionWhereInput = {
+      ...sinVinculosEliminados(incluirEliminados),
+      ...(c.filtros.industriaId === undefined ? {} : { industriaId: c.filtros.industriaId }),
+      ...(c.estado === 'todos' ? {} : { estado: c.estado }),
+      ...(texto ? { OR: [{ tipoRegistro: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ registroId: BigInt(c.busqueda) }] : []), ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ id: BigInt(c.busqueda) }] : [])] } : {}),
+    }
+    return this.db.$transaction(async tx => {
+      const total = await tx.industriaAsignacion.count({ where })
+      const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+      const filas = await tx.industriaAsignacion.findMany({ where,
+        orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ orden: c.direccion }, { id: 'asc' }],
+        skip: (pagina - 1) * 100, take: 100 })
+      return { filas: filas.map(aAsignacionIndustria), total, pagina, tamanoPagina: 100 }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async buscarPorId(id: bigint, incluirEliminados: boolean): Promise<AsignacionIndustria | null> {
     const fila = await this.db.industriaAsignacion.findFirst({ where: { id: idCatalogo(id), ...sinVinculosEliminados(incluirEliminados) } })
     return fila ? aAsignacionIndustria(fila) : null

@@ -1,4 +1,6 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import type { ConsultaListadoCrm } from '../application/ports/consulta-listados.js'
+import {encolarAsignacion} from './encolar-asignacion.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import { exigirSuperAdminParaPerfil } from '../../identity-access-management/infrastructure/exigir-super-admin-para-perfil.js'
 import type { DatosNuevoLead, RepositorioLeads } from '../application/ports/repositorio-leads.js'
 import { idCRM } from '../domain/commercial-values.js'
@@ -23,6 +25,23 @@ async function validarResponsable(tx: TransaccionCrm, actorId: string, responsab
 
 export class PrismaLeads implements RepositorioLeads {
     constructor(private readonly db: PrismaClient) { }
+
+    async consultar(c: ConsultaListadoCrm, incluirEliminados: boolean) {
+        const texto = c.busqueda.replace(/[\\%_]/g, '\\$&')
+        const where: Prisma.LeadWhereInput = {
+            ...sinEliminados(incluirEliminados),
+            ...(c.estado === 'eliminado' ? { eliminadoEn: { not: null } } : c.estado === 'todos' ? {} : { estado: c.estado as Prisma.LeadWhereInput['estado'] }),
+            ...(texto ? { OR: [...(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c.busqueda) ? [{ id: c.busqueda }, { responsableId: c.busqueda }] : []), ...(/^[1-9][0-9]{0,18}$/.test(c.busqueda) && BigInt(c.busqueda)<=9223372036854775807n ? [{ contactoId: BigInt(c.busqueda) }, { empresaId: BigInt(c.busqueda) }] : [])] } : {}),
+        }
+        return this.db.$transaction(async tx => {
+            const total = await tx.lead.count({ where })
+            const pagina = Math.min(c.pagina, Math.min(10000, Math.max(1, Math.ceil(total / 100))))
+            const filas = await tx.lead.findMany({ where,
+                orderBy: c.orden === 'id' ? [{ id: c.direccion }] : [{ creadoEn: c.direccion }, { id: 'asc' }],
+                skip: (pagina - 1) * 100, take: 100 })
+            return { filas: filas.map(aLead), total, pagina, tamanoPagina: 100 }
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+    }
 
     async buscarPorId(id: string, incluirEliminados: boolean): Promise<Lead | null> {
         const fila = await this.db.lead.findFirst({
@@ -74,6 +93,7 @@ export class PrismaLeads implements RepositorioLeads {
             })
             const lead = aLead(fila)
             await auditarCambio(tx, actorId, 'leads', fila.id, null, lead.estado)
+            await encolarAsignacion(tx,lead,null)
             return lead
         })
     }
@@ -105,6 +125,8 @@ export class PrismaLeads implements RepositorioLeads {
             })
             if (resultado.count !== 1) throw new Error('Lead modificado por otra operación')
             await auditarCambio(tx, actorId, 'leads', lead.id, anterior.estado, lead.estado, lead.eliminadoEn)
+            if(lead.eliminadoEn&&process.env.IAM_DATABASE_TARGET==='operativo')await tx.$executeRaw`UPDATE cc_crm.crm_correos SET estado='cancelado',error_codigo='lead_eliminado',actualizado_en=now() WHERE lead_id=${lead.id}::uuid AND estado IN ('pendiente','procesando','reintentar','bloqueado')`
+            else await encolarAsignacion(tx,lead,anterior.responsableId)
         })
     }
 }

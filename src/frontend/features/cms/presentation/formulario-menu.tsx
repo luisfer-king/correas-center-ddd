@@ -1,14 +1,11 @@
-import { useCallback, useState, type FormEvent } from 'react'
-import { empresasApi } from '../../commercial/api/empresas'
-import { clienteRecurso } from '../../catalog/api/cliente-catalogo'
+import { useMemo, useState, type FormEvent } from 'react'
+import { empresasSelectorCms } from './adaptadores-selector-cms'
+import { catalogoSelectorCms } from './adaptadores-selector-cms'
 import { SelectorSeccion, type OpcionSeccion } from './selector-seccion'
 import type { DatosFormularioCms } from './campos-cms'
 import { gruposFormularioMenu,grupoFormularioMenu,prefijosMenu,tiposMenu,construirRutaMenu,sufijoElementoMenu,type GrupoFormularioMenu } from './datos-menu-formulario'
 export {gruposFormularioMenu,grupoFormularioMenu} from './datos-menu-formulario'
-async function cargarEmpresas(pagina:number,signal:AbortSignal) {
-  const lote=await empresasApi.listar(pagina,{signal})
-  return {opciones:lote.filter(e=>e.estado==='activo').map(e=>({id:e.id,nombre:e.nombre})),mas:lote.length===100}
-}
+
 export function FormularioMenu({datos={},editar=false,guardar,ocupado,cancelar}:{datos?:DatosFormularioCms;editar?:boolean;guardar:(datos:DatosFormularioCms)=>Promise<void>;ocupado:boolean;cancelar:()=>void}) {
   const inicial=grupoFormularioMenu(datos.grupo)||'Producto', rutaInicial=String(datos.ruta??'')
   const [empresa,setEmpresa]=useState(String(datos.empresaId??'')),[grupo,setGrupo]=useState<GrupoFormularioMenu>(inicial)
@@ -16,12 +13,7 @@ export function FormularioMenu({datos={},editar=false,guardar,ocupado,cancelar}:
   const [usarPrefijo,setUsarPrefijo]=useState(!editar||rutaInicial.startsWith(prefijosMenu[inicial]))
   const [suffix,setSuffix]=useState(rutaInicial.startsWith(prefijosMenu[inicial])?rutaInicial.slice(prefijosMenu[inicial].length):rutaInicial)
   const [icono,setIcono]=useState(String(datos.icono??'')),[mostrar,setMostrar]=useState(datos.mostrar!==false),[submenu,setSubmenu]=useState(String(datos.cargarSubmenu??'')),[error,setError]=useState('')
-  const cargarRegistros=useCallback(async(pagina:number,signal:AbortSignal)=>{
-    if(!empresa)return {opciones:[],mas:false}
-    const recurso=({Producto:'productos',Aplicacion:'industrias',Servicio:'servicios'} as const)[grupo]
-    const lote=await clienteRecurso(recurso).listar(pagina,{empresaId:empresa},{signal})
-    return {opciones:lote.filter(e=>e.estado==='activo').map(e=>({id:e.id,nombre:e.nombre,...('slug' in e ? {slug:e.slug} : {})})),mas:lote.length===100}
-  },[grupo,empresa])
+  const adaptadorRegistros=useMemo(()=>catalogoSelectorCms(({Producto:'productos',Aplicacion:'industrias',Servicio:'servicios'} as const)[grupo],empresa),[grupo,empresa])
   function seleccionarRegistro(id:string,opcion?:OpcionSeccion){
     setError('');setRegistro(id)
     if(!id){setSuffix('');return}
@@ -40,9 +32,9 @@ export function FormularioMenu({datos={},editar=false,guardar,ocupado,cancelar}:
     }catch(e){setError(e instanceof Error?e.message:'No se pudo guardar')}
   }
   return <form className="cms-form" onSubmit={e=>void enviar(e)}><fieldset disabled={ocupado}>
-    <SelectorSeccion etiqueta="Empresa" valor={empresa} cargar={cargarEmpresas} cambiar={v=>{setEmpresa(v);setRegistro('');setSuffix('')}} bloqueado={editar||ocupado}/>
+    <SelectorSeccion etiqueta="Empresa" valor={empresa} adaptador={empresasSelectorCms} cambiar={v=>{setEmpresa(v);setRegistro('');setSuffix('')}} bloqueado={editar||ocupado}/>
     <label>Grupo *<select value={grupo} onChange={e=>{setGrupo(e.target.value as GrupoFormularioMenu);setRegistro('');setUsarPrefijo(true);setSuffix('')}}>{gruposFormularioMenu.map(g=><option key={g} value={g}>{g}</option>)}</select></label>
-    <SelectorSeccion key={`${empresa}-${grupo}`} etiqueta={grupo==='Producto'?'Producto':grupo==='Aplicacion'?'Industria':'Servicio'} valor={registro} cargar={cargarRegistros} cambiar={seleccionarRegistro} bloqueado={!empresa||ocupado}/>
+    <SelectorSeccion key={`${empresa}-${grupo}`} etiqueta={grupo==='Producto'?'Producto':grupo==='Aplicacion'?'Industria':'Servicio'} valor={registro} adaptador={adaptadorRegistros} cambiar={seleccionarRegistro} bloqueado={!empresa||ocupado}/>
     {editar&&<label><input type="checkbox" checked={usarPrefijo} onChange={e=>{setUsarPrefijo(e.target.checked);setSuffix(e.target.checked?'':ruta)}}/>Construir ruta con el prefijo del grupo</label>}
     <label>{usarPrefijo?'Sufijo de ruta *':'Ruta completa *'}<input required value={suffix} placeholder={usarPrefijo?'correas-industriales':'/products/correas-industriales/'} onChange={e=>setSuffix(e.target.value)}/><small>{usarPrefijo?`Prefijo: ${prefijosMenu[grupo]}. El sufijo se carga al seleccionar el registro y puedes ajustarlo.`:'Se conserva el formato de la ruta histórica.'}</small></label>
     <label>Ruta resultante<input readOnly value={ruta}/></label>

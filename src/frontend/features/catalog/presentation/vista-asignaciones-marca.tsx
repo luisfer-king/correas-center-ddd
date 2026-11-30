@@ -7,7 +7,7 @@ const config: ConfiguracionCatalogo<AsignacionMarcaCatalogo> = {
   columnas: [{ clave: 'productoId', etiqueta: 'Producto id' }, { clave: 'marcaId', etiqueta: 'Marca id' }, { clave: 'orden', etiqueta: 'Orden' }],
   campos: [{ clave: 'productoId', etiqueta: 'Producto', obligatorio: true, referencia: 'productos', soloCrear: true }, { clave: 'marcaId', etiqueta: 'Marca', obligatorio: true, referencia: 'marcas', soloCrear: true }, { clave: 'orden', etiqueta: 'Orden', tipo: 'number-nullable' }],
   filtro: { clave: 'productoId', etiqueta: 'Producto', referencia: 'productos', obligatorio: true },
-  listar: asignaciones_marcaApi.listar, obtener: asignaciones_marcaApi.obtener, crear: asignaciones_marcaApi.crear,
+  listar: asignaciones_marcaApi.listar, consultar: asignaciones_marcaApi.consultar, obtener: asignaciones_marcaApi.obtener, crear: asignaciones_marcaApi.crear,
   editar: asignaciones_marcaApi.editar,  cambiar: asignaciones_marcaApi.cambiar,
 }
 export function VistaAsignacionesMarca() { return <ListadoCatalogo config={config} /> }

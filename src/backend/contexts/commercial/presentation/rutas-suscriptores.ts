@@ -1,3 +1,4 @@
+import { rutaConsultaCrm } from './consulta-listados-http.js'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import type { CasosIam } from '../../identity-access-management/infrastructure/componer-iam.js'
 import { exigirOrigen, exigirSesion, type SeguridadIam } from '../../identity-access-management/presentation/seguridad-http.js'
@@ -14,6 +15,7 @@ export function rutasSuscriptores(app: FastifyInstance, casos: CasosCrm, iam: Ca
   const sesion = exigirSesion(iam, config)
   const actor = (req: FastifyRequest, reply: FastifyReply) => sesion(req, reply)
   const origen = exigirOrigen(config)
+  rutaConsultaCrm(app, base, 'suscriptores', sesion, casos.suscriptores.consultar, suscriptorDto, actor => casos.registrarLectura.ejecutar(actor, 'suscriptores'))
   app.get<{ Querystring: Pagina }>(base, {
     schema: {
       ...schema, summary: 'Listar suscriptores', querystring: paginaCrm,

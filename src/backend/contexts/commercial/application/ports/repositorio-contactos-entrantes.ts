@@ -6,7 +6,7 @@ export type DatosNuevoContactoEntrante = {
     nombre: string
     empresaDeclarada: string | null
     telefono: string
-    email: Email
+    email: Email | null
     mensaje: string
 }
 

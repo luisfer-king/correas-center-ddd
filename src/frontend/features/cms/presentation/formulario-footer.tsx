@@ -1,26 +1,18 @@
-import { useCallback, useState, type FormEvent } from 'react'
-import { empresasApi } from '../../commercial/api/empresas'
-import { clienteRecurso } from '../../catalog/api/cliente-catalogo'
+import { useMemo, useState, type FormEvent } from 'react'
+import { empresasSelectorCms } from './adaptadores-selector-cms'
+import { catalogoSelectorCms } from './adaptadores-selector-cms'
 import { SelectorSeccion } from './selector-seccion'
 import type { DatosFormularioCms } from './campos-cms'
 import type { TipoFooterFormulario } from '../api/tipos-elementos-footer'
 const tipos:TipoFooterFormulario[]=['producto','industria','servicio','red_social']
 const nombres:Record<TipoFooterFormulario,string>={producto:'Producto',industria:'Industria',servicio:'Servicio',red_social:'Red social'}
-async function cargarEmpresas(pagina:number,signal:AbortSignal){
- const lote=await empresasApi.listar(pagina,{signal})
- return {opciones:lote.filter(e=>e.estado==='activo').map(e=>({id:e.id,nombre:e.nombre})),mas:lote.length===100}
-}
+
 export function FormularioFooter({datos={},editar=false,guardar,ocupado,cancelar}:{datos?:DatosFormularioCms;editar?:boolean;guardar:(d:DatosFormularioCms)=>Promise<void>;ocupado:boolean;cancelar:()=>void}){
  const destino=datos.destino as {tipo?:string;id?:string}|null|undefined
  const [empresa,setEmpresa]=useState(String(datos.empresaId??'')),[tipo,setTipo]=useState<TipoFooterFormulario>(tipos.includes(datos.tipo as TipoFooterFormulario)?datos.tipo as TipoFooterFormulario:'producto')
  const [vincular,setVincular]=useState(!!destino?.id),[registro,setRegistro]=useState(String(destino?.id??''))
  const [titulo,setTitulo]=useState(String(datos.titulo??'')),[url,setUrl]=useState(String(datos.enlace??'')),[icono,setIcono]=useState(String(datos.icono??'')),[mostrar,setMostrar]=useState(datos.mostrar!==false),[error,setError]=useState('')
- const cargarRegistros=useCallback(async(pagina:number,signal:AbortSignal)=>{
-  if(!empresa||tipo==='red_social')return {opciones:[],mas:false}
-  const recurso=tipo==='producto'?'productos':tipo==='industria'?'industrias':'servicios'
-  const lote=await clienteRecurso(recurso).listar(pagina,{empresaId:empresa},{signal})
-  return {opciones:lote.filter(r=>r.estado==='activo').map(r=>({id:r.id,nombre:r.nombre})),mas:lote.length===100}
- },[empresa,tipo])
+ const adaptadorRegistros=useMemo(()=>catalogoSelectorCms(tipo==='producto'?'productos':tipo==='industria'?'industrias':'servicios',empresa),[empresa,tipo])
  async function enviar(e:FormEvent){e.preventDefault();if(ocupado)return;setError('');try{
   if(!empresa)throw new Error('Selecciona una empresa')
   if(vincular&&tipo!=='red_social'&&!registro)throw new Error('Selecciona un registro o desmarca su vinculación')
@@ -28,10 +20,10 @@ export function FormularioFooter({datos={},editar=false,guardar,ocupado,cancelar
   await guardar(editar?cuerpo:{...cuerpo,empresaId:empresa,tipo})
  }catch(e){setError(e instanceof Error?e.message:'No se pudo guardar')}}
  return <form className="cms-form" onSubmit={e=>void enviar(e)}><fieldset disabled={ocupado}>
-  <SelectorSeccion etiqueta="Empresa" valor={empresa} cargar={cargarEmpresas} cambiar={v=>{setEmpresa(v);setRegistro('')}} bloqueado={editar||ocupado}/>
+  <SelectorSeccion etiqueta="Empresa" valor={empresa} adaptador={empresasSelectorCms} cambiar={v=>{setEmpresa(v);setRegistro('')}} bloqueado={editar||ocupado}/>
   <label>Tipo *<select value={tipo} disabled={editar} onChange={e=>{setTipo(e.target.value as TipoFooterFormulario);setRegistro('');setVincular(false)}}>{tipos.map(t=><option key={t} value={t}>{nombres[t]}</option>)}</select></label>
   {tipo!=='red_social'&&<><label><input type="checkbox" checked={vincular} onChange={e=>{setVincular(e.target.checked);if(!e.target.checked)setRegistro('')}}/>Vincular un registro del catálogo (opcional)</label>
-   {vincular&&<><label>Tipo de registro<input readOnly value={tipo}/></label><SelectorSeccion key={`${empresa}-${tipo}`} etiqueta={`${nombres[tipo]} de destino`} valor={registro} cargar={cargarRegistros} cambiar={setRegistro} bloqueado={!empresa||ocupado}/><small>Se guarda el ID real del registro seleccionado.</small></>}
+   {vincular&&<><label>Tipo de registro<input readOnly value={tipo}/></label><SelectorSeccion key={`${empresa}-${tipo}`} etiqueta={`${nombres[tipo]} de destino`} valor={registro} adaptador={adaptadorRegistros} cambiar={setRegistro} bloqueado={!empresa||ocupado}/><small>Se guarda el ID real del registro seleccionado.</small></>}
   </>}
   <label>Título (opcional)<input value={titulo} onChange={e=>setTitulo(e.target.value)}/></label>
   <label>URL (opcional)<input value={url} placeholder="https://… o /contact/" onChange={e=>setUrl(e.target.value)}/></label>

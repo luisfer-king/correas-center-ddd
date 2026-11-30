@@ -1,0 +1,774 @@
+{
+  "productoId": "2",
+  "producto": "Rodamientos",
+  "origen": "Fotografías de catálogo proporcionadas por el propietario el 31/10/2026; disponibilidad comercial declarada por el propietario, no stock en tiempo real ni equivalencias entre marcas.",
+  "notacion": "Se normalizan únicamente puntos suspensivos a …; los sufijos y combinaciones se conservan. No se expanden a códigos individuales ni se incluyen medidas.",
+  "categorias": [
+    {
+      "id": "9",
+      "nombre": "Rígidos de Bolas",
+      "titulo": "Series de rodamientos rígidos de bolas",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa.",
+      "grupos": [
+        {
+          "nombre": "Una hilera",
+          "series": [
+            "160",
+            "60",
+            "62",
+            "63",
+            "64",
+            "618",
+            "619"
+          ],
+          "fuente": "imagen-01"
+        },
+        {
+          "nombre": "Tapas de protección",
+          "series": [
+            "60…-2Z",
+            "62…-2Z",
+            "63…-2Z",
+            "618…-2Z",
+            "619…-2Z"
+          ],
+          "fuente": "imagen-01"
+        },
+        {
+          "nombre": "Obturaciones de labio",
+          "series": [
+            "60…-2RSR",
+            "62(622)…-2RSR",
+            "63(623)…-2RSR",
+            "618(619)…-2RSR"
+          ],
+          "fuente": "imagen-01"
+        },
+        {
+          "nombre": "Dos hileras",
+          "series": [
+            "42…-B",
+            "43…-B"
+          ],
+          "fuente": "imagen-01"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "nombre": "Rodillos Cilíndricos",
+      "titulo": "Series de rodamientos de rodillos cilíndricos",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa.",
+      "grupos": [
+        {
+          "nombre": "Rodamientos libres",
+          "series": [
+            "NU10",
+            "NU19",
+            "NU2…-E",
+            "NU3…-E",
+            "NU4",
+            "NU22…-E",
+            "NU23…-E",
+            "N2…-E",
+            "N3…-E"
+          ],
+          "fuente": "imagen-03"
+        },
+        {
+          "nombre": "Rodamientos de apoyo",
+          "series": [
+            "NJ2…-E",
+            "NJ3…-E",
+            "NJ4",
+            "NJ22…-E",
+            "NJ23…-E"
+          ],
+          "fuente": "imagen-03"
+        },
+        {
+          "nombre": "Fijos con disco lateral",
+          "series": [
+            "NUP2…-E",
+            "NUP3…-E",
+            "NUP22…-E",
+            "NUP23…-E"
+          ],
+          "fuente": "imagen-03"
+        },
+        {
+          "nombre": "Series SL de una hilera",
+          "series": [
+            "SL1818",
+            "SL1829",
+            "SL1830",
+            "SL1822",
+            "SL1923"
+          ],
+          "fuente": "imagen-02"
+        },
+        {
+          "nombre": "Series SL de dos hileras",
+          "series": [
+            "SL0248",
+            "SL0249",
+            "SL1850",
+            "SL0148",
+            "SL0149",
+            "SL0450…-PP",
+            "SL04…-PP"
+          ],
+          "fuente": "imagen-02"
+        },
+        {
+          "nombre": "Serie NN",
+          "series": [
+            "NN30…-AS-K-M-SP"
+          ],
+          "fuente": "imagen-02"
+        }
+      ],
+      "retiros": [
+        {
+          "fecha": "2026-11-03",
+          "nombre": "Series LSL y ZSL",
+          "series": [
+            "LSL1923",
+            "ZSL1923"
+          ],
+          "motivo": "Retirada solicitada por propietario mediante API, conservando historial y auditoría."
+        },
+        {
+          "fecha": "2026-11-04",
+          "nombre": "Con anillo angular lateral",
+          "series": [
+            "NJ2…-E + HJ",
+            "NJ3…-E + HJ",
+            "NJ4 + HJ",
+            "NJ22…-E + HJ",
+            "NJ23…-E + HJ"
+          ],
+          "motivo": "Retirada expresa del propietario de NJ + HJ; baja auditada de grupo y filas, conservando evidencia privada e historial."
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "nombre": "Agujas",
+      "titulo": "Series de rodamientos de agujas y accesorios",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa.",
+      "grupos": [
+        {
+          "nombre": "Sin anillo interior",
+          "series": [
+            "NK",
+            "NKS",
+            "RNA48",
+            "RNA49",
+            "RNA69",
+            "RNA69…-ZW",
+            "RNA49…-RSR",
+            "RNA49…-2RSR"
+          ],
+          "fuente": "imagenes-04-05"
+        },
+        {
+          "nombre": "Con anillo interior",
+          "series": [
+            "NKI",
+            "NKIS",
+            "NA48",
+            "NA49",
+            "NA69",
+            "NA69…-ZW",
+            "NA49…-RSR",
+            "NA49…-2RSR"
+          ],
+          "fuente": "imagenes-04-05"
+        },
+        {
+          "nombre": "Sin bordes",
+          "series": [
+            "RNAO",
+            "RNAO…-ZW",
+            "NAO",
+            "NAO…-ZW"
+          ],
+          "fuente": "imagen-04"
+        },
+        {
+          "nombre": "Series RPNA y PNA",
+          "series": [
+            "RPNA",
+            "PNA"
+          ],
+          "fuente": "imagen-04"
+        },
+        {
+          "nombre": "Rodamientos combinados",
+          "series": [
+            "NKXR",
+            "NKXR…-Z",
+            "NKX",
+            "NKX…-Z",
+            "NX",
+            "NX…-Z",
+            "NKIA",
+            "NKIB"
+          ],
+          "fuente": "imagen-04"
+        },
+        {
+          "nombre": "Anillos y accesorios",
+          "series": [
+            "IR",
+            "IR…-IS1",
+            "LR"
+          ],
+          "fuente": "imagen-04"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "nombre": "Lineales",
+      "aPedido": true,
+      "textoPedido": "Realizamos importaciones a pedido de rodamientos lineales en las marcas disponibles del producto Rodamientos. No se publica una lista fija de series; consulta la referencia y disponibilidad según marca."
+    },
+    {
+      "id": "13",
+      "nombre": "Rodillos Esféricos",
+      "aPedido": true,
+      "textoPedido": "Realizamos importaciones a pedido de rodamientos de rodillos esféricos en las marcas disponibles del producto Rodamientos. No se publica una lista fija de series; consulta la referencia y disponibilidad según marca."
+    },
+    {
+      "id": "14",
+      "nombre": "Bolas de Contacto Angular",
+      "titulo": "Series de rodamientos de bolas de contacto angular",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa.",
+      "grupos": [
+        {
+          "nombre": "Una hilera",
+          "series": [
+            "718…-B",
+            "70…-B",
+            "72…-B",
+            "73…-B"
+          ],
+          "fuente": "imagen-06"
+        },
+        {
+          "nombre": "Una hilera con obturaciones de labio",
+          "series": [
+            "70…-B-2RS",
+            "72…-B-2RS",
+            "73…-B-2RS"
+          ],
+          "fuente": "imagen-06"
+        },
+        {
+          "nombre": "Dos hileras",
+          "series": [
+            "38…-B",
+            "30…-B",
+            "32…-B",
+            "33…-B"
+          ],
+          "fuente": "imagen-07"
+        },
+        {
+          "nombre": "Dos hileras con obturaciones de labio",
+          "series": [
+            "38…-B-2RSR",
+            "30…-B-2RSR",
+            "32…-B-2RSR",
+            "33…-B-2RSR"
+          ],
+          "fuente": "imagen-07"
+        },
+        {
+          "nombre": "Dos hileras con tapas de protección",
+          "series": [
+            "38…-B-2Z",
+            "30…-B-2Z",
+            "32…-B-2Z",
+            "33…-B-2Z"
+          ],
+          "fuente": "imagen-07"
+        },
+        {
+          "nombre": "Con ranura de llenado de bolas",
+          "series": [
+            "32",
+            "33"
+          ],
+          "fuente": "imagen-07"
+        },
+        {
+          "nombre": "Con anillo interior partido",
+          "series": [
+            "33…-DA"
+          ],
+          "fuente": "imagen-07"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "nombre": "Axiales",
+      "titulo": "Series de rodamientos axiales y accesorios",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa.",
+      "grupos": [
+        {
+          "nombre": "Bolas de simple efecto, alojamiento plano",
+          "series": [
+            "511",
+            "512",
+            "513",
+            "514"
+          ],
+          "fuente": "imagen-08"
+        },
+        {
+          "nombre": "Bolas de simple efecto, alojamiento esférico",
+          "series": [
+            "532",
+            "533",
+            "532 + U2",
+            "533 + U3"
+          ],
+          "fuente": "imagen-08"
+        },
+        {
+          "nombre": "Bolas de doble efecto, alojamiento plano",
+          "series": [
+            "522",
+            "523"
+          ],
+          "fuente": "imagen-08"
+        },
+        {
+          "nombre": "Bolas de doble efecto, alojamiento esférico",
+          "series": [
+            "542",
+            "543",
+            "542 + U2",
+            "543 + U3"
+          ],
+          "fuente": "imagen-08"
+        },
+        {
+          "nombre": "Bolas de contacto angular de doble efecto",
+          "series": [
+            "2344",
+            "2347"
+          ],
+          "fuente": "imagen-09"
+        },
+        {
+          "nombre": "Rodamientos de rodillos cilíndricos",
+          "series": [
+            "811",
+            "812",
+            "893",
+            "894"
+          ],
+          "fuente": "imagen-10"
+        },
+        {
+          "nombre": "Coronas de rodillos cilíndricos",
+          "series": [
+            "K811",
+            "K812",
+            "K893",
+            "K894"
+          ],
+          "fuente": "imagen-10"
+        },
+        {
+          "nombre": "Discos y arandelas axiales",
+          "series": [
+            "GS811",
+            "GS812",
+            "GS893",
+            "GS894",
+            "WS811",
+            "WS812",
+            "WS893",
+            "WS894",
+            "LS"
+          ],
+          "fuente": "imagen-10"
+        },
+        {
+          "nombre": "Coronas axiales de agujas",
+          "series": [
+            "AXK"
+          ],
+          "fuente": "imagen-11"
+        },
+        {
+          "nombre": "Discos para coronas de agujas",
+          "series": [
+            "AS"
+          ],
+          "fuente": "imagen-11"
+        },
+        {
+          "nombre": "Axiales de agujas con resalte de centraje",
+          "series": [
+            "AXW"
+          ],
+          "fuente": "imagen-11"
+        },
+        {
+          "nombre": "Otros axiales de agujas",
+          "series": [
+            "AX"
+          ],
+          "fuente": "imagen-11"
+        },
+        {
+          "nombre": "Oscilantes de rodillos, ejecución E1",
+          "series": [
+            "293…-E1",
+            "294…-E1"
+          ],
+          "fuente": "imagen-12"
+        },
+        {
+          "nombre": "Oscilantes de rodillos, ejecución E",
+          "series": [
+            "292…-E",
+            "293…-E",
+            "294…-E"
+          ],
+          "fuente": "imagen-12"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "nombre": "Husillos",
+      "titulo": "Series de rodamientos para husillos",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa.",
+      "grupos": [
+        {
+          "nombre": "Estándar para husillos",
+          "series": [
+            "B719",
+            "B70",
+            "B72"
+          ],
+          "fuente": "imagen-13"
+        },
+        {
+          "nombre": "Con bolas de cerámica",
+          "series": [
+            "HCB719",
+            "HCB70",
+            "HCB72"
+          ],
+          "fuente": "imagen-13"
+        },
+        {
+          "nombre": "Alta velocidad, obturados",
+          "series": [
+            "HSS719",
+            "HSS70"
+          ],
+          "fuente": "imagen-13"
+        },
+        {
+          "nombre": "Alta velocidad, cerámica y obturados",
+          "series": [
+            "HCS719",
+            "HCS70"
+          ],
+          "fuente": "imagen-13"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "nombre": "Chumaceras",
+      "titulo": "Series de chumaceras, insertables y soportes",
+      "descripcion": "Series de referencia disponibles para consulta. La disponibilidad y la designación pueden variar según la marca; una serie no implica equivalencia entre fabricantes ni existencia inmediata. Realizamos importaciones a pedido. La notación … identifica una familia, no una referencia completa. Se distinguen rodamientos insertables, soportes y unidades relacionadas; no se presentan como componentes intercambiables.",
+      "grupos": [
+        {
+          "nombre": "Insertables, anillo tensor excéntrico y exterior esférico",
+          "series": [
+            "GRAE…-NPP-B",
+            "RAE…-NPP-B",
+            "RALE…-NPP-B",
+            "GE…-KRR-B",
+            "GNE…-KRR-B",
+            "E…-KRR-B",
+            "GE…-KTT-B",
+            "GE…-KLL-B",
+            "GE…-KRR-B-2C"
+          ],
+          "fuente": "zip-1160"
+        },
+        {
+          "nombre": "Insertables con tornillos prisioneros",
+          "series": [
+            "GAY…-NPP-B",
+            "AY…-NPP-B",
+            "GYE…-KRR-B"
+          ],
+          "fuente": "zip-1160"
+        },
+        {
+          "nombre": "Insertables con manguito de fijación",
+          "series": [
+            "GSH…-2RSR-B"
+          ],
+          "fuente": "zip-1161"
+        },
+        {
+          "nombre": "Insertables con ranura de arrastre",
+          "series": [
+            "GLE…-KRR-B"
+          ],
+          "fuente": "zip-1161"
+        },
+        {
+          "nombre": "Insertables con ajuste en el eje",
+          "series": [
+            "2…-NPP-B"
+          ],
+          "fuente": "zip-1161"
+        },
+        {
+          "nombre": "Insertables de agujero cuadrado o hexagonal",
+          "series": [
+            "GVK…-KTT-B-AS2/V",
+            "VK…-KTT-B",
+            "SK…-KRR-B"
+          ],
+          "fuente": "zip-1161"
+        },
+        {
+          "nombre": "Insertables con anillo interior ancho",
+          "series": [
+            "2…-KRR",
+            "2…-KRR-AH"
+          ],
+          "fuente": "zip-1162"
+        },
+        {
+          "nombre": "Insertables con anillo regulador",
+          "series": [
+            "PE",
+            "BE"
+          ],
+          "fuente": "zip-1162"
+        },
+        {
+          "nombre": "Insertables excéntricos de exterior cilíndrico",
+          "series": [
+            "RAE…-NPP",
+            "RALE…-NPP",
+            "E…-KLL",
+            "E…-KRR"
+          ],
+          "fuente": "zip-1162"
+        },
+        {
+          "nombre": "Insertables, designaciones en pulgadas",
+          "series": [
+            "GRA…-NPP-B-AS2/V",
+            "RA…-NPP-B",
+            "G…-KRR-B-AS2/V",
+            "GY…-KRR-B-AS2/V",
+            "RA…-NPP",
+            "RAL…-NPP"
+          ],
+          "fuente": "zip-1164"
+        },
+        {
+          "nombre": "Insertables con anillo elástico exterior",
+          "series": [
+            "RAE…-NPP-NR"
+          ],
+          "fuente": "zip-1163"
+        },
+        {
+          "nombre": "Insertables con cubierta de goma",
+          "series": [
+            "RABRA",
+            "RABRB",
+            "RCRA",
+            "RCRB",
+            "CRB",
+            "RCSMA",
+            "RCSMB"
+          ],
+          "fuente": "zip-1163"
+        },
+        {
+          "nombre": "Soportes de apoyo de base larga",
+          "series": [
+            "PASE",
+            "PASEY",
+            "RASE",
+            "RASEL",
+            "RASEA",
+            "RASEY",
+            "TASE",
+            "LASE",
+            "PSAO",
+            "RASEY…-JIS"
+          ],
+          "fuente": "zip-1214"
+        },
+        {
+          "nombre": "Soportes de apoyo de base corta",
+          "series": [
+            "PSHE",
+            "PSHEY",
+            "RSHE",
+            "RSHEY",
+            "TSHE"
+          ],
+          "fuente": "zip-1214"
+        },
+        {
+          "nombre": "Soportes-brida de dos agujeros",
+          "series": [
+            "PCJT",
+            "PCJTY",
+            "RCJTZ",
+            "RCJT",
+            "RCJTA",
+            "RCJTY",
+            "PCFT",
+            "TCJT",
+            "LCJT",
+            "RCJTY…-JIS",
+            "FLCTE",
+            "FLCTEY",
+            "GLCTE"
+          ],
+          "fuente": "zip-1214"
+        },
+        {
+          "nombre": "Soportes-brida de tres agujeros",
+          "series": [
+            "PCFTR"
+          ],
+          "fuente": "zip-1215"
+        },
+        {
+          "nombre": "Soportes-brida de cuatro agujeros",
+          "series": [
+            "PCJ",
+            "PCJY",
+            "RCJ",
+            "RCJY",
+            "RCJL",
+            "RCJO",
+            "TCJ",
+            "PCR",
+            "RCJY…-JIS",
+            "PME",
+            "PMEY",
+            "RME",
+            "RMEY",
+            "RMEO",
+            "TME",
+            "RFE",
+            "TFE",
+            "PCCJ"
+          ],
+          "fuente": "zip-1215"
+        },
+        {
+          "nombre": "Soportes tensores",
+          "series": [
+            "PTUE",
+            "PTUEY",
+            "RTUE",
+            "RTUEY",
+            "RTUEO",
+            "TTUE",
+            "PHE",
+            "PHEY",
+            "RHE",
+            "THE",
+            "PSFT",
+            "MSTU",
+            "PHUSE"
+          ],
+          "fuente": "zip-1216"
+        },
+        {
+          "nombre": "Soportes de apoyo de chapa de acero",
+          "series": [
+            "PBS",
+            "PB",
+            "PBY",
+            "RPB"
+          ],
+          "fuente": "zip-1217"
+        },
+        {
+          "nombre": "Soportes-brida de chapa de acero",
+          "series": [
+            "RAT",
+            "RATY",
+            "RALT",
+            "PCSLT",
+            "RCSMF",
+            "RATR",
+            "RALTR",
+            "RRTR",
+            "RATRY",
+            "RA",
+            "RAY",
+            "RRY",
+            "GRA",
+            "GRRY"
+          ],
+          "fuente": "zip-1217"
+        },
+        {
+          "nombre": "Soportes y carcasas, otras designaciones",
+          "series": [
+            "GG.ASE",
+            "GG.SAO",
+            "GG.SHE",
+            "GG.SFT",
+            "GG.CJ",
+            "GG.CJO",
+            "GG.FE",
+            "GG.TUE",
+            "GG.TUEO",
+            "GG.HE",
+            "GG.HUE",
+            "GEH…-HUSE",
+            "GEH…-PBS",
+            "GEH…-BT",
+            "FLAN…-MST",
+            "FLAN…-LST",
+            "FLAN…-CS(L)T",
+            "FLAN…-MSB",
+            "FLAN…-MSA"
+          ],
+          "fuente": "zip-1157"
+        },
+        {
+          "nombre": "Unidades tensoras y de polea relacionadas",
+          "series": [
+            "KSR…-L0",
+            "RSRA…-L0",
+            "RSRB…-L0",
+            "RSRD…-L0"
+          ],
+          "fuente": "zip-1157"
+        }
+      ]
+    }
+  ]
+}

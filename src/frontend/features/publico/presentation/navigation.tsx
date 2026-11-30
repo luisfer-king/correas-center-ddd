@@ -4,6 +4,7 @@ import { ChevronDown, Menu, Search, X } from 'lucide-react'
 import type { GrupoPublico, VistaPublica } from '../../../../shared/vista-publica'
 import { imagenPublica } from './imagen-publica'
 import { IconoPublico } from './icono-publico'
+import { ImagenInicial } from './imagen-inicial'
 const grupos: { grupo: GrupoPublico; nombre: string }[] = [{ grupo: 'Producto', nombre: 'Productos' }, { grupo: 'Aplicacion', nombre: 'Industrias' }, { grupo: 'Servicio', nombre: 'Servicios' }]
 export function Navigation({ vista, institucional = false }: { vista: VistaPublica; institucional?: boolean }) {
  const [abierto, setAbierto] = useState(false), [grupo, setGrupo] = useState<GrupoPublico | null>(null), [producto, setProducto] = useState<string | null>(null)
@@ -37,7 +38,7 @@ export function Navigation({ vista, institucional = false }: { vista: VistaPubli
   if (e.key === 'Escape') { e.stopPropagation(); cerrar(); boton.current?.focus() }
  }} onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) cerrar() }}>
   <div className="publico-barra"><Link className="publico-logo" to="/" aria-label="Ir al inicio">
-   {imagenPublica(vista.empresa.logo) && <img src={imagenPublica(vista.empresa.logo)} alt="" />}<div className="publico-identidad"><span>{vista.empresa.nombre}</span><small>Solución Confiable</small></div>
+   {imagenPublica(vista.empresa.logo) && <ImagenInicial key={vista.empresa.logo} tipo="logo" src={imagenPublica(vista.empresa.logo)!} alt="" width={84} height={56} />}<div className="publico-identidad"><span>{vista.empresa.nombre}</span><small>Solución Confiable</small></div>
   </Link>
   <button className="publico-mobile" aria-label={abierto ? 'Cerrar menú' : 'Menú'} aria-expanded={abierto} aria-controls="navegacion-publica" onClick={e => { boton.current = e.currentTarget; setAbierto(!abierto) }}>{abierto ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
   <nav id="navegacion-publica" aria-label="Navegación principal" className={abierto ? 'publico-nav abierto' : 'publico-nav'}>

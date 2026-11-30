@@ -2,6 +2,12 @@
 // npm install --save-dev prisma dotenv
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
+import { readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
+
+let administracion: Record<string,string | undefined> = {};
+try { administracion = parseEnv(readFileSync('.env.migracion.local', 'utf8')); }
+catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw new Error('No se pudo leer configuración de migración', { cause: e }); }
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -10,6 +16,6 @@ export default defineConfig({
     seed: 'npx tsx prisma/seed.ts',
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: process.env["MIGRATION_DATABASE_URL"] || administracion.MIGRATION_DATABASE_URL || process.env["DATABASE_URL"],
   },
 });

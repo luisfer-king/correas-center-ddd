@@ -1,0 +1,39 @@
+.publico .sucursales-publicas {
+ --sucursales-rojo:#ea0a2a;--sucursales-enlace:#c90825;--sucursales-tinta:#111827;--sucursales-texto:#6b7280;--sucursales-borde:#e5e7eb;--sucursales-fondo:#fff;--sucursales-suave:#f9fafb;--sucursales-espacio:8px;
+ background:var(--sucursales-fondo);color:var(--sucursales-tinta);font-family:system-ui,sans-serif;
+}
+.publico .sucursales-publicas-cabecera {background:linear-gradient(110deg,var(--sucursales-tinta),#1f2937,var(--sucursales-tinta));color:var(--sucursales-fondo);padding:calc(var(--sucursales-espacio)*8) 0;text-align:center}
+.publico .sucursales-publicas-cabecera span {color:#ff4962;font-weight:650}
+.publico .sucursales-publicas-cabecera h1 {font-size:clamp(32px,4vw,48px);font-weight:750;margin:16px 0}
+.publico .sucursales-publicas-cabecera p {color:#d1d5db;max-width:720px;margin:auto;line-height:1.75}
+.publico .sucursales-publicas-contenido {padding-top:48px;padding-bottom:64px}
+.publico .sucursales-publicas-introduccion {margin:0 0 24px;color:var(--sucursales-texto);line-height:1.75}
+.publico .sucursales-publicas-lista {display:grid;gap:16px}
+.publico .sucursales-publicas-tarjeta {border:1px solid var(--sucursales-borde);border-radius:12px;background:var(--sucursales-fondo);min-width:0}
+.publico .sucursales-publicas-tarjeta summary {display:flex;align-items:center;gap:16px;list-style:none;padding:24px;min-height:88px;cursor:pointer;border-radius:12px}
+.publico .sucursales-publicas-tarjeta summary::-webkit-details-marker {display:none}
+.publico .sucursales-publicas-tarjeta summary:hover {background:var(--sucursales-suave)}
+.publico .sucursales-publicas-tarjeta summary>svg {flex-shrink:0;color:var(--sucursales-rojo)}
+.publico .sucursales-publicas-resumen {flex:1;min-width:0;overflow-wrap:anywhere}
+.publico .sucursales-publicas-nombre {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.publico .sucursales-publicas-nombre h2 {font-size:22px;font-weight:700;line-height:1.4;margin:0;color:var(--sucursales-tinta)}
+.publico .sucursales-publicas-nombre span {font-size:12px;font-weight:650;background:#fff1f3;color:var(--sucursales-enlace);padding:8px;border-radius:8px}
+.publico .sucursales-publicas-resumen p {margin:8px 0 0;color:var(--sucursales-texto);line-height:1.75}
+.publico .sucursales-publicas-tarjeta[open] .sucursales-publicas-indicador {transform:rotate(180deg)}
+.publico .sucursales-publicas-detalle {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;border-top:1px solid var(--sucursales-borde);padding:32px 24px}
+.publico .sucursales-publicas-detalle>div {min-width:0}
+.publico .sucursales-publicas-detalle dl {margin:0;display:grid;gap:24px;overflow-wrap:anywhere}
+.publico .sucursales-publicas-detalle dt {font-size:14px;font-weight:700;margin-bottom:8px}
+.publico .sucursales-publicas-detalle dd {margin:0;color:var(--sucursales-texto);line-height:1.75}
+.publico .sucursales-publicas-detalle dd a {display:inline-flex;align-items:center;min-height:44px;color:var(--sucursales-enlace);text-decoration:underline;overflow-wrap:anywhere;max-width:100%}
+.publico .sucursales-publicas-horarios {white-space:pre-line}
+.publico .sucursales-publicas-detalle iframe {width:100%;height:360px;border:0;border-radius:8px;background:var(--sucursales-suave)}
+.publico .sucursales-publicas-boton {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:8px;background:var(--sucursales-rojo);color:var(--sucursales-fondo);font:inherit;font-weight:650;cursor:pointer}
+.publico .sucursales-publicas-detalle .sucursales-publicas-boton {margin-top:24px}
+.publico .sucursales-publicas-contacto {display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:32px;margin-top:32px;background:var(--sucursales-suave);border-radius:12px}
+.publico .sucursales-publicas-contacto p {margin:0;line-height:1.75}
+.publico .sucursales-publicas-error {margin-bottom:24px}
+.publico .sucursales-publicas-error p {margin-bottom:16px}
+.publico .sucursales-publicas :focus-visible {outline:3px solid var(--sucursales-rojo);outline-offset:3px}
+@media(max-width:850px) {.publico .sucursales-publicas-detalle {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px) {.publico .sucursales-publicas-cabecera {padding:48px 0}.publico .sucursales-publicas-contenido {padding-top:32px;padding-bottom:48px}.publico .sucursales-publicas-tarjeta summary {padding:16px;gap:8px}.publico .sucursales-publicas-nombre h2 {font-size:20px}.publico .sucursales-publicas-detalle {padding:24px 16px;gap:24px}.publico .sucursales-publicas-detalle iframe {height:280px}.publico .sucursales-publicas-contacto {padding:24px}}

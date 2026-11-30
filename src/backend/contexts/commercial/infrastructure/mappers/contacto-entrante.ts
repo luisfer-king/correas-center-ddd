@@ -11,7 +11,7 @@ export function aContactoEntrante(fila: FilaContactoEntrante): ContactoEntrante 
         nombre: fila.nombre,
         empresaDeclarada: fila.empresaDeclarada,
         telefono: fila.telefono,
-        email: Email.create(fila.email),
+        email: fila.email.trim() ? Email.create(fila.email) : null,
         mensaje: fila.mensaje,
         estado: fila.estado,
         fechas: {

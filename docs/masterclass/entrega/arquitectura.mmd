@@ -1,0 +1,21 @@
+flowchart TB
+ B["Navegador del usuario"]
+ subgraph LOCAL["EQUIPO LOCAL DEL ENSAYO"]
+  F["React / TypeScript<br/>Vite y proxy /api"]
+  API["Fastify: un proceso Node<br/>IAM · Catálogo · CMS · CRM<br/>Despachador condicional integrado"]
+  F -->|"HTTP /api · JSON y cookie"| API
+ end
+ subgraph SB["SUPABASE: SERVICIOS REMOTOS"]
+  P[("PostgreSQL<br/>Datos y colas")]
+  A["Auth<br/>Identidad"]
+  S[("Storage<br/>Imágenes")]
+  E["Edge Functions<br/>Correo; consulta cola<br/>por SQL/TLS"]
+ end
+ SMTP["Proveedor SMTP externo"]
+ B -->|"HTTP local"| F
+ API -->|"Prisma/pg: SQL/TLS"| P
+ API -->|"HTTPS"| A
+ API -->|"HTTPS: carga"| S
+ API -->|"HTTPS privado: despacho"| E
+ B -->|"HTTPS: imágenes"| S
+ E -->|"SMTP/TLS 465"| SMTP

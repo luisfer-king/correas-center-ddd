@@ -1,3 +1,4 @@
+import { tablaSql } from '../../../sql-operativo.js'
 import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioAuditoria } from '../application/ports/repositorio-auditoria.js'
 import { EventoAuditoria } from '../domain/evento-auditoria.js'
@@ -10,7 +11,7 @@ export class PrismaAuditoria implements RepositorioAuditoria {
         await this.db.$transaction((tx) => insertarAuditoria(tx, evento))
     }
     async listar(limite: number, antesDeId: bigint | null,
-        rango: { desde: Date | null; hasta: Date | null } = { desde: null, hasta: null }): Promise<readonly EventoAuditoria[]> {
+        rango: { desde: Date | null; hasta: Date | null; q?: string; accion?: string } = { desde: null, hasta: null }): Promise<readonly EventoAuditoria[]> {
         if (!Number.isSafeInteger(limite) || limite < 1 || limite > 100) throw new Error('Límite inválido')
         if (antesDeId !== null && antesDeId <= 0n) throw new Error('Cursor inválido')
         type Fila = {
@@ -22,6 +23,9 @@ export class PrismaAuditoria implements RepositorioAuditoria {
         const cursor = antesDeId === null ? Prisma.empty : Prisma.sql`AND id < ${antesDeId}`
         const desde = rango.desde === null ? Prisma.empty : Prisma.sql`AND creado_en >= ${rango.desde}`
         const hasta = rango.hasta === null ? Prisma.empty : Prisma.sql`AND creado_en < ${rango.hasta}`
+        const q = rango.q?.trim() ?? ''
+        const busqueda = !q ? Prisma.empty : Prisma.sql`AND position(lower(${q}) IN lower(concat_ws(' ',id::text,tabla_afectada,registro_id,usuario_id::text,metadata->>'operacion')))>0`
+        const accion = rango.accion === undefined ? Prisma.empty : Prisma.sql`AND accion::text=${rango.accion}`
         // accion::text evita la conversión de enums con @map y tilde al leer.
         const filas = await this.db.$queryRaw<Fila[]>(Prisma.sql`
         SELECT id, usuario_id AS "usuarioId", accion::text AS accion,
@@ -29,7 +33,7 @@ export class PrismaAuditoria implements RepositorioAuditoria {
             datos_anteriores AS "datosAnteriores", datos_nuevos AS "datosNuevos",
             ip_address AS "ipAddress", user_agent AS "userAgent",
             metadata, creado_en AS "creadoEn"
-        FROM public.auditoria WHERE TRUE ${cursor} ${desde} ${hasta} ORDER BY id DESC LIMIT ${limite}`)
+        FROM ${tablaSql('auditoria')} WHERE TRUE ${cursor} ${desde} ${hasta} ${busqueda} ${accion} ORDER BY id DESC LIMIT ${limite}`)
         return filas.map((f) => EventoAuditoria.rehidratar({
             id: f.id, usuarioId: f.usuarioId,
             accion: f.accion,

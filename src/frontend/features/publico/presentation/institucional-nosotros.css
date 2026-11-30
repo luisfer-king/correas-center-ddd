@@ -1,0 +1,40 @@
+.institucional-nosotros{background:#fff;color:#191b20;overflow-wrap:anywhere}
+.institucional-nosotros .institucional-contenedor{max-width:1240px;margin:auto;padding-left:32px;padding-right:32px}
+.institucional-nosotros .institucional-hero{background:linear-gradient(115deg,#f9f1f2,#f7f8fa);border-bottom:1px solid #e3e3e8}
+.institucional-nosotros .institucional-hero-interior{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:68px;padding-bottom:68px}
+.institucional-nosotros .institucional-hero-texto{max-width:760px;min-width:0}
+.institucional-nosotros .institucional-etiqueta{color:#b1001b;font-size:14px;font-weight:700}
+.institucional-nosotros h1{margin:20px 0 24px;font-size:clamp(32px,4vw,60px);line-height:1.1}
+.institucional-nosotros .institucional-hero .publico-html{font-size:18px;line-height:1.7;color:#565965;max-width:700px}
+.institucional-nosotros .institucional-identidad{flex:0 1 320px;min-width:160px;padding:24px;background:#191b20;border:1px solid #e3e3e8;border-radius:12px}
+.institucional-nosotros .institucional-identidad img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+.institucional-nosotros .institucional-cuerpo{padding-top:56px;padding-bottom:68px}
+.institucional-nosotros h2{font-size:32px;line-height:1.2;margin:0 0 20px}
+.institucional-nosotros h3{font-size:20px;line-height:1.4;margin:0 0 12px}
+.institucional-nosotros .publico-html{line-height:1.7;color:#565965}
+.institucional-nosotros .publico-html>:first-child{margin-top:0}
+.institucional-nosotros .publico-html>:last-child{margin-bottom:0}
+.institucional-nosotros .institucional-introduccion{max-width:850px;margin-bottom:48px}
+.institucional-nosotros .institucional-detalle{margin-top:24px}
+.institucional-nosotros .institucional-detalle:empty{display:none}
+.institucional-nosotros .institucional-subtitulo{font-size:16px;line-height:1.5;margin:0 0 16px;color:#b1001b;font-weight:600}
+.institucional-nosotros .institucional-tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #e3e3e8;padding-bottom:16px;margin-bottom:32px}
+.institucional-nosotros .institucional-tabs button{min-height:48px;padding:12px 20px;border:1px solid #e3e3e8;background:#fff;color:#565965;border-radius:8px;font-weight:600;max-width:100%}
+.institucional-nosotros .institucional-tabs button:hover{border-color:#b1001b;color:#b1001b}
+.institucional-nosotros .institucional-tabs button[aria-selected=true]{background:#b1001b;border-color:#b1001b;color:#fff}
+.institucional-nosotros .institucional-panel-cabecera{max-width:850px;margin-bottom:28px}
+.institucional-nosotros .institucional-registros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;margin:0}
+.institucional-nosotros .institucional-tarjeta{min-width:0;padding:28px;border:1px solid #e3e3e8;border-radius:12px;background:white}
+.institucional-nosotros .institucional-icono{display:inline-flex;align-items:center;justify-content:center;color:#b1001b;background:#fff0f2;border-radius:8px;padding:12px;margin-bottom:20px}
+.institucional-nosotros .institucional-icono:empty{display:none}
+.institucional-nosotros .institucional-panel-estadisticas .institucional-tarjeta{border-top:3px solid #b1001b}
+.institucional-nosotros .institucional-panel-estadisticas h3{font-size:32px;color:#b1001b}
+.institucional-nosotros .institucional-panel-timeline .institucional-registros{display:block;list-style:none;border-left:2px solid #dcb9bf;margin-left:12px;padding-left:32px}
+.institucional-nosotros .institucional-panel-timeline .institucional-tarjeta{position:relative;max-width:850px;margin-bottom:24px}
+.institucional-nosotros .institucional-panel-timeline .institucional-tarjeta:before{content:'';position:absolute;left:-41px;top:32px;width:14px;height:14px;background:#b1001b;border:3px solid white;border-radius:50%}
+.institucional-nosotros .institucional-estado{padding:32px;background:#f7f8fa;border:1px solid #e3e3e8;border-radius:12px;line-height:1.7}
+.institucional-nosotros .institucional-estado button{padding:12px 20px;min-height:48px;background:#b1001b;color:#fff;border:0;border-radius:8px}
+.institucional-nosotros .institucional-panel:focus-visible{outline:3px solid #efb13a;outline-offset:4px}
+@media(max-width:1000px){.institucional-nosotros .institucional-registros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.institucional-nosotros .institucional-contenedor{padding-left:24px;padding-right:24px}.institucional-nosotros .institucional-hero-interior{flex-direction:column;align-items:flex-start;gap:28px;padding-top:44px;padding-bottom:44px}.institucional-nosotros .institucional-identidad{flex:auto;width:240px;max-width:100%}.institucional-nosotros .institucional-cuerpo{padding-top:40px;padding-bottom:44px}.institucional-nosotros h2{font-size:28px}.institucional-nosotros .institucional-tabs{gap:8px}.institucional-nosotros .institucional-tabs button{flex:1 1 160px}}
+@media(max-width:560px){.institucional-nosotros .institucional-registros{grid-template-columns:1fr}.institucional-nosotros .institucional-tarjeta{padding:24px}.institucional-nosotros .institucional-panel-timeline .institucional-registros{padding-left:24px}.institucional-nosotros .institucional-panel-timeline .institucional-tarjeta:before{left:-33px}}

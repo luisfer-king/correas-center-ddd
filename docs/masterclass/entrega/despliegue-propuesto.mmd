@@ -1,0 +1,23 @@
+flowchart TB
+ B["Navegador del usuario"]
+ subgraph HOST["PLESK: PROPUESTA PENDIENTE DE VALIDACIÓN"]
+  W["Servidor web HTTPS<br/>Estáticos y proxy /api"]
+  F["React compilado<br/>Raíz pública"]
+  API["Node / Fastify en raíz privada<br/>IAM · Catálogo · CMS · CRM<br/>Despachador condicional integrado"]
+  W -->|"Estáticos"| F
+  W -->|"HTTP interno /api"| API
+ end
+ subgraph SB["SERVICIOS EXTERNOS"]
+  P[("PostgreSQL<br/>Datos y colas")]
+  A["Auth<br/>Identidad"]
+  S[("Storage<br/>Imágenes")]
+  E["Edge Functions<br/>Correo; consulta cola<br/>por SQL/TLS"]
+ end
+ SMTP["Proveedor SMTP externo"]
+ B -->|"HTTPS: interfaz y /api"| W
+ API -->|"Prisma/pg: SQL/TLS"| P
+ API -->|"HTTPS"| A
+ API -->|"HTTPS: carga"| S
+ API -->|"HTTPS privado: despacho"| E
+ B -->|"HTTPS: imágenes"| S
+ E -->|"SMTP/TLS 465"| SMTP

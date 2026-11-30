@@ -6,6 +6,7 @@ import { consultarConfiguracionPublico } from '../../cms/api/publico/cliente-con
 import { consultarMenusPublico } from '../../cms/api/publico/cliente-menus'
 import { consultarFooterPublico } from '../../cms/api/publico/cliente-footer'
 import { consultarSeccionesPublico } from '../../cms/api/publico/cliente-secciones'
+import { iniciarDatosPublicosDocumento } from './inicio-documento'
 export interface DatosMarcoPublico { empresa: EmpresaPublica; configuracion: ConfiguracionPublica; menus: MenuPublicado[]; footer: FooterPublicado[]; secciones: SeccionPublicada[]; sucursales?: SucursalPublica[] }
 export async function todasLasPaginas<T>(consultar: (p: Partial<ConsultaPaginaPublica>, signal?: AbortSignal) => Promise<PaginaPublica<T>>, signal?: AbortSignal): Promise<T[]> {
  const items: T[] = []
@@ -18,11 +19,16 @@ export async function todasLasPaginas<T>(consultar: (p: Partial<ConsultaPaginaPu
  throw new Error('El contenido público supera el límite de consulta.')
 }
 
-export async function obtenerMarcoPublico(signal?: AbortSignal, ruta = '/'): Promise<DatosMarcoPublico> {
- const [empresa, configuracion, menus, footer, secciones] = await Promise.all([
+export type InicioPreparado = Pick<DatosMarcoPublico, 'empresa' | 'configuracion' | 'secciones'>
+export async function obtenerMarcoPublico(signal?: AbortSignal, ruta = '/', prepararInicio?: (d: InicioPreparado) => void): Promise<DatosMarcoPublico> {
+ if(ruta==='/')iniciarDatosPublicosDocumento()
+ const lecturas = [
   cargarPublico('empresa',()=>consultarEmpresaPublico(),signal), cargarPublico('configuracion',()=>consultarConfiguracionPublico(),signal),
   cargarPublico('menus',()=>todasLasPaginas(consultarMenusPublico),signal), cargarPublico('footer',()=>todasLasPaginas(consultarFooterPublico),signal),
   ruta === '/' ? cargarPublico('secciones',()=>todasLasPaginas(consultarSeccionesPublico),signal) : Promise.resolve([]),
- ])
+ ] as const
+ if (ruta === '/' && prepararInicio) void Promise.all([lecturas[0],lecturas[1],lecturas[4]])
+  .then(([empresa,configuracion,secciones])=>{if(!signal?.aborted)prepararInicio({empresa,configuracion,secciones})},()=>{})
+ const [empresa, configuracion, menus, footer, secciones] = await Promise.all(lecturas)
  return { empresa, configuracion, menus, footer, secciones }
 }

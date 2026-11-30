@@ -25,6 +25,18 @@ async function preparar() {
  await app.register(async scope=>registrarRutasGamas(scope,casos,iam,{origen,cookie:'portal',secure:false}));await app.ready()
  return {app,llamadas,lecturas,fallar:(e:Error|undefined)=>{error=e}}
 }
+
+test('grupos: código ASCII estricto con error útil y nombre con tildes y ñ conservado',async()=>{
+ const t=await preparar();try{
+  const url=base+'/10/grupos-filas',nombre='Correas Trapezoidales de Cuña Estrecha'
+  const invalido=await t.app.inject({method:'POST',url,headers,payload:{version,codigo:'correas-trapezoidales-cuña-estrecha',nombre}})
+  assert.equal(invalido.statusCode,400);assert.match(invalido.json().error,/Código inválido.*Sin tildes ni ñ/);assert.equal(t.llamadas.length,0)
+  const valido=await t.app.inject({method:'POST',url,headers,payload:{version,codigo:'correas-trapezoidales-cuna-estrecha',nombre}})
+  assert.equal(valido.statusCode,201);assert.equal((t.llamadas.at(-1)!.args[2] as {nombre:string}).nombre,nombre)
+  const extra=await t.app.inject({method:'POST',url,headers,payload:{version,codigo:'otro',nombre,orden:1}})
+  assert.equal(extra.statusCode,400)
+ }finally{await t.app.close()}
+})
 test('API gamas: sesión, origen, JSON estricto, IDs y fechas exactas',async()=>{
  const t=await preparar();try {
   assert.equal((await t.app.inject({url:base+'?productoId=1'})).statusCode,401)
@@ -93,5 +105,16 @@ test('API plantillas: selección, retirada y ambas copias preservan versiones y 
   r=await t.app.inject({method:'POST',url:base+'/copiar',headers,payload:{categoriaId:'4',origenId:'2',versionOrigen:version}});assert.equal(r.statusCode,201)
   assert.deepEqual(t.llamadas.at(-1)!.args[1],{categoriaId:4n,origenId:2n,versionOrigen:new Date(version)})
   r=await t.app.inject({method:'POST',url:base+'/desde-plantilla',headers,payload:{categoriaId:'3',copiarFilas:'false'}});assert.equal(r.statusCode,400)
+ }finally{await t.app.close()}
+})
+
+
+test('lote de valores respeta límites HTTP 1–1000 sin coerción',async()=>{
+ const t=await preparar();try{
+  for(const n of [0,1,72,1000,1001]){
+   const payload={version,cambios:Array.from({length:n},(_,i)=>({filaId:String(i+1),columnaId:'1',valor:{tipo:'numero',valor:'0'}}))}
+   const r=await t.app.inject({method:'PUT',url:base+'/10/valores',headers,payload})
+   assert.equal(r.statusCode,n===0||n===1001?400:200)
+  }
  }finally{await t.app.close()}
 })

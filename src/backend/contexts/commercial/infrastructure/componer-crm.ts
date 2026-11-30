@@ -1,3 +1,4 @@
+import { ConsultarListadoCrm } from '../application/use-cases/consultar-listado.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import { ExigirPermiso } from '../../identity-access-management/application/use-cases/autorizacion/exigir-permiso.js'
 import { PrismaAuditoria } from '../../identity-access-management/infrastructure/prisma-auditoria.js'
@@ -57,7 +58,7 @@ export function componerCrm(db: PrismaClient) {
     return {
         capacidades: new ObtenerCapacidadesCrm(autorizar),
         registrarLectura: new RegistrarLecturaCrm(new PrismaAuditoria(db), reloj),
-        empresas: {
+        empresas: { consultar: new ConsultarListadoCrm(empresas, autorizar, 'empresas'),
             listar: new ListarEmpresas(empresas, autorizar),
             obtener: new ObtenerEmpresa(empresas, autorizar),
             crear: new CrearEmpresa(empresas, autorizar),
@@ -66,7 +67,7 @@ export function componerCrm(db: PrismaClient) {
             inactivar: new InactivarEmpresa(empresas, autorizar, reloj),
             eliminar: new EliminarEmpresa(empresas, autorizar, reloj),
         },
-        sucursales: {
+        sucursales: { consultar: new ConsultarListadoCrm(sucursales, autorizar, 'sucursales'),
             listar: new ListarSucursales(sucursales, autorizar),
             obtener: new ObtenerSucursal(sucursales, autorizar),
             crear: new CrearSucursal(sucursales, empresas, autorizar),
@@ -75,7 +76,7 @@ export function componerCrm(db: PrismaClient) {
             inactivar: new InactivarSucursal(sucursales, autorizar, reloj),
             eliminar: new EliminarSucursal(sucursales, autorizar, reloj),
         },
-        contactos: {
+        contactos: { consultar: new ConsultarListadoCrm(contactos, autorizar, 'contactos'),
             listar: new ListarContactosEntrantes(contactos, autorizar),
             obtener: new ObtenerContacto(contactos, autorizar),
             crear: new CrearContacto(contactos, empresas, autorizar),
@@ -83,7 +84,7 @@ export function componerCrm(db: PrismaClient) {
             archivar: new ArchivarContacto(contactos, autorizar, reloj),
             eliminar: new EliminarContacto(contactos, autorizar, reloj),
         },
-        suscriptores: {
+        suscriptores: { consultar: new ConsultarListadoCrm(suscriptores, autorizar, 'suscriptores'),
             listar: new ListarSuscriptores(suscriptores, autorizar),
             obtener: new ObtenerSuscriptor(suscriptores, autorizar),
             crear: new CrearSuscriptor(suscriptores, empresas, autorizar),
@@ -93,7 +94,7 @@ export function componerCrm(db: PrismaClient) {
             desuscribir: new DesuscribirSuscriptor(suscriptores, autorizar, reloj),
             eliminar: new EliminarSuscriptor(suscriptores, autorizar, reloj),
         },
-        leads: {
+        leads: { consultar: new ConsultarListadoCrm(leads, autorizar, 'leads'),
             listar: new ListarLeads(leads, autorizar),
             obtener: new ObtenerLead(leads, autorizar),
             crear: new CrearLead(leads, empresas, contactos, autorizar),

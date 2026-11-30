@@ -27,4 +27,8 @@ export interface MapaCatalogo {
   'asignaciones-industria': AsignacionIndustriaCatalogo
 }
 export type FiltroCatalogo = Partial<Record<'empresaId' | 'productoId' | 'tipoAtributoId' | 'categoriaId' | 'industriaId', string>>
+export interface ConsultaListadoCatalogo {
+  pagina: number; busqueda: string; estado: string; orden: string; direccion: 'asc' | 'desc'; filtros: FiltroCatalogo
+}
+export interface ResultadoListadoCatalogo<T> { filas: T[]; total: number; pagina: number; tamanoPagina: number }
 export interface CapacidadesCatalogo { verEliminados: boolean; recursos: Record<RecursoCatalogo, { leer: boolean; gestionar: boolean }> }

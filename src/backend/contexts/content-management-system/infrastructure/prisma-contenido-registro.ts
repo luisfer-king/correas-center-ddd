@@ -1,6 +1,7 @@
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
 import { Orden } from '../../../shared/domain/value-objects.js'
 import { ContenidoRegistro as EntidadContenidoRegistro } from '../domain/contenido-registro.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioContenidosRegistro, ConsultaContenidosRegistro, NuevaContenidoRegistro, EscrituraContenidoRegistro } from '../application/ports/repositorio-contenido-registro.js'
 import { mapearContenidoRegistro } from './mappers/contenido-registro.js'
 import type { ContenidoRegistro } from '../domain/contenido-registro.js'
@@ -27,6 +28,23 @@ function datosContenidoRegistro(e: ContenidoRegistro) {
 export class PrismaContenidosRegistro implements RepositorioContenidosRegistro {
   constructor(private readonly db: PrismaClient) {}
 
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.ContenidoRegistroWhereInput = {
+      ...filtroEstadoCms(c),
+      empresaId: c.empresaId ?? undefined, registroId: c.registroId,
+      ...(texto ? { OR: [{ titulo: { contains: texto, mode: 'insensitive' as const } }, { subtitulo: { contains: texto, mode: 'insensitive' as const } }, { descripcion: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=9223372036854775807n ? [{ id: BigInt(c.q!) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'titulo' : c.orden === 'id' ? 'id' : 'orden'
+    return this.db.$transaction(async tx => {
+      const total = await tx.contenidoRegistro.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.contenidoRegistro.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearContenidoRegistro), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(consulta: ConsultaContenidosRegistro): Promise<readonly ContenidoRegistro[]> {
     if (consulta.empresaId !== undefined) idCMS(consulta.empresaId)
     if (consulta.registroId !== undefined) idCMS(consulta.registroId)
