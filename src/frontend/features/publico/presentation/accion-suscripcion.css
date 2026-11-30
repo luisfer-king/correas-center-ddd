@@ -1,0 +1,25 @@
+.accion-suscripcion {
+    --suscripcion-fondo: #f5f5f5;
+    --suscripcion-panel: #fff;
+    --suscripcion-texto: #171717;
+    --suscripcion-enlace: #b91c1c;
+    --suscripcion-borde: #737373;
+    background: var(--suscripcion-fondo);
+    color: var(--suscripcion-texto);
+}
+[data-portal-theme="oscuro"] .accion-suscripcion {
+    --suscripcion-fondo: #121419;
+    --suscripcion-panel: #20242c;
+    --suscripcion-texto: #f5f5f6;
+    --suscripcion-enlace: #f87171;
+    --suscripcion-borde: #9ca3af;
+}
+.accion-suscripcion section { background: var(--suscripcion-panel); border-color: var(--suscripcion-borde); }
+.accion-suscripcion h1 { color: var(--suscripcion-texto); margin: 16px 0 0; font-size: 30px; font-weight: 600; line-height: 1.25; letter-spacing: normal; }
+.accion-suscripcion p { margin: 16px 0 0; }
+.accion-suscripcion .marca-suscripcion { margin: 0; }
+.accion-suscripcion :is(a, button), .accion-suscripcion .marca-suscripcion { color: var(--suscripcion-enlace); }
+.accion-suscripcion :is(a, button) { min-height: 44px; }
+.accion-suscripcion :is(a, button):focus-visible { outline: 3px solid var(--suscripcion-enlace); outline-offset: 3px; }
+.accion-suscripcion .accion-principal { background: #b91c1c; color: #fff; }
+@media(max-width: 639px) { .accion-suscripcion h1 { font-size: 24px; } }

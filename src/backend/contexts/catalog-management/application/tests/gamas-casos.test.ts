@@ -22,7 +22,7 @@ function autorizacion(permitir=true,superadmin=false) {
 const gama=()=>new GamaCategoria({id:1n,categoriaId:1n,productoId:1n,gamaOrigenId:null,titulo:'Gama',descripcion:null,imagen:null,estado:'activo',fechas:{creadoEn:fecha,actualizadoEn:fecha,eliminadoEn:null}})
 function escritura() {
   const valores:(string|boolean)[]=[],quitados:bigint[]=[]
-  const s={gama:gama(),cuando:fecha,valores:{poner:async(_f:bigint,_c:bigint,v:ValorTecnico)=>{valores.push(v.valor)},quitar:async(f:bigint)=>{quitados.push(f)}}} as unknown as SesionGama
+  const s={gama:gama(),cuando:fecha,valores:{guardarLote:async(cambios:{filaId:bigint;valor:ValorTecnico|null}[])=>{for(const c of cambios){if(c.valor===null)quitados.push(c.filaId);else valores.push(c.valor.valor)}},poner:async(_f:bigint,_c:bigint,v:ValorTecnico)=>{valores.push(v.valor)},quitar:async(f:bigint)=>{quitados.push(f)}}} as unknown as SesionGama
   let llamadas=0
   const uow={editar:async<T>(_id:bigint,version:Date,_actor:string,fn:(s:SesionGama)=>Promise<T>)=>{llamadas++;assert.equal(version.getTime(),fecha.getTime());return {gamaId:1n,version:fecha,resultado:await fn(s)}}} as UnidadTrabajoGamas
   return {uow,valores,quitados,get llamadas(){return llamadas}}

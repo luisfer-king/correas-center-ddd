@@ -50,35 +50,35 @@ function FormularioGeneralCrm<T extends BaseCrm, A extends string>({ config, reg
     finally { setOcupado(false) }
   }
   return <ModalPortal titulo={`${registro ? 'Editar' : 'Crear'} · ${config.titulo}`} cerrar={cerrar} bloqueado={ocupado || subiendoLogo}>
-    <form onSubmit={(e) => void enviar(e)} className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={(e) => void enviar(e)} className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
       {config.campos.filter((campo) => !registro || !campo.soloCrear).map((campo) => {
         const valor = datos[campo.clave]
         const actualizar = (nuevo: unknown) => setDatos((actual) => ({ ...actual, [campo.clave]: nuevo }))
         if (config.recurso === 'empresas' && campo.clave === 'logo') return <SelectorLogoEmpresa
           key={campo.clave} valor={String(valor ?? '')} actualizar={actualizar}
           bloqueado={ocupado} actividad={setSubiendoLogo} />
-        return <label key={campo.clave} className={campo.tipo === 'textarea' ? 'sm:col-span-2' : ''}>
+        return <label key={campo.clave} className={campo.tipo === 'textarea' ? 'min-w-0 sm:col-span-2' : 'min-w-0'}>
           <span className="mb-1 block text-sm font-medium">{campo.etiqueta}</span>
           {campo.tipo === 'checkbox' ? <input type="checkbox" checked={Boolean(valor)}
             onChange={(e) => actualizar(e.target.checked)} /> : campo.tipo === 'textarea' ?
             <textarea rows={4} required={campo.obligatorio} value={String(valor ?? '')}
-              onChange={(e) => actualizar(e.target.value)} className="w-full rounded border border-neutral-300 bg-white p-2" /> :
+              onChange={(e) => actualizar(e.target.value)} className="w-full min-w-0 max-w-full rounded border border-neutral-300 bg-white p-2" /> :
             campo.clave === 'empresaId' ? <><input required={campo.obligatorio} inputMode="numeric"
               pattern="[1-9][0-9]*" list={listaEmpresasId} value={String(valor ?? '')}
               onChange={(e) => actualizar(e.target.value)}
-              className="w-full rounded border border-neutral-300 bg-white p-2" />
+              className="w-full min-w-0 max-w-full rounded border border-neutral-300 bg-white p-2" />
               <datalist id={listaEmpresasId}>{empresas.map((empresa) =>
                 <option key={empresa.id} value={empresa.id} label={empresa.nombre} />)}</datalist></> :
               <input type={campo.tipo === 'uuid' ? 'text' : campo.tipo ?? 'text'}
                 min={campo.tipo === 'number' ? 0 : undefined} step={campo.tipo === 'number' ? 1 : undefined}
                 required={campo.obligatorio} value={String(valor ?? '')}
                 onChange={(e) => actualizar(campo.tipo === 'number' ? Number(e.target.value) : e.target.value)}
-                className="w-full rounded border border-neutral-300 bg-white p-2" />}
-          {campo.ayuda && <small className="block text-neutral-500">{campo.ayuda}</small>}
+                className="w-full min-w-0 max-w-full rounded border border-neutral-300 bg-white p-2" />}
+          {campo.ayuda && <small className="block break-words text-neutral-500">{campo.ayuda}</small>}
         </label>
       })}
-      {error && <p role="alert" className="sm:col-span-2 text-red-700">{error}</p>}
-      <div className="flex justify-end gap-3 sm:col-span-2">
+      {error && <p role="alert" className="min-w-0 break-words sm:col-span-2 text-red-700">{error}</p>}
+      <div className="flex min-w-0 flex-wrap justify-end gap-3 sm:col-span-2">
         <button type="button" onClick={cerrar} disabled={ocupado || subiendoLogo} className="rounded border px-4 py-2">Cancelar</button>
         <button type="submit" disabled={ocupado || subiendoLogo} className="rounded bg-red-700 px-4 py-2 text-white disabled:opacity-50">
           {ocupado ? 'Guardando…' : 'Guardar'}</button>

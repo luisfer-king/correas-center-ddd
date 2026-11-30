@@ -3,7 +3,8 @@ import type { EstadoCatalogo, FechasCatalogo } from './catalog-values.js'
 import { idGama, ordenGama, textoOpcionalGama } from './gama-values.js'
 import { tipoDatoAtributo } from './valor-tecnico.js'
 import type { TipoDatoAtributo } from './valor-tecnico.js'
-export type PresentacionColumnaGama = { grupoId: bigint | null; etiqueta: string | null; unidadMedida: string | null }
+export type RolPublicoColumna = 'dato' | 'fabricante' | 'perfil'
+export type PresentacionColumnaGama = { rolPublico?: RolPublicoColumna; grupoId: bigint | null; etiqueta: string | null; unidadMedida: string | null }
 export class ColumnaGama extends RegistroCatalogo {
   readonly id: bigint
   readonly gamaId: bigint
@@ -17,10 +18,11 @@ export class ColumnaGama extends RegistroCatalogo {
     this.tipoDato = tipoDatoAtributo(d.tipoDato); this._presentacion = ColumnaGama.validar(d); this._orden = ordenGama(d.orden)
   }
   private static validar(d: PresentacionColumnaGama): Readonly<PresentacionColumnaGama> {
-    return Object.freeze({ grupoId: d.grupoId === null ? null : idGama(d.grupoId), etiqueta: textoOpcionalGama(d.etiqueta, 255), unidadMedida: textoOpcionalGama(d.unidadMedida, 80) })
+    if(d.rolPublico!==undefined&&!['dato','fabricante','perfil'].includes(d.rolPublico))throw new Error('Tipo de presentación inválido')
+    return Object.freeze({ rolPublico:d.rolPublico??'dato', grupoId: d.grupoId === null ? null : idGama(d.grupoId), etiqueta: textoOpcionalGama(d.etiqueta, 255), unidadMedida: textoOpcionalGama(d.unidadMedida, 80) })
   }
   get presentacion(): Readonly<PresentacionColumnaGama> { return { ...this._presentacion } }
   get orden(): number { return this._orden }
-  editar(d: PresentacionColumnaGama, cuando: Date): void { const nueva = ColumnaGama.validar(d); this.tocar(cuando); this._presentacion = nueva }
+  editar(d: PresentacionColumnaGama, cuando: Date): void { const nueva = ColumnaGama.validar({...d,rolPublico:d.rolPublico??this._presentacion.rolPublico}); this.tocar(cuando); this._presentacion = nueva }
   reordenar(orden: number, cuando: Date): void { const nuevo = ordenGama(orden); this.tocar(cuando); this._orden = nuevo }
 }

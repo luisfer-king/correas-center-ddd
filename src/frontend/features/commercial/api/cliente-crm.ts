@@ -17,6 +17,12 @@ export const paginaCrm = (valor: number) => {
   return valor
 }
 export type ConsultaCrm = { signal?: AbortSignal }
+export type ConsultaListadoCrm = { pagina: number; busqueda: string; estado: string; orden: string; direccion: 'asc' | 'desc'; empresaId?: string; excluirEliminados?: boolean }
+export type PaginaListadoCrm<T> = { filas: T[]; total: number; pagina: number; tamanoPagina: number }
+export const consultarListadoCrm = <T>(recurso: RecursoCrm) => (c: ConsultaListadoCrm, opciones?: ConsultaCrm) => {
+  const q = new URLSearchParams({ busqueda: c.busqueda, estado: c.estado, orden: c.orden, direccion: c.direccion, pagina: String(paginaCrm(c.pagina)), ...(c.empresaId !== undefined ? { empresaId: idCrm(c.empresaId) } : {}), ...(c.excluirEliminados !== undefined ? { excluirEliminados: String(c.excluirEliminados) } : {}) })
+  return solicitarApi<PaginaListadoCrm<T>>(`${rutaCrm(recurso)}/consulta?${q}`, opciones)
+}
 export const crmApi = {
   capacidades: (opciones?: ConsultaCrm) => solicitarApi<CapacidadesCrm>(`${baseCrm}/capacidades`, opciones),
 }

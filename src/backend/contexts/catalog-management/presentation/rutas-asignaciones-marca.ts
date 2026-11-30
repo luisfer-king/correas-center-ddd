@@ -1,3 +1,4 @@
+import { rutaConsultaListado } from './consulta-listados-http.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosIam } from '../../identity-access-management/infrastructure/componer-iam.js'
 import { exigirOrigen, exigirSesion, type SeguridadIam } from '../../identity-access-management/presentation/seguridad-http.js'
@@ -15,6 +16,7 @@ export function rutasAsignacionesMarca(app: FastifyInstance, casos: CasosCatalog
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · AsignacionesMarca'], security: [{ cookieAuth: [] }] }
+  rutaConsultaListado(app, base, meta, sesion, casosRecurso.consultar, dtoAsignacionMarca, actor => casos.registrarLectura.ejecutar(actor, 'asignaciones-marca'), 'productoId', true)
   app.get<{ Querystring: Query }>(base, { schema: { ...meta, querystring: cuerpo({ pagina: pagina.properties.pagina, productoId: id }, ['productoId']), response: { 200: lista, ...errores } } }, async (req, reply) => {
     const actor = await sesion(req, reply); if (!actor) return reply
     const registros = await casosRecurso.listar.ejecutar(actor, req.query.pagina ?? 1, BigInt(req.query.productoId))

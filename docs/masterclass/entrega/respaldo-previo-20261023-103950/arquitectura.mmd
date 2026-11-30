@@ -1,0 +1,71 @@
+%% Correas Center | 23-10-2026 | feature/fase-5 | 49d781c1e575
+%% Código implementado y ensayo documentado; no acredita servicios activos hoy.
+flowchart TB
+  U["Visitante / personal / administrador"]
+  subgraph PC["Equipo de desarrollo y navegador - modos alternativos"]
+    SPA["SPA React / TypeScript - público y portal"]
+    V["Vite proxy /api - local 4173 / Auth 4174 / operativo 4175"]
+    subgraph API["Un proceso Node / Fastify - API local 3001 / Auth 3002 / operativo 3003"]
+      H["HTTP / JSON - cookie HttpOnly, Origin y límites"]
+      IAM["Módulo IAM - perfiles, roles, permisos, sesiones y auditoría"]
+      CAT["Módulo Catálogo - oferta y gamas"]
+      CMS["Módulo CMS - contenido y navegación"]
+      CRM["Módulo Comercial / CRM - empresa, sucursales, captación y leads"]
+      PUB["Composición de publicación pública"]
+      DBAD["Prisma 7 / pg - repositorios y transacciones"]
+      IMG["Puerto de imágenes - validación sharp"]
+      W["Despachador dentro de Node - solo si flags habilitados"]
+      H --> IAM
+      H --> CAT
+      H --> CMS
+      H --> CRM
+      H --> PUB
+      PUB --> CAT
+      PUB --> CMS
+      PUB --> CRM
+      CAT -. "permiso / auditoría" .-> IAM
+      CMS -. "permiso / auditoría" .-> IAM
+      CRM -. "permiso / auditoría" .-> IAM
+      IAM --> DBAD
+      CAT --> DBAD
+      CMS --> DBAD
+      CRM --> DBAD
+      CAT --> IMG
+      CMS --> IMG
+      CRM --> IMG
+    end
+    LDB[("PostgreSQL local auth/public - local o híbrido Auth")]
+    DISK[("Imágenes en disco - local o híbrido Auth")]
+  end
+  subgraph SB["Supabase externo - ensayo remoto documentado, producción pendiente"]
+    AUTH["Auth administrado - modos Auth y operativo"]
+    PG[("PostgreSQL compartido operativo: cc_iam, cc_catalogo, cc_cms, cc_crm, cc_comun; incluye colas")]
+    ST[("Storage - imágenes públicas; privado reservado")]
+    EDGE["Edge Functions Deno: send-contact-email / send-crm-email"]
+  end
+  SMTP["Proveedor SMTP externo - aceptado no equivale a recibido"]
+  THIRD["Terceros según configuración: Maps, WhatsApp, Analytics, Tawk.to"]
+  U --> SPA
+  SPA -->|"HTTP /api JSON y cookie, mismo origen local"| V
+  V -->|"HTTP loopback /api"| H
+  DBAD -->|"PostgreSQL TCP - local o híbrido"| LDB
+  DBAD -->|"PostgreSQL TLS - solo operativo"| PG
+  IAM -->|"HTTPS API - Auth u operativo"| AUTH
+  IMG -->|"Filesystem - local o híbrido"| DISK
+  IMG -->|"HTTPS API - operativo"| ST
+  SPA -->|"HTTPS GET imágenes públicas - operativo"| ST
+  SPA -->|"HTTPS script, iframe o enlace"| THIRD
+  W -->|"SQL por Prisma: lease y estado"| DBAD
+  W -->|"HTTPS POST privado - si habilitado"| EDGE
+  EDGE -->|"PostgreSQL TLS: leer y actualizar cola"| PG
+  EDGE -->|"SMTP sobre TLS :465"| SMTP
+  subgraph FUT["PROPUESTA FUTURA - no desplegada/verificada aquí"]
+    HOST["Plesk HTTPS: SPA estática, proxy /api, Node privado; Linux/Node/Passenger/raíces/TLS por validar"]
+    OPT["Opcionales tras medir: caché compartida, worker separado, observabilidad"]
+    HOST -. "evaluar por SLO, cola y diagnóstico" .-> OPT
+  end
+  SPA -. "futura publicación" .-> HOST
+  H -. "futuro alojamiento" .-> HOST
+  LEG["Leyenda: cajas IAM/Catálogo/CMS/CRM son módulos internos, flechas internas son llamadas TypeScript. Modos son alternativas, no réplicas. La API no está alojada en Supabase."]
+  classDef proposed fill:#fff3cd,stroke:#ad6800,stroke-dasharray:5 5,color:#222;
+  class HOST,OPT proposed;

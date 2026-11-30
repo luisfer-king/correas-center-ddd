@@ -1,0 +1,10 @@
+.portal-admin .iam-avatar{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;overflow:hidden;vertical-align:middle;aspect-ratio:1;border:1px solid #d4d4d4;border-radius:50%;background:#f5f5f5;color:#991b1b;font-weight:700;line-height:1}
+.portal-admin .iam-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.portal-admin .iam-avatar svg{width:60%;height:60%}
+.portal-admin .iam-avatar-pequeno{width:32px;height:32px;font-size:12px}
+.portal-admin .iam-avatar-mediano{width:44px;height:44px;font-size:16px}
+.portal-admin .iam-avatar-grande{width:88px;height:88px;font-size:28px}
+.portal-admin[data-portal-theme="oscuro"] .iam-avatar{background:#20242c;color:#fda4af;border-color:#515766}
+.portal-admin .iam-avatar-campo{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.portal-admin .iam-avatar-campo input[type=file]{display:block;min-width:0;max-width:100%;width:100%}
+.portal-admin .iam-avatar-campo button{min-height:44px}

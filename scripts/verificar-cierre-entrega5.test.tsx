@@ -8,6 +8,7 @@ import {JSDOM} from 'jsdom'
 Object.assign(globalThis,{React})
 registerHooks({load(url,c,next){return url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:next(url,c)}})
 const {Navigation}=await import('../src/frontend/features/publico/presentation/navigation')
+const {TablaGamaPublica}=await import('../src/frontend/features/publico/presentation/gama-categoria-publica')
 const {CategoriaCatalogo}=await import('../src/frontend/features/publico/presentation/detalle-catalogo-publico')
 async function montar(el:React.ReactNode){
  const dom=new JSDOM('<div id="root"></div>',{url:'https://correas.test/'})
@@ -27,5 +28,14 @@ test('gama se renderiza en una sección independiente de la información y consu
  const producto={id:'1',nombre:'Correas',slug:'correas',imagen:null,orden:1},categoria={id:'1',nombre:'Trapezoidales',slug:'correas/trapezoidales',imagen:null,descripcion:null,descripcionCorta:null,uso:null,orden:1,producto,atributos:[],detalleDisponible:true}
  const datos={empresa:{id:'1',nombre:'Empresa',logo:null},menus:[],secciones:[],footer:[],configuracion:{whatsapp:{numero:'',mensaje:'',activo:false},analytics:{id:'',activo:false},chat:{propertyId:'',widgetId:'',activo:false}}}
  const m=await montar(<CategoriaCatalogo categoria={categoria} datos={datos}/>)
- try{const gamma=document.querySelector('.catalogo-gama-ancha')!;assert.ok(gamma);assert.equal(gamma.closest('.catalogo-detalle-grid'),null);assert.equal(gamma.closest('.publico-inicio-contenedor'),null);assert.ok(gamma.querySelector('.gama-publica'));assert.ok(document.querySelector('.catalogo-detalle-grid .catalogo-consulta'))}finally{await m.cerrar()}
+ try{const gamma=document.querySelector('.catalogo-gama-ancha')!;assert.ok(gamma);assert.equal(gamma.closest('.catalogo-detalle-grid'),null);assert.equal(gamma.closest('.publico-inicio-contenedor'),gamma);assert.ok(gamma.querySelector('.gama-publica'));assert.ok(document.querySelector('.catalogo-detalle-grid .catalogo-consulta'))}finally{await m.cerrar()}
+})
+
+
+test('tabla técnica conserva columnas, unidades, valores y nombres largos con orientación accesible',async()=>{
+ const nombreLargo='Perfil técnico de correa trapezoidal de cuña estrecha con especificación completa sin recortes'
+ const columnas=Array.from({length:12},(_,i)=>({id:String(i+1),grupoId:'c1',nombre:'Característica técnica '+(i+1),unidadMedida:'mm',tipoDato:'numero' as const,orden:i}))
+ const gama={id:'1',categoriaId:'1',productoId:'1',titulo:'Gama sintética',descripcion:null,imagen:null,gruposColumnas:[{id:'c1',codigo:'dimensiones',nombre:'Dimensiones técnicas completas',orden:0}],gruposFilas:[{id:'f1',codigo:'estrechas',nombre:'Correas de cuña estrecha',orden:0}],columnas,filas:[{id:'f1',grupoId:'f1',codigo:'SINTETICA',nombre:nombreLargo,descripcion:'Descripción completa',enlaceDetalle:null,orden:0}],valores:columnas.map((c,i)=>({filaId:'f1',columnaId:c.id,valor:String(i+1)}))}
+ const m=await montar(<TablaGamaPublica gama={gama}/>)
+ try{const tabla=document.querySelector('table')!;assert.equal(tabla.querySelectorAll('thead tr:last-child th').length,12);assert.equal(tabla.querySelectorAll('.gama-unidad').length,12);assert.deepEqual(Array.from(tabla.querySelectorAll('td'),x=>x.textContent),columnas.map((_,i)=>String(i+1)));assert.ok(tabla.textContent?.includes(nombreLargo));assert.equal(tabla.querySelector('.gama-grupo-nombre')?.textContent,'Correas de cuña estrecha');const region=document.querySelector('.gama-tabla-scroll')!;assert.equal(region.getAttribute('tabindex'),'0');assert.ok(document.getElementById(region.getAttribute('aria-describedby')!)?.textContent?.includes('horizontalmente'));assert.ok(tabla.querySelector('details summary'))}finally{await m.cerrar()}
 })

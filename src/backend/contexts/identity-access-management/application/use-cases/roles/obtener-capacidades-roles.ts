@@ -32,6 +32,7 @@ export class ObtenerCapacidadesRoles {
             leerUsuarios,
             crearUsuario, editarUsuario, eliminarUsuario: (superAdmin || admin) && eliminarUsuario,
             cambiarClaveUsuario: superAdmin && editarUsuario,
+            restaurarUsuario: superAdmin && editarUsuario,
             gestionarRolesUsuarios,
             leerAuditoria,
         }

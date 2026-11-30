@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Building2, Package, Wrench } from 'lucide-react'
 import type { IndustriaPublica, ServicioPublico } from '../../../../shared/publico/catalogo'
 import { imagenPublica } from './imagen-publica'
+import { hayHtmlCms } from './html-cms'
 import { HtmlCms } from './html-cms'
 export type TipoSolucion = 'industria' | 'servicio'
 export function ImagenSolucion({src,nombre,tipo,prioritaria=false}:{src:string|null;nombre:string;tipo:TipoSolucion;prioritaria?:boolean}) {
@@ -12,7 +13,7 @@ export function ImagenSolucion({src,nombre,tipo,prioritaria=false}:{src:string|n
 export function TarjetaSolucion({item,tipo}:{item:IndustriaPublica|ServicioPublico;tipo:TipoSolucion}) {
  return <Link className="catalogo-tarjeta soluciones-tarjeta" to={(tipo==='industria'?'/applications/':'/services/')+encodeURIComponent(item.slug)}>
   <ImagenSolucion src={item.imagen} nombre={item.nombre} tipo={tipo}/>
-  <div className="soluciones-tarjeta-contenido"><h3>{item.nombre}</h3>{'descripcion'in item&&item.descripcion&&<div className="soluciones-resumen"><HtmlCms html={item.descripcion}/></div>}
+  <div className="soluciones-tarjeta-contenido"><h3>{item.nombre}</h3>{'descripcion'in item&&hayHtmlCms(item.descripcion)&&<div className="soluciones-resumen"><HtmlCms html={item.descripcion}/></div>}
    <span className="soluciones-enlace">{tipo==='industria'?'Ver soluciones':'Más información'}<ArrowRight size={18}/></span>
   </div>
  </Link>

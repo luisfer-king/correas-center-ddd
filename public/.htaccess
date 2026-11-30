@@ -1,0 +1,42 @@
+# Solo para el DocumentRoot public de la release; no colocar en el httpdocs productivo actual.
+# Requiere Apache 2.4 y Passenger/proxy Node configurado por Plesk. Aun no probado en hosting.
+Options -Indexes -MultiViews
+
+<IfModule mod_dir.c>
+  # El documento inicial debe pasar por Node, no por el index estático de Vite.
+  DirectoryIndex disabled
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Frame-Options "DENY"
+  # Solo bundles con huella de contenido. Nunca HTML, API, imágenes privadas ni sesiones.
+  <FilesMatch "-[A-Za-z0-9_-]{8,}\.(?:js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<FilesMatch "(?i)^(\.|app\.cjs$|compat\.cjs$|package(?:-lock)?\.json$|FILES\.json$)|\.(?:sql|dump|log|pem|key|map|env)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^\.well-known/acme-challenge/ - [END]
+  RewriteRule ^(?:server|node_modules|backup|private|releases)(?:/|$) - [R=404,END,NC]
+  # API y controlador interno llegan a Node; sus 404 no se convierten en HTML.
+  RewriteRule ^(?:api|__cc_page)(?:/|$) - [END]
+  RewriteRule ^$ /__cc_page/ [PT,L]
+  # No redirigir las resoluciones internas de DirectoryIndex hacia sí mismas.
+  RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
+  RewriteRule ^index\.html$ / [R=308,END]
+  RewriteRule ^(robots\.txt|sitemap\.xml)$ /__cc_page/$1 [PT,L]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [END]
+  # Node prepara metadatos/404/503; React conserva el cuerpo SPA y la URL del navegador.
+  RewriteRule ^(.*)$ /__cc_page/$1 [PT,L]
+</IfModule>
+
+# HTTPS/canonical host se configuran en el proxy Plesk, evitando bucles tras terminacion TLS.
+# No hay credenciales, rutas fisicas privadas ni puertos del hosting en este archivo.

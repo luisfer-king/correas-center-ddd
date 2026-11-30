@@ -1,20 +1,14 @@
 import { CamposMetadataSeccion } from './campos-metadata-seccion'
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { empresasApi } from '../../commercial/api/empresas'
+import { tiposSeccionSelectorCms, empresasSelectorCms } from './adaptadores-selector-cms'
 import { tipos_seccionApi } from '../api/cliente-tipos-seccion'
 import type { TipoSeccionDto } from '../api/tipos-tipos-seccion'
 import { CampoImagen } from '../../../shared/imagenes/campo-imagen'
 import { SelectorSeccion } from './selector-seccion'
 import { camposFormularioSeccion, metadataFormularioSeccion } from './datos-formulario-seccion'
 import type { DatosFormularioCms } from './campos-cms'
-async function cargarEmpresas(pagina: number, signal: AbortSignal) {
-  const lote = await empresasApi.listar(pagina, { signal })
-  return { opciones: lote.filter(e => e.estado === 'activo').map(e => ({ id: e.id, nombre: e.nombre })), mas: lote.length === 100 }
-}
-async function cargarTipos(pagina: number, signal: AbortSignal) {
-  const lote = await tipos_seccionApi.listar({ estado: 'activo', limite: 200, desplazamiento: (pagina-1)*200 }, signal)
-  return { opciones: lote.map(e => ({ id: e.id, nombre: e.nombre })), mas: lote.length === 200 }
-}
+
+
 export function FormularioContenidoSeccion({ datos = {}, editar = false, guardar, ocupado, cancelar }: {
   datos?: DatosFormularioCms; editar?: boolean; guardar: (datos: DatosFormularioCms) => Promise<void>; ocupado: boolean; cancelar: () => void
 }) {
@@ -41,8 +35,8 @@ export function FormularioContenidoSeccion({ datos = {}, editar = false, guardar
     } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo guardar') }
   }
   return <form className="cms-form cms-section-form" onSubmit={e => void enviar(e)}><fieldset disabled={ocupado}>
-    <SelectorSeccion etiqueta="Empresa" valor={empresa} cargar={cargarEmpresas} cambiar={setEmpresa} bloqueado={editar || ocupado} />
-    <SelectorSeccion etiqueta="Tipo de sección" valor={tipoId} cargar={cargarTipos} cambiar={v => { setTipoId(v); setTipo(undefined); setCargando(!!v); setMetadata({}) }} bloqueado={editar || ocupado} />
+    <SelectorSeccion etiqueta="Empresa" valor={empresa} adaptador={empresasSelectorCms} cambiar={setEmpresa} bloqueado={editar || ocupado} />
+    <SelectorSeccion etiqueta="Tipo de sección" valor={tipoId} adaptador={tiposSeccionSelectorCms} cambiar={v => { setTipoId(v); setTipo(undefined); setCargando(!!v); setMetadata({}) }} bloqueado={editar || ocupado} />
     {editar && <small>La empresa y el tipo se conservan al editar esta sección.</small>}
     {(['titulo','subtitulo','descripcion','icono'] as const).map(k => <label key={k} htmlFor={`${id}-${k}`}>{{ titulo: 'Título', subtitulo: 'Subtítulo (opcional)', descripcion: 'Descripción (opcional)', icono: 'Icono de Lucide (opcional)' }[k]}
       {k === 'descripcion' ? <textarea id={`${id}-${k}`} rows={3} value={campos[k]} onChange={e => setCampos(c => ({ ...c, [k]: e.target.value }))} /> : <input id={`${id}-${k}`} value={campos[k]} onChange={e => setCampos(c => ({ ...c, [k]: e.target.value }))} />}</label>)}

@@ -45,6 +45,11 @@ export class Suscriptor {
         // El token de prueba se verifica en aplicación antes de invocar este método.
         this.tocar(cuando); this._emailVerificadoEn = fechaCRM(cuando)
     }
+    /** Solo después de validar un token nuevo y la versión en la transacción pública. */
+    confirmarSuscripcionPublica(cuando: Date): void {
+        if(this._estado==='activo')throw new Error('Suscripción ya activa')
+        this.tocar(cuando); this._estado='activo'; this._emailVerificadoEn=fechaCRM(cuando)
+    }
     inactivar(cuando: Date): void {
         if (this._estado !== 'activo') throw new Error('Solo se puede inactivar un suscriptor activo')
         this.tocar(cuando); this._estado = 'inactivo'

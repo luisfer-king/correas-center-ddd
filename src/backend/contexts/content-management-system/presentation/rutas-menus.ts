@@ -12,6 +12,14 @@ export function rutasMenus(app: FastifyInstance, casos: CasosCms): void {
   const base = '/api/portal/cms/menus'
   const recurso = casos['menus']
   const comun = { tags: ['CMS · Menus'], security: [{ cookieAuth: [] }] }
+  app.get(`${base}/consulta`, { schema: {
+    ...comun, summary: 'Buscar menús y sus destinos antes de paginar',
+    querystring: { ...S.querySchemaCms(['empresaId']), properties: { ...S.querySchemaCms(['empresaId']).properties, q: { type: 'string', maxLength: 200 } } },
+    response: { 200: S.objetoCms({ filas: { type: 'array', items: S.objetoCms({ ...salidaMenuSchema.properties, destinoNombre: S.textoNullableSchemaCms, destinoEstado: S.nullableCms(S.estadoSchemaCms) }) }, total: { type: 'integer', minimum: 0 }, limite: { type: 'integer', minimum: 1, maximum: 200 }, desplazamiento: { type: 'integer', minimum: 0 } }), ...S.erroresSchemaCms },
+  } }, async req => leerHttpCms(casos, req, 'menus', async () => {
+    const datos = await recurso.consultar.ejecutar(contextoHttpCms(req).actorId, consultaHttpCms(req.query, ['empresaId']))
+    return { ...datos, filas: datos.filas.map(f => ({ ...salidaMenu(f.menu), destinoNombre: f.destinoNombre, destinoEstado: f.destinoEstado })) }
+  }))
   app.get(base, { schema: { ...comun, summary: 'Listar Menus', querystring: S.querySchemaCms(["empresaId"], false), response: { 200: { type: 'array', items: salidaMenuSchema }, ...S.erroresSchemaCms } } }, async req => {
     const ctx = contextoHttpCms(req)
     return leerHttpCms(casos, req, 'menus', async () => (await recurso.listar.ejecutar(ctx.actorId, consultaHttpCms<Consulta>(req.query, ["empresaId"]))).map(salidaMenu))

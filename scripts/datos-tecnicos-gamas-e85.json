@@ -1,0 +1,414 @@
+{
+  "proyecto": "waeagbxknzkygvhpijcq",
+  "nota": "Perfiles de fabricante; no implican existencias ni equivalencias. Descripciones de filas nulas. PowerGrip GT original confirmado por el propietario.",
+  "columnas": [
+    {
+      "clave": "marca",
+      "nombre": "Marca",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "clave": "perfil",
+      "nombre": "Perfil",
+      "tipo": "texto",
+      "unidad": null
+    },
+    {
+      "clave": "paso",
+      "nombre": "Paso",
+      "tipo": "numero",
+      "unidad": "mm"
+    },
+    {
+      "clave": "altura",
+      "nombre": "Altura de sección",
+      "tipo": "numero",
+      "unidad": "mm"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "3",
+      "slug": "correas/sincronas",
+      "titulo": "Gama de correas síncronas",
+      "columnas": [
+        "marca",
+        "perfil",
+        "paso"
+      ],
+      "grupos": [
+        {
+          "codigo": "poly-chain-gt-carbon",
+          "nombre": "Poly Chain GT Carbon",
+          "filas": [
+            {
+              "codigo": "poly-chain-gt-carbon-8mgt",
+              "nombre": "Poly Chain GT Carbon · 8MGT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "8MGT",
+                "paso": "8"
+              }
+            },
+            {
+              "codigo": "poly-chain-gt-carbon-14mgt",
+              "nombre": "Poly Chain GT Carbon · 14MGT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "14MGT",
+                "paso": "14"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "powergrip-gt2",
+          "nombre": "PowerGrip GT2",
+          "filas": [
+            {
+              "codigo": "powergrip-gt2-8mgt",
+              "nombre": "PowerGrip GT2 · 8MGT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "8MGT",
+                "paso": "8"
+              }
+            },
+            {
+              "codigo": "powergrip-gt2-14mgt",
+              "nombre": "PowerGrip GT2 · 14MGT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "14MGT",
+                "paso": "14"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "powergrip-htd",
+          "nombre": "PowerGrip HTD",
+          "filas": [
+            {
+              "codigo": "powergrip-htd-3m",
+              "nombre": "PowerGrip HTD · 3M",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "3M",
+                "paso": "3"
+              }
+            },
+            {
+              "codigo": "powergrip-htd-5m",
+              "nombre": "PowerGrip HTD · 5M",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "5M",
+                "paso": "5"
+              }
+            },
+            {
+              "codigo": "powergrip-htd-8m",
+              "nombre": "PowerGrip HTD · 8M",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "8M",
+                "paso": "8"
+              }
+            },
+            {
+              "codigo": "powergrip-htd-14m",
+              "nombre": "PowerGrip HTD · 14M",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "14M",
+                "paso": "14"
+              }
+            },
+            {
+              "codigo": "powergrip-htd-20m",
+              "nombre": "PowerGrip HTD · 20M",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "20M",
+                "paso": "20"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "powergrip-tiempo",
+          "nombre": "Correas de tiempo PowerGrip",
+          "filas": [
+            {
+              "codigo": "powergrip-tiempo-mxl",
+              "nombre": "Correas de tiempo PowerGrip · MXL",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "MXL",
+                "paso": "2.032"
+              }
+            },
+            {
+              "codigo": "powergrip-tiempo-xl",
+              "nombre": "Correas de tiempo PowerGrip · XL",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "XL",
+                "paso": "5.08"
+              }
+            },
+            {
+              "codigo": "powergrip-tiempo-l",
+              "nombre": "Correas de tiempo PowerGrip · L",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "L",
+                "paso": "9.525"
+              }
+            },
+            {
+              "codigo": "powergrip-tiempo-h",
+              "nombre": "Correas de tiempo PowerGrip · H",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "H",
+                "paso": "12.7"
+              }
+            },
+            {
+              "codigo": "powergrip-tiempo-xh",
+              "nombre": "Correas de tiempo PowerGrip · XH",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "XH",
+                "paso": "22.225"
+              }
+            },
+            {
+              "codigo": "powergrip-tiempo-xxh",
+              "nombre": "Correas de tiempo PowerGrip · XXH",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "XXH",
+                "paso": "31.75"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "synchro-power",
+          "nombre": "Poliuretano Synchro-Power",
+          "filas": [
+            {
+              "codigo": "synchro-power-t2-5",
+              "nombre": "Poliuretano Synchro-Power · T2.5",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "T2.5",
+                "paso": "2.5"
+              }
+            },
+            {
+              "codigo": "synchro-power-t5",
+              "nombre": "Poliuretano Synchro-Power · T5",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "T5",
+                "paso": "5"
+              }
+            },
+            {
+              "codigo": "synchro-power-t10",
+              "nombre": "Poliuretano Synchro-Power · T10",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "T10",
+                "paso": "10"
+              }
+            },
+            {
+              "codigo": "synchro-power-at5",
+              "nombre": "Poliuretano Synchro-Power · AT5",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "AT5",
+                "paso": "5"
+              }
+            },
+            {
+              "codigo": "synchro-power-at10",
+              "nombre": "Poliuretano Synchro-Power · AT10",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "AT10",
+                "paso": "10"
+              }
+            },
+            {
+              "codigo": "synchro-power-dt5",
+              "nombre": "Poliuretano Synchro-Power · DT5",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "DT5",
+                "paso": "5"
+              }
+            },
+            {
+              "codigo": "synchro-power-dt10",
+              "nombre": "Poliuretano Synchro-Power · DT10",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "DT10",
+                "paso": "10"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "powergrip-gt2-twin-power",
+          "nombre": "PowerGrip GT2 Twin Power",
+          "filas": [
+            {
+              "codigo": "powergrip-gt2-twin-power-8mgt",
+              "nombre": "PowerGrip GT2 Twin Power · 8MGT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "8MGT",
+                "paso": "8"
+              }
+            },
+            {
+              "codigo": "powergrip-gt2-twin-power-14mgt",
+              "nombre": "PowerGrip GT2 Twin Power · 14MGT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "14MGT",
+                "paso": "14"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "powergrip-gt",
+          "nombre": "PowerGrip GT",
+          "filas": [
+            {
+              "codigo": "powergrip-gt-2gt",
+              "nombre": "PowerGrip GT · 2GT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "2GT",
+                "paso": "2"
+              }
+            },
+            {
+              "codigo": "powergrip-gt-3gt",
+              "nombre": "PowerGrip GT · 3GT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "3GT",
+                "paso": "3"
+              }
+            },
+            {
+              "codigo": "powergrip-gt-5gt",
+              "nombre": "PowerGrip GT · 5GT",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "5GT",
+                "paso": "5"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "slug": "correas/acanaladas",
+      "titulo": "Gama de correas acanaladas",
+      "columnas": [
+        "marca",
+        "perfil",
+        "paso",
+        "altura"
+      ],
+      "grupos": [
+        {
+          "codigo": "gates-micro-v",
+          "nombre": "Gates Micro‑V",
+          "filas": [
+            {
+              "codigo": "gates-micro-v-j",
+              "nombre": "Micro‑V J",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "J (PJ)",
+                "paso": "2.34",
+                "altura": "3.5"
+              }
+            },
+            {
+              "codigo": "gates-micro-v-l",
+              "nombre": "Micro‑V L",
+              "descripcion": null,
+              "datos": {
+                "marca": "Gates",
+                "perfil": "L (PL)",
+                "paso": "4.7",
+                "altura": "6.4"
+              }
+            }
+          ]
+        },
+        {
+          "codigo": "mitsuba-pk",
+          "nombre": "Mitsuba PK",
+          "filas": [
+            {
+              "codigo": "mitsuba-pk",
+              "nombre": "PK",
+              "descripcion": null,
+              "datos": {
+                "marca": "Mitsuba",
+                "perfil": "PK",
+                "paso": "3.56",
+                "altura": "4.1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

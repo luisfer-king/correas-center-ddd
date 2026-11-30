@@ -8,8 +8,13 @@ export function ModalPortal({ titulo, children, cerrar, bloqueado = false }: {
     useEffect(() => {
         const nodo = dialogo.current
         if (!nodo) return
+        const anterior = document.activeElement
         nodo.showModal()
-        return () => { if (nodo.open) nodo.close() }
+        return () => {
+            if (nodo.open) nodo.close()
+            // React puede desmontar el diálogo antes de que el navegador restaure el foco.
+            if (anterior instanceof HTMLElement && anterior.isConnected) anterior.focus({ preventScroll: true })
+        }
     }, [])
     return <dialog ref={dialogo} aria-labelledby={tituloId}
         onCancel={(e) => {
@@ -26,7 +31,7 @@ export function ModalPortal({ titulo, children, cerrar, bloqueado = false }: {
         <div className="flex items-center justify-between gap-4 border-b border-neutral-200 px-6 py-4">
             <h2 id={tituloId} className="text-xl font-semibold">{titulo}</h2>
             <button type="button" onClick={cerrar} disabled={bloqueado} aria-label="Cerrar ventana"
-                className="rounded px-3 py-2 font-semibold hover:bg-neutral-100 disabled:opacity-50">✕</button>
+                className="min-h-11 min-w-11 rounded px-3 py-2 font-semibold hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-50">✕</button>
         </div>
         <div className="px-6 py-6">{children}</div>
     </dialog>

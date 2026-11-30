@@ -1,0 +1,866 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/backend/generated/prisma-operativo"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["cc_iam", "cc_catalogo", "cc_cms", "cc_crm", "cc_comun"]
+}
+
+/// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
+model Usuario {
+  id                String   @id @default(uuid()) @db.Uuid
+  email             String?  @unique @db.VarChar
+  encryptedPassword String?  @map("encrypted_password") @db.VarChar
+  relPerfil         Perfil?
+  relSesion         Sesion[]
+  identidadAuth     IdentidadAuth?
+
+  @@map("cuentas")
+  @@schema("cc_iam")
+}
+
+// Espejo de desarrollo: no representa la tabla auth.users administrada por Supabase.
+model IdentidadAuth {
+  usuarioId       String   @id @map("usuario_id") @db.Uuid
+  authUserId      String?   @unique @map("auth_user_id") @db.Uuid
+  proyecto        String   @default("waeagbxknzkygvhpijcq")
+  pendiente       Boolean  @default(true)
+  sincronizarClave Boolean @default(true) @map("sincronizar_clave")
+  version         Int      @default(1)
+  actualizadoEn   DateTime @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  usuario         Usuario  @relation(fields: [usuarioId], references: [id], onDelete: NoAction)
+
+  @@map("identidades")
+  @@schema("cc_iam")
+}
+
+model Empresa {
+  id                    BigInt               @id @default(autoincrement())
+  nombre                String               @db.VarChar
+  logo                  String?              @db.VarChar
+  estado                Estado               @default(activo)
+  eliminadoEn           DateTime?            @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn              DateTime             @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn         DateTime             @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relConfiguracionSitio ConfiguracionSitio[]
+  relContactoEntrante   ContactoEntrante[]
+  relContenidoSeccion   ContenidoSeccion[]
+  relFooterElemento     FooterElemento[]
+  relIndustria          Industria[]
+  relLead               Lead[]
+  relMenu               Menu[]
+  relPasoWizard         PasoWizard[]
+  relProducto           Producto[]
+  relContenidoRegistro  ContenidoRegistro[]
+  relServicio           Servicio[]
+  relSucursal           Sucursal[]
+  relSuscriptor         Suscriptor[]
+
+  @@map("empresas")
+  @@schema("cc_crm")
+}
+
+model Sucursal {
+  id             BigInt    @id @default(autoincrement())
+  empresaId      BigInt    @map("empresa_id")
+  nombre         String    @db.VarChar
+  direccion      String    @db.VarChar
+  telefono       String    @db.VarChar
+  email          String?   @db.VarChar
+  horarios       String?   @db.VarChar
+  mapaIncrustado String?   @map("mapa_incrustado")
+  latitud        Decimal?  @db.Decimal
+  longitud       Decimal?  @db.Decimal
+  esPrincipal    Boolean   @default(false) @map("es_principal")
+  orden          Int       @default(0)
+  estado         Estado    @default(activo)
+  eliminadoEn    DateTime? @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn       DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn  DateTime  @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa        Empresa   @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado, orden])
+  @@map("sucursales")
+  @@schema("cc_crm")
+}
+
+model Producto {
+  id               BigInt          @id @default(autoincrement())
+  empresaId        BigInt          @map("empresa_id")
+  nombre           String          @db.VarChar
+  slug             String          @unique @db.VarChar
+  imagen           String?         @db.VarChar
+  orden            Int             @default(0)
+  estado           Estado          @default(activo)
+  eliminadoEn      DateTime?       @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn         DateTime        @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn    DateTime        @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relCategoria     Categoria[]
+  relProductoMarca ProductoMarca[]
+  empresa          Empresa         @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  relPlantillaGama PlantillaGamaProducto?
+
+  @@index([empresaId, estado, orden])
+  @@map("productos")
+  @@schema("cc_catalogo")
+}
+
+model Categoria {
+  id                   BigInt              @id @default(autoincrement())
+  productoId           BigInt              @map("producto_id")
+  nombre               String              @db.VarChar
+  slug                 String              @unique @db.VarChar
+  imagen               String?             @db.VarChar
+  descripcion          String?
+  descripcionCorta     String?             @map("descripcion_corta")
+  uso                  String?             @db.VarChar
+  orden                Int                 @default(0)
+  estado               Estado              @default(activo)
+  eliminadoEn          DateTime?           @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn             DateTime            @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn        DateTime            @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  marcas               CategoriaMarca[]
+  relCategoriaAtributo CategoriaAtributo[]
+  producto             Producto            @relation(fields: [productoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  gama GamaCategoria?
+
+  @@unique([id, productoId], map: "categorias_id_producto_gama_key")
+  @@index([productoId, estado, orden])
+  @@map("categorias")
+  @@schema("cc_catalogo")
+}
+
+model Marca {
+  id               BigInt          @id @default(autoincrement())
+  nombre           String          @db.VarChar
+  slug             String          @unique @db.VarChar
+  logo             String?         @db.VarChar
+  orden            Int             @default(0)
+  estado           Estado          @default(activo)
+  eliminadoEn      DateTime?       @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn         DateTime        @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn    DateTime        @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relProductoMarca ProductoMarca[]
+
+  @@map("marcas")
+  @@schema("cc_catalogo")
+}
+
+model ProductoMarca {
+  id            BigInt   @id @default(autoincrement())
+  productoId    BigInt   @map("producto_id")
+  marcaId       BigInt   @map("marca_id")
+  estado        Estado   @default(activo)
+  creadoEn      DateTime @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  orden         Int?
+  marca         Marca    @relation(fields: [marcaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  producto      Producto @relation(fields: [productoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([productoId, estado, orden])
+  @@map("producto_marca")
+  @@schema("cc_catalogo")
+  categorias CategoriaMarca[]
+  @@unique([productoId, marcaId], map: "producto_marca_producto_marca_key")
+}
+
+model TipoAtributo {
+  id                   BigInt            @id @default(autoincrement())
+  nombre               String            @unique @db.VarChar
+  slug                 String            @unique @db.VarChar
+  descripcion          String?
+  permiteDescripcion   Boolean           @default(false) @map("permite_descripcion")
+  permiteValorNumerico Boolean           @default(false) @map("permite_valor_numerico")
+  permiteUnidadMedida  Boolean           @default(false) @map("permite_unidad_medida")
+  icono                String?           @db.VarChar
+  orden                Int               @default(0)
+  estado               Estado            @default(activo)
+  eliminadoEn          DateTime?         @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn             DateTime          @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn        DateTime          @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relAtributoTecnico   AtributoTecnico[]
+
+  @@map("tipo_atributo")
+  @@schema("cc_catalogo")
+}
+
+model AtributoTecnico {
+  id                   BigInt              @id @default(autoincrement())
+  tipoAtributoId       BigInt              @map("tipo_atributo_id")
+  nombre               String              @db.VarChar
+  descripcion          String?
+  valorNumerico        Decimal?            @map("valor_numerico") @db.Decimal
+  unidadMedida         String?             @map("unidad_medida") @db.VarChar
+  orden                Int                 @default(0)
+  estado               Estado              @default(activo)
+  eliminadoEn          DateTime?           @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn             DateTime            @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn        DateTime            @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  tipoAtributo         TipoAtributo        @relation(fields: [tipoAtributoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  relCategoriaAtributo CategoriaAtributo[]
+
+  tipoDato     TipoDatoAtributo @default(numero) @map("tipo_dato")
+  columnasGama ColumnaGama[]
+
+  @@unique([id, tipoDato], map: "atributos_tecnico_id_tipo_dato_key")
+  @@index([tipoAtributoId, estado])
+  @@map("atributos_tecnico")
+  @@schema("cc_catalogo")
+}
+
+model CategoriaAtributo {
+  id                 BigInt           @id @default(autoincrement())
+  categoriaId        BigInt           @map("categoria_id")
+  atributoId         BigInt           @map("atributo_id")
+  tipoDato           TipoDatoAtributo @default(numero) @map("tipo_dato")
+  valorTexto         String?          @map("valor_texto")
+  valorBooleano      Boolean?         @map("valor_booleano")
+  valorPersonalizado Decimal?         @map("valor_personalizado") @db.Decimal
+  orden              Int              @default(0)
+  estado             Estado           @default(activo)
+  creadoEn           DateTime         @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn      DateTime         @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  atributoTecnico    AtributoTecnico  @relation(fields: [atributoId, tipoDato], references: [id, tipoDato], onDelete: NoAction, onUpdate: Cascade)
+  categoria          Categoria        @relation(fields: [categoriaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([categoriaId, estado, orden])
+  @@map("categoria_atributo")
+  @@schema("cc_catalogo")
+}
+
+model Industria {
+  id                     BigInt                @id @default(autoincrement())
+  empresaId              BigInt                @map("empresa_id")
+  nombre                 String                @db.VarChar
+  slug                   String                @unique @db.VarChar
+  imagen                 String?               @db.VarChar
+  orden                  Int                   @default(0)
+  estado                 Estado                @default(activo)
+  eliminadoEn            DateTime?             @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn               DateTime              @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn          DateTime              @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relIndustriaAsignacion IndustriaAsignacion[]
+  empresa                Empresa               @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado, orden])
+  @@map("industrias")
+  @@schema("cc_catalogo")
+}
+
+model Servicio {
+  id            BigInt    @id @default(autoincrement())
+  empresaId     BigInt    @map("empresa_id")
+  nombre        String    @db.VarChar
+  descripcion   String?
+  imagen        String?   @db.VarChar
+  orden         Int       @default(0)
+  estado        Estado    @default(activo)
+  eliminadoEn   DateTime? @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime  @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa       Empresa   @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado, orden])
+  @@map("servicios")
+  @@schema("cc_catalogo")
+}
+
+model IndustriaAsignacion {
+  id            BigInt    @id @default(autoincrement())
+  industriaId   BigInt    @map("industria_id")
+  tipoRegistro  String    @map("tipo_registro") @db.VarChar
+  registroId    BigInt    @map("registro_id")
+  orden         Int       @default(0)
+  estado        Estado    @default(activo)
+  creadoEn      DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime  @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  industria     Industria @relation(fields: [industriaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([industriaId, estado, orden])
+  @@map("industria_asignacion")
+  @@schema("cc_catalogo")
+}
+
+model TipoSeccion {
+  id                  BigInt             @id @default(autoincrement())
+  nombre              String             @unique @db.VarChar
+  slug                String             @unique @db.VarChar
+  descripcion         String?
+  camposMetadata      Json               @default("[]") @map("campos_metadata")
+  icono               String?            @db.VarChar
+  orden               Int                @default(0)
+  estado              Estado             @default(activo)
+  eliminadoEn         DateTime?          @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn            DateTime           @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn       DateTime           @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relContenidoSeccion ContenidoSeccion[]
+
+  @@map("tipo_seccion")
+  @@schema("cc_cms")
+}
+
+model ContenidoSeccion {
+  id            BigInt      @id @default(autoincrement())
+  empresaId     BigInt      @map("empresa_id")
+  tipoSeccionId BigInt      @map("tipo_seccion_id")
+  titulo        String?     @db.VarChar
+  subtitulo     String?     @db.VarChar
+  descripcion   String?
+  icono         String?     @db.VarChar
+  imagen        String?     @db.VarChar
+  metadata      Json        @default("{}")
+  orden         Int         @default(0)
+  mostrar       Boolean     @default(true)
+  estado        Estado      @default(activo)
+  eliminadoEn   DateTime?   @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime    @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime    @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa       Empresa     @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tipoSeccion   TipoSeccion @relation(fields: [tipoSeccionId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, tipoSeccionId, estado, mostrar, orden])
+  @@map("contenido_seccion")
+  @@schema("cc_cms")
+}
+
+model RegistroCMS {
+  id                   BigInt              @id @default(autoincrement())
+  identificador        String              @unique @db.VarChar
+  nombre               String              @db.VarChar
+  descripcion          String?
+  orden                Int                 @default(0)
+  estado               Estado              @default(activo)
+  eliminadoEn          DateTime?           @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn             DateTime            @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn        DateTime            @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relContenidoRegistro ContenidoRegistro[]
+
+  @@map("registros")
+  @@schema("cc_cms")
+}
+
+model ContenidoRegistro {
+  id            BigInt      @id @default(autoincrement())
+  empresaId     BigInt      @map("empresa_id")
+  registroId    BigInt      @map("registro_id")
+  titulo        String?     @db.VarChar
+  subtitulo     String?     @db.VarChar
+  descripcion   String?
+  icono         String?     @db.VarChar
+  orden         Int         @default(0)
+  estado        Estado      @default(activo)
+  eliminadoEn   DateTime?   @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime    @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime    @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa       Empresa     @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  registro      RegistroCMS @relation(fields: [registroId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, registroId, estado, orden])
+  @@map("registro_contenido")
+  @@schema("cc_cms")
+}
+
+model Menu {
+  id            BigInt     @id @default(autoincrement())
+  empresaId     BigInt     @map("empresa_id")
+  grupo         String     @db.VarChar
+  tipoRegistro  String     @map("tipo_registro") @db.VarChar
+  registroId    BigInt     @map("registro_id")
+  ruta          String     @db.VarChar
+  icono         String?    @db.VarChar
+  mostrar       Boolean    @default(true)
+  orden         Int        @default(0)
+  estado        Estado     @default(activo)
+  eliminadoEn   DateTime?  @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime   @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime   @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  cargarSubmenu String?    @default("activo") @map("cargar_submenu")
+  relMenuItem   MenuItem[]
+  empresa       Empresa    @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado, mostrar, orden])
+  @@map("menus")
+  @@schema("cc_cms")
+}
+
+model MenuItem {
+  id            BigInt    @id @default(autoincrement())
+  menuId        BigInt    @map("menu_id")
+  nombre        String    @db.VarChar(255)
+  categoriaId   BigInt?   @map("categoria_id")
+  ruta          String    @db.VarChar
+  orden         Int       @default(1)
+  estado        Estado    @default(activo)
+  eliminadoEn   DateTime? @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime  @default(now()) @updatedAt @map("actualizado_en")
+  menu          Menu      @relation(fields: [menuId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([menuId, estado, orden])
+  @@map("menu_item")
+  @@schema("cc_cms")
+}
+
+model FooterElemento {
+  id            BigInt    @id @default(autoincrement())
+  empresaId     BigInt    @map("empresa_id")
+  tipo          String    @db.VarChar
+  tipoRegistro  String?   @map("tipo_registro") @db.VarChar
+  registroId    BigInt?   @map("registro_id")
+  titulo        String?   @db.VarChar
+  url           String?   @db.VarChar
+  icono         String?   @db.VarChar
+  orden         Int       @default(0)
+  mostrar       Boolean   @default(true)
+  estado        Estado    @default(activo)
+  eliminadoEn   DateTime? @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime  @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa       Empresa   @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado, mostrar, orden])
+  @@map("footers")
+  @@schema("cc_cms")
+}
+
+model PasoWizard {
+  id            BigInt    @id @default(autoincrement())
+  empresaId     BigInt    @map("empresa_id")
+  identificador String    @db.VarChar
+  titulo        String    @db.VarChar
+  descripcion   String    @db.VarChar
+  fuenteDatos   String    @map("fuente_datos") @db.VarChar
+  campoFiltro   String?   @map("campo_filtro") @db.VarChar
+  orden         Int       @default(0)
+  estado        Estado    @default(activo)
+  eliminadoEn   DateTime? @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime  @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresa       Empresa   @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado, orden])
+  @@map("pasos_wizard")
+  @@schema("cc_cms")
+}
+
+model ContactoEntrante {
+  id                 BigInt         @id @default(autoincrement())
+  empresaId          BigInt         @map("empresa_id")
+  nombre             String         @db.VarChar
+  empresaDeclarada   String?        @map("empresa") @db.VarChar
+  telefono           String         @db.VarChar
+  email              String         @db.VarChar
+  mensaje            String
+  estado             EstadoContacto @default(nuevo)
+  eliminadoEn        DateTime?      @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn           DateTime       @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn      DateTime       @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresaPropietaria Empresa        @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  relLead            Lead?
+
+  @@index([empresaId, estado, creadoEn])
+  @@map("contactos")
+  @@schema("cc_crm")
+}
+
+model Suscriptor {
+  id                BigInt           @id @default(autoincrement())
+  email             String           @unique @db.VarChar
+  nombre            String?          @db.VarChar
+  estado            EstadoSuscriptor @default(activo)
+  emailVerificadoEn DateTime?        @map("email_verificado_en") @db.Timestamptz(6)
+  eliminadoEn       DateTime?        @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn          DateTime         @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn     DateTime         @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  empresaId         BigInt           @map("empresa_id")
+  empresa           Empresa          @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado])
+  @@map("suscriptores")
+  @@schema("cc_crm")
+}
+
+model Perfil {
+  id                 String            @id @db.Uuid
+  nombreCompleto     String            @map("nombre_completo") @db.VarChar
+  telefono           String?           @db.VarChar
+  avatarUrl          String?           @map("avatar_url") @db.VarChar
+  estado             Estado            @default(activo)
+  eliminadoEn        DateTime?         @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn           DateTime          @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn      DateTime          @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  email              String?           @db.VarChar
+  emailVerifiedAt    DateTime?         @map("email_verified_at") @db.Timestamptz(6)
+  relEventoAuditoria EventoAuditoria[]
+  relLeadResponsable Lead[]
+  usuario            Usuario           @relation(fields: [id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  relUsuarioRol      UsuarioRol[]
+
+  @@map("perfiles")
+  @@schema("cc_iam")
+}
+
+model Rol {
+  id            BigInt       @id @default(autoincrement())
+  nombre        String       @unique @db.VarChar
+  slug          String       @unique @db.VarChar
+  descripcion   String?
+  esSistema     Boolean      @default(false) @map("es_sistema")
+  estado        Estado       @default(activo)
+  eliminadoEn   DateTime?    @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime     @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime     @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relRolPermiso RolPermiso[]
+  relUsuarioRol UsuarioRol[]
+
+  @@map("roles")
+  @@schema("cc_iam")
+}
+
+model Permiso {
+  id            BigInt       @id @default(autoincrement())
+  nombre        String       @unique @db.VarChar
+  slug          String       @unique @db.VarChar
+  grupo         String       @db.VarChar
+  descripcion   String?
+  estado        Estado       @default(activo)
+  eliminadoEn   DateTime?    @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime     @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime     @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  relRolPermiso RolPermiso[]
+
+  @@map("permisos")
+  @@schema("cc_iam")
+}
+
+model RolPermiso {
+  rolId     BigInt           @map("rol_id")
+  permisoId BigInt           @map("permiso_id")
+  creadoEn  DateTime         @default(now()) @map("creado_en") @db.Timestamptz(6)
+  estado    EstadoAsignacion @default(activo)
+  permiso   Permiso          @relation(fields: [permisoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  rol       Rol              @relation(fields: [rolId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([rolId, permisoId])
+  @@index([permisoId])
+  @@map("rol_permiso")
+  @@schema("cc_iam")
+}
+
+model UsuarioRol {
+  usuarioId String           @map("usuario_id") @db.Uuid
+  rolId     BigInt           @map("rol_id")
+  creadoEn  DateTime         @default(now()) @map("creado_en") @db.Timestamptz(6)
+  estado    EstadoAsignacion @default(activo)
+  rol       Rol              @relation(fields: [rolId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  perfil    Perfil           @relation(fields: [usuarioId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([usuarioId, rolId])
+  @@index([rolId])
+  @@map("usuario_rol")
+  @@schema("cc_iam")
+}
+
+model EventoAuditoria {
+  id              BigInt          @id @default(autoincrement())
+  usuarioId       String?         @map("usuario_id") @db.Uuid
+  accion          AccionAuditoria
+  tablaAfectada   String          @map("tabla_afectada") @db.VarChar
+  registroId      String?         @map("registro_id") @db.VarChar
+  datosAnteriores Json?           @map("datos_anteriores")
+  datosNuevos     Json?           @map("datos_nuevos")
+  ipAddress       String?         @map("ip_address") @db.VarChar
+  userAgent       String?         @map("user_agent")
+  metadata        Json?           @default("{}")
+  creadoEn        DateTime        @default(now()) @map("creado_en") @db.Timestamptz(6)
+  perfil          Perfil?         @relation(fields: [usuarioId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("auditoria")
+  @@schema("cc_iam")
+}
+
+model ConfiguracionSitio {
+  id            Int       @id @default(autoincrement())
+  empresaId     BigInt?   @map("empresa_id")
+  clave         String    @db.VarChar
+  valor         String?
+  tipo          String?   @default("texto") @db.VarChar
+  descripcion   String?
+  grupo         String?   @db.VarChar
+  activo        Boolean?  @default(true)
+  creadoEn      DateTime? @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime? @default(now()) @map("actualizado_en") @db.Timestamptz(6)
+  empresa       Empresa?  @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("configuracion_sitio")
+  @@schema("cc_cms")
+}
+
+model Sesion {
+  id            String    @id @default(uuid()) @db.Uuid
+  usuarioId     String    @map("usuario_id") @db.Uuid
+  huellaToken   String    @unique @map("huella_token") @db.VarChar(64)
+  expiraEn      DateTime  @map("expira_en") @db.Timestamptz(6)
+  revocadaEn    DateTime? @map("revocada_en") @db.Timestamptz(6)
+  estado        Estado    @default(activo)
+  creadoEn      DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime  @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  eliminadoEn   DateTime? @map("eliminado_en") @db.Timestamptz(6)
+  usuario       Usuario   @relation(fields: [usuarioId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([usuarioId, estado, expiraEn])
+  @@map("sesiones")
+  @@schema("cc_iam")
+}
+
+model Lead {
+  id            String            @id @default(uuid()) @db.Uuid
+  empresaId     BigInt            @map("empresa_id")
+  contactoId    BigInt?           @unique @map("contacto_id")
+  responsableId String?           @map("responsable_id") @db.Uuid
+  estado        EstadoLead        @default(nuevo)
+  creadoEn      DateTime          @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime          @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  eliminadoEn   DateTime?         @map("eliminado_en") @db.Timestamptz(6)
+  contacto      ContactoEntrante? @relation(fields: [contactoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  empresa       Empresa           @relation(fields: [empresaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  responsable   Perfil?           @relation(fields: [responsableId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([empresaId, estado])
+  @@index([responsableId, estado])
+  @@map("leads")
+  @@schema("cc_crm")
+}
+
+enum Estado {
+  activo
+  inactivo
+  eliminado
+
+  @@map("enum_estado")
+  @@schema("cc_comun")
+}
+
+enum EstadoAsignacion {
+  activo
+  inactivo
+
+  @@map("enum_estado_asignacion")
+  @@schema("cc_comun")
+}
+
+enum EstadoContacto {
+  nuevo
+  respondido
+  archivado
+
+  @@map("enum_estado_contacto")
+  @@schema("cc_comun")
+}
+
+enum EstadoSuscriptor {
+  activo
+  inactivo
+  desuscrito
+
+  @@map("enum_estado_suscriptor")
+  @@schema("cc_comun")
+}
+
+enum AccionAuditoria {
+  Lectura
+  Creacion    @map("Creación")
+  Edicion     @map("Edición")
+  Eliminacion @map("Eliminación")
+
+  @@map("enum_accion_auditoria")
+  @@schema("cc_comun")
+}
+
+enum EstadoLead {
+  nuevo
+  calificado
+  descartado
+
+  @@map("enum_estado_lead")
+  @@schema("cc_comun")
+}
+
+// Modelo aditivo de gamas. Los CHECK e índices parciales se mantienen en migration.sql.
+enum TipoDatoAtributo {
+  texto
+  numero
+  booleano
+
+  @@map("enum_tipo_dato_atributo")
+  @@schema("cc_comun")
+}
+
+model GamaCategoria {
+  id                 BigInt                  @id @default(autoincrement())
+  categoriaId        BigInt                  @unique @map("categoria_id")
+  productoId         BigInt                  @map("producto_id")
+  titulo             String                  @db.VarChar(255)
+  descripcion        String?
+  imagen             String?                 @db.VarChar(2048)
+  gamaOrigenId       BigInt?                 @map("gama_origen_id")
+  estado             Estado                  @default(activo)
+  eliminadoEn        DateTime?               @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn           DateTime                @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn      DateTime                @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  categoria          Categoria               @relation(fields: [categoriaId, productoId], references: [id, productoId], onDelete: NoAction, onUpdate: NoAction)
+  origen             GamaCategoria?          @relation("OrigenGama", fields: [gamaOrigenId, productoId], references: [id, productoId], onDelete: NoAction, onUpdate: NoAction)
+  copias             GamaCategoria[]         @relation("OrigenGama")
+  referenciaProducto PlantillaGamaProducto[]
+  gruposColumnas     GrupoColumnaGama[]
+  columnas           ColumnaGama[]
+  gruposFilas        GrupoFilaGama[]
+  filas              FilaGama[]
+
+  @@unique([categoriaId, productoId])
+  @@unique([id, productoId])
+  @@index([productoId, estado])
+  @@map("gamas_categoria")
+  @@schema("cc_catalogo")
+}
+
+model PlantillaGamaProducto {
+  productoId    BigInt        @id @map("producto_id")
+  gamaId        BigInt        @map("gama_id")
+  creadoEn      DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime      @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  producto      Producto      @relation(fields: [productoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  gama          GamaCategoria @relation(fields: [gamaId, productoId], references: [id, productoId], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("plantillas_gama_producto")
+  @@schema("cc_catalogo")
+}
+
+model GrupoColumnaGama {
+  id            BigInt        @id @default(autoincrement())
+  gamaId        BigInt        @map("gama_id")
+  codigo        String        @db.VarChar(80)
+  nombre        String        @db.VarChar(255)
+  orden         Int
+  estado        Estado        @default(activo)
+  eliminadoEn   DateTime?     @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime      @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  gama          GamaCategoria @relation(fields: [gamaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  columnas      ColumnaGama[]
+
+  @@unique([id, gamaId])
+  @@index([gamaId, estado, orden])
+  @@map("grupos_columnas_gama")
+  @@schema("cc_catalogo")
+}
+
+model GrupoFilaGama {
+  id            BigInt        @id @default(autoincrement())
+  gamaId        BigInt        @map("gama_id")
+  codigo        String        @db.VarChar(80)
+  nombre        String        @db.VarChar(255)
+  imagen        String?       @db.VarChar(2048)
+  orden         Int
+  estado        Estado        @default(activo)
+  eliminadoEn   DateTime?     @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime      @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime      @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  gama          GamaCategoria @relation(fields: [gamaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  filas         FilaGama[]
+
+  @@unique([id, gamaId])
+  @@index([gamaId, estado, orden])
+  @@map("grupos_filas_gama")
+  @@schema("cc_catalogo")
+}
+
+model ColumnaGama {
+  id            BigInt            @id @default(autoincrement())
+  gamaId        BigInt            @map("gama_id")
+  atributoId    BigInt            @map("atributo_id")
+  tipoDato      TipoDatoAtributo  @map("tipo_dato")
+  grupoId       BigInt?           @map("grupo_id")
+  rolPublico    String @default("dato") @map("rol_publico") @db.VarChar(20)
+  etiqueta      String?           @db.VarChar(255)
+  unidadMedida  String?           @map("unidad_medida") @db.VarChar(80)
+  orden         Int
+  estado        Estado            @default(activo)
+  eliminadoEn   DateTime?         @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime          @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime          @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  gama          GamaCategoria     @relation(fields: [gamaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  atributo      AtributoTecnico   @relation(fields: [atributoId, tipoDato], references: [id, tipoDato], onDelete: NoAction, onUpdate: Cascade)
+  grupo         GrupoColumnaGama? @relation(fields: [grupoId, gamaId], references: [id, gamaId], onDelete: NoAction, onUpdate: NoAction)
+  valores       ValorGama[]
+
+  @@unique([id, gamaId, tipoDato])
+  @@index([gamaId, estado, orden])
+  @@index([atributoId])
+  @@map("columnas_gama")
+  @@schema("cc_catalogo")
+}
+
+model FilaGama {
+  id            BigInt         @id @default(autoincrement())
+  gamaId        BigInt         @map("gama_id")
+  grupoId       BigInt?        @map("grupo_id")
+  codigo        String         @db.VarChar(80)
+  nombre        String         @db.VarChar(255)
+  descripcion   String?
+  enlaceDetalle String?        @map("enlace_detalle") @db.VarChar(2048)
+  orden         Int
+  estado        Estado         @default(activo)
+  eliminadoEn   DateTime?      @map("eliminado_en") @db.Timestamptz(6)
+  creadoEn      DateTime       @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime       @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  gama          GamaCategoria  @relation(fields: [gamaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  grupo         GrupoFilaGama? @relation(fields: [grupoId, gamaId], references: [id, gamaId], onDelete: NoAction, onUpdate: NoAction)
+  valores       ValorGama[]
+
+  @@unique([id, gamaId])
+  @@index([gamaId, estado, orden])
+  @@map("filas_gama")
+  @@schema("cc_catalogo")
+}
+
+model ValorGama {
+  filaId        BigInt           @map("fila_id")
+  columnaId     BigInt           @map("columna_id")
+  gamaId        BigInt           @map("gama_id")
+  tipoDato      TipoDatoAtributo @map("tipo_dato")
+  valorTexto    String?          @map("valor_texto")
+  valorNumero   Decimal?         @map("valor_numero") @db.Decimal
+  valorBooleano Boolean?         @map("valor_booleano")
+  creadoEn      DateTime         @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime         @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  fila          FilaGama         @relation(fields: [filaId, gamaId], references: [id, gamaId], onDelete: NoAction, onUpdate: NoAction)
+  columna       ColumnaGama      @relation(fields: [columnaId, gamaId, tipoDato], references: [id, gamaId, tipoDato], onDelete: NoAction, onUpdate: Cascade)
+
+  @@id([filaId, columnaId])
+  @@index([columnaId, gamaId, tipoDato])
+  @@map("valores_gama")
+  @@schema("cc_catalogo")
+}
+
+model CategoriaMarca {
+  id BigInt @id @default(autoincrement())
+  categoriaId BigInt @map("categoria_id")
+  productoId BigInt @map("producto_id")
+  marcaId BigInt @map("marca_id")
+  estado Estado @default(activo)
+  orden Int @default(0)
+  creadoEn DateTime @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime @default(now()) @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+  categoria Categoria @relation(fields:[categoriaId,productoId],references:[id,productoId],onDelete:NoAction,onUpdate:NoAction)
+  productoMarca ProductoMarca @relation(fields:[productoId,marcaId],references:[productoId,marcaId],onDelete:NoAction,onUpdate:NoAction)
+  @@unique([categoriaId,marcaId])
+  @@index([productoId,marcaId,estado])
+  @@index([categoriaId,estado,orden])
+  @@map("categoria_marca")
+  @@schema("cc_catalogo")
+}

@@ -13,6 +13,6 @@ const config: ConfiguracionCrm<SuscriptorCrm, Accion> = {
   acciones: [{ valor: 'activar', etiqueta: 'Activar', estados: ['inactivo'] },
   { valor: 'inactivar', etiqueta: 'Inactivar', estados: ['activo'] },
   { valor: 'desuscribir', etiqueta: 'Desuscribir', estados: ['activo', 'inactivo'] }],
-  listar: suscriptoresApi.listar, obtener: suscriptoresApi.obtener, cambiar: suscriptoresApi.cambiar,
+  listar: suscriptoresApi.listar, consultar: suscriptoresApi.consultar, obtener: suscriptoresApi.obtener, cambiar: suscriptoresApi.cambiar,
 }
 export function VistaSuscriptores() { return <ListadoRecursoCrm config={config} /> }

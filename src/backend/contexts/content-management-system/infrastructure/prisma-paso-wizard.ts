@@ -1,6 +1,7 @@
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
 import { Orden } from '../../../shared/domain/value-objects.js'
 import { PasoWizard as EntidadPasoWizard } from '../domain/paso-wizard.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioPasosWizard, ConsultaPasosWizard, NuevaPasoWizard, EscrituraPasoWizard } from '../application/ports/repositorio-paso-wizard.js'
 import { mapearPasoWizard } from './mappers/paso-wizard.js'
 import type { PasoWizard } from '../domain/paso-wizard.js'
@@ -27,6 +28,23 @@ function datosPasoWizard(e: PasoWizard) {
 export class PrismaPasosWizard implements RepositorioPasosWizard {
   constructor(private readonly db: PrismaClient) {}
 
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.PasoWizardWhereInput = {
+      ...filtroEstadoCms(c),
+      empresaId: c.empresaId ?? undefined,
+      ...(texto ? { OR: [{ identificador: { contains: texto, mode: 'insensitive' as const } }, { titulo: { contains: texto, mode: 'insensitive' as const } }, { descripcion: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=9223372036854775807n ? [{ id: BigInt(c.q!) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'titulo' : c.orden === 'id' ? 'id' : 'orden'
+    return this.db.$transaction(async tx => {
+      const total = await tx.pasoWizard.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.pasoWizard.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearPasoWizard), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(consulta: ConsultaPasosWizard): Promise<readonly PasoWizard[]> {
     if (consulta.empresaId !== undefined) idCMS(consulta.empresaId)
     const where = { ...filtroEstadoCms(consulta), empresaId: consulta.empresaId }

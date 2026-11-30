@@ -1,3 +1,4 @@
+import { rutaConsultaListado } from './consulta-listados-http.js'
 import type { DatosValorAsignacion } from '../application/valor-asignacion-aplicacion.js'
 import { validarJsonExacto } from './http-gamas.js'
 import type { FastifyInstance } from 'fastify'
@@ -17,6 +18,7 @@ export function rutasAsignacionesAtributo(app: FastifyInstance, casos: CasosCata
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · AsignacionesAtributo'], security: [{ cookieAuth: [] }] }
+  rutaConsultaListado(app, base, meta, sesion, casosRecurso.consultar, dtoAsignacionAtributo, actor => casos.registrarLectura.ejecutar(actor, 'asignaciones-atributo'), 'categoriaId', true)
   app.get<{ Querystring: Query }>(base, { schema: { ...meta, querystring: cuerpo({ pagina: pagina.properties.pagina, categoriaId: id }, ['categoriaId']), response: { 200: lista, ...errores } } }, async (req, reply) => {
     const actor = await sesion(req, reply); if (!actor) return reply
     const registros = await casosRecurso.listar.ejecutar(actor, req.query.pagina ?? 1, BigInt(req.query.categoriaId))

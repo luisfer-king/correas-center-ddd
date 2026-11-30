@@ -60,3 +60,17 @@ test('401 en una ruta protegida avisa la caducidad; credenciales incorrectas no 
         Object.defineProperty(globalThis, 'window', { configurable: true, value: anterior })
     }
 })
+test('Retry-After conserva segundos y fechas HTTP, ignora valores inválidos', async () => {
+    const fecha = new Date(Date.now() + 120000).toUTCString()
+    for (const [encabezado, esperado] of [['75', 75], [fecha, 120], ['incorrecto', undefined]] as const) {
+        globalThis.fetch = async () => new Response(JSON.stringify({ error: 'Demasiados intentos' }), {
+            status: 429, headers: { 'content-type': 'application/json', 'Retry-After': encabezado },
+        })
+        await assert.rejects(solicitarApi('/api/iam/sesion'), (error: unknown) => {
+            assert.ok(error instanceof ErrorApi)
+            if (esperado === undefined) assert.equal(error.reintentarDespues, undefined)
+            else assert.ok(error.reintentarDespues! >= esperado - 2 && error.reintentarDespues! <= esperado)
+            return true
+        })
+    }
+})

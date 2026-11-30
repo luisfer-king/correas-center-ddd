@@ -13,5 +13,5 @@ export const pagina = objeto({ pagina: { type: 'integer', minimum: 1, maximum: 1
 export const respuesta = { type: 'object', additionalProperties: true }
 export const lista = { type: 'array', items: respuesta }
 export const ok = objeto({ ok: { type: 'boolean' } })
-export const errores = Object.fromEntries([400,401,403,404,409,500].map(code => [code, objeto({ error: { type: 'string' } })]))
+export const errores = Object.fromEntries([400,401,403,404,409,500,503].map(code => [code, objeto({ error: { type: 'string' } })]))
 export const cuerpo = objeto

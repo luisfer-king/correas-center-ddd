@@ -16,14 +16,37 @@ const perfil = new Perfil({
     fechas: { creadoEn: ahora, actualizadoEn: ahora, eliminadoEn: null }, roles: []
 })
 
-function crearCaso(permisos: string[], escribir: Partial<RepositorioAdministracionUsuarios> = {}, esSuper = true) {
+function crearCaso(permisos: string[], escribir: Partial<RepositorioAdministracionUsuarios> = {}, esSuper = true, objetivo = perfil) {
     const autorizacion = new ExigirPermiso({
         permisosEfectivos: async () => new Set(permisos),
         tieneRolActivo: async () => esSuper,
     } as never)
-    return new AdministrarUsuarios({ buscarPorId: async () => perfil } as unknown as RepositorioPerfiles,
+    return new AdministrarUsuarios({ buscarPorId: async () => objetivo } as unknown as RepositorioPerfiles,
         escribir as RepositorioAdministracionUsuarios, autorizacion)
 }
+
+const eliminado = new Perfil({
+    id: usuarioId, nombreCompleto: 'Usuaria', telefono: null, avatarUrl: null,
+    email: Email.create('usuaria@example.com'), emailVerifiedAt: ahora, estado: 'eliminado',
+    fechas: { creadoEn: ahora, actualizadoEn: ahora, eliminadoEn: ahora }, roles: [],
+})
+
+test('restaurar exige update y rol super_admin activo; activar sigue rechazando eliminados', async () => {
+    let cambios = 0
+    const escritura = { cambiarEstado: async () => { cambios++ } }
+    await assert.rejects(crearCaso([], escritura, true, eliminado).estado(actor, usuarioId, 'restaurar'), /Acceso denegado/)
+    await assert.rejects(crearCaso(['iam.usuarios.update'], escritura, false, eliminado).estado(actor, usuarioId, 'restaurar'), /Acceso denegado/)
+    await assert.rejects(crearCaso(['iam.usuarios.update'], escritura, true, eliminado).estado(actor, usuarioId, 'activar'), /Estado de usuario incompatible/)
+    await assert.rejects(crearCaso(['iam.usuarios.update'], escritura).estado(actor, usuarioId, 'restaurar'), /Estado de usuario incompatible/)
+    assert.equal(cambios, 0)
+})
+
+test('restaurar conserva UUID y versión y envía intención explícita al repositorio', async () => {
+    let argumentos: unknown[] = []
+    const caso = crearCaso(['iam.usuarios.update'], { cambiarEstado: async (...args) => { argumentos = args } }, true, eliminado)
+    await caso.estado(actor, usuarioId, 'restaurar')
+    assert.deepEqual(argumentos, [usuarioId, 'activo', ahora, actor, true])
+})
 
 test('alta rechaza sin permiso antes de generar hash o escribir', async () => {
     let escritos = 0

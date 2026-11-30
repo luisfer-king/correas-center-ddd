@@ -1,6 +1,15 @@
+import { SelectorRemoto, type AdaptadorSelector } from '../../../shared/seleccion/selector-remoto'
 import { useEffect, useId, useState } from 'react'
 export type OpcionSeccion = { id: string; nombre: string; slug?: string }
-export function SelectorSeccion({ etiqueta, valor, cargar, cambiar, bloqueado = false }: {
+type PropiedadesSelectorSeccion = {
+  etiqueta: string; valor: string; cargar?: (pagina: number, signal: AbortSignal) => Promise<{ opciones: OpcionSeccion[]; mas: boolean }>; cambiar: (id: string, opcion?: OpcionSeccion) => void; bloqueado?: boolean; adaptador?: AdaptadorSelector<OpcionSeccion & { estado: string }>
+}
+export function SelectorSeccion(props: PropiedadesSelectorSeccion) {
+  if (props.adaptador) return <div><p>{props.etiqueta} *</p><SelectorRemoto valor={props.valor} actualizar={props.cambiar} obligatorio bloqueado={props.bloqueado} adaptador={props.adaptador} /></div>
+  if (!props.cargar) throw new Error('Selector sin fuente de opciones')
+  return <SelectorSeccionLocal {...props} cargar={props.cargar} />
+}
+function SelectorSeccionLocal({ etiqueta, valor, cargar, cambiar, bloqueado = false }: {
   etiqueta: string; valor: string; cargar: (pagina: number, signal: AbortSignal) => Promise<{ opciones: OpcionSeccion[]; mas: boolean }>; cambiar: (id: string, opcion?: OpcionSeccion) => void; bloqueado?: boolean
 }) {
   const id = useId()

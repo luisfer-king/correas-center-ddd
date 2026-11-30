@@ -1,15 +1,25 @@
 import type { FastifyInstance } from 'fastify';
+import { ImagenInvalida } from '../../../shared/imagenes/almacen-imagenes.js'
 
 export function registrarErroresIam(app: FastifyInstance) {
     app.setErrorHandler((error, request, reply) => {
         const fallo = error as Error & { validation?: unknown; code?: string; statusCode?: number }
+        if (error instanceof ImagenInvalida) return reply.code(400).send({ error: error.message })
+        if (['Versión de avatar inválida', 'Solicitud de avatares inválida'].includes(fallo.message)) return reply.code(400).send({ error: fallo.message })
+        if (['Almacén privado de avatares no disponible', 'No se pudo guardar la foto. La foto anterior se conserva.',
+            'No se pudo verificar la foto. La foto anterior se conserva.'].includes(fallo.message)) return reply.code(503).send({ error: fallo.message })
         if (fallo.validation) return reply.code(400).send({ error: 'Solicitud inválida' })
+        if ([400,413,415].includes(fallo.statusCode ?? 0)) return reply.code(fallo.statusCode!).send({ error: 'Solicitud inválida' })
         if (fallo.statusCode === 429) return reply.code(429).send({ error: 'Demasiadas solicitudes' })
         const msg = fallo.message
-        if (msg === 'Sesión inválida' || msg === 'Credenciales inválidas') {
+        if(msg === 'Contraseña nueva inválida: Supabase Auth admite hasta 72 bytes UTF-8') return reply.code(400).send({error:msg})
+        if (msg === 'Sesión inválida' || msg === 'Credenciales inválidas' || msg === 'Recuperación inválida') {
             return reply.code(401).send({ error: msg })
         }
         if (msg === 'Acceso denegado') return reply.code(403).send({ error: msg })
+        if (['Identidad pendiente de sincronización','Proveedor de identidad no disponible'].includes(msg)) {
+            return reply.code(503).send({ error: 'Servicio de identidad temporalmente no disponible' })
+        }
         if (['Slug inválido', 'Nombre de rol no puede estar vacío', 'Nombre completo no puede estar vacío',
             'Contraseña inicial inválida', 'Contraseña nueva inválida', 'Email inválido', 'UUID inválido',
             'Rango de fechas inválido',
@@ -37,7 +47,7 @@ export function registrarErroresIam(app: FastifyInstance) {
             return reply.code(409).send({ error: 'Modificación concurrente; vuelve a cargar los datos' })
         }
         if (msg === 'Contraseña actual incorrecta') return reply.code(403).send({ error: msg })
-        request.log.error({ err: error }, 'Fallo IAM')
+        request.log.error({ evento: 'error_contexto' }, 'Fallo IAM')
         return reply.code(500).send({ error: 'Error interno' })
     })
 }

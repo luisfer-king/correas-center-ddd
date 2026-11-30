@@ -12,3 +12,9 @@ export async function cargarReferencias(recurso: Referencia, pagina: number, sig
   const lista = await clienteRecurso(recurso).listar(pagina, {}, { signal })
   return { opciones: lista.filter(r => r.estado === 'activo').map(r => ({ id: r.id, nombre: 'nombre' in r ? r.nombre : r.id })), mas: lista.length === 100 }
 }
+
+export const referenciasConsultables = ['productos', 'categorias', 'marcas', 'tipos-atributo', 'atributos-tecnicos', 'industrias', 'servicios', 'empresas'] as const
+export type ReferenciaConsultable = typeof referenciasConsultables[number]
+export function esReferenciaConsultable(referencia: Referencia): referencia is ReferenciaConsultable {
+  return referenciasConsultables.some(r => r === referencia)
+}

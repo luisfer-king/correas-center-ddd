@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.pnpm-store
 dist
 dist-ssr
 *.local
@@ -31,3 +32,24 @@ dist-ssr
 *.7z
 *.rar
 *.bundle
+
+/backup
+
+# Configuración privada y dumps: conservar en disco, fuera del índice.
+/.env
+/.env.*
+!/.env.example
+/docs/dump-*.sql
+*.dump
+*.dump.sha256
+*.dump.json
+*.partial
+*.key
+
+# Paquete generado y verificaciones temporales
+/release
+
+/src/backend/generated/prisma-operativo
+
+# Perfiles privados de navegador y caches de herramientas documentales
+/docs/masterclass/entrega/_tmp/

@@ -1,5 +1,6 @@
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
 import { ConfiguracionSitio as EntidadConfiguracionSitio } from '../domain/configuracion-sitio.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioConfiguracionesSitio, ConsultaConfiguracionesSitio, NuevaConfiguracionSitio, EscrituraConfiguracionSitio } from '../application/ports/repositorio-configuracion-sitio.js'
 import { mapearConfiguracionSitio } from './mappers/configuracion-sitio.js'
 import type { ConfiguracionSitio } from '../domain/configuracion-sitio.js'
@@ -24,6 +25,23 @@ function datosConfiguracionSitio(e: ConfiguracionSitio) {
 export class PrismaConfiguracionesSitio implements RepositorioConfiguracionesSitio {
   constructor(private readonly db: PrismaClient) {}
 
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.ConfiguracionSitioWhereInput = {
+      clave: c.clave, grupo: c.grupo, activo: c.activo,
+      empresaId: c.empresaId,
+      ...(texto ? { OR: [{ clave: { contains: texto, mode: 'insensitive' as const } }, { grupo: { contains: texto, mode: 'insensitive' as const } }, { descripcion: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=2147483647n ? [{ id: Number(c.q) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'clave' : 'id'
+    return this.db.$transaction(async tx => {
+      const total = await tx.configuracionSitio.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.configuracionSitio.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearConfiguracionSitio), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(consulta: ConsultaConfiguracionesSitio): Promise<readonly ConfiguracionSitio[]> {
     if (consulta.empresaId !== undefined && consulta.empresaId !== null) idEmpresa(consulta.empresaId)
     const where = { empresaId: consulta.empresaId, clave: consulta.clave, grupo: consulta.grupo, activo: consulta.activo }

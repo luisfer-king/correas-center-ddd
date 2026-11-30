@@ -1,11 +1,13 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest, onRequestHookHandler } from 'fastify'
-import { AlmacenImagenes, ImagenInvalida, MAX_BYTES_IMAGEN } from './almacen-imagenes.js'
+import { ImagenInvalida, MAX_BYTES_IMAGEN } from './almacen-imagenes.js'
+import {componerAlmacen} from './componer-almacen.js'
+import {FalloAlmacenImagenes} from './supabase-imagenes.js'
 export function registrarRutasImagenes(app: FastifyInstance, opciones: {
-  rutaCarga: string; rutaPublica: string; directorio: string; recursos: readonly string[]
+  rutaCarga: string; rutaPublica: string; directorio: string; recursos: readonly string[]; contexto?: 'catalogo'|'cms'
   origen: onRequestHookHandler
   autorizar: (req: FastifyRequest, reply: FastifyReply, recurso: string) => Promise<boolean>
 }) {
-  const almacen = new AlmacenImagenes(opciones.directorio, opciones.recursos)
+  const almacen = componerAlmacen(opciones.contexto ?? (opciones.rutaPublica.includes('/cms/')?'cms':'catalogo'),opciones.directorio, opciones.recursos)
   app.post<{ Params: { recurso: string }; Body: { base64: string } }>(`${opciones.rutaCarga}/:recurso`, {
     bodyLimit: Math.ceil(MAX_BYTES_IMAGEN / 3) * 4 + 1024,
     onRequest: async (req, reply) => {
@@ -21,9 +23,10 @@ export function registrarRutasImagenes(app: FastifyInstance, opciones: {
   }, async (req, reply) => {
     try {
       const nombre = await almacen.guardar(req.params.recurso, req.body.base64)
-      return reply.code(201).send({ url: `${opciones.rutaPublica}/${req.params.recurso}/${nombre}` })
+      return reply.code(201).send({ url: almacen.urlPublica?.(req.params.recurso,nombre) ?? `${opciones.rutaPublica}/${req.params.recurso}/${nombre}` })
     } catch (error) {
       if (error instanceof ImagenInvalida) return reply.code(400).send({ error: error.message })
+      if (error instanceof FalloAlmacenImagenes) return reply.code(503).send({error:error.message})
       throw error
     }
   })
@@ -35,6 +38,7 @@ export function registrarRutasImagenes(app: FastifyInstance, opciones: {
     } catch (error) {
       if (error instanceof ImagenInvalida || (error as NodeJS.ErrnoException).code === 'ENOENT')
         return reply.code(404).send({ error: 'Imagen no disponible.' })
+      if (error instanceof FalloAlmacenImagenes) return reply.code(503).send({error:error.message})
       throw error
     }
   })

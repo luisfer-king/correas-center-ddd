@@ -1,3 +1,7 @@
+import {revisionClaveAuth} from './claves-iam.js'
+import { ArchivosAvatares } from './almacen-avatares.js'
+import { PrismaAvatares } from './prisma-avatares.js'
+import { Avatares } from '../application/use-cases/perfil/avatares.js'
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import { ListarAuditoria } from '../application/use-cases/auditoria/listar-auditoria.js'
 import { RegistrarLecturaIam } from '../application/use-cases/auditoria/registrar-lectura-iam.js'
@@ -37,25 +41,34 @@ import { PrismaUsuarios } from './prisma-usuarios.js'
 import { RelojSistema } from './reloj-sistema.js'
 import { Sha256HuellaToken } from './sha256-huella-token.js'
 import { UuidSeguro } from './uuid-seguro.js'
+import { GestorIdentidadesAuth } from './gestor-identidades-auth.js'
+import { SesionesSupabase } from './sesiones-supabase.js'
+import type { ProveedorIdentidades } from '../application/ports/proveedor-identidades.js'
 
-export function componerIam(db: PrismaClient, secret: string, issuer: string, audience: string) {
+export function componerIam(db: PrismaClient, secret: string, issuer: string, audience: string, proveedor?: ProveedorIdentidades) {
+    const auth = proveedor ? new GestorIdentidadesAuth(db, proveedor) : undefined
+    const externas = auth ? new SesionesSupabase(db, auth) : undefined
+    const archivosAvatar = new ArchivosAvatares()
     const usuarios = new PrismaUsuarios(db)
     const perfiles = new PrismaPerfiles(db)
-    const administracionUsuarios = new AdministrarUsuarios(perfiles, new PrismaAdministracionUsuarios(db),
-        new ExigirPermiso(new PrismaAutorizacion(db)))
+    const administracionUsuarios = new AdministrarUsuarios(perfiles, new PrismaAdministracionUsuarios(db, auth),
+        new ExigirPermiso(new PrismaAutorizacion(db)), archivosAvatar, auth ? async password=>revisionClaveAuth(password) : undefined)
     const roles = new PrismaRoles(db)
     const permisos = new PrismaPermisos(db)
     const sesiones = new PrismaSesiones(db)
     const auditoria = new PrismaAuditoria(db)
     const reloj = new RelojSistema()
     const autorizar = new ExigirPermiso(new PrismaAutorizacion(db))
-    const comprobar = new ComprobarSesion(new JoseTokens(secret, issuer, audience), sesiones,
+    const local = () => new ComprobarSesion(new JoseTokens(secret, issuer, audience), sesiones,
         perfiles, new Sha256HuellaToken(), reloj)
+    const comprobar = externas ? { ejecutar: (token: string) => externas.comprobar(token) } : local()
     return {
-        iniciar: new IniciarSesion(usuarios, perfiles, sesiones, new Argon2Verificador(),
+        iniciar: externas ? { ejecutar: (email: string, password: string) => externas.iniciar(email, password) } : new IniciarSesion(usuarios, perfiles, sesiones, new Argon2Verificador(),
             new JoseTokens(secret, issuer, audience), new Sha256HuellaToken(), new UuidSeguro(), reloj),
         comprobar,
-        cerrar: new CerrarSesion(comprobar, sesiones, reloj),
+        cerrar: externas ? { ejecutar: (token: string) => externas.cerrar(token) } : new CerrarSesion(local(), sesiones, reloj),
+        recuperacion: auth ?? null,
+        avatares: new Avatares(new PrismaAvatares(db), archivosAvatar),
         listarRoles: new ListarRoles(roles, autorizar), obtenerRol: new ObtenerRol(roles, autorizar),
         capacidadesRoles: new ObtenerCapacidadesRoles(autorizar),
         crearRol: new CrearRol(roles, autorizar), editarRol: new EditarRol(roles, autorizar, reloj),
@@ -66,7 +79,7 @@ export function componerIam(db: PrismaClient, secret: string, issuer: string, au
         listarPermisos: new ListarPermisos(permisos, autorizar), obtenerPermiso: new ObtenerPermiso(permisos, autorizar),
         listarUsuarios: new ListarUsuarios(perfiles, autorizar, roles), obtenerUsuario: new ObtenerUsuario(perfiles, autorizar, roles),
         administrarUsuarios: administracionUsuarios,
-        miPerfil: new MiPerfil(perfiles, new PrismaMiPerfil(db)),
+        miPerfil: new MiPerfil(perfiles, new PrismaMiPerfil(db, auth)),
         asignarRol: new AsignarRolUsuario(perfiles, roles, autorizar, reloj),
         retirarRol: new RetirarRolUsuario(perfiles, autorizar, reloj, roles),
         listarAuditoria: new ListarAuditoria(auditoria, autorizar),

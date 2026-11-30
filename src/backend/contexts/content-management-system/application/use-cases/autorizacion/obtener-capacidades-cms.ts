@@ -6,14 +6,14 @@ export const recursosCms = ['tipos_seccion', 'contenidos_seccion', 'metadata_sec
 export interface AutorizacionCapacidadesCms extends AutorizacionCms { tienePermiso(actorId: string, codigo: string): Promise<boolean> }
 export class ObtenerCapacidadesCms {
   constructor(private readonly auth: AutorizacionCapacidadesCms) {}
-  async ejecutar(actorId: string) {
+  async ejecutar(actorId: string, permitirSinAccesos = false) {
     const actor = actorCms(actorId)
     const entradas = await Promise.all(recursosCms.map(async recurso => [recurso, {
       leer: await tieneAlternativaCms(codigosPermisoCms(recurso, 'read'), codigo => this.auth.tienePermiso(actor, codigo)),
       gestionar: await tieneAlternativaCms(codigosPermisoCms(recurso, 'manage'), codigo => this.auth.tienePermiso(actor, codigo)),
     }] as const))
     const recursos = Object.fromEntries(entradas) as Record<RecursoCms, { leer: boolean; gestionar: boolean }>
-    if (!entradas.some(([, c]) => c.leer || c.gestionar)) throw new Error('Acceso denegado')
+    if (!permitirSinAccesos && !entradas.some(([, c]) => c.leer || c.gestionar)) throw new Error('Acceso denegado')
     return { verEliminados: await this.auth.tieneRolActivo(actor, ['super_admin']), recursos }
   }
 }

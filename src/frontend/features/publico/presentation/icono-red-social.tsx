@@ -1,6 +1,19 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { config, type IconDefinition } from '@fortawesome/fontawesome-svg-core'
-import { faFacebookF, faFacebook, faInstagram, faLinkedinIn, faLinkedin, faYoutube, faTwitter, faXTwitter, faWhatsapp, faTiktok, faTelegram, faPinterest, faGithub, faThreads } from '@fortawesome/free-brands-svg-icons'
+import { faFacebookF } from '@fortawesome/free-brands-svg-icons/faFacebookF'
+import { faFacebook } from '@fortawesome/free-brands-svg-icons/faFacebook'
+import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram'
+import { faLinkedinIn } from '@fortawesome/free-brands-svg-icons/faLinkedinIn'
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons/faLinkedin'
+import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube'
+import { faTwitter } from '@fortawesome/free-brands-svg-icons/faTwitter'
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons/faWhatsapp'
+import { faTiktok } from '@fortawesome/free-brands-svg-icons/faTiktok'
+import { faTelegram } from '@fortawesome/free-brands-svg-icons/faTelegram'
+import { faPinterest } from '@fortawesome/free-brands-svg-icons/faPinterest'
+import { faGithub } from '@fortawesome/free-brands-svg-icons/faGithub'
+import { faThreads } from '@fortawesome/free-brands-svg-icons/faThreads'
 config.autoAddCss = false
 const iconos:Record<string,IconDefinition>={facebook:faFacebook,facebookf:faFacebookF,instagram:faInstagram,linkedin:faLinkedin,linkedinin:faLinkedinIn,youtube:faYoutube,twitter:faTwitter,xtwitter:faXTwitter,whatsapp:faWhatsapp,tiktok:faTiktok,telegram:faTelegram,pinterest:faPinterest,github:faGithub,threads:faThreads}
 export function resolverIconoRedSocial(nombre:string|null):IconDefinition|null {

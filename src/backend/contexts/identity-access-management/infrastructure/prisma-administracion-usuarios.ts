@@ -5,21 +5,25 @@ import { exigirPermisoEnTransaccion } from './exigir-permiso-en-transaccion.js'
 import { exigirSuperAdminParaPerfil } from './exigir-super-admin-para-perfil.js'
 import { insertarAuditoria } from './insertar-auditoria.js'
 import { aPerfil } from './mappers/perfil.js'
+import type { GestorIdentidadesAuth } from './gestor-identidades-auth.js'
 
 export class PrismaAdministracionUsuarios implements RepositorioAdministracionUsuarios {
-    constructor(private readonly db: PrismaClient) { }
+    constructor(private readonly db: PrismaClient, private readonly auth?: GestorIdentidadesAuth) { }
+    async sincronizarClave(id: string, password: string, revision?: string) { if (this.auth) await this.auth.sincronizar(id, password, 'clave_ajena', revision) }
 
-    async crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string }, actorId: string) {
-        return this.db.$transaction(async (tx) => {
+    async crear(datos: { nombreCompleto: string; email: string; telefono: string | null; hash: string; avatarUrl?: string }, actorId: string, password?: string) {
+        const perfil = await this.db.$transaction(async (tx) => {
             await exigirPermisoEnTransaccion(tx, actorId, 'iam.usuarios.create')
             const cuenta = await tx.usuario.create({ data: { email: datos.email, encryptedPassword: datos.hash } })
             // El administrador valida el correo en el momento de aprovisionar la cuenta.
             const fila = await tx.perfil.create({
                 data: {
                     id: cuenta.id, nombreCompleto: datos.nombreCompleto, telefono: datos.telefono,
+                    ...(datos.avatarUrl ? { avatarUrl: datos.avatarUrl } : {}),
                     email: datos.email, emailVerifiedAt: new Date(), estado: 'activo',
                 }, include: { relUsuarioRol: true }
             })
+            if (this.auth) await this.auth.pendiente(tx, cuenta.id, true)
             await insertarAuditoria(tx, EventoAuditoria.registrar({
                 usuarioId: actorId, accion: 'Creación', tablaAfectada: 'perfiles', registroId: fila.id,
                 datosAnteriores: null, datosNuevos: { id: fila.id, email: fila.email, estado: fila.estado },
@@ -27,11 +31,13 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
             }))
             return aPerfil(fila)
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
+        if (this.auth) await this.auth.sincronizar(perfil.id, password, 'usuario_crear', datos.hash)
+        return perfil
     }
 
     async actualizar(id: string, datos: { nombreCompleto: string; email: string; telefono: string | null; hash?: string },
         version: Date, actorId: string) {
-        return this.db.$transaction(async (tx) => {
+        const perfil = await this.db.$transaction(async (tx) => {
             await exigirPermisoEnTransaccion(tx, actorId, 'iam.usuarios.update',
                 datos.hash === undefined ? undefined : ['super_admin'])
             await exigirSuperAdminParaPerfil(tx, actorId, id)
@@ -62,6 +68,7 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
                 where: { usuarioId: id, estado: 'activo' },
                 data: { estado: 'inactivo', revocadaEn: new Date() }
             })
+            if (this.auth && (cambioEmail || datos.hash !== undefined)) await this.auth.pendiente(tx, id, datos.hash !== undefined)
             await insertarAuditoria(tx, EventoAuditoria.registrar({
                 usuarioId: actorId, accion: 'Edición', tablaAfectada: 'perfiles', registroId: id,
                 datosAnteriores: { email: anterior.email, nombreCompleto: anterior.nombreCompleto, telefono: anterior.telefono },
@@ -73,18 +80,21 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
             const fila = await tx.perfil.findUniqueOrThrow({ where: { id }, include: { relUsuarioRol: true } })
             return aPerfil(fila)
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
+        if (this.auth && datos.hash === undefined) await this.auth.sincronizar(id, undefined, 'usuario_editar')
+        return perfil
     }
 
-    async cambiarEstado(id: string, estado: 'activo' | 'inactivo' | 'eliminado', version: Date, actorId: string) {
+    async cambiarEstado(id: string, estado: 'activo' | 'inactivo' | 'eliminado', version: Date, actorId: string, restaurar = false) {
+        if (restaurar && estado !== 'activo') throw new Error('Estado de usuario incompatible')
         const permiso = estado === 'eliminado' ? 'iam.usuarios.delete' : 'iam.usuarios.update'
         await this.db.$transaction(async (tx) => {
             await exigirPermisoEnTransaccion(tx, actorId, permiso,
-                estado === 'eliminado' ? ['super_admin', 'administrador', 'admin'] : undefined)
+                restaurar ? ['super_admin'] : estado === 'eliminado' ? ['super_admin', 'administrador', 'admin'] : undefined)
             await exigirSuperAdminParaPerfil(tx, actorId, id)
             if (actorId === id && estado !== 'activo') throw new Error('No puedes dar de baja tu propia cuenta')
             const anterior = await tx.perfil.findUnique({ where: { id }, select: { estado: true } })
             if (!anterior) throw new Error('Usuario no encontrado')
-            if (estado === 'activo' ? anterior.estado !== 'inactivo' :
+            if (estado === 'activo' ? anterior.estado !== (restaurar ? 'eliminado' : 'inactivo') :
                 estado === 'inactivo' ? anterior.estado !== 'activo' : anterior.estado === 'eliminado') {
                 throw new Error('Estado de usuario incompatible')
             }
@@ -108,16 +118,19 @@ export class PrismaAdministracionUsuarios implements RepositorioAdministracionUs
                 data: { estado, eliminadoEn: estado === 'eliminado' ? new Date() : null }
             })
             if (actualizado.count !== 1) throw new Error('Perfil modificado por otra operación; vuelve a cargarlo')
-            if (estado !== 'activo') await tx.sesion.updateMany({
+            // Restaurar nunca habilita sesiones previas, incluso ante datos antiguos inconsistentes.
+            if (estado !== 'activo' || restaurar) await tx.sesion.updateMany({
                 where: { usuarioId: id, estado: 'activo' },
                 data: { estado: 'inactivo', revocadaEn: new Date() }
             })
+            if (this.auth) await this.auth.pendiente(tx, id)
             await insertarAuditoria(tx, EventoAuditoria.registrar({
                 usuarioId: actorId, accion: estado === 'eliminado' ? 'Eliminación' : 'Edición',
                 tablaAfectada: 'perfiles', registroId: id, datosAnteriores: { estado: anterior.estado },
                 datosNuevos: { estado }, ipAddress: null, userAgent: null,
-                metadata: { operacion: permiso }, creadoEn: new Date(),
+                metadata: { operacion: restaurar ? 'iam.usuarios.restore' : permiso }, creadoEn: new Date(),
             }))
         }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
+        if (this.auth) await this.auth.sincronizar(id, undefined, 'usuario_estado')
     }
 }

@@ -18,8 +18,8 @@ export function sinEliminados(incluir: boolean): { eliminadoEn?: null } { return
 export function sinVinculosEliminados(incluir: boolean): { estado?: { not: 'eliminado' } } {
   return incluir ? {} : { estado: { not: 'eliminado' } }
 }
-export function transaccionCatalogo<T>(db: PrismaClient, fn: (tx: TxCatalogo) => Promise<T>): Promise<T> {
-  return db.$transaction(fn, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
+export function transaccionCatalogo<T>(db: PrismaClient, fn: (tx: TxCatalogo) => Promise<T>, opciones?: { timeout: number }): Promise<T> {
+  return db.$transaction(fn, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, ...opciones })
 }
 export async function referenciaActiva(tx: TxCatalogo, tabla: 'empresa' | 'producto' | 'categoria' | 'marca' | 'tipoAtributo' | 'atributoTecnico' | 'industria' | 'servicio', id: bigint): Promise<void> {
   const clave = idCatalogo(id)

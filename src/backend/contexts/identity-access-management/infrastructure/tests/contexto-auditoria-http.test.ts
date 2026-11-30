@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Prisma } from '../../../../generated/prisma/client.js'
+import { Prisma } from '../../../../generated/prisma/client.js'
 import { EventoAuditoria } from '../../domain/evento-auditoria.js'
 import { conContextoAuditoriaHttp } from '../contexto-auditoria-http.js'
 import { insertarAuditoria } from '../insertar-auditoria.js'
@@ -17,7 +17,9 @@ function evento(ipAddress: string | null = null, userAgent: string | null = null
 test('cada solicitud escribe su propia IP y User-Agent, sin mezclarse bajo concurrencia', async () => {
     const registros: [string | null, string | null][] = []
     const tx = {
-        $executeRaw: async (_partes: TemplateStringsArray, ...valores: unknown[]) => {
+        $executeRaw: async (partes: TemplateStringsArray, ...fragmentos: unknown[]) => {
+            // Resolve nested Sql identifiers exactly as Prisma does; identifiers add no bound values.
+            const valores = Prisma.sql(partes, ...fragmentos).values
             registros.push([valores[6] as string | null, valores[7] as string | null])
             return 1
         }
@@ -41,7 +43,8 @@ test('cada solicitud escribe su propia IP y User-Agent, sin mezclarse bajo concu
 test('un evento con procedencia explícita conserva sus valores', async () => {
     let procedencia: unknown[] = []
     const tx = {
-        $executeRaw: async (_partes: TemplateStringsArray, ...valores: unknown[]) => {
+        $executeRaw: async (partes: TemplateStringsArray, ...fragmentos: unknown[]) => {
+            const valores = Prisma.sql(partes, ...fragmentos).values
             procedencia = valores
             return 1
         }

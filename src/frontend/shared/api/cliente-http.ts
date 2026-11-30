@@ -1,10 +1,12 @@
 export class ErrorApi extends Error {
     readonly estado: number
+    readonly reintentarDespues?: number
 
-    constructor(estado: number, message: string) {
+    constructor(estado: number, message: string, reintentarDespues?: number) {
         super(message)
         this.name = 'ErrorApi'
         this.estado = estado
+        this.reintentarDespues = reintentarDespues
     }
 }
 
@@ -36,8 +38,12 @@ export async function solicitarApi<T>(ruta: string, opciones: Opciones = {}): Pr
         }
         const detalle = contenido && typeof contenido === 'object' && 'error' in contenido
             ? (contenido as { error?: unknown }).error : undefined
+        const retryAfter = respuesta.headers.get('Retry-After')
+        const segundos = retryAfter === null ? undefined : /^\d+$/.test(retryAfter.trim())
+            ? Number(retryAfter) : Math.max(0, Math.ceil((Date.parse(retryAfter) - Date.now()) / 1000))
         throw new ErrorApi(respuesta.status,
-            typeof detalle === 'string' ? detalle : `La solicitud falló (${respuesta.status})`)
+            typeof detalle === 'string' ? detalle : `La solicitud falló (${respuesta.status})`,
+            segundos !== undefined && Number.isFinite(segundos) ? segundos : undefined)
     }
     if (respuesta.status === 204) return undefined as T
     if (!esJson || contenido === undefined) throw new ErrorApi(respuesta.status, 'Respuesta de API inválida')

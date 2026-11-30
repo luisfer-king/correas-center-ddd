@@ -1,5 +1,6 @@
+import type { ConsultaListadoCms } from '../application/ports/consulta-listados.js'
 import { ContenidoSeccion as EntidadContenidoSeccion } from '../domain/contenido-seccion.js'
-import type { PrismaClient } from '../../../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../../../generated/prisma/client.js'
 import type { RepositorioContenidosSeccion, ConsultaContenidosSeccion, NuevaContenidoSeccion, EscrituraContenidoSeccion } from '../application/ports/repositorio-contenido-seccion.js'
 import { mapearContenidoSeccion } from './mappers/contenido-seccion.js'
 import type { ContenidoSeccion } from '../domain/contenido-seccion.js'
@@ -30,6 +31,23 @@ function datosContenidoSeccion(e: ContenidoSeccion) {
 export class PrismaContenidosSeccion implements RepositorioContenidosSeccion {
   constructor(private readonly db: PrismaClient) { }
 
+  async consultar(c: ConsultaListadoCms) {
+    const texto = (c.q ?? '').replace(/[\\%_]/g, '\\$&')
+    const where: Prisma.ContenidoSeccionWhereInput = {
+      ...filtroEstadoCms(c),
+      empresaId: c.empresaId ?? undefined, tipoSeccionId: c.tipoSeccionId,
+      ...(texto ? { OR: [{ titulo: { contains: texto, mode: 'insensitive' as const } }, { subtitulo: { contains: texto, mode: 'insensitive' as const } }, { descripcion: { contains: texto, mode: 'insensitive' as const } }, ...(/^[1-9][0-9]{0,18}$/.test(c.q ?? '') && BigInt(c.q!)<=9223372036854775807n ? [{ id: BigInt(c.q!) }] : [])] } : {}),
+    }
+    const take = c.limite ?? 100
+    const direccion = c.direccion ?? 'asc'
+    const campo = c.orden === 'texto' ? 'titulo' : c.orden === 'id' ? 'id' : 'orden'
+    return this.db.$transaction(async tx => {
+      const total = await tx.contenidoSeccion.count({ where })
+      const desplazamiento = Math.min(c.desplazamiento ?? 0, Math.max(0, Math.ceil(total / take) - 1) * take)
+      const filas = await tx.contenidoSeccion.findMany({ where, orderBy: campo === 'id' ? [{ id: direccion }] : [{ [campo]: direccion }, { id: 'asc' }], take, skip: desplazamiento })
+      return { filas: filas.map(mapearContenidoSeccion), total, limite: take, desplazamiento }
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead })
+  }
   async listar(consulta: ConsultaContenidosSeccion): Promise<readonly ContenidoSeccion[]> {
     if (consulta.empresaId !== undefined) idCMS(consulta.empresaId)
     if (consulta.tipoSeccionId !== undefined) idCMS(consulta.tipoSeccionId)

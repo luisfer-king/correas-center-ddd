@@ -1,3 +1,4 @@
+import { rutaConsultaListado } from './consulta-listados-http.js'
 import type { TipoDatoAtributo } from '../domain/valor-tecnico.js'
 import type { FastifyInstance } from 'fastify'
 import type { CasosIam } from '../../identity-access-management/infrastructure/componer-iam.js'
@@ -16,6 +17,7 @@ export function rutasAtributosTecnicos(app: FastifyInstance, casos: CasosCatalog
   const sesion = exigirSesion(iam, config)
   const origen = exigirOrigen(config)
   const meta = { tags: ['Catálogo · AtributosTecnicos'], security: [{ cookieAuth: [] }] }
+  rutaConsultaListado(app, base, meta, sesion, casosRecurso.consultar, dtoAtributoTecnico, actor => casos.registrarLectura.ejecutar(actor, 'atributos-tecnicos'), 'tipoAtributoId', false)
   app.get<{ Querystring: Query }>(base, { schema: { ...meta, querystring: cuerpo({ pagina: pagina.properties.pagina, tipoAtributoId: id }, []), response: { 200: lista, ...errores } } }, async (req, reply) => {
     const actor = await sesion(req, reply); if (!actor) return reply
     const registros = await casosRecurso.listar.ejecutar(actor, req.query.pagina ?? 1, req.query.tipoAtributoId === undefined ? undefined : BigInt(req.query.tipoAtributoId))

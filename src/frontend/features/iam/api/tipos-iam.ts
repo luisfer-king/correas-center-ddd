@@ -15,6 +15,7 @@ export interface CapacidadesRoles {
     crearUsuario: boolean
     editarUsuario: boolean
     cambiarClaveUsuario: boolean
+    restaurarUsuario: boolean
     eliminarUsuario: boolean
     gestionarRolesUsuarios: boolean
     leerAuditoria: boolean

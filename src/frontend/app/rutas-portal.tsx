@@ -1,43 +1,43 @@
+import '../features/iam/presentation/avatar-usuario.css'
 import { lazy, Suspense } from 'react'
 const VistaGamaCategoria = lazy(() => import('../features/catalog/presentation/vista-gama-categoria').then(m => ({ default: m.VistaGamaCategoria })))
 // CMS: integración explícita y navegación central v2
-import { PortalCms } from '../features/cms/presentation/portal-cms'
-import { InicioCms } from '../features/cms/presentation/inicio-cms'
-import { ListadoTipoSeccion } from '../features/cms/presentation/listado-tipos-seccion'
-import { ListadoContenidoSeccion } from '../features/cms/presentation/listado-contenidos-seccion'
-import { ListadoMenu } from '../features/cms/presentation/listado-menus'
-
-import { ListadoFooterElemento } from '../features/cms/presentation/listado-elementos-footer'
-import { ListadoConfiguracionSitio } from '../features/cms/presentation/listado-configuracion-sitio'
-import { ListadoPasoWizard } from '../features/cms/presentation/listado-pasos-wizard'
-import { ListadoRegistroCMS } from '../features/cms/presentation/listado-registros-cms'
+const PortalCms = lazy(() => import('../features/cms/presentation/portal-cms').then(m => ({ default: m.PortalCms })))
+const InicioCms = lazy(() => import('../features/cms/presentation/inicio-cms').then(m => ({ default: m.InicioCms })))
+const ListadoTipoSeccion = lazy(() => import('../features/cms/presentation/listado-tipos-seccion').then(m => ({ default: m.ListadoTipoSeccion })))
+const ListadoContenidoSeccion = lazy(() => import('../features/cms/presentation/listado-contenidos-seccion').then(m => ({ default: m.ListadoContenidoSeccion })))
+const ListadoMenu = lazy(() => import('../features/cms/presentation/listado-menus').then(m => ({ default: m.ListadoMenu })))
+const ListadoFooterElemento = lazy(() => import('../features/cms/presentation/listado-elementos-footer').then(m => ({ default: m.ListadoFooterElemento })))
+const ListadoConfiguracionSitio = lazy(() => import('../features/cms/presentation/listado-configuracion-sitio').then(m => ({ default: m.ListadoConfiguracionSitio })))
+const ListadoPasoWizard = lazy(() => import('../features/cms/presentation/listado-pasos-wizard').then(m => ({ default: m.ListadoPasoWizard })))
+const ListadoRegistroCMS = lazy(() => import('../features/cms/presentation/listado-registros-cms').then(m => ({ default: m.ListadoRegistroCMS })))
 
 import { Outlet, Route, Routes } from 'react-router-dom'
-import { VistaAsignacionesAtributo } from '../features/catalog/presentation/vista-asignaciones-atributo'
-import { VistaAsignacionesIndustria } from '../features/catalog/presentation/vista-asignaciones-industria'
-import { VistaAsignacionesMarca } from '../features/catalog/presentation/vista-asignaciones-marca'
-import { VistaAtributosTecnicos } from '../features/catalog/presentation/vista-atributos-tecnicos'
-import { VistaCategorias } from '../features/catalog/presentation/vista-categorias'
-import { VistaIndustrias } from '../features/catalog/presentation/vista-industrias'
-import { VistaMarcas } from '../features/catalog/presentation/vista-marcas'
-import { VistaProductos } from '../features/catalog/presentation/vista-productos'
-import { VistaServicios } from '../features/catalog/presentation/vista-servicios'
-import { VistaTiposAtributo } from '../features/catalog/presentation/vista-tipos-atributo'
-import { VistaContactos } from '../features/commercial/presentation/vista-contactos'
-import { VistaEmpresas } from '../features/commercial/presentation/vista-empresas'
-import { VistaLeads } from '../features/commercial/presentation/vista-leads'
-import { VistaSucursales } from '../features/commercial/presentation/vista-sucursales'
-import { VistaSuscriptores } from '../features/commercial/presentation/vista-suscriptores'
+const VistaAsignacionesAtributo = lazy(() => import('../features/catalog/presentation/vista-asignaciones-atributo').then(m => ({ default: m.VistaAsignacionesAtributo })))
+const VistaAsignacionesIndustria = lazy(() => import('../features/catalog/presentation/vista-asignaciones-industria').then(m => ({ default: m.VistaAsignacionesIndustria })))
+const VistaAsignacionesMarca = lazy(() => import('../features/catalog/presentation/vista-asignaciones-marca').then(m => ({ default: m.VistaAsignacionesMarca })))
+const VistaAtributosTecnicos = lazy(() => import('../features/catalog/presentation/vista-atributos-tecnicos').then(m => ({ default: m.VistaAtributosTecnicos })))
+const VistaCategorias = lazy(() => import('../features/catalog/presentation/vista-categorias').then(m => ({ default: m.VistaCategorias })))
+const VistaIndustrias = lazy(() => import('../features/catalog/presentation/vista-industrias').then(m => ({ default: m.VistaIndustrias })))
+const VistaMarcas = lazy(() => import('../features/catalog/presentation/vista-marcas').then(m => ({ default: m.VistaMarcas })))
+const VistaProductos = lazy(() => import('../features/catalog/presentation/vista-productos').then(m => ({ default: m.VistaProductos })))
+const VistaServicios = lazy(() => import('../features/catalog/presentation/vista-servicios').then(m => ({ default: m.VistaServicios })))
+const VistaTiposAtributo = lazy(() => import('../features/catalog/presentation/vista-tipos-atributo').then(m => ({ default: m.VistaTiposAtributo })))
+const VistaContactos = lazy(() => import('../features/commercial/presentation/vista-contactos').then(m => ({ default: m.VistaContactos })))
+const VistaEmpresas = lazy(() => import('../features/commercial/presentation/vista-empresas').then(m => ({ default: m.VistaEmpresas })))
+const VistaLeads = lazy(() => import('../features/commercial/presentation/vista-leads').then(m => ({ default: m.VistaLeads })))
+const VistaSucursales = lazy(() => import('../features/commercial/presentation/vista-sucursales').then(m => ({ default: m.VistaSucursales })))
+const VistaSuscriptores = lazy(() => import('../features/commercial/presentation/vista-suscriptores').then(m => ({ default: m.VistaSuscriptores })))
 import { AccesoPortal } from '../features/iam/presentation/acceso-portal'
-import { ListadoAuditoria } from '../features/iam/presentation/listado-auditoria'
-import { ListadoRoles } from '../features/iam/presentation/listado-roles'
-import { ListadoUsuarios } from '../features/iam/presentation/listado-usuarios'
+const ListadoAuditoria = lazy(() => import('../features/iam/presentation/listado-auditoria').then(m => ({ default: m.ListadoAuditoria })))
+const ListadoRoles = lazy(() => import('../features/iam/presentation/listado-roles').then(m => ({ default: m.ListadoRoles })))
+const ListadoUsuarios = lazy(() => import('../features/iam/presentation/listado-usuarios').then(m => ({ default: m.ListadoUsuarios })))
 import { MarcoPortal } from '../features/iam/presentation/marco-portal'
 import { PortalBase } from '../features/iam/presentation/portal-base'
 import { PortalProtegido } from '../features/iam/presentation/portal-protegido'
 import { ProveedorSesion } from '../features/iam/presentation/sesion-portal'
 import { TemaPortal } from '../features/iam/presentation/tema-portal'
-import { VistaMiPerfil } from '../features/iam/presentation/vista-mi-perfil'
+const VistaMiPerfil = lazy(() => import('../features/iam/presentation/vista-mi-perfil').then(m => ({ default: m.VistaMiPerfil })))
 
 export function RutasPortal() { return <Routes>
     <Route element={<TemaPortal><ProveedorSesion><Outlet /></ProveedorSesion></TemaPortal>}>

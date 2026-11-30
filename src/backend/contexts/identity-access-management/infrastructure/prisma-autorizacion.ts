@@ -1,6 +1,7 @@
 import type { PrismaClient } from '../../../generated/prisma/client.js'
 import type { ConsultaAutorizacion } from '../application/ports/consulta-autorizacion.js'
 import { uuid } from '../domain/iam-values.js'
+import { lecturaPorSolicitud } from '../../../shared/infrastructure/lecturas-por-solicitud.js'
 
 export class PrismaAutorizacion implements ConsultaAutorizacion {
     constructor(private readonly db: PrismaClient) { }
@@ -21,25 +22,26 @@ export class PrismaAutorizacion implements ConsultaAutorizacion {
         return perfil !== null
     }
     async permisosEfectivos(usuarioId: string): Promise<ReadonlySet<string>> {
-        const perfil = await this.db.perfil.findUnique({
-            where: { id: uuid(usuarioId), estado: 'activo', eliminadoEn: null },
-            select: {
-                relUsuarioRol: {
-                    where: { estado: 'activo', rol: { estado: 'activo', eliminadoEn: null } },
-                    select: {
-                        rol: {
-                            select: {
-                                relRolPermiso: {
-                                    where: { estado: 'activo', permiso: { estado: 'activo', eliminadoEn: null } },
-                                    select: { permiso: { select: { slug: true } } },
-                                }
-                            }
-                        }
+        const id = uuid(usuarioId)
+        return lecturaPorSolicitud(this.db, `iam.permisos:${id}`, () => this.leerPermisos(id))
+    }
+    private async leerPermisos(usuarioId: string): Promise<ReadonlySet<string>> {
+        // Partir del permiso permite resolver los filtros de relaciones mediante EXISTS
+        // en una consulta, sin materializar perfil → asignaciones → roles → permisos.
+        const permisos = await this.db.permiso.findMany({
+            where: {
+                estado: 'activo', eliminadoEn: null,
+                relRolPermiso: { some: {
+                    estado: 'activo', rol: {
+                        estado: 'activo', eliminadoEn: null,
+                        relUsuarioRol: { some: {
+                            usuarioId, estado: 'activo',
+                            perfil: { estado: 'activo', eliminadoEn: null },
+                        } },
                     },
-                }
-            },
+                } },
+            }, select: { slug: true },
         })
-        return new Set(perfil?.relUsuarioRol.flatMap((ur) =>
-            ur.rol.relRolPermiso.map((rp) => rp.permiso.slug)) ?? [])
+        return new Set(permisos.map(p => p.slug))
     }
 }
